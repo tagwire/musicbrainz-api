@@ -1,0 +1,211 @@
+{
+  "release-count": 241,
+  "release-offset": 0,
+  "releases": [
+    {
+      "asin": null,
+      "barcode": "",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": false,
+        "back": false,
+        "count": 0,
+        "darkened": false,
+        "front": false
+      },
+      "date": "1988",
+      "disambiguation": "",
+      "id": "2d777b66-1010-4e55-881f-cdf0a7f15659",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-codes": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Sub Pop 200"
+    },
+    {
+      "asin": null,
+      "barcode": null,
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 4,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1989",
+      "disambiguation": "",
+      "id": "61f870b4-03a4-4ba5-9ab2-b10fd0f913e9",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Teriyaki Asthma"
+    },
+    {
+      "asin": null,
+      "barcode": null,
+      "country": "AU",
+      "cover-art-archive": {
+        "artwork": false,
+        "back": false,
+        "count": 0,
+        "darkened": false,
+        "front": false
+      },
+      "date": "1990-08",
+      "disambiguation": "",
+      "id": "70447d0f-49d0-4605-9163-e2856cbd05c9",
+      "packaging": "Gatefold Cover",
+      "packaging-id": "e724a489-a7e8-30a1-a17c-30dfd6831202",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+            "iso-3166-1-codes": [
+              "AU"
+            ],
+            "name": "Australia",
+            "sort-name": "Australia",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1990-08"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Hard to Believe: A KISS Covers Compilation"
+    },
+    {
+      "asin": "B0000035E5",
+      "barcode": "098787002522",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": false,
+        "count": 1,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1988-12",
+      "disambiguation": "",
+      "id": "74ed4fb7-e763-48ad-a21c-eb860e844c7c",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-12"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Sub Pop 200"
+    },
+    {
+      "asin": null,
+      "barcode": null,
+      "country": "XE",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 5,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1988",
+      "disambiguation": "",
+      "id": "9417d98c-1c55-473a-9fd0-c22a99b2e034",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+            "iso-3166-1-codes": [
+              "XE"
+            ],
+            "name": "Europe",
+            "sort-name": "Europe",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988"
+        }
+      ],
+      "status": null,
+      "status-id": null,
+      "text-representation": {
+        "language": null,
+        "script": null
+      },
+      "title": "Sub Pop Rock City"
+    }
+  ]
+}

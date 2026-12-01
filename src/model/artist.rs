@@ -4,7 +4,9 @@ use serde::{Deserialize, Serialize};
 
 use super::common::{Alias, GenreTag, LifeSpan, Rating, Tag};
 use super::de::empty_as_none;
-use super::{AreaType, ArtistType, CountryCode, Gender};
+use super::{
+    AreaType, ArtistType, CountryCode, Gender, Recording, Relation, Release, ReleaseGroup, Work,
+};
 use crate::ids::{AnyMbid, Mbid, mbid::mbid_kind};
 
 /// An artist: person, group, orchestra, choir, character…
@@ -84,6 +86,21 @@ pub struct Artist {
         skip_serializing_if = "Option::is_none"
     )]
     pub annotation: Option<String>,
+    /// Recordings (`inc=recordings`; capped at 25, browse for more).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub recordings: Option<Vec<Recording>>,
+    /// Releases (`inc=releases`; capped at 25, browse for more).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub releases: Option<Vec<Release>>,
+    /// Release groups (`inc=release-groups`; capped at 25, browse for more).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub release_groups: Option<Vec<ReleaseGroup>>,
+    /// Works (`inc=works`; capped at 25, browse for more).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub works: Option<Vec<Work>>,
+    /// Relationships (`inc=*-rels`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relations: Option<Vec<Relation>>,
 }
 mbid_kind!(Artist, "artist");
 

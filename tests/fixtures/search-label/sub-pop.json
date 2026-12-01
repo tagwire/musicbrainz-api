@@ -1,0 +1,134 @@
+{
+  "count": 3,
+  "created": "2026-12-01T20:20:12.615Z",
+  "labels": [
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Sub Pop",
+          "primary": null,
+          "sort-name": "Sub Pop",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "SubPop",
+          "primary": null,
+          "sort-name": "SubPop",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Sub Pop Germany",
+          "primary": null,
+          "sort-name": "Sub Pop Germany",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Sub Pop Records (Germany)",
+          "primary": null,
+          "sort-name": "Sub Pop Records (Germany)",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Subterranean Pop",
+          "primary": null,
+          "sort-name": "Subterranean Pop",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "Sub Pop Records",
+          "primary": null,
+          "sort-name": "Sub Pop Records",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "S>U>B P<O<P",
+          "primary": null,
+          "sort-name": "S>U>B P<O<P",
+          "type": "Label name",
+          "type-id": "3a1a0c48-d885-3b89-87b2-9e8a483c5675"
+        }
+      ],
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "US",
+      "id": "38dc88de-7720-4100-9d5b-3cdc41b0c474",
+      "label-code": 8323,
+      "life-span": {
+        "begin": "1979",
+        "ended": null
+      },
+      "name": "Sub Pop Records",
+      "score": 100,
+      "sort-name": "Sub Pop Records",
+      "type": "Original Production",
+      "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+    },
+    {
+      "id": "819d1971-7ed7-4dff-9dbb-1dbcc5d1a2ac",
+      "ipis": [
+        "00196616827",
+        "00670170856"
+      ],
+      "life-span": {
+        "ended": null
+      },
+      "name": "Sub Pop Publishing",
+      "score": 45,
+      "sort-name": "Sub Pop Publishing",
+      "type": "Publisher",
+      "type-id": "e9ad53b0-e3d0-3885-a10b-8193d501338c"
+    },
+    {
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "US",
+      "id": "8e3147ee-f2a2-4da5-a71b-8ba93730c839",
+      "life-span": {
+        "ended": null
+      },
+      "name": "Sub Pop Music",
+      "score": 45,
+      "sort-name": "Sub Pop Music",
+      "type": "Publisher",
+      "type-id": "e9ad53b0-e3d0-3885-a10b-8193d501338c"
+    }
+  ],
+  "offset": 0
+}

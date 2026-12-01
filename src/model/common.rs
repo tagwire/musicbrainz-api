@@ -60,16 +60,18 @@ pub struct Alias {
     /// Whether this is the primary alias for its locale.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub primary: Option<bool>,
-    /// Begin date.
+    /// Begin date (`begin-date` in search results).
     #[serde(
         default,
+        alias = "begin-date",
         deserialize_with = "empty_as_none",
         skip_serializing_if = "Option::is_none"
     )]
     pub begin: Option<PartialDate>,
-    /// End date.
+    /// End date (`end-date` in search results).
     #[serde(
         default,
+        alias = "end-date",
         deserialize_with = "empty_as_none",
         skip_serializing_if = "Option::is_none"
     )]

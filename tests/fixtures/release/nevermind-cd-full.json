@@ -1,0 +1,2113 @@
+{
+  "aliases": [],
+  "artist-credit": [
+    {
+      "artist": {
+        "aliases": [
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "en",
+            "name": "Nirvana",
+            "primary": true,
+            "sort-name": "Nirvana",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Nirvana US",
+            "primary": null,
+            "sort-name": "Nirvana US",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "ja",
+            "name": "ニルヴァーナ",
+            "primary": true,
+            "sort-name": "ニルヴァーナ",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          }
+        ],
+        "country": "US",
+        "disambiguation": "1980s–1990s US grunge band",
+        "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+        "name": "Nirvana",
+        "sort-name": "Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "joinphrase": "",
+      "name": "Nirvana"
+    }
+  ],
+  "asin": "B000003TA4",
+  "barcode": "720642442524",
+  "country": "US",
+  "cover-art-archive": {
+    "artwork": true,
+    "back": true,
+    "count": 3,
+    "darkened": false,
+    "front": true
+  },
+  "date": "1991-09-24",
+  "disambiguation": "",
+  "id": "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d",
+  "label-info": [
+    {
+      "catalog-number": "DGCD-24425",
+      "label": {
+        "aliases": [
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "DCG Records",
+            "primary": null,
+            "sort-name": "DCG Records",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "DGC",
+            "primary": null,
+            "sort-name": "DGC",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "David Geffen Company",
+            "primary": null,
+            "sort-name": "David Geffen Company",
+            "type": null,
+            "type-id": null
+          }
+        ],
+        "disambiguation": "DGC logo with any subtitle (\"David Geffen Company\", \"DGC Records\", \"Geffen Records, Inc.\")",
+        "id": "68803e28-86fe-4a95-985f-8e493795ab31",
+        "label-code": 6406,
+        "name": "DGC Records",
+        "sort-name": "DGC Records",
+        "type": "Imprint",
+        "type-id": "b6285b2a-3514-3d43-80df-fcf528824ded"
+      }
+    }
+  ],
+  "media": [
+    {
+      "discs": [
+        {
+          "id": "2y0jFMwYQP7gb9iSUKagmoT6DIw-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22767,
+            41887,
+            58317,
+            72102,
+            91375,
+            104652,
+            115380,
+            132165,
+            143932,
+            159870,
+            174597
+          ],
+          "sectors": 267225
+        },
+        {
+          "id": "3ItdW499StnL_XraYrBePHfP2S0-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22705,
+            41823,
+            58305,
+            72117,
+            91407,
+            104532,
+            115412,
+            132292,
+            144138,
+            160049,
+            174629
+          ],
+          "sectors": 267042
+        },
+        {
+          "id": "4HygHMwFE8DplriX8TdvDdoyHWs-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22812,
+            41947,
+            58380,
+            72187,
+            91485,
+            104675,
+            115405,
+            132210,
+            143990,
+            159942,
+            174687
+          ],
+          "sectors": 267507
+        },
+        {
+          "id": "64e.YDM.N2tZJzmqrN48iWfJ9.4-",
+          "offset-count": 12,
+          "offsets": [
+            193,
+            22778,
+            41898,
+            58328,
+            72110,
+            91385,
+            104660,
+            115395,
+            132185,
+            143943,
+            159878,
+            174608
+          ],
+          "sectors": 267238
+        },
+        {
+          "id": "7wJofg9FI0Y4mcRYJQxkVCnlqAM-",
+          "offset-count": 12,
+          "offsets": [
+            187,
+            22832,
+            41950,
+            58372,
+            72167,
+            91440,
+            104717,
+            115435,
+            132227,
+            143997,
+            159935,
+            174662
+          ],
+          "sectors": 267362
+        },
+        {
+          "id": "A2sFNLDz0QFkD3G2ooUmhXeyqh8-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22812,
+            41947,
+            58380,
+            72187,
+            91485,
+            104675,
+            115405,
+            132210,
+            143990,
+            159942,
+            174687
+          ],
+          "sectors": 267357
+        },
+        {
+          "id": "AsT3m__Kt0RhqxFvDrafhMnci1I-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22768,
+            41888,
+            58318,
+            72103,
+            91375,
+            104653,
+            115380,
+            132165,
+            143933,
+            159870,
+            174598
+          ],
+          "sectors": 267225
+        },
+        {
+          "id": "BMKwOLLlihxLhDFnh60_8ONHCu4-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22795,
+            41912,
+            58335,
+            72130,
+            91402,
+            104680,
+            115397,
+            132190,
+            143960,
+            159897,
+            174625
+          ],
+          "sectors": 267325
+        },
+        {
+          "id": "HOtHvphb0XtheJeYJS.6UUY3TSU-",
+          "offset-count": 12,
+          "offsets": [
+            183,
+            22800,
+            41920,
+            58350,
+            72135,
+            91408,
+            104685,
+            115413,
+            132198,
+            143965,
+            159903,
+            174630
+          ],
+          "sectors": 267258
+        },
+        {
+          "id": "Ht14QfK8Hqz7OFqFUz7aDImhpHI-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22757,
+            41875,
+            58297,
+            72092,
+            91365,
+            104642,
+            115360,
+            132152,
+            143922,
+            159860,
+            174587
+          ],
+          "sectors": 267205
+        },
+        {
+          "id": "I5l9cCSFccLKFEKS.7wqSZAorPU-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22767,
+            41887,
+            58317,
+            72102,
+            91375,
+            104652,
+            115380,
+            132165,
+            143932,
+            159870,
+            174597
+          ],
+          "sectors": 267257
+        },
+        {
+          "id": "JeF6n9BaVHVeDET4R9iUXpoF0bM-",
+          "offset-count": 12,
+          "offsets": [
+            193,
+            22778,
+            41898,
+            58328,
+            72110,
+            91385,
+            104660,
+            115395,
+            132185,
+            143943,
+            159878,
+            174608
+          ],
+          "sectors": 267237
+        },
+        {
+          "id": "Lh2JvlGYfrRslj5hlEBfbUNWLaY-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22737,
+            41850,
+            58275,
+            72050,
+            91337,
+            104625,
+            115337,
+            132112,
+            143900,
+            159850,
+            174562
+          ],
+          "sectors": 267400
+        },
+        {
+          "id": "MjIUJNF9_.RN9VyMo2pVnoiQCXQ-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22735,
+            41855,
+            58285,
+            72068,
+            91343,
+            104618,
+            115353,
+            132143,
+            143900,
+            159835,
+            174565
+          ],
+          "sectors": 267195
+        },
+        {
+          "id": "NJr9U1sKs4jfX0fSc5Hgea__b4k-",
+          "offset-count": 12,
+          "offsets": [
+            182,
+            22765,
+            41882,
+            58312,
+            72100,
+            91372,
+            104650,
+            115375,
+            132167,
+            143930,
+            159867,
+            174595
+          ],
+          "sectors": 267232
+        },
+        {
+          "id": "NnVrDEGbm6fiAcn2RxXb.1SsVZM-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22733,
+            41850,
+            58273,
+            72068,
+            91340,
+            104618,
+            115348,
+            132128,
+            143898,
+            159835,
+            174563
+          ],
+          "sectors": 267200
+        },
+        {
+          "id": "OXXfcM7NxQBhSR7XOxR.HLOrDOg-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22778,
+            41898,
+            58328,
+            72110,
+            91385,
+            104660,
+            115395,
+            132185,
+            143943,
+            159878,
+            174608
+          ],
+          "sectors": 267238
+        },
+        {
+          "id": "Owm_g8FxQE8z6sNKI.pZV7ia92w-",
+          "offset-count": 12,
+          "offsets": [
+            187,
+            22807,
+            41924,
+            58374,
+            72142,
+            91414,
+            104689,
+            115439,
+            132229,
+            143972,
+            159907,
+            174634
+          ],
+          "sectors": 267447
+        },
+        {
+          "id": "QAMq9tguM.iN6lhqHpeCuxufY6M-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22737,
+            41859,
+            58291,
+            72076,
+            91353,
+            104630,
+            115367,
+            132159,
+            143918,
+            159855,
+            174587
+          ],
+          "sectors": 267219
+        },
+        {
+          "id": "UqexMfnVax2iSjBwg9TmOb5lnN8-",
+          "offset-count": 12,
+          "offsets": [
+            193,
+            22778,
+            41898,
+            58328,
+            72110,
+            91385,
+            104660,
+            115395,
+            132185,
+            143943,
+            159878,
+            174608
+          ],
+          "sectors": 267388
+        },
+        {
+          "id": "WP4fx9yZR1HWttRLO_XBhmB9yR4-",
+          "offset-count": 12,
+          "offsets": [
+            182,
+            22797,
+            41917,
+            58355,
+            72145,
+            91420,
+            104695,
+            115427,
+            132217,
+            143970,
+            159910,
+            174632
+          ],
+          "sectors": 267395
+        },
+        {
+          "id": "WU1s6Q8gGevVArUfOJqsbbiOQCk-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22733,
+            41850,
+            58280,
+            72068,
+            91340,
+            104618,
+            115343,
+            132135,
+            143898,
+            159835,
+            174563
+          ],
+          "sectors": 267200
+        },
+        {
+          "id": "XB1iaQGWlaYkJfcUX.SXtlEFSW8-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22735,
+            41860,
+            58352,
+            72072,
+            91347,
+            104625,
+            115422,
+            132215,
+            143982,
+            159845,
+            174572
+          ],
+          "sectors": 267257
+        },
+        {
+          "id": "bDCCdX8vZbnGiGD4tcN8aGNdkZc-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22717,
+            41837,
+            58273,
+            72053,
+            91327,
+            104601,
+            115341,
+            132131,
+            143885,
+            159823,
+            174551
+          ],
+          "sectors": 267125
+        },
+        {
+          "id": "c3qPQsVWGsSqoLDfhpscbSUE1Rg-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22732,
+            41852,
+            58282,
+            72067,
+            91340,
+            104617,
+            115345,
+            132137,
+            143897,
+            159835,
+            174562
+          ],
+          "sectors": 267192
+        },
+        {
+          "id": "eSYc6AlHqIoJuRcf47DZ9RQbxfQ-",
+          "offset-count": 12,
+          "offsets": [
+            192,
+            22777,
+            41897,
+            58327,
+            72110,
+            91385,
+            104660,
+            115395,
+            132185,
+            143942,
+            159877,
+            174607
+          ],
+          "sectors": 267237
+        },
+        {
+          "id": "h0DTNiCRBpsde_8EHLrVRn7Ivjs-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22678,
+            41790,
+            58261,
+            72057,
+            91328,
+            104422,
+            115286,
+            132146,
+            143989,
+            159895,
+            174456
+          ],
+          "sectors": 266866
+        },
+        {
+          "id": "i7egWcRUZEWeaRITy0Gw07JuZuc-",
+          "offset-count": 12,
+          "offsets": [
+            182,
+            22800,
+            41920,
+            58350,
+            72135,
+            91407,
+            104685,
+            115412,
+            132197,
+            143965,
+            159902,
+            174630
+          ],
+          "sectors": 267257
+        },
+        {
+          "id": "kbg76ZV00VdU5VKJTObxBoiojpg-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22732,
+            41850,
+            58297,
+            72067,
+            91340,
+            104617,
+            115360,
+            132152,
+            143902,
+            159835,
+            174562
+          ],
+          "sectors": 267225
+        },
+        {
+          "id": "nZ8Sp2EEJ6CGyQ.Tct1_cCl8Ig4-",
+          "offset-count": 12,
+          "offsets": [
+            150,
+            22764,
+            41875,
+            58322,
+            72063,
+            91317,
+            104405,
+            115154,
+            131943,
+            143667,
+            159563,
+            174172
+          ],
+          "sectors": 266904
+        },
+        {
+          "id": "x31oxKTjImYK3BJhX9SxxustXLY-",
+          "offset-count": 12,
+          "offsets": [
+            182,
+            22765,
+            41885,
+            58315,
+            72100,
+            91372,
+            104650,
+            115377,
+            132170,
+            143930,
+            159867,
+            174595
+          ],
+          "sectors": 267225
+        }
+      ],
+      "format": "CD",
+      "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+      "id": "ad05d769-9e34-3805-bc77-9b3c9226c727",
+      "position": 1,
+      "title": "",
+      "track-count": 12,
+      "track-offset": 0,
+      "tracks": [
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "bf8015c9-360a-3387-96c6-977139f567de",
+          "length": 301106,
+          "number": "1",
+          "position": 1,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Smell Like Teen Spirit",
+                "primary": null,
+                "sort-name": "Smell Like Teen Spirit",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Smells Like Teen Spirit (LP version)",
+                "primary": null,
+                "sort-name": "Smells Like Teen Spirit (LP version)",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Smells Like Teen Spirit (remastered 2021)",
+                "primary": null,
+                "sort-name": "Smells Like Teen Spirit (remastered 2021)",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Smells Like Teen Spirit - Remastered 2021",
+                "primary": null,
+                "sort-name": "Smells Like Teen Spirit - Remastered 2021",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Stells Like Teen Spirit",
+                "primary": null,
+                "sort-name": "Stells Like Teen Spirit",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1991-09-10",
+            "id": "5fb524f1-8cc8-4c04-a921-e34c0a911ea7",
+            "isrcs": [
+              "USGF19942501"
+            ],
+            "length": 301133,
+            "title": "Smells Like Teen Spirit",
+            "video": false
+          },
+          "title": "Smells Like Teen Spirit"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "59a1a2e1-3241-3e96-8706-40625d0254c2",
+          "length": 254893,
+          "number": "2",
+          "position": 2,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "In Bloom (LP version)",
+                "primary": null,
+                "sort-name": "In Bloom (LP version)",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "In Bloom (remastered 2021)",
+                "primary": null,
+                "sort-name": "In Bloom (remastered 2021)",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "In Bloom - Remastered 2021",
+                "primary": null,
+                "sort-name": "In Bloom - Remastered 2021",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "Nevermind version",
+            "first-release-date": "1991-09-24",
+            "id": "593e9317-a327-4a31-b796-416c62dcf49d",
+            "isrcs": [
+              "USGF19942502"
+            ],
+            "length": 255000,
+            "title": "In Bloom",
+            "video": false
+          },
+          "title": "In Bloom"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "96f1d977-5538-32fd-8a7e-b7f1e0502c53",
+          "length": 219066,
+          "number": "3",
+          "position": 3,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Come As You Are",
+                "primary": null,
+                "sort-name": "Come As You Are",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Come As You Are - Remastered 2021",
+                "primary": null,
+                "sort-name": "Come As You Are - Remastered 2021",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Come as You Are (album version)",
+                "primary": null,
+                "sort-name": "Come as You Are (album version)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "original studio mix",
+            "first-release-date": "1991-09-24",
+            "id": "70ac6733-068f-4613-b06b-bea17cfbcc30",
+            "isrcs": [
+              "USGF19942503"
+            ],
+            "length": 219026,
+            "title": "Come as You Are",
+            "video": false
+          },
+          "title": "Come as You Are"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "a3e33d29-d6d4-3952-9ee5-21df7e273fbb",
+          "length": 183840,
+          "number": "4",
+          "position": 4,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Breed - Remastered 2021",
+                "primary": null,
+                "sort-name": "Breed - Remastered 2021",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "0cf9f95f-70e7-4f2e-8075-5d8ba38dd4a3",
+            "isrcs": [
+              "USGF19942504"
+            ],
+            "length": 183840,
+            "title": "Breed",
+            "video": false
+          },
+          "title": "Breed"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "a13e1fb8-c7f5-3cf3-a781-c21aad6f479f",
+          "length": 256960,
+          "number": "5",
+          "position": 5,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Lithium - Remastered 2021",
+                "primary": null,
+                "sort-name": "Lithium - Remastered 2021",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "3fac712c-4196-4865-8c1a-94231a7da309",
+            "isrcs": [
+              "USGF19942505"
+            ],
+            "length": 257040,
+            "title": "Lithium",
+            "video": false
+          },
+          "title": "Lithium"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "dbd27b03-b52a-3354-b029-87babdec06db",
+          "length": 177040,
+          "number": "6",
+          "position": 6,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Polly - Remastered 2021",
+                "primary": null,
+                "sort-name": "Polly - Remastered 2021",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "d088ed9e-1921-4568-ae75-fba8b15ed206",
+            "isrcs": [
+              "USGF19942506"
+            ],
+            "length": 177000,
+            "title": "Polly",
+            "video": false
+          },
+          "title": "Polly"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "9eae287a-e469-3da9-9ea0-4685f81986e8",
+          "length": 143000,
+          "number": "7",
+          "position": 7,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Territorial Pissings - Remastered 2021",
+                "primary": null,
+                "sort-name": "Territorial Pissings - Remastered 2021",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "dbaa10b1-d46a-4960-8b50-4e2d80c8113c",
+            "isrcs": [
+              "USGF19942507"
+            ],
+            "length": 143000,
+            "title": "Territorial Pissings",
+            "video": false
+          },
+          "title": "Territorial Pissings"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "fd7d4070-3209-342a-8bde-42801fd0f95f",
+          "length": 223893,
+          "number": "8",
+          "position": 8,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Drain You (LP version)",
+                "primary": null,
+                "sort-name": "Drain You (LP version)",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Drain You - Remastered 2021",
+                "primary": null,
+                "sort-name": "Drain You - Remastered 2021",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1991-09-10",
+            "id": "11cc49bd-f531-4cdd-9b59-e1f59b06c1d7",
+            "isrcs": [
+              "USGF19942508"
+            ],
+            "length": 223880,
+            "title": "Drain You",
+            "video": false
+          },
+          "title": "Drain You"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "ebe7afe3-37af-3e2e-b625-71eae7e68ec3",
+          "length": 156840,
+          "number": "9",
+          "position": 9,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Lounge Act - Remastered 2021",
+                "primary": null,
+                "sort-name": "Lounge Act - Remastered 2021",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "aef0677b-93b4-4c66-be74-10120d0e6f5a",
+            "isrcs": [
+              "USGF19942509"
+            ],
+            "length": 156800,
+            "title": "Lounge Act",
+            "video": false
+          },
+          "title": "Lounge Act"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "940d4ede-b3e2-3e5c-b70f-de30b93df90f",
+          "length": 212493,
+          "number": "10",
+          "position": 10,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Stay Away - Remastered 2021",
+                "primary": null,
+                "sort-name": "Stay Away - Remastered 2021",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "8bf26383-8b9b-4252-9cb3-0efa4d3f47f1",
+            "isrcs": [
+              "USGF19942510"
+            ],
+            "length": 212466,
+            "title": "Stay Away",
+            "video": false
+          },
+          "title": "Stay Away"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "122c4760-c72a-32bd-b36e-d87b405e2da0",
+          "length": 196373,
+          "number": "11",
+          "position": 11,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "On A Plain",
+                "primary": null,
+                "sort-name": "On A Plain",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "On A Plain - Remastered 2021",
+                "primary": null,
+                "sort-name": "On A Plain - Remastered 2021",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "ea61d42b-9a76-47fd-bcf7-df911640c309",
+            "isrcs": [
+              "USGF19942511"
+            ],
+            "length": 196373,
+            "title": "On a Plain",
+            "video": false
+          },
+          "title": "On a Plain"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "0b4c1ef7-8a76-3a6f-a98f-86f99d40d330",
+          "length": 1235160,
+          "number": "12",
+          "position": 12,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Something In The Way",
+                "primary": null,
+                "sort-name": "Something In The Way",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Something in the Way",
+                "primary": null,
+                "sort-name": "Something in the Way",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Something in the Way / Endless Nameless",
+                "primary": null,
+                "sort-name": "Something in the Way / Endless Nameless",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "d506a8b2-4ba9-49b9-941f-40d1295ebd29",
+            "isrcs": [
+              "USUM71113875"
+            ],
+            "length": 1235066,
+            "title": "Something in the Way / Endless, Nameless",
+            "video": false
+          },
+          "title": "Something in the Way / Endless, Nameless"
+        }
+      ]
+    }
+  ],
+  "packaging": "Jewel Case",
+  "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+  "quality": "normal",
+  "release-events": [
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "date": "1991-09-24"
+    }
+  ],
+  "release-group": {
+    "aliases": [
+      {
+        "begin": null,
+        "end": null,
+        "ended": false,
+        "locale": null,
+        "name": "Nevermind (30th Anniversary Super Deluxe)",
+        "primary": null,
+        "sort-name": "Nevermind (30th Anniversary Super Deluxe)",
+        "type": null,
+        "type-id": null
+      },
+      {
+        "begin": null,
+        "end": null,
+        "ended": false,
+        "locale": null,
+        "name": "Nevermind (Super Deluxe Edition)",
+        "primary": null,
+        "sort-name": "Nevermind (Super Deluxe Edition)",
+        "type": null,
+        "type-id": null
+      }
+    ],
+    "artist-credit": [
+      {
+        "artist": {
+          "aliases": [
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": "en",
+              "name": "Nirvana",
+              "primary": true,
+              "sort-name": "Nirvana",
+              "type": "Artist name",
+              "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": null,
+              "name": "Nirvana US",
+              "primary": null,
+              "sort-name": "Nirvana US",
+              "type": null,
+              "type-id": null
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": "ja",
+              "name": "ニルヴァーナ",
+              "primary": true,
+              "sort-name": "ニルヴァーナ",
+              "type": "Artist name",
+              "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+            }
+          ],
+          "country": "US",
+          "disambiguation": "1980s–1990s US grunge band",
+          "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+          "name": "Nirvana",
+          "sort-name": "Nirvana",
+          "type": "Group",
+          "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+        },
+        "joinphrase": "",
+        "name": "Nirvana"
+      }
+    ],
+    "disambiguation": "",
+    "first-release-date": "1991-09-24",
+    "id": "1b022e01-4da6-387b-8658-8678046e4cef",
+    "primary-type": "Album",
+    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+    "secondary-type-ids": [],
+    "secondary-types": [],
+    "title": "Nevermind"
+  },
+  "status": "Official",
+  "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+  "text-representation": {
+    "language": "eng",
+    "script": "Latn"
+  },
+  "title": "Nevermind"
+}

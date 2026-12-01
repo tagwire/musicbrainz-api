@@ -1,0 +1,1668 @@
+{
+  "disambiguation": "",
+  "first-release-date": "1991-09-10",
+  "id": "5fb524f1-8cc8-4c04-a921-e34c0a911ea7",
+  "length": 301133,
+  "relations": [
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "engineer",
+        "id": "221921a3-51fd-4a6e-8e24-f81510f43915",
+        "name": "James Johnson",
+        "sort-name": "Johnson, James",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {
+        "assistant": "8c4196b1-7053-4b16-921a-f22b2898ed44"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "assistant"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "1980s–1990s US grunge band",
+        "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+        "name": "Nirvana",
+        "sort-name": "Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "f340fcdd-79f4-4e0a-82b4-acfc8b922f4e",
+        "name": "Jeff Sheehan",
+        "sort-name": "Sheehan, Jeff",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {
+        "assistant": "8c4196b1-7053-4b16-921a-f22b2898ed44"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "assistant"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ba30915c-4d33-43c5-8c37-ead0b8061517",
+        "name": "Butch Vig",
+        "sort-name": "Vig, Butch",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar"
+      ],
+      "begin": "1991-05",
+      "direction": "backward",
+      "end": "1991-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrument",
+      "type-id": "59054b12-01ac-43ee-a618-285fd397e461"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "4d5f891d-9bce-45ae-ad86-912dd27252fa",
+        "name": "Dave Grohl",
+        "sort-name": "Grohl, Dave",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1991-05",
+      "direction": "backward",
+      "end": "1991-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "David Grohl",
+      "target-type": "artist",
+      "type": "instrument",
+      "type-id": "59054b12-01ac-43ee-a618-285fd397e461"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ac05e29f-0561-4445-bb26-5562d2389531",
+        "name": "Krist Novoselic",
+        "sort-name": "Novoselic, Krist",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "bass guitar": "17f9f065-2312-4a24-8309-6f6dd63e2e33"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "bass guitar"
+      ],
+      "begin": "1991-05",
+      "direction": "backward",
+      "end": "1991-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "Chris Novoselic",
+      "target-type": "artist",
+      "type": "instrument",
+      "type-id": "59054b12-01ac-43ee-a618-285fd397e461"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "engineer",
+        "id": "05f87a3d-df77-42a0-b004-f1990b609dd5",
+        "name": "Andy Wallace",
+        "sort-name": "Wallace, Andy",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "mix",
+      "type-id": "3e3102e1-1896-4f50-b5b2-dd9824e46efe"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "1980s–1990s US grunge band",
+        "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+        "name": "Nirvana",
+        "sort-name": "Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ba30915c-4d33-43c5-8c37-ead0b8061517",
+        "name": "Butch Vig",
+        "sort-name": "Vig, Butch",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "lead vocals": "8e2a3255-87c2-4809-a174-98cb3704f1a5"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "lead vocals"
+      ],
+      "begin": "1991-05",
+      "direction": "backward",
+      "end": "1991-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "vocal",
+      "type-id": "0fdbe3c6-7700-4a31-ae54-b53f06ae1cfa"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "4d5f891d-9bce-45ae-ad86-912dd27252fa",
+        "name": "Dave Grohl",
+        "sort-name": "Grohl, Dave",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "background vocals": "75052401-7340-4e5b-a71d-ea024a128849"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "background vocals"
+      ],
+      "begin": "1991-05",
+      "direction": "backward",
+      "end": "1991-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "David Grohl",
+      "target-type": "artist",
+      "type": "vocal",
+      "type-id": "0fdbe3c6-7700-4a31-ae54-b53f06ae1cfa"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ac05e29f-0561-4445-bb26-5562d2389531",
+        "name": "Krist Novoselic",
+        "sort-name": "Novoselic, Krist",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "background vocals": "75052401-7340-4e5b-a71d-ea024a128849"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "background vocals"
+      ],
+      "begin": "1991-05",
+      "direction": "backward",
+      "end": "1991-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "Chris Novoselic",
+      "target-type": "artist",
+      "type": "vocal",
+      "type-id": "0fdbe3c6-7700-4a31-ae54-b53f06ae1cfa"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "1991-06-01",
+      "direction": "backward",
+      "end": "1991-06-09",
+      "ended": true,
+      "place": {
+        "address": "15456 Cabrito Rd., Van Nuys, CA 91402, USA",
+        "area": {
+          "disambiguation": "",
+          "id": "4dba3eb0-3541-4ac6-bc8e-7c63bf8b4d47",
+          "name": "Van Nuys",
+          "sort-name": "Van Nuys",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+        },
+        "coordinates": {
+          "latitude": 34.217019,
+          "longitude": -118.470389
+        },
+        "disambiguation": "",
+        "id": "cf9bbd28-5023-430d-9ddd-dff6b739506c",
+        "name": "Sound City Studios",
+        "type": "Studio",
+        "type-id": "05fa6a09-ff92-3d34-bdbb-5141d3c24f38"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "place",
+      "type": "mixed at",
+      "type-id": "11d74801-1493-4a5d-bc0f-4ddc537acddb"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "1991-05",
+      "direction": "backward",
+      "end": "1991-05",
+      "ended": true,
+      "place": {
+        "address": "15456 Cabrito Rd., Van Nuys, CA 91402, USA",
+        "area": {
+          "disambiguation": "",
+          "id": "4dba3eb0-3541-4ac6-bc8e-7c63bf8b4d47",
+          "name": "Van Nuys",
+          "sort-name": "Van Nuys",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+        },
+        "coordinates": {
+          "latitude": 34.217019,
+          "longitude": -118.470389
+        },
+        "disambiguation": "",
+        "id": "cf9bbd28-5023-430d-9ddd-dff6b739506c",
+        "name": "Sound City Studios",
+        "type": "Studio",
+        "type-id": "05fa6a09-ff92-3d34-bdbb-5141d3c24f38"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "place",
+      "type": "recorded at",
+      "type-id": "ad462279-14b0-4180-9b58-571d0eef7c51"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 3,
+      "recording": {
+        "disambiguation": "",
+        "id": "f8ffcb98-c45b-49cc-a1cc-64230849b9b5",
+        "length": 577326,
+        "title": "Rainy Night / Tween Spirit / Smells Like Teen Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "DJ-mix",
+      "type-id": "451076df-61cf-46ab-9921-555cab2f050d"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 3,
+      "recording": {
+        "disambiguation": "called",
+        "id": "2efe5f53-2e34-4d25-bcae-41bc40630a0e",
+        "length": 448445,
+        "title": "Rainy Night / Tween Spirit / Smells Like Teen Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "DJ-mix",
+      "type-id": "451076df-61cf-46ab-9921-555cab2f050d"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 3,
+      "recording": {
+        "disambiguation": "instrumental",
+        "id": "37cb06bc-791e-4b52-a2ed-c9955b32ac24",
+        "length": 448440,
+        "title": "Rainy Night / Tween Spirit / Smells Like Teen Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "DJ-mix",
+      "type-id": "451076df-61cf-46ab-9921-555cab2f050d"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 14,
+      "recording": {
+        "disambiguation": "",
+        "id": "1ae45164-80d6-46aa-835f-c54afabfea3b",
+        "length": 894000,
+        "title": "The Rockin’ Funky Cold Megamix",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "DJ-mix",
+      "type-id": "451076df-61cf-46ab-9921-555cab2f050d"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "0ef2f43e-51d4-4930-9052-3820358044d5",
+        "length": 279933,
+        "title": "Smells Like Teen Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "edit",
+      "type-id": "ce01b3ac-dd47-4702-9302-085344f96e84"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "eff83bf5-dc1b-41bc-9363-9ff52529335f",
+        "length": 285000,
+        "title": "Bills Like Jean Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "17ab4770-28a6-49dc-b203-105698214220",
+        "length": 243000,
+        "title": "Break the Teen Spirit (Britney Spears vs. Nirvana vs. Madonna feat. Justin Timberlake & Timbaland vs. Usher)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "9769b0f7-68f8-4563-ae44-4aeec5fe7f7a",
+        "length": 231000,
+        "title": "Never Gonna Give Your Teen Spirit Up [Nirvana vs. Rick Astley]",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "23422b35-b647-4487-91e4-80cd10f01f90",
+        "length": 309000,
+        "title": "Nineties FTW – MEGA MASHUP",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "189d7175-d818-4a61-bdeb-6f9c8d8ae9fe",
+        "length": 263471,
+        "title": "Nirgaga (Nirvana vs. Lady Gaga)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 10,
+      "recording": {
+        "disambiguation": "",
+        "id": "b5c9148f-18b7-44fb-b08a-7e5ec21bf2e9",
+        "length": 1762000,
+        "title": "Sixx Mixx 052.5. 04-08-06: McSleazy Guest Mix",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "1a83ff61-3b80-428e-b47e-f6eff19ddc28",
+        "length": 239594,
+        "title": "Smell Like Quarentine Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "e0f0509a-dd8d-42cf-9501-56fca5f00e2e",
+        "length": 315000,
+        "title": "Smell Like Thriller",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "ef8971e3-c9a2-47a5-a5a2-7c6daf51f2bc",
+        "length": 193000,
+        "title": "Smells Like 2Be3 (Nirvana vs. 2Be3)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "2b116828-3f36-4aa5-bcf3-028cfc738eaf",
+        "length": 255000,
+        "title": "Smells Like a Party (Pink vs. Nirvana)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "1b491f9d-9fe1-4f4f-9d97-fb23d4c11174",
+        "length": null,
+        "title": "Smells Like Beach Boys (Nirvana vs. The Beach Boys)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "29b27445-4db0-4797-961b-3ab3bddc8735",
+        "length": 272000,
+        "title": "Smells Like Billie Jean (Michael Jackson vs. Nirvana)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "df69f23b-b218-4acb-9f1c-2a816f572fbc",
+        "length": 211934,
+        "title": "Smells Like Bleeding Love (Nirvana vs. Leona Lewis)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "16e88e6d-2f25-41e9-8623-8c2deb48a193",
+        "length": 181000,
+        "title": "Smells Like Bomb A Drop (Garmiani vs. Nirvana)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "3e30abb1-8cfb-4c9a-abbe-6bfbb82f6447",
+        "length": 199466,
+        "title": "Smells Like Booty",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "65fcf867-0033-4903-a94f-ecdf6da5ab80",
+        "length": 299000,
+        "title": "Smells Like Burning Bridges (Nirvana vs. Arcade Fire)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "Best of Bootie 2005 DJ-mix",
+        "id": "5f0a2784-4194-4f24-a4d4-29371ad2bd7f",
+        "length": 288000,
+        "title": "Smells Like Compton (N.W.A. vs. Nirvana)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "42e9ca05-9bc3-4595-b71b-751a7fd93e02",
+        "length": 210000,
+        "title": "Smells Like Dibby Sound (Nirvana vs. DJ Fresh vs. Jay Fay feat. Ms Dynamite)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "0e83998a-4e76-451e-9971-8919631a3ca3",
+        "length": null,
+        "title": "Smells Like Emerge (Fischerspooner vs. Nirvana)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "d68f6156-faf2-41bc-8f49-d016e9eccf1b",
+        "length": 290977,
+        "title": "Smells Like Funky Music (Wild Cherry vs. Nirvana)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "8ecf0d06-f381-4ee8-9c01-b05dfa1e053b",
+        "length": 232000,
+        "title": "Smells Like Gypsy Woman",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "c0092c08-9e21-4c9f-bbd0-32168926794a",
+        "length": 230000,
+        "title": "Smells Like Jealousy (Nirvana vs. Chromeo)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "d77f5566-d56a-4be3-a265-2b190ad1d6b2",
+        "length": null,
+        "title": "Smells Like Jump (Van Halen vs. Nirvana)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "ba656bd1-a859-415c-aa6a-3010ef306e90",
+        "length": 278000,
+        "title": "Smells Like Ke$ha's G6 (Ke$ha vs. Nirvana vs. Far East Movement vs. Britney Spears)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "3c8a58ca-4fbc-4e4a-95b3-732093763215",
+        "length": 252000,
+        "title": "Smells Like La Vida (Coldplay vs. Nirvana)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "6eb66543-a9f6-44da-97ba-1a40912ba2fd",
+        "length": 314000,
+        "title": "Smells Like Layla's Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "8d2efd72-8936-482c-93c7-11e87e2f65cb",
+        "length": 277000,
+        "title": "Smells Like Runnin’",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "4f21f67e-855c-4c6b-9c35-0af2206ca024",
+        "length": 272000,
+        "title": "Smells Like Tease Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "8c2e8efa-ae1c-43f2-9642-075ef85617e3",
+        "length": 293068,
+        "title": "Smells Like Uptown Funk",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "236f1ab4-8d29-4c4e-a448-26551ee347d9",
+        "length": 264000,
+        "title": "Telephone Rattle (Bingo Players vs. Lady Gaga feat. Beyoncé vs. The Art of Noise vs. Nirvana)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "4904668a-bbb2-4e06-a8a6-99a5be65c610",
+        "length": 255000,
+        "title": "TOTAL MELTDOWN (AND THE GANG’S ALL HERE)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "mashes up",
+      "type-id": "579d0b4c-bf77-479d-aa59-a8af1f518958"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "official music video",
+        "id": "3da16e5f-d50d-43a4-b35f-0e869afa0e01",
+        "length": 278000,
+        "title": "Smells Like Teen Spirit",
+        "video": true
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "music video",
+      "type-id": "ce3de655-7451-44d1-9224-87eb948c205d"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "part of “Bump 15” DJ‐mix",
+        "id": "f3fc1496-2b8a-47e3-95ca-c4b085e7f383",
+        "length": 300786,
+        "title": "Smells Like Teen Spirit (extended Voc 2 the Floor mix)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "remix",
+      "type-id": "bfbdb55a-b857-473a-8f2e-a9c09e45c3f5"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "17fc43e1-4453-4bb9-abdd-76b0e61de1e6",
+        "length": 271600,
+        "title": "Call It What You Want",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "9d75640a-6f1b-4cc7-9956-cc1aa4156bc8",
+        "length": 237200,
+        "title": "Call It What You Want",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1993-12-12: QMU, Glasgow, Scotland, UK",
+        "id": "dd4b3098-e27a-45af-8a82-60d1f3c0f6bc",
+        "length": 275440,
+        "title": "Call It What You Want",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "470191e1-be84-48d2-8120-46ed674bc9f8",
+        "length": 239400,
+        "title": "Call It What You Want (remix)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "d76d3723-5509-42b9-88f7-39fe3491c71d",
+        "length": 193000,
+        "title": "Dansen Op Nirvana",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "252705f2-5868-46ad-bc78-0739eea71b17",
+        "length": 339173,
+        "title": "Guitar Man",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "83c966b4-270b-4a47-9d35-a56e1feb9851",
+        "length": 362000,
+        "title": "Guns of Nirvana",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "1cc2c1fa-1e8d-47ed-9d39-2d897708e9f6",
+        "length": 338370,
+        "title": "Holy Grail",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "eac15c94-da99-4dd6-950c-d8b5aa1908d4",
+        "length": 295000,
+        "title": "Kurt Killed the Bass",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "1c9a349a-ad4d-4503-af5b-b736da23320b",
+        "length": 201000,
+        "title": "Thorns",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "55828400-3fd0-467a-97d9-eec5c1012aae",
+        "length": 231200,
+        "title": "Till the Sun Come Up (Donny Haffer Funky mix)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "cacfbb55-760c-4b18-977e-dc78c29df868",
+        "length": 227666,
+        "title": "Till the Sun Come Up (main mix)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "4f0c60e9-e85f-48e7-908e-82858982ca3d",
+        "length": 319640,
+        "title": "Till the Sun Come Up (T2 remix)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "samples material",
+      "type-id": "9efd9ce9-e702-448b-8e76-641515e8fe62"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "free streaming",
+      "type-id": "7e41ef12-a124-4324-afdb-fdbae687a89c",
+      "url": {
+        "id": "db1ba6fe-2cd3-46d5-87e9-9bc513f2ca06",
+        "resource": "https://audiomack.com/nirvana/song/smells-like-teen-spirit"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "free streaming",
+      "type-id": "7e41ef12-a124-4324-afdb-fdbae687a89c",
+      "url": {
+        "id": "f757e333-9f01-4a74-a60d-9c55fdb5ca1b",
+        "resource": "https://music.youtube.com/watch?v=ljUtuoFt-8c"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "free streaming",
+      "type-id": "7e41ef12-a124-4324-afdb-fdbae687a89c",
+      "url": {
+        "id": "14c7198b-8be3-4238-815a-56edb4b0b6cc",
+        "resource": "https://open.spotify.com/track/1f3yAtsJtY87CTmM8RLnxf"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "free streaming",
+      "type-id": "7e41ef12-a124-4324-afdb-fdbae687a89c",
+      "url": {
+        "id": "c426d789-b500-4172-aa9c-179bfa91e38b",
+        "resource": "https://www.deezer.com/track/13693497"
+      }
+    },
+    {
+      "attribute-ids": {
+        "video": "112054d5-e706-4dd8-99ea-09aabee36cd6"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "video"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "free streaming",
+      "type-id": "7e41ef12-a124-4324-afdb-fdbae687a89c",
+      "url": {
+        "id": "108edc38-e6e1-44ee-91a3-1c09b2ee2d45",
+        "resource": "https://www.youtube.com/watch?v=hTWKbfoikeg"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "92777657-504c-4acb-bd33-51a201bd57e1",
+      "url": {
+        "id": "43f7e773-be83-4946-b91f-47839e345fe0",
+        "resource": "https://www.beatport.com/track/smells-like-teen-spirit/20886851"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "b5f3058a-666c-406f-aafb-f9249fc7b122",
+      "url": {
+        "id": "ba4e0e9c-2f5f-4aa9-af87-7d9a07d0295f",
+        "resource": "https://music.apple.com/us/song/1586410661"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "b5f3058a-666c-406f-aafb-f9249fc7b122",
+      "url": {
+        "id": "4a3d015e-980c-47cc-ab06-b6b62c1fb68d",
+        "resource": "https://tidal.com/track/7772083"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "1991-05",
+      "direction": "forward",
+      "end": "1991-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "work",
+      "type": "performance",
+      "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+      "work": {
+        "attributes": [],
+        "disambiguation": "",
+        "id": "9840e142-269d-3fa3-9805-041a9235c18a",
+        "iswcs": [
+          "T-070.243.691-6"
+        ],
+        "language": "eng",
+        "languages": [
+          "eng"
+        ],
+        "title": "Smells Like Teen Spirit",
+        "type": "Song",
+        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+      }
+    }
+  ],
+  "title": "Smells Like Teen Spirit",
+  "video": false
+}

@@ -3,7 +3,7 @@
 
 pub(crate) mod mbid;
 
-pub use mbid::{AnyMbid, Collection, Mbid, MbidKind, Track};
+pub use mbid::{AnyMbid, Collection, Mbid, MbidKind};
 
 /// An identifier could not be parsed.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

@@ -8,17 +8,35 @@
 //! - dates are [`PartialDate`]; an unparsable date never fails a response;
 //! - `Serialize` uses the API field names.
 //!
-//! Phase 0 provides a partial [`Artist`] only.
+//! Phase 1 covers artists, releases (media, tracks, label info), release
+//! groups, recordings, labels and relationships; the entities reached only
+//! through relationships (work, URL, place…) are partial until phase 2.
 
 mod artist;
 mod codes;
 mod common;
+mod credit;
 mod date;
 mod de;
+mod linked;
+mod relation;
+mod release;
+mod release_group;
 mod vocabulary;
 
 pub use artist::{Area, Artist, Genre};
 pub use codes::{CountryCode, LanguageCode, ScriptCode};
 pub use common::{Alias, GenreTag, LifeSpan, Rating, Tag};
+pub use credit::{ArtistCredit, credit_string};
 pub use date::PartialDate;
-pub use vocabulary::{AliasType, AreaType, ArtistType, Gender, ReleaseGroupType, ReleaseStatus};
+pub use linked::{Coordinates, Event, Instrument, Place, Series, Url, Work, WorkAttribute};
+pub use relation::{Relation, RelationTarget};
+pub use release::{
+    CoverArtArchive, Disc, LabelInfo, Medium, Release, ReleaseEvent, TextRepresentation, Track,
+};
+pub use release_group::{Label, Recording, ReleaseGroup};
+pub use vocabulary::{
+    AliasType, AreaType, ArtistType, DataQuality, Direction, EventType, Gender, InstrumentType,
+    LabelType, MediumFormat, Packaging, PlaceType, ReleaseGroupPrimaryType,
+    ReleaseGroupSecondaryType, ReleaseGroupType, ReleaseStatus, SeriesType, WorkType,
+};

@@ -34,14 +34,6 @@ macro_rules! mbid_kind {
 }
 pub(crate) use mbid_kind;
 
-/// Marker for the MBID of a *track* (a recording's position on a medium).
-///
-/// Track MBIDs are distinct from recording MBIDs; they are used to browse
-/// releases by track.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Track {}
-mbid_kind!(Track, "track");
-
 /// Marker for the MBID of a user collection.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Collection {}
@@ -286,47 +278,48 @@ mod tests {
 
     #[test]
     fn parses_bare_uuid_and_displays_lowercase() {
-        let id: Mbid<Track> = NIRVANA.to_uppercase().parse().unwrap();
+        let id: Mbid<Collection> = NIRVANA.to_uppercase().parse().unwrap();
         assert_eq!(id.to_string(), NIRVANA);
     }
 
     #[test]
     fn parses_urls_of_the_right_kind_only() {
-        let ok: Mbid<Track> = format!("https://beta.musicbrainz.org/track/{NIRVANA}/?x=1#y")
-            .parse()
-            .unwrap();
+        let ok: Mbid<Collection> =
+            format!("https://beta.musicbrainz.org/collection/{NIRVANA}/?x=1#y")
+                .parse()
+                .unwrap();
         assert_eq!(ok.to_string(), NIRVANA);
         assert!(
             format!("https://musicbrainz.org/artist/{NIRVANA}")
-                .parse::<Mbid<Track>>()
+                .parse::<Mbid<Collection>>()
                 .is_err()
         );
         assert!(
-            format!("https://example.org/track/{NIRVANA}")
-                .parse::<Mbid<Track>>()
+            format!("https://example.org/collection/{NIRVANA}")
+                .parse::<Mbid<Collection>>()
                 .is_err()
         );
-        assert!("not-a-uuid".parse::<Mbid<Track>>().is_err());
+        assert!("not-a-uuid".parse::<Mbid<Collection>>().is_err());
     }
 
     #[test]
     fn serde_round_trip() {
-        let id: Mbid<Track> = NIRVANA.parse().unwrap();
+        let id: Mbid<Collection> = NIRVANA.parse().unwrap();
         let json = serde_json::to_string(&id).unwrap();
         assert_eq!(json, format!("\"{NIRVANA}\""));
-        assert_eq!(serde_json::from_str::<Mbid<Track>>(&json).unwrap(), id);
+        assert_eq!(serde_json::from_str::<Mbid<Collection>>(&json).unwrap(), id);
     }
 
     proptest::proptest! {
         #[test]
         fn display_from_str_round_trip(bytes in proptest::array::uniform16(0u8..)) {
-            let id: Mbid<Track> = Mbid::from_uuid(Uuid::from_bytes(bytes));
-            proptest::prop_assert_eq!(id.to_string().parse::<Mbid<Track>>().unwrap(), id);
+            let id: Mbid<Collection> = Mbid::from_uuid(Uuid::from_bytes(bytes));
+            proptest::prop_assert_eq!(id.to_string().parse::<Mbid<Collection>>().unwrap(), id);
         }
 
         #[test]
         fn parse_never_panics(s in ".*") {
-            let _ = s.parse::<Mbid<Track>>();
+            let _ = s.parse::<Mbid<Collection>>();
         }
     }
 }

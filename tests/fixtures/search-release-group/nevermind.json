@@ -1,0 +1,206 @@
+{
+  "count": 61,
+  "created": "2026-12-01T20:12:15.867Z",
+  "offset": 0,
+  "release-groups": [
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "730288f5-74ea-44de-a8a0-334049a5d7aa",
+            "name": "Clockcleaner",
+            "sort-name": "Clockcleaner"
+          },
+          "name": "Clockcleaner"
+        }
+      ],
+      "artist-credit-id": "23ef6ae1-ab58-3598-95fd-b2ab18125c85",
+      "count": 1,
+      "first-release-date": "2006",
+      "id": "12a6363a-213c-3d21-aa59-8b2f0e7227b6",
+      "primary-type": "Album",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "releases": [
+        {
+          "id": "f94b19bf-e724-4d26-9235-e13de5fba1bd",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Nevermind"
+        }
+      ],
+      "score": 100,
+      "title": "Nevermind",
+      "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin-date": null,
+                "end-date": null,
+                "locale": null,
+                "name": "Red Hot Chilli Peppers",
+                "primary": null,
+                "sort-name": "Red Hot Chilli Peppers",
+                "type": null
+              },
+              {
+                "begin-date": null,
+                "end-date": null,
+                "locale": "en",
+                "name": "The Red Hot Chili Peppers",
+                "primary": null,
+                "sort-name": "Red Hot Chili Peppers, The",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin-date": null,
+                "end-date": null,
+                "locale": null,
+                "name": "RHCP",
+                "primary": null,
+                "sort-name": "RHCP",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin-date": null,
+                "end-date": null,
+                "locale": null,
+                "name": "Red Hot Chilly Peppers",
+                "primary": null,
+                "sort-name": "Red Hot Chilly Peppers",
+                "type": null
+              },
+              {
+                "begin-date": null,
+                "end-date": null,
+                "locale": null,
+                "name": "The Red Hot Chilli Peppers",
+                "primary": null,
+                "sort-name": "The Red Hot Chilli Peppers",
+                "type": null
+              }
+            ],
+            "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+            "name": "Red Hot Chili Peppers",
+            "sort-name": "Red Hot Chili Peppers"
+          },
+          "name": "Red Hot Chili Peppers"
+        }
+      ],
+      "artist-credit-id": "91997d53-9c82-3585-ac23-ce763b49389f",
+      "count": 1,
+      "id": "59af7c7e-fd87-33e1-8f5a-eece2b9e0425",
+      "primary-type": "Album",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "releases": [
+        {
+          "id": "63899143-ad33-468a-a3bc-50823465e621",
+          "status": "Bootleg",
+          "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+          "title": "Nevermind"
+        }
+      ],
+      "score": 100,
+      "secondary-type-ids": [
+        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+        "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+      ],
+      "secondary-types": [
+        "Compilation",
+        "Live"
+      ],
+      "title": "Nevermind",
+      "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "US singer‐songwriter",
+            "id": "6cb35b9f-1972-404a-8882-e915c39d33da",
+            "name": "Kevin Devine",
+            "sort-name": "Devine, Kevin"
+          },
+          "name": "Kevin Devine"
+        }
+      ],
+      "artist-credit-id": "ab4825c2-af41-3ab9-b470-424627e12d16",
+      "count": 2,
+      "first-release-date": "2011-09-24",
+      "id": "93c8366a-9dc1-4b9a-84e9-2e75b255af8d",
+      "primary-type": "Album",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "releases": [
+        {
+          "id": "1a4fd92a-acd4-4359-882d-a48ff82bda82",
+          "title": "Nevermind"
+        },
+        {
+          "id": "1c4d0374-4e62-4d02-b957-fa2f1a316d33",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Nevermind"
+        }
+      ],
+      "score": 100,
+      "title": "Nevermind",
+      "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "Rapper",
+            "id": "6e344adb-0989-4261-ab60-d17f8d4173cd",
+            "name": "Poppy Tears",
+            "sort-name": "Poppy Tears"
+          },
+          "name": "Poppy Tears"
+        }
+      ],
+      "artist-credit-id": "4881ffef-8d0b-319f-a6f9-3024fd4cbdfd",
+      "count": 1,
+      "first-release-date": "2017-08-05",
+      "id": "f93ae1c5-9f18-4f8a-b4f8-18bdd53eefb4",
+      "primary-type": "Album",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "releases": [
+        {
+          "id": "60b24cab-e4b8-4399-bff5-ced49726af2d",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Nevermind"
+        }
+      ],
+      "score": 100,
+      "title": "Nevermind",
+      "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "8707fe8c-4c39-41d6-af9f-7cde9156df41",
+            "name": "Nedo X",
+            "sort-name": "X, Nedo"
+          },
+          "name": "Nedo X"
+        }
+      ],
+      "artist-credit-id": "e80137c8-18e9-44d8-9f3d-621738b163ca",
+      "count": 0,
+      "disambiguation": "The Second Studio Album 2024",
+      "id": "9e2d2808-1782-472b-ae57-a11e9a3dc188",
+      "primary-type": "Album",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "score": 100,
+      "title": "Nevermind!",
+      "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+    }
+  ]
+}

@@ -1,0 +1,3528 @@
+{
+  "area": {
+    "disambiguation": "",
+    "id": "489ce91b-6658-3307-9877-795b68554c98",
+    "iso-3166-1-codes": [
+      "US"
+    ],
+    "name": "United States",
+    "sort-name": "United States",
+    "type": null,
+    "type-id": null
+  },
+  "begin-area": {
+    "disambiguation": "",
+    "id": "a640b45c-c173-49b1-8030-973603e895b5",
+    "name": "Aberdeen",
+    "sort-name": "Aberdeen",
+    "type": null,
+    "type-id": null
+  },
+  "country": "US",
+  "disambiguation": "1980s–1990s US grunge band",
+  "end-area": null,
+  "gender": null,
+  "gender-id": null,
+  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+  "ipis": [],
+  "isnis": [
+    "0000000123486830"
+  ],
+  "life-span": {
+    "begin": "1987",
+    "end": "1994-04-05",
+    "ended": true
+  },
+  "name": "Nirvana",
+  "relations": [
+    {
+      "artist": {
+        "country": "GB",
+        "disambiguation": "guitarist",
+        "id": "258e917c-4cf0-4a1a-a07d-dacfe6b93398",
+        "name": "John Duncan",
+        "sort-name": "Duncan, John",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar"
+      ],
+      "begin": "1993-07-23",
+      "direction": "backward",
+      "end": "1993-07-23",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrumental supporting musician",
+      "type-id": "ed6a7891-ce70-4e08-9839-1f2f62270497"
+    },
+    {
+      "artist": {
+        "country": "GB",
+        "disambiguation": "guitarist",
+        "id": "258e917c-4cf0-4a1a-a07d-dacfe6b93398",
+        "name": "John Duncan",
+        "sort-name": "Duncan, John",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar"
+      ],
+      "begin": "1993-07-23",
+      "direction": "backward",
+      "end": "1993-09",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrumental supporting musician",
+      "type-id": "ed6a7891-ce70-4e08-9839-1f2f62270497"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "American cellist",
+        "id": "279575ec-fe30-455f-adb1-7a627a0badba",
+        "name": "Lori Goldston",
+        "sort-name": "Goldston, Lori",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "cello": "0db03a60-1142-4b25-ab1b-72027d0dc357"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "cello"
+      ],
+      "begin": "1993-07-23",
+      "direction": "backward",
+      "end": "1994-01",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrumental supporting musician",
+      "type-id": "ed6a7891-ce70-4e08-9839-1f2f62270497"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "3da65013-dfdd-40c7-b9c7-e4c829862c66",
+        "name": "Pat Smear",
+        "sort-name": "Smear, Pat",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar"
+      ],
+      "begin": "1993-08-09",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrumental supporting musician",
+      "type-id": "ed6a7891-ce70-4e08-9839-1f2f62270497"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "e8508092-0f85-46ef-8564-6dfdacffe01a",
+        "name": "Melora Creager",
+        "sort-name": "Creager, Melora",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "cello": "0db03a60-1142-4b25-ab1b-72027d0dc357"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "cello"
+      ],
+      "begin": "1994-02",
+      "direction": "backward",
+      "end": "1994-03-01",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrumental supporting musician",
+      "type-id": "ed6a7891-ce70-4e08-9839-1f2f62270497"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "86d3f2c7-2a19-4249-ad7c-6feec74118d7",
+        "name": "Aaron Burckhard",
+        "sort-name": "Burckhard, Aaron",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1987",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "9b93a71b-1484-4bea-b096-f660c1161f8a",
+        "name": "Dale Crover",
+        "sort-name": "Crover, Dale",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1988",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "lead vocals": "8e2a3255-87c2-4809-a174-98cb3704f1a5",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "lead vocals",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "background vocals": "75052401-7340-4e5b-a71d-ea024a128849",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "background vocals",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ac05e29f-0561-4445-bb26-5562d2389531",
+        "name": "Krist Novoselic",
+        "sort-name": "Novoselic, Krist",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "accordion": "bdf08ac2-b9c2-4391-85e5-9a7716bdd690",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "accordion",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ac05e29f-0561-4445-bb26-5562d2389531",
+        "name": "Krist Novoselic",
+        "sort-name": "Novoselic, Krist",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c",
+        "other vocals": "c359be96-620a-435c-bd25-2eb0ce81a22e"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "original",
+        "other vocals"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ac05e29f-0561-4445-bb26-5562d2389531",
+        "name": "Krist Novoselic",
+        "sort-name": "Novoselic, Krist",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "bass guitar": "17f9f065-2312-4a24-8309-6f6dd63e2e33",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "bass guitar",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "e2f28104-72bb-4c8f-b0f9-78d4eaf492fd",
+        "name": "Chad Channing",
+        "sort-name": "Channing, Chad",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1988-05",
+      "direction": "backward",
+      "end": "1990-06",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "Nirvana's 3rd drummer",
+        "id": "6740416b-a0ab-4a46-9ee5-8cd9c69c6442",
+        "name": "Dave Foster",
+        "sort-name": "Foster, Dave",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1988",
+      "direction": "backward",
+      "end": "1988",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "797dc323-fc39-4597-98cc-d10493f67326",
+        "name": "Jason Everman",
+        "sort-name": "Everman, Jason",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "background vocals": "75052401-7340-4e5b-a71d-ea024a128849"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "background vocals"
+      ],
+      "begin": "1989-02",
+      "direction": "backward",
+      "end": "1989-07",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "797dc323-fc39-4597-98cc-d10493f67326",
+        "name": "Jason Everman",
+        "sort-name": "Everman, Jason",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar"
+      ],
+      "begin": "1989-02",
+      "direction": "backward",
+      "end": "1989-07",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "Mudhoney drummer",
+        "id": "3402566b-20dc-47f1-973b-2af1dedae702",
+        "name": "Dan Peters",
+        "sort-name": "Peters, Dan",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1990-07",
+      "direction": "backward",
+      "end": "1990-09-24",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "4d5f891d-9bce-45ae-ad86-912dd27252fa",
+        "name": "Dave Grohl",
+        "sort-name": "Grohl, Dave",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "background vocals": "75052401-7340-4e5b-a71d-ea024a128849"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "background vocals"
+      ],
+      "begin": "1990-09-24",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "4d5f891d-9bce-45ae-ad86-912dd27252fa",
+        "name": "Dave Grohl",
+        "sort-name": "Grohl, Dave",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1990-09-24",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "9b93a71b-1484-4bea-b096-f660c1161f8a",
+        "name": "Dale Crover",
+        "sort-name": "Crover, Dale",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1990",
+      "direction": "backward",
+      "end": "1990",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "CA",
+        "disambiguation": "fictitious band",
+        "id": "f33b3d7b-776d-412e-9820-b32201f07999",
+        "name": "Nirvanna the Band",
+        "sort-name": "Nirvanna the Band",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "named after artist",
+      "type-id": "1af24726-5b1f-4b07-826e-5351723f504b"
+    },
+    {
+      "artist": {
+        "country": "AR",
+        "disambiguation": "Argentinian Nirvana tribute band",
+        "id": "7ebf3107-78ee-45b2-a83e-9a57a3e5a4d6",
+        "name": "Seattle Supersonics",
+        "sort-name": "Supersonics, Seattle",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "2010",
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "BE",
+        "disambiguation": "Belgian Nirvana tribute",
+        "id": "807afed3-f6cb-4c5b-96ed-160d7b8b5419",
+        "name": "The Creep",
+        "sort-name": "Creep, The",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "\"Elvis fronted Nirvana\" tribute band",
+        "id": "521018bd-81ce-4280-944a-04fc0b1e52e5",
+        "name": "Elvana",
+        "sort-name": "Elvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "BE",
+        "disambiguation": "Belgian Nirvana folk tribute",
+        "id": "01b45344-7ff3-4a95-b72d-ab7ad4921c53",
+        "name": "Folk Nevermind",
+        "sort-name": "Folk Nevermind",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "Foo Fighters & Nirvana tribute band from Portland Oregon",
+        "id": "64106f4c-129a-4745-81f5-441ec9c8c62c",
+        "name": "FooVana",
+        "sort-name": "FooVana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "50c213ed-a109-4677-9b7b-d57ef580dd2d",
+        "name": "Goat Punishment",
+        "sort-name": "Goat Punishment",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "The Sounds of Seattle",
+        "id": "836a22e2-7c0b-49dd-8173-aab53de1c8e6",
+        "name": "Grunge",
+        "sort-name": "Grunge",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "",
+        "id": "2719b18e-0a01-4f09-9919-4416507ec051",
+        "name": "Grunge Type Thing",
+        "sort-name": "Grunge Type Thing",
+        "type": null,
+        "type-id": null
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "DE",
+        "disambiguation": "Nirvana cover band",
+        "id": "5bf1baba-0d4a-4610-9f6d-f84f2a96c7ce",
+        "name": "Love Buzz",
+        "sort-name": "Love Buzz",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "AU",
+        "disambiguation": "Australian grunge tribute band; fka Riot Act",
+        "id": "406d394a-bca2-4c3e-bd97-4d77b7b644e9",
+        "name": "The Masters of Grunge",
+        "sort-name": "Masters of Grunge, The",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "Nirvana tribute band",
+        "id": "ad1c4fad-d645-4deb-bab5-eb1c41cf3a39",
+        "name": "Nervana",
+        "sort-name": "Nervana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "BE",
+        "disambiguation": "Belgian Nirvana tribute band",
+        "id": "5563d826-456c-4124-8022-7bc5c280fa27",
+        "name": "Nier Van A",
+        "sort-name": "Nier Van A",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "BR",
+        "disambiguation": "Brazilian Nirvana cover band",
+        "id": "e5a4c61b-1613-4841-8706-33d99b1e7ba5",
+        "name": "Nirvana Experience",
+        "sort-name": "Nirvana Experience",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "Finnish Nirvana tribute band",
+        "id": "1d7c7a00-a650-47a3-8073-9b33cafbed5c",
+        "name": "Nirvana Tribute",
+        "sort-name": "Nirvana Tribute",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "GB",
+        "disambiguation": "UK Nirvana Tribute band - formerly Nervana until 2016",
+        "id": "cd2a35bb-e454-4f9e-b384-580505890aef",
+        "name": "Nirvana Tribute",
+        "sort-name": "Nirvana Tribute",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "GB",
+        "disambiguation": "tribute band",
+        "id": "8f32371e-4bac-4090-ba13-2c1cd1aeab0d",
+        "name": "Nirvana UK",
+        "sort-name": "Nirvana UK",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "A tribute to Nirvana",
+        "id": "7f443295-95ce-4d84-99a5-32e201b4206d",
+        "name": "Nirvanna",
+        "sort-name": "Nirvanna",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "",
+        "id": "79c692c2-e98b-4f21-9046-42b3385d0c19",
+        "name": "Nirvanot",
+        "sort-name": "Nirvanot",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "tribute band",
+        "id": "0aa15710-f6be-4aae-9b55-abbd23d1df79",
+        "name": "Nivrana",
+        "sort-name": "Nivrana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "e434db02-61e6-41e6-8c88-c824d068e70d",
+        "name": "Orphanage Road",
+        "sort-name": "Orphanage Road",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "BE",
+        "disambiguation": "Belgian Nirvana tribute band",
+        "id": "8e795a15-7f99-402a-bf8a-8949d23c7716",
+        "name": "The Servants",
+        "sort-name": "Servants, The",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "Nirvana tribute band from Chicago",
+        "id": "e43ad11b-5d29-45ae-90f7-73ac47fb815d",
+        "name": "Smells Like Nirvana",
+        "sort-name": "Smells Like Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "GB",
+        "disambiguation": "",
+        "id": "c00c1f94-55b6-4306-8457-1d46fc823ec1",
+        "name": "Smells Like Nirvana U.K",
+        "sort-name": "Smells Like Nirvana U.K",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "AR",
+        "disambiguation": "Argentinean Nirvana tribute band",
+        "id": "422fe360-839a-4581-8f0d-eccd3d059aae",
+        "name": "Stomachal Ache",
+        "sort-name": "Stomachal Ache",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "Nirvana Tribute Band",
+        "id": "8774449c-736f-4188-b1f5-b8f7cf9dc420",
+        "name": "Unit Shifter",
+        "sort-name": "Unit Shifter",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "Nirvana tribute band",
+        "id": "fc3e1185-da06-48fa-86e7-df43fec418ee",
+        "name": "Zircus",
+        "sort-name": "Zircus",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "3da65013-dfdd-40c7-b9c7-e4c829862c66",
+        "name": "Pat Smear",
+        "sort-name": "Smear, Pat",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "background vocals": "75052401-7340-4e5b-a71d-ea024a128849"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "background vocals"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "vocal supporting musician",
+      "type-id": "610d39a4-3fa0-4848-a8c9-f46d7b5cc02e"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "",
+        "id": "d0ed337e-f273-4846-9304-b1f75e36a2b2",
+        "life-span": {
+          "begin": "1992-09-09",
+          "end": "1992-09-09",
+          "ended": true
+        },
+        "name": "1992 MTV Video Music Awards",
+        "setlist": "# Eddie Murphy presenting Best Male Video\r\n\r\n@ The Black Crowes\r\n* Remedy\r\n\r\n@ Bobby Brown\r\n* Humpin' Around\r\n\r\n@ U2 and Dana Carvey\r\n* Even Better Than the Real Thing\r\n# live via satellite from Pontiac, Michigan\r\n\r\n# Ice-T, Lars Ulrich and Kirk Hammett presenting Best Rap Video\r\n\r\n@ Def Leppard\r\n* Let's Get Rocked\r\n\r\n@ Nirvana\r\n* Rape Me (intro)\r\n* Lithium\r\n\r\n# Halle Berry and Jean-Claude Van Damme presenting Best Video from a Film\r\n\r\n# Marky Mark and Vanessa Williams presenting Breakthrough Video\r\n\r\n@ Elton John\r\n* The One\r\n\r\n@ Pearl Jam\r\n* Jeremy\r\n\r\n@ Michael Jackson\r\n* Black or White\r\n# from his Dangerous Tour in London\r\n\r\n# Roger Taylor and Brian May presenting the Video Vanguard Award\r\n\r\n@ Bryan Adams\r\n* Do I Have to Say the Words?\r\n\r\n# Luke Perry and Howard Stern (as \"Fartman\") presenting Best Metal/Hard Rock Video\r\n\r\n@ En Vogue\r\n* Free Your Mind\r\n\r\n# Denis Leary and Cindy Crawford presenting Viewer's Choice\r\n\r\n@ Eric Clapton\r\n* Tears in Heaven\r\n\r\n# Kris Kross and Magic Johnson presenting Best Female Video\r\n\r\n# Boyz II Men and Wilson Phillips presenting Best New Artist in a Video\r\n\r\n# Peter Gabriel and Annie Lennox presenting Best Group Video\r\n\r\n# Mick Jagger presenting Video of the Year\r\n\r\n@ Guns N' Roses and Elton John\r\n* November Rain",
+        "time": "",
+        "type": "Award ceremony",
+        "type-id": "d23e6bdf-1007-443a-ad2a-82f4a728b5e9"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "",
+        "id": "15b886b9-251a-4497-b341-a0fd67cbccf2",
+        "life-span": {
+          "begin": "2025-01-30",
+          "end": "2025-01-30",
+          "ended": true
+        },
+        "name": "FireAid: Kia Forum",
+        "setlist": "",
+        "time": "18:00",
+        "type": "Concert",
+        "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "",
+        "id": "3ec8e3a5-2b1e-41fc-bd4b-b1c22a336ad2",
+        "life-span": {
+          "begin": "1991-12-28",
+          "end": "1991-12-28",
+          "ended": true
+        },
+        "name": "Nirvana at Pat O'Brien Pavilion, CA, USA",
+        "setlist": "",
+        "time": "",
+        "type": "Concert",
+        "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "",
+        "id": "bf4a5622-c997-4693-a2d9-b48ab79f2401",
+        "life-span": {
+          "begin": "1991-08-25",
+          "end": "1991-08-25",
+          "ended": true
+        },
+        "name": "Pukkelpop 1991",
+        "setlist": "",
+        "time": "",
+        "type": "Festival",
+        "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "1992",
+        "id": "cfc00c5b-b805-4f12-a704-4f28eb081532",
+        "life-span": {
+          "begin": "1992-08-28",
+          "end": "1992-08-30",
+          "ended": true
+        },
+        "name": "Reading Festival",
+        "setlist": "",
+        "time": "",
+        "type": "Festival",
+        "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "",
+        "id": "404448b2-16a2-4f14-9f35-c42395861264",
+        "life-span": {
+          "begin": "1989-02-11",
+          "end": "1989-02-11",
+          "ended": true
+        },
+        "name": "Tad at VERA",
+        "setlist": "@ Nirvana\r\n* [2390c8d3-8e18-3f99-b725-3634e8cee8e6|School]\r\n* [12ad3b7d-42e4-35fe-819e-dfdbe1f4b26e|Scoff]\r\n* [4298ff98-0cc8-3813-8864-a6af7ecea014|Love Buzz (Shocking Blue cover)]\r\n* [dcfb9266-2bd7-312e-ac66-4278052151d9|Floyd the Barber]\r\n* [02406b85-e5f4-3e77-8232-7e7c76d66aab|Dive]\r\n* [f548fa27-1655-3a56-8985-6070b69b2f03|Polly]\r\n* [7496035f-2127-35b7-93e8-d65077089dc7|Big Cheese]\r\n* [372a11e6-09df-304e-b3fb-74bf67bcecb7|Spank Thru]\r\n* [f4e29ec5-4806-3c2b-bc84-c802552e8f35|About a Girl]\r\n* [14841c4a-e5ab-35c9-908a-7bf2642c56a2|Mr. Moustache]\r\n* [8600462a-9a49-3a0b-98e5-4cf8084943c3|Breed]\r\n* [e1b4e3ba-85bb-4a13-a843-e53c30a5014f|Jam]\r\n* [7279ea2f-62b1-3cfb-9855-2dfb5bfe4e9d|Stain]\r\n* [cc2bb445-dd6c-32f1-9d39-05d1f32f6329|Been a Son]\r\n* [50069492-438a-33e7-9a37-a0ddc4486c67|Negative Creep]\r\n* [0b1efcd7-a3ed-3fb9-8a52-5d3678c516ed|Blew] \r\n\r\n@ Tad\r\n* Helot\r\n* Pork Chop\r\n* Hibernation\r\n* [8c4d5510-a57f-3aa1-8cb5-d4d9695f2151|Behemoth]\r\n* High on the Hog\r\n* Ritual Device\r\n* Nuts 'N' Bolts\r\n* Wood Goblins\r\n* Cooking With Gas\r\n* [19deb080-555f-4320-bbc3-1e341137b827|Sex God Missy]\r\n* Daisy\r\n* Satan's Chainsaw\r\n* Nipple Belt\r\n* Loser\r\n* Potlatch",
+        "time": "22:45",
+        "type": "Concert",
+        "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "support act",
+      "type-id": "492a850e-97eb-306a-a85e-4b6d98527796"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "2011-06-19",
+      "direction": "forward",
+      "end": "2011-06-19",
+      "ended": true,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2011-06-22",
+        "id": "21469b5f-762d-48d2-884e-f369fe38a740",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "2011-06-19: Deervana: Brooklyn Bowl, Brooklyn, NY, USA"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2017-04-28",
+        "id": "281ab78f-2b55-45f3-b06f-dd9ca0e467ca",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "8-Bit Versions of Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1997-10-31",
+        "id": "b1ef4d1f-a734-3ffb-b8a4-61989f070c11",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "1997-10-31: Nirvana Tribute Show, Double Door - The Metro, Chicago, IL, USA"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2021-08-30",
+        "id": "fc6fe5ad-9979-4343-8fa0-bd31a4283fe7",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "A Grindcore Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2018-08-15",
+        "id": "2f9219e4-1e0c-477a-9723-91b0cf54841f",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "A Soulful Tribute to Nirvana’s in Utero"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2011-09-12",
+        "id": "1a0f6d49-40b0-4380-9992-ce1908830b73",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "A Tribute to Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2000-06-06",
+        "id": "241ae176-af7d-39a8-b45b-8bec2c31b6f3",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "A Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1995",
+        "id": "80d7d86d-f993-33ca-b09d-43cba27d096e",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "A Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2005",
+        "id": "977f9c66-eaed-4563-ab26-81974a2200f1",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "A Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2006-05-10",
+        "id": "d48f78b7-43ec-3418-8b82-61cc8c0e7a86",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "All Apologies: A Japanese Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2016-12-05",
+        "id": "3ff656bc-1018-4b77-be2a-4821537827d3",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "All Our Pretty Songs, Nevermind Revisited"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2011-09-05",
+        "id": "13a02904-6ab4-4c71-ba61-5c6842910666",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Battle for Seattle"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2011-10-25",
+        "id": "e66efbd6-a1c5-4af7-bf6c-ef9c6166dab7",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Come as You Are: A 20th Anniversary Tribute to Nirvana’s ‘Nevermind’"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2016-04-16",
+        "id": "00b014e6-6242-4e51-93ec-4162a9f174fa",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Doused in Mud, Soaked in Bleach"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2014-04-19",
+        "id": "0ab6c7cd-6b78-487e-8fad-ae89299d8435",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "In Utero, in Tribute, in Entirety"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2005-06-21",
+        "id": "57725844-0562-4aab-8017-f2321b2b8156",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Libido: The Piano Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2006-10-31",
+        "id": "24cef22a-83c7-3985-843d-7b5e71ad6ac6",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Lullaby Renditions of Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2013",
+        "id": "d96881b2-b0e9-48d0-9382-a6c55488726a",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Milkin’ It"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2008-03-26",
+        "id": "c2a50bcd-6421-44e8-9c9a-8c1fa7585fbd",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Montage of Heck: A Sinister Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2015-10-24",
+        "id": "3185bf56-a84a-4797-b1f4-954941154bda",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Nirvana Project"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2023-05-24",
+        "id": "0e1e3b15-8f24-4275-8d91-884798498cd8",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Nirvana Tribute: Rather Be Dead"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2018-11-02",
+        "id": "13fd8fd3-4f64-4e08-828f-b4bef2b8cec3",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Obsessed: Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2000",
+        "id": "286b56d0-a243-3626-8607-01bd2384e518",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Smells Like Bleach: A Punk Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2003-06-21",
+        "id": "18f50692-a0ca-4c90-9496-efad5ff61ac4",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "SMELLZ LIKE… 〜a tribute to ×××××××〜"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2011-07-19",
+        "id": "09e133a5-0b64-4b80-bf73-2660e218d0d2",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Spin Presents Newermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2001",
+        "id": "515eb390-acaf-3a1e-b0a9-22b76c29bc5d",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "The Cocktail Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2003-02-25",
+        "id": "fb300269-80ac-319b-9334-d7878f1776b1",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "The String Quartet Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2005-02-15",
+        "id": "6f44118f-5f9e-3bbd-af80-45100d543091",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "The String Quartet Tribute to Nirvana’s Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1998-11",
+        "id": "a5be2196-bf00-374d-ad3f-3da897d4f976",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Tribute to Nirvana and Rare"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2004",
+        "id": "18060c49-1f50-3cd5-9717-b159b73bb4a0",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Wastes of Sperm: A Nobody Tribute to Nirvana"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2015-04-18",
+        "id": "d0f42b8f-36d5-4692-8804-ecfa84a5ff04",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Whatever Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "tribute",
+      "type-id": "5e2907db-49ec-4a48-9f11-dfb99d2603ff"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "2014"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 197,
+      "series": {
+        "disambiguation": "",
+        "id": "1f49c45f-aa53-445b-9cc3-be483dd93e22",
+        "name": "Rock ’n’ Roll Hall of Fame: Performers",
+        "type": "Artist award",
+        "type-id": "dca73eca-a855-3408-9094-f7d5d073cef0"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "d1a845d1-8c03-3191-9454-e4e8d37fa5e0"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "30"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 30,
+      "series": {
+        "disambiguation": "December 3, 2010",
+        "id": "9e631972-1173-4528-b20b-c20d174568d7",
+        "name": "Rolling Stone: 100 Greatest Artists",
+        "type": "Artist series",
+        "type-id": "c5358f01-618a-396d-8c78-9e76e6a52d7d"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "d1a845d1-8c03-3191-9454-e4e8d37fa5e0"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "5"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 5,
+      "series": {
+        "disambiguation": "SPIN magazine, 2002",
+        "id": "615f1c99-724d-4073-ab3e-61b32bac79ad",
+        "name": "The 50 Greatest Bands of All Time",
+        "type": "Artist award",
+        "type-id": "dca73eca-a855-3408-9094-f7d5d073cef0"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "d1a845d1-8c03-3191-9454-e4e8d37fa5e0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "allmusic",
+      "type-id": "6b3e3c85-0002-4f34-aca6-80ace0d7e846",
+      "url": {
+        "id": "4a425cd3-641d-409c-a282-2334935bf1bd",
+        "resource": "https://www.allmusic.com/artist/mn0000357406"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "bandcamp",
+      "type-id": "c550166e-0548-4a18-b1d4-e2ae423a3e88",
+      "url": {
+        "id": "9306ca3d-bc38-467e-b6da-382876da7fb9",
+        "resource": "https://nirvana.bandcamp.com/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "bandsintown",
+      "type-id": "ea45ed3d-2d5e-456e-8c32-94b6f51426e2",
+      "url": {
+        "id": "d61fa523-4b43-47ed-ba9c-904c2221673e",
+        "resource": "https://www.bandsintown.com/a/184"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": "2020-11-19",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "BBC Music page",
+      "type-id": "d028a975-000c-4525-9333-d3c8425e4b54",
+      "url": {
+        "id": "627ce98c-0eef-41c7-b28f-cc3387b98aab",
+        "resource": "https://www.bbc.co.uk/music/artists/5b11f4ce-a62d-471e-81fc-a69a8278c7da"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discography page",
+      "type-id": "4fb0eeec-a6eb-4ae3-ad52-b55765b94e8f",
+      "url": {
+        "id": "d3e2c5bf-f684-458b-a8e0-5d03bf220530",
+        "resource": "https://www.pirate-punk.net/groupe-musique-punk/?band=Nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discography page",
+      "type-id": "4fb0eeec-a6eb-4ae3-ad52-b55765b94e8f",
+      "url": {
+        "id": "cb44e60e-958e-45ff-9955-bd4c73f17d65",
+        "resource": "https://www.punk-lyrics.net/band/nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discography page",
+      "type-id": "4fb0eeec-a6eb-4ae3-ad52-b55765b94e8f",
+      "url": {
+        "id": "73a6779b-8aaa-42ff-9833-e550ad974be4",
+        "resource": "http://www.livenirvana.com/bootography/listing85a9.html?listingquery=all"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discography page",
+      "type-id": "4fb0eeec-a6eb-4ae3-ad52-b55765b94e8f",
+      "url": {
+        "id": "aa2f9928-f2d0-4ce3-9714-af7566b9df94",
+        "resource": "http://www.livenirvana.com/digitalnirvana/discography/index.html"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discography page",
+      "type-id": "4fb0eeec-a6eb-4ae3-ad52-b55765b94e8f",
+      "url": {
+        "id": "d0498330-0679-4174-a145-273dd974e09e",
+        "resource": "http://www.nirvanaarchive.com/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discogs",
+      "type-id": "04a5b104-a4c2-4bac-99a1-7b837c37d9e4",
+      "url": {
+        "id": "81846eca-af41-43d0-bcae-b62dbf5cfa2f",
+        "resource": "https://www.discogs.com/artist/125246"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "fanpage",
+      "type-id": "f484f897-81cc-406e-96f9-cd799a04ee24",
+      "url": {
+        "id": "74c7fc4f-cb3d-45ef-9c83-f7a1061f0272",
+        "resource": "http://www.livenirvana.com/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "fanpage",
+      "type-id": "f484f897-81cc-406e-96f9-cd799a04ee24",
+      "url": {
+        "id": "e42476ce-e923-498e-8e98-d11ae200aebb",
+        "resource": "http://www.nirvanaclub.com/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "free streaming",
+      "type-id": "769085a1-c2f7-4c24-a532-2375a77693bd",
+      "url": {
+        "id": "4a8e9801-d93e-4542-85c9-bcdec13dc43f",
+        "resource": "https://audiomack.com/nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "free streaming",
+      "type-id": "769085a1-c2f7-4c24-a532-2375a77693bd",
+      "url": {
+        "id": "a87e2d85-3d4d-46a2-bb31-1053b321753f",
+        "resource": "https://music.yandex.com/artist/9262"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "free streaming",
+      "type-id": "769085a1-c2f7-4c24-a532-2375a77693bd",
+      "url": {
+        "id": "f6a499eb-5959-4861-95f1-13caec960006",
+        "resource": "https://open.spotify.com/artist/6olE6TJLqED3rqDCT0FyPh"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "free streaming",
+      "type-id": "769085a1-c2f7-4c24-a532-2375a77693bd",
+      "url": {
+        "id": "05fd4bd7-b7c8-44f3-afdd-0f6b6b0b6092",
+        "resource": "https://www.deezer.com/artist/415"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "free streaming",
+      "type-id": "769085a1-c2f7-4c24-a532-2375a77693bd",
+      "url": {
+        "id": "c29fa499-8e33-455a-aaa0-d93ea088c55f",
+        "resource": "http://www.pandora.com/nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "image",
+      "type-id": "221132e9-e30e-43f2-a741-15afc4c5fa7c",
+      "url": {
+        "id": "88867281-e540-4b37-9fce-870dda1bfd8b",
+        "resource": "https://commons.wikimedia.org/wiki/File:Nirvana_around_1992.jpg"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "IMDb",
+      "type-id": "94c8b0cc-4477-4106-932c-da60e63de61c",
+      "url": {
+        "id": "85229dcd-cc79-4ce8-a3be-4b0539e9148a",
+        "resource": "https://www.imdb.com/name/nm1110321/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "last.fm",
+      "type-id": "08db8098-c0df-4b78-82c3-c8697b4bba7f",
+      "url": {
+        "id": "36dc918b-2a58-4d31-9ccd-10af003e7386",
+        "resource": "https://www.last.fm/music/Nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "lyrics",
+      "type-id": "e4d73442-3762-45a8-905c-401da65544ed",
+      "url": {
+        "id": "740505c7-3a30-4482-8ca6-10183b37d308",
+        "resource": "http://muzikum.eu/en/122-4216/nirvana/lyrics.html"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "lyrics",
+      "type-id": "e4d73442-3762-45a8-905c-401da65544ed",
+      "url": {
+        "id": "eb2efdf0-05cf-4ea8-bc00-b1b0d2bcdcfb",
+        "resource": "https://genius.com/artists/Nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "lyrics",
+      "type-id": "e4d73442-3762-45a8-905c-401da65544ed",
+      "url": {
+        "id": "b7863533-0c1f-405a-9ca0-cd5c09f94efd",
+        "resource": "https://www.musixmatch.com/artist/Nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "myspace",
+      "type-id": "bac47923-ecde-4b59-822e-d08f0cd10156",
+      "url": {
+        "id": "706cb178-5d5c-49e0-a07f-149751b94043",
+        "resource": "https://myspace.com/nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "official homepage",
+      "type-id": "fe33d22f-c3b0-4d68-bd53-a856badf2b15",
+      "url": {
+        "id": "508e1dc5-bd9e-46ee-a48d-0852fb715029",
+        "resource": "https://www.nirvana.com/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": "2025-12-17",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "1e0fdace-e389-4a40-a0d6-e54d5f5026b7",
+        "resource": "https://jaxsta.com/profile/9ae3aff5-1dc2-46ba-a3e5-6654d7ff1b38"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "222144c5-b46d-4d67-9f56-e9fb654e2e86",
+        "resource": "http://id.loc.gov/authorities/names/n92011111"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "21daaa31-4c41-4fc9-b07d-e77b3f01d3e6",
+        "resource": "http://musicmoz.org/Bands_and_Artists/N/Nirvana/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "96d41441-df74-4dda-8a0f-c99462b22a7c",
+        "resource": "https://catalogue.bnf.fr/ark:/12148/cb13944446b"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "88a3f586-d383-4cd8-9458-f48512533799",
+        "resource": "https://d-nb.info/gnd/10295339-9"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "984aef79-06a7-471f-96ef-0f2dd1fd20de",
+        "resource": "https://imvdb.com/n/nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "1631d12d-9c1f-4899-a2d4-f54ffe615ca1",
+        "resource": "https://nla.gov.au/nla.party-1179730"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "07a468c6-3ceb-4e44-b0b9-f46cca1151dc",
+        "resource": "https://rateyourmusic.com/artist/nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "856db026-ed62-4d4b-b91e-301ab15bc89f",
+        "resource": "https://www.45cat.com/artist/nirvana-us"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "e9488186-c1c4-4b4a-bf0e-7803f16b7a5c",
+        "resource": "https://www.idref.fr/033595739"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "059071fd-b921-4ee4-a031-de11e2c8d4d3",
+        "resource": "https://www.livefans.jp/artists/21724"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "902a6503-ed52-4207-ae6e-f1a64dc53888",
+        "resource": "https://www.musik-sammler.de/artist/nirvana/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "dc807420-0cd6-4c4f-8c2e-0c70cbe37f64",
+        "resource": "https://www.spirit-of-metal.com/en/band/Nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "805e0346-cdfb-4eae-a8c4-f27937288cda",
+        "resource": "https://www.whosampled.com/Nirvana/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "d94fb61c-fa20-4e3c-a19a-71a949fb2c55",
+      "url": {
+        "id": "2127a8c5-befb-401c-a6f0-057b4f4a4581",
+        "resource": "http://www.worldcat.org/wcidentities/lccn-n92-11111"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": "2020-10-12",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "f8319a2f-f824-4617-81c8-be6560b3b203",
+      "url": {
+        "id": "adb16d0b-c38d-471c-b3da-4f715267f620",
+        "resource": "https://play.google.com/store/music/artist?id=Apyli2ev5del3s42qsjpnmqwuue"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "f8319a2f-f824-4617-81c8-be6560b3b203",
+      "url": {
+        "id": "930d6ea3-5ce7-4588-8edf-7ef465acca0c",
+        "resource": "https://music.apple.com/us/artist/112018"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "f8319a2f-f824-4617-81c8-be6560b3b203",
+      "url": {
+        "id": "344a7791-ddb8-41a3-bb2c-83fa8cc05479",
+        "resource": "https://open.qobuz.com/artist/46708"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "f8319a2f-f824-4617-81c8-be6560b3b203",
+      "url": {
+        "id": "d1f77e8a-8483-4add-aaf0-ad362795872c",
+        "resource": "https://us.7digital.com/artist/nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "f8319a2f-f824-4617-81c8-be6560b3b203",
+      "url": {
+        "id": "5b9a913e-3024-4754-bd0b-abafcfa098d8",
+        "resource": "https://www.junodownload.com/artists/Nirvana/releases/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "f8319a2f-f824-4617-81c8-be6560b3b203",
+      "url": {
+        "id": "090feea3-0c9b-4de6-8a2e-c490405d05bb",
+        "resource": "https://www.qobuz.com/us-en/interpreter/nirvana/46708"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "f8319a2f-f824-4617-81c8-be6560b3b203",
+      "url": {
+        "id": "9fc44b9f-8ca9-4079-952f-fcd8a2976dbf",
+        "resource": "https://itunes.apple.com/us/artist/id112018"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for mail-order",
+      "type-id": "611b1862-67af-4253-a64f-34adba305d1d",
+      "url": {
+        "id": "7be83207-f706-435b-81f2-5f57f109e652",
+        "resource": "https://www.cdjapan.co.jp/person/700298036"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": "2018-06-30",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purevolume",
+      "type-id": "b6f02157-a9d3-4f24-9057-0675b2dbc581",
+      "url": {
+        "id": "61139a11-0318-481d-b305-bf569e400e50",
+        "resource": "http://www.purevolume.com/Nirvana109A"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "secondhandsongs",
+      "type-id": "79c5b84d-a206-4f4c-9832-78c028c312c3",
+      "url": {
+        "id": "5f33ae58-aa56-40bd-ad14-ab7db9b3d3fd",
+        "resource": "https://secondhandsongs.com/artist/169"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "setlistfm",
+      "type-id": "bf5d0d5e-27a1-4e94-9df7-3cdc67b3b207",
+      "url": {
+        "id": "47616077-74cb-47c6-8bd4-cf34753a9af0",
+        "resource": "https://www.setlist.fm/setlists/nirvana-7bd69ee8.html"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "social network",
+      "type-id": "99429741-f3f6-484b-84f8-23af51991770",
+      "url": {
+        "id": "a9cec2d1-0544-4dc9-a4b2-640751654573",
+        "resource": "https://www.facebook.com/Nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "social network",
+      "type-id": "99429741-f3f6-484b-84f8-23af51991770",
+      "url": {
+        "id": "f5cfd704-b99a-45fc-9aed-8747257cad03",
+        "resource": "https://twitter.com/Nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "songkick",
+      "type-id": "aac9c4bc-a5b9-30b8-9839-e3ac314c6e58",
+      "url": {
+        "id": "e2be65a6-62e6-4b72-a855-dfd5a0b46c46",
+        "resource": "https://www.songkick.com/artists/250695"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "soundcloud",
+      "type-id": "89e4a949-0976-440d-bda1-5f772c1e5710",
+      "url": {
+        "id": "14c6ec03-4bd8-4f12-bfef-f2450746adab",
+        "resource": "https://soundcloud.com/nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": "2022-06-08",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "63cc5d1f-f096-4c94-a43f-ecb32ea94161",
+      "url": {
+        "id": "821d7ca7-1b18-4df9-8cdd-db892caf2cc7",
+        "resource": "https://us.napster.com/artist/nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "63cc5d1f-f096-4c94-a43f-ecb32ea94161",
+      "url": {
+        "id": "0d12ebdb-3408-4ef7-ae8f-ef1d88c378af",
+        "resource": "https://music.amazon.com/artists/B001DTD5NQ"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "63cc5d1f-f096-4c94-a43f-ecb32ea94161",
+      "url": {
+        "id": "6be3392f-147c-4a93-bd8e-85004f7650c6",
+        "resource": "https://music.apple.com/gb/artist/112018"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "63cc5d1f-f096-4c94-a43f-ecb32ea94161",
+      "url": {
+        "id": "930d6ea3-5ce7-4588-8edf-7ef465acca0c",
+        "resource": "https://music.apple.com/us/artist/112018"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "63cc5d1f-f096-4c94-a43f-ecb32ea94161",
+      "url": {
+        "id": "344a7791-ddb8-41a3-bb2c-83fa8cc05479",
+        "resource": "https://open.qobuz.com/artist/46708"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "63cc5d1f-f096-4c94-a43f-ecb32ea94161",
+      "url": {
+        "id": "a39c4986-e579-4c23-85a4-4137a5d0e63e",
+        "resource": "https://tidal.com/artist/19368"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "63cc5d1f-f096-4c94-a43f-ecb32ea94161",
+      "url": {
+        "id": "090feea3-0c9b-4de6-8a2e-c490405d05bb",
+        "resource": "https://www.qobuz.com/us-en/interpreter/nirvana/46708"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "VIAF",
+      "type-id": "e8571dcc-35d4-4e91-a577-a3382fd84460",
+      "url": {
+        "id": "421a959a-c50f-4a52-99e4-3c603dd37145",
+        "resource": "http://viaf.org/viaf/138573893"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "wikidata",
+      "type-id": "689870a4-a1e4-4912-b17f-7b2664215698",
+      "url": {
+        "id": "1221730c-3a48-49fa-8001-beaa6e93c892",
+        "resource": "https://www.wikidata.org/wiki/Q11649"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "youtube",
+      "type-id": "6a540e5b-58c6-4192-b6ba-dbc71ec8fcf0",
+      "url": {
+        "id": "0fa3c7c4-9dde-4cf5-9bf9-1224edab4218",
+        "resource": "https://www.youtube.com/channel/UCFMZHIQMgBXTSxsr86Caazw"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "youtube",
+      "type-id": "6a540e5b-58c6-4192-b6ba-dbc71ec8fcf0",
+      "url": {
+        "id": "c8d415be-b993-4ade-bd28-d3ab4806fcbd",
+        "resource": "https://www.youtube.com/channel/UCzGrGrvf9g8CVVzh_LvGf-g"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "youtube music",
+      "type-id": "631712a0-7525-42ba-b7a3-605aa7a238c4",
+      "url": {
+        "id": "823e955c-8496-4ba2-bead-ad3f21e9907a",
+        "resource": "https://music.youtube.com/channel/UCrPe3hLA51968GwxHSZ1llw"
+      }
+    }
+  ],
+  "sort-name": "Nirvana",
+  "type": "Group",
+  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+}

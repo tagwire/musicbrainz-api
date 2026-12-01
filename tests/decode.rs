@@ -6,11 +6,19 @@
 //! Committed fixtures hold CC0 data only; supplementary fields are covered
 //! by hand-written examples in the model tests, and by the local-only
 //! fixtures of `resources/` when they have been recorded.
-#![allow(clippy::unwrap_used, clippy::expect_used, reason = "tests")]
+#![allow(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "tests"
+)]
 
 use std::path::{Path, PathBuf};
 
-use musicbrainz_api::model::Artist;
+use musicbrainz_api::model::{
+    Area, Artist, Event, Genre, Instrument, Label, Place, Recording, Release, ReleaseGroup, Series,
+    Url, Work,
+};
 use musicbrainz_api::query::Page;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -34,42 +42,230 @@ fn fixtures(dir: &str) -> Vec<PathBuf> {
     files
 }
 
-/// Decodes `path`, listing the fields the model ignored.
-fn decode<T: DeserializeOwned>(path: &Path) -> (T, Vec<String>) {
-    let text = std::fs::read_to_string(path).unwrap();
+fn read(path: &Path) -> String {
+    std::fs::read_to_string(path).unwrap()
+}
+
+fn name(path: &Path) -> String {
+    path.strip_prefix(env!("CARGO_MANIFEST_DIR"))
+        .unwrap_or(path)
+        .display()
+        .to_string()
+}
+
+/// Decodes `text`, listing the fields the model ignored.
+fn decode_str<T: DeserializeOwned>(text: &str, what: &str) -> (T, Vec<String>) {
     let mut ignored = vec![];
-    let de = &mut serde_json::Deserializer::from_str(&text);
+    let de = &mut serde_json::Deserializer::from_str(text);
     let value: T = serde_ignored::deserialize(de, |p| ignored.push(p.to_string()))
-        .unwrap_or_else(|e| unreachable!("{}: {e}", path.display()));
+        .unwrap_or_else(|e| panic!("{what}: {e}"));
     (value, ignored)
 }
 
-fn check_all<T: DeserializeOwned + Serialize + PartialEq + std::fmt::Debug>(dir: &str) {
-    let mut report = vec![];
+/// Vocabulary values unknown to the models (`Unknown(...)` variants): a
+/// fixture must have none (05-tests-qualite.md §6).
+fn unknown_values<T: std::fmt::Debug>(value: &T) -> Vec<String> {
+    let text = format!("{value:?}");
+    text.match_indices("Unknown(")
+        .filter_map(|(i, _)| text.get(i..).and_then(|rest| rest.split(')').next()))
+        .map(|s| format!("{s})"))
+        .collect()
+}
+
+/// M11 round trip, compared on the decoded values.
+fn round_trip<T: DeserializeOwned + Serialize + PartialEq + std::fmt::Debug>(value: &T) -> bool {
+    let again: T = serde_json::from_str(&serde_json::to_string(value).unwrap()).unwrap();
+    again == *value
+}
+
+fn check_entities<T: DeserializeOwned + Serialize + PartialEq + std::fmt::Debug>(
+    dir: &str,
+    report: &mut Vec<String>,
+) {
     for path in fixtures(dir) {
-        let (value, ignored): (T, _) = decode(&path);
-        let name = path.file_name().unwrap().to_string_lossy().into_owned();
+        let (value, ignored): (T, _) = decode_str(&read(&path), &name(&path));
         if !ignored.is_empty() {
-            report.push(format!("{name}: ignored {ignored:?}"));
+            report.push(format!("{}: ignored {ignored:?}", name(&path)));
         }
-        // M11 round trip, compared on the decoded values.
-        let json = serde_json::to_string(&value).unwrap();
-        let again: T = serde_json::from_str(&json).unwrap();
-        if again != value {
-            report.push(format!("{name}: round trip differs"));
+        if !round_trip(&value) {
+            report.push(format!("{}: round trip differs", name(&path)));
+        }
+        let unknown = unknown_values(&value);
+        if !unknown.is_empty() {
+            report.push(format!("{}: unknown values {unknown:?}", name(&path)));
+        }
+    }
+}
+
+/// Browse and search pages: decodes the list under `list_key` as `Vec<T>`.
+/// `score` (search) is expected to be outside the entity models.
+fn check_lists<T: DeserializeOwned + Serialize + PartialEq + std::fmt::Debug>(
+    dir: &str,
+    list_key: &str,
+    report: &mut Vec<String>,
+) {
+    for path in fixtures(dir) {
+        let page: serde_json::Value = serde_json::from_str(&read(&path)).unwrap();
+        let list = page
+            .get(list_key)
+            .unwrap_or_else(|| panic!("{}: no `{list_key}`", name(&path)));
+        let (items, ignored): (Vec<T>, _) = decode_str(&list.to_string(), &name(&path));
+        let ignored: Vec<_> = ignored
+            .into_iter()
+            .filter(|p| p.rsplit('.').next() != Some("score"))
+            .collect();
+        if !ignored.is_empty() {
+            report.push(format!("{}: ignored {ignored:?}", name(&path)));
+        }
+        if !round_trip(&items) {
+            report.push(format!("{}: round trip differs", name(&path)));
+        }
+        let unknown = unknown_values(&items);
+        if !unknown.is_empty() {
+            report.push(format!("{}: unknown values {unknown:?}", name(&path)));
+        }
+    }
+}
+
+fn check_target<T: DeserializeOwned>(path: &Path, v: &serde_json::Value, report: &mut Vec<String>) {
+    let (_, ignored): (T, _) = decode_str(&v.to_string(), &name(path));
+    if !ignored.is_empty() {
+        report.push(format!(
+            "{}: relation target ignored {ignored:?}",
+            name(path)
+        ));
+    }
+}
+
+/// Relationship targets are buffered by `Relation`'s decoder, which hides
+/// their ignored fields: decode each target again, on its own.
+fn check_relation_targets(path: &Path, value: &serde_json::Value, report: &mut Vec<String>) {
+    match value {
+        serde_json::Value::Object(map) => {
+            let target_type = map.get("target-type").and_then(|t| t.as_str());
+            if let Some((tt, target)) = target_type.and_then(|tt| map.get(tt).map(|t| (tt, t))) {
+                match tt {
+                    "area" => check_target::<Area>(path, target, report),
+                    "artist" => check_target::<Artist>(path, target, report),
+                    "event" => check_target::<Event>(path, target, report),
+                    "genre" => check_target::<Genre>(path, target, report),
+                    "instrument" => check_target::<Instrument>(path, target, report),
+                    "label" => check_target::<Label>(path, target, report),
+                    "place" => check_target::<Place>(path, target, report),
+                    "recording" => check_target::<Recording>(path, target, report),
+                    "release" => check_target::<Release>(path, target, report),
+                    "release_group" => check_target::<ReleaseGroup>(path, target, report),
+                    "series" => check_target::<Series>(path, target, report),
+                    "url" => check_target::<Url>(path, target, report),
+                    "work" => check_target::<Work>(path, target, report),
+                    other => report.push(format!("{}: unknown target type {other}", name(path))),
+                }
+            }
+            for v in map.values() {
+                check_relation_targets(path, v, report);
+            }
+        }
+        serde_json::Value::Array(items) => {
+            for v in items {
+                check_relation_targets(path, v, report);
+            }
+        }
+        _ => {}
+    }
+}
+
+#[test]
+fn entity_fixtures() {
+    let mut report = vec![];
+    check_entities::<Artist>("artist", &mut report);
+    check_entities::<Release>("release", &mut report);
+    check_entities::<ReleaseGroup>("release-group", &mut report);
+    check_entities::<Recording>("recording", &mut report);
+    check_entities::<Label>("label", &mut report);
+    assert!(report.is_empty(), "\n{}", report.join("\n"));
+}
+
+#[test]
+fn browse_fixtures() {
+    let mut report = vec![];
+    check_lists::<Artist>("browse-artist", "artists", &mut report);
+    check_lists::<Release>("browse-release", "releases", &mut report);
+    check_lists::<ReleaseGroup>("browse-release-group", "release-groups", &mut report);
+    check_lists::<Recording>("browse-recording", "recordings", &mut report);
+    check_lists::<Label>("browse-label", "labels", &mut report);
+    // The page envelope itself, where a `Browsable` entity exists.
+    for path in fixtures("browse-artist") {
+        let (_, ignored): (Page<Artist>, _) = decode_str(&read(&path), &name(&path));
+        if !ignored.is_empty() {
+            report.push(format!("{}: page ignored {ignored:?}", name(&path)));
         }
     }
     assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 
 #[test]
-fn artist_fixtures() {
-    check_all::<Artist>("artist");
+fn search_fixtures() {
+    let mut report = vec![];
+    check_lists::<Artist>("search-artist", "artists", &mut report);
+    check_lists::<Release>("search-release", "releases", &mut report);
+    check_lists::<ReleaseGroup>("search-release-group", "release-groups", &mut report);
+    check_lists::<Recording>("search-recording", "recordings", &mut report);
+    check_lists::<Label>("search-label", "labels", &mut report);
+    assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 
 #[test]
-fn browse_artist_fixtures() {
-    check_all::<Page<Artist>>("browse-artist");
+fn relation_targets() {
+    let mut report = vec![];
+    for dir in ["artist", "release", "release-group", "recording", "label"] {
+        for path in fixtures(dir) {
+            let value: serde_json::Value = serde_json::from_str(&read(&path)).unwrap();
+            check_relation_targets(&path, &value, &mut report);
+        }
+    }
+    assert!(report.is_empty(), "\n{}", report.join("\n"));
+}
+
+/// Committed fixtures must never contain CC BY-NC-SA data (ADR-015).
+#[test]
+fn committed_fixtures_hold_no_supplementary_data() {
+    fn walk(v: &serde_json::Value, found: &mut Vec<String>, path: &str) {
+        match v {
+            serde_json::Value::Object(map) => {
+                for (k, v) in map {
+                    let key = k.as_str();
+                    if ["tags", "genres", "rating", "ratings", "annotation"].contains(&key) {
+                        found.push(format!("{path}.{k}"));
+                    }
+                    walk(v, found, &format!("{path}.{k}"));
+                }
+            }
+            serde_json::Value::Array(items) => {
+                for v in items {
+                    walk(v, found, path);
+                }
+            }
+            _ => {}
+        }
+    }
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
+    let Ok(dirs) = std::fs::read_dir(&root) else {
+        return;
+    };
+    let mut found = vec![];
+    for dir in dirs {
+        let Ok(files) = std::fs::read_dir(dir.unwrap().path()) else {
+            continue;
+        };
+        for f in files {
+            let f = f.unwrap().path();
+            if f.extension().is_some_and(|e| e == "json") {
+                let v: serde_json::Value = serde_json::from_str(&read(&f)).unwrap();
+                walk(&v, &mut found, &name(&f));
+            }
+        }
+    }
+    assert!(found.is_empty(), "{found:?}");
 }
 
 /// Recorded error bodies are mapped from the status first, then the body.
