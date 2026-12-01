@@ -1,0 +1,672 @@
+//! `Call`: pure state machine driving one request through the limiter,
+//! the retry policy, redirects and the MusicBrainz policy.
+//!
+//! Drivers (blocking or async) only execute the [`Step`]s it returns:
+//! sleep, send, or return the result.
+
+use std::hash::{BuildHasher, RandomState};
+use std::sync::Arc;
+use std::time::{Duration, Instant, SystemTime};
+
+use super::Shared;
+use super::mb_policy::MbPolicy;
+use super::retry::parse_retry_after;
+use crate::config::{RateLimitInfo, Timeouts};
+use crate::error::Error;
+use crate::throttle::{Adjust, Outcome, Policy, Reservation, Transition};
+use crate::transport::{HttpRequest, Method, RawResponse, TransportError, TransportErrorKind};
+
+const MAX_REDIRECTS: u32 = 5;
+
+/// Current time, monotonic and wall-clock (for HTTP dates).
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Clock {
+    pub(crate) mono: Instant,
+    pub(crate) wall: SystemTime,
+}
+
+impl Clock {
+    pub(crate) fn now() -> Self {
+        Self {
+            mono: Instant::now(),
+            wall: SystemTime::now(),
+        }
+    }
+}
+
+/// What the driver reports to the call.
+#[derive(Debug)]
+pub(crate) enum Event {
+    /// Start, or the requested wait is over.
+    Ready,
+    /// The transport returned a response.
+    Response(RawResponse),
+    /// The transport failed.
+    TransportError(TransportError),
+}
+
+/// What the driver must do next.
+#[derive(Debug)]
+pub(crate) enum Step {
+    Wait(Duration),
+    Send(HttpRequest, Timeouts),
+    Done(Result<RawResponse, Error>),
+}
+
+#[derive(Debug)]
+enum State {
+    /// Needs a slot from the limiter.
+    Reserve,
+    /// Holding a slot, sleeping until it comes.
+    Waiting(Reservation),
+    /// Request handed to the transport.
+    InFlight,
+    Finished,
+}
+
+/// One request in progress.
+#[derive(Debug)]
+pub(crate) struct Call {
+    shared: Arc<Shared>,
+    request: HttpRequest,
+    state: State,
+    attempts: u32,
+    redirects: u32,
+    deadline: Instant,
+    rng: u64,
+}
+
+impl Call {
+    pub(crate) fn new(shared: Arc<Shared>, request: HttpRequest, start: Instant) -> Self {
+        let deadline = start.checked_add(shared.settings.deadline).unwrap_or(start);
+        let rng = RandomState::new().hash_one(start) | 1;
+        Self {
+            shared,
+            request,
+            state: State::Reserve,
+            attempts: 0,
+            redirects: 0,
+            deadline,
+            rng,
+        }
+    }
+
+    #[cfg(test)]
+    fn with_seed(mut self, seed: u64) -> Self {
+        self.rng = seed | 1;
+        self
+    }
+
+    pub(crate) fn advance(&mut self, event: Event, clock: Clock) -> Step {
+        let state = std::mem::replace(&mut self.state, State::Finished);
+        match (state, event) {
+            (State::Reserve, Event::Ready) => self.reserve(clock.mono),
+            (State::Waiting(reservation), Event::Ready) => {
+                drop(reservation);
+                self.send(clock.mono)
+            }
+            (State::InFlight, Event::Response(resp)) => self.on_response(resp, clock),
+            (State::InFlight, Event::TransportError(err)) => {
+                self.on_transport_error(err, clock.mono)
+            }
+            (_, _) => self.finish(Err(Error::InvalidInput {
+                what: "call",
+                reason: "event received in an unexpected state".to_owned(),
+            })),
+        }
+    }
+
+    fn finish(&mut self, result: Result<RawResponse, Error>) -> Step {
+        self.state = State::Finished;
+        Step::Done(result)
+    }
+
+    fn reserve(&mut self, now: Instant) -> Step {
+        if now >= self.deadline {
+            return self.finish(Err(Error::RateLimited { retry_after: None }));
+        }
+        let Some(limiter) = &self.shared.limiter else {
+            return self.send(now);
+        };
+        let reservation = limiter.reserve(now);
+        let wait = reservation.wait();
+        if wait.is_zero() {
+            drop(reservation);
+            return self.send(now);
+        }
+        if now.checked_add(wait).is_none_or(|t| t >= self.deadline) {
+            // The slot would come after the deadline: fail now, clearly.
+            return self.finish(Err(Error::RateLimited { retry_after: None }));
+        }
+        self.state = State::Waiting(reservation);
+        Step::Wait(wait)
+    }
+
+    fn send(&mut self, now: Instant) -> Step {
+        self.attempts = self.attempts.saturating_add(1);
+        self.state = State::InFlight;
+        let settings = &self.shared.settings;
+        let remaining = self.deadline.saturating_duration_since(now);
+        let timeouts = settings
+            .timeouts
+            .total(settings.timeouts.total_timeout().min(remaining));
+        Step::Send(self.request.clone(), timeouts)
+    }
+
+    fn on_response(&mut self, resp: RawResponse, clock: Clock) -> Step {
+        let retry_after = resp
+            .headers
+            .get("retry-after")
+            .and_then(|v| parse_retry_after(v, clock.wall));
+        if matches!(resp.status, 301 | 302 | 303 | 307 | 308) {
+            return self.on_redirect(resp, clock.mono);
+        }
+        let retry = self.shared.settings.retry;
+        let capped = retry_after.map(|d| d.min(retry.max_retry_after));
+        self.report(
+            Outcome {
+                status: resp.status,
+                retry_after: capped,
+            },
+            retry_after,
+            clock.mono,
+        );
+
+        let retryable_status = matches!(resp.status, 502..=504);
+        // ADR-011: writes are only retried on 503 (rate limit, refused before processing).
+        let allowed = self.request.method.is_idempotent() || resp.status == 503;
+        if !(retryable_status && allowed && self.attempts < retry.max_attempts) {
+            return self.finish(Ok(resp));
+        }
+        if let Some(ra) = retry_after {
+            if ra > retry.max_retry_after {
+                return self.finish(Err(Error::RateLimited {
+                    retry_after: Some(ra),
+                }));
+            }
+        }
+        let backoff = retry_after.unwrap_or_else(|| self.jitter());
+        self.backoff_or(backoff, clock.mono, Ok(resp))
+    }
+
+    fn on_transport_error(&mut self, err: TransportError, now: Instant) -> Step {
+        let retry = self.shared.settings.retry;
+        // A failed connection was never sent; a timeout might have been processed.
+        let allowed =
+            self.request.method.is_idempotent() || err.kind() == TransportErrorKind::Connect;
+        if !(err.is_transient() && allowed && self.attempts < retry.max_attempts) {
+            return self.finish(Err(err.into()));
+        }
+        let backoff = self.jitter();
+        self.backoff_or(backoff, now, Err(err.into()))
+    }
+
+    /// Waits `backoff` then reserves a new slot, unless the deadline would be
+    /// exceeded, in which case `fallback` is returned.
+    fn backoff_or(
+        &mut self,
+        backoff: Duration,
+        now: Instant,
+        fallback: Result<RawResponse, Error>,
+    ) -> Step {
+        if now.checked_add(backoff).is_none_or(|t| t >= self.deadline) {
+            return self.finish(fallback);
+        }
+        self.state = State::Reserve;
+        if backoff.is_zero() {
+            return self.reserve(now);
+        }
+        Step::Wait(backoff)
+    }
+
+    fn on_redirect(&mut self, resp: RawResponse, now: Instant) -> Step {
+        self.report(
+            Outcome {
+                status: resp.status,
+                retry_after: None,
+            },
+            None,
+            now,
+        );
+        let Some(location) = resp.headers.get("location") else {
+            return self.finish(Ok(resp));
+        };
+        self.redirects = self.redirects.saturating_add(1);
+        if self.redirects > MAX_REDIRECTS {
+            return self.finish(Err(Error::InvalidInput {
+                what: "redirect",
+                reason: format!("more than {MAX_REDIRECTS} redirects"),
+            }));
+        }
+        let Some(target) = resolve(&self.request.url, location) else {
+            return self.finish(Err(Error::InvalidInput {
+                what: "redirect",
+                reason: "unsupported Location header".to_owned(),
+            }));
+        };
+        let was_https = self.request.url.starts_with("https://");
+        if was_https && !target.starts_with("https://") {
+            return self.finish(Err(Error::InvalidInput {
+                what: "redirect",
+                reason: "refusing to leave HTTPS".to_owned(),
+            }));
+        }
+        if origin(&target) != origin(&self.request.url) {
+            // Credentials never follow a redirect to another host.
+            self.request.headers.retain(|(n, _)| *n != "authorization");
+        }
+        if resp.status == 303 {
+            self.request.method = Method::Get;
+            self.request.body = None;
+            self.request.headers.retain(|(n, _)| *n != "content-type");
+        }
+        self.request.url = target;
+        self.state = State::Reserve;
+        self.reserve(now)
+    }
+
+    /// Reports an outcome to the limiter and to the observers.
+    fn report(&self, outcome: Outcome, raw_retry_after: Option<Duration>, now: Instant) {
+        let Some(limiter) = &self.shared.limiter else {
+            return;
+        };
+        let adjust = MbPolicy.on_outcome(outcome);
+        let transition = limiter.record(adjust, now);
+        if let Adjust::SlowDown { .. } = adjust {
+            let new_interval = limiter.stats().interval;
+            #[cfg(feature = "tracing")]
+            tracing::warn!(
+                target: "musicbrainz_api::throttle",
+                interval_ms = u64::try_from(new_interval.as_millis()).unwrap_or(u64::MAX),
+                "throttle.slowdown"
+            );
+            if let Some(cb) = &self.shared.settings.on_rate_limited {
+                cb(&RateLimitInfo {
+                    host: self.shared.settings.base_url.host().to_owned(),
+                    retry_after: raw_retry_after,
+                    new_interval,
+                });
+            }
+        }
+        #[cfg(feature = "tracing")]
+        if let Transition::Recovered { new_interval } = transition {
+            tracing::info!(
+                target: "musicbrainz_api::throttle",
+                interval_ms = u64::try_from(new_interval.as_millis()).unwrap_or(u64::MAX),
+                "throttle.recovered"
+            );
+        }
+        #[cfg(not(feature = "tracing"))]
+        let _: Transition = transition;
+    }
+
+    /// Full jitter: uniform in `[0, ceiling(attempt)]` (xorshift64).
+    fn jitter(&mut self) -> Duration {
+        self.rng ^= self.rng << 13;
+        self.rng ^= self.rng >> 7;
+        self.rng ^= self.rng << 17;
+        let ceiling = self.shared.settings.retry.backoff_ceiling(self.attempts);
+        let ceiling_ms = u64::try_from(ceiling.as_millis()).unwrap_or(u64::MAX);
+        Duration::from_millis(
+            self.rng
+                .checked_rem(ceiling_ms.saturating_add(1))
+                .unwrap_or(0),
+        )
+    }
+}
+
+/// `scheme://authority` of an absolute URL.
+fn origin(url: &str) -> &str {
+    let after_scheme = url.find("://").map_or(0, |i| i.saturating_add(3));
+    let end = url
+        .get(after_scheme..)
+        .and_then(|rest| rest.find(['/', '?', '#']))
+        .map_or(url.len(), |i| i.saturating_add(after_scheme));
+    url.get(..end).unwrap_or(url)
+}
+
+/// Resolves a `Location` header: absolute URL or absolute path.
+fn resolve(current: &str, location: &str) -> Option<String> {
+    let location = location.trim();
+    if location.starts_with("https://") || location.starts_with("http://") {
+        Some(location.to_owned())
+    } else if location.starts_with('/') && !location.starts_with("//") {
+        Some(format!("{}{location}", origin(current)))
+    } else {
+        None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(
+        clippy::unwrap_used,
+        clippy::expect_used,
+        clippy::arithmetic_side_effects,
+        clippy::indexing_slicing,
+        reason = "tests"
+    )]
+    use std::collections::VecDeque;
+    use std::sync::Mutex;
+
+    use super::*;
+    use crate::config::{Contact, SecretString, Settings, Throttle, UserAgent};
+    use crate::pipeline::RetryPolicy;
+
+    enum Scripted {
+        Resp(u16, &'static [(&'static str, &'static str)]),
+        Fail(TransportErrorKind),
+    }
+
+    struct Run {
+        result: Result<RawResponse, Error>,
+        sent: Vec<(Instant, HttpRequest)>,
+        elapsed: Duration,
+    }
+
+    fn settings() -> Settings {
+        Settings {
+            user_agent: Some(UserAgent::new("Test", "1", Contact::email("t@example.org")).unwrap()),
+            throttle: Throttle::isolated(),
+            ..Settings::default()
+        }
+    }
+
+    /// Drives a call against a scripted transport with a simulated clock.
+    fn run(settings: Settings, method: Method, script: Vec<Scripted>) -> Run {
+        run_shared(
+            &Arc::new(Shared::new(settings)),
+            method,
+            script,
+            Instant::now(),
+        )
+    }
+
+    fn run_shared(
+        shared: &Arc<Shared>,
+        method: Method,
+        script: Vec<Scripted>,
+        start: Instant,
+    ) -> Run {
+        let mut script: VecDeque<_> = script.into();
+        let request = HttpRequest {
+            method,
+            url: "https://musicbrainz.org/ws/2/artist/x?fmt=json".to_owned(),
+            headers: vec![("authorization", "Bearer t".to_owned())],
+            body: None,
+        };
+        let mut call = Call::new(Arc::clone(shared), request, start).with_seed(42);
+        let mut now = start;
+        let wall = SystemTime::UNIX_EPOCH;
+        let mut sent = vec![];
+        let mut event = Event::Ready;
+        loop {
+            match call.advance(event, Clock { mono: now, wall }) {
+                Step::Wait(d) => {
+                    now += d;
+                    event = Event::Ready;
+                }
+                Step::Send(req, _) => {
+                    sent.push((now, req));
+                    event = match script.pop_front().expect("script exhausted") {
+                        Scripted::Resp(status, headers) => Event::Response(RawResponse::new(
+                            status,
+                            headers.iter().copied().collect(),
+                            Vec::new(),
+                        )),
+                        Scripted::Fail(kind) => {
+                            Event::TransportError(TransportError::new(kind, None))
+                        }
+                    };
+                }
+                Step::Done(result) => {
+                    return Run {
+                        result,
+                        sent,
+                        elapsed: now - start,
+                    };
+                }
+            }
+        }
+    }
+
+    use Scripted::{Fail, Resp};
+
+    #[test]
+    fn success_first_try() {
+        let r = run(settings(), Method::Get, vec![Resp(200, &[])]);
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(r.sent.len(), 1);
+    }
+
+    #[test]
+    fn retries_503_with_retry_after_through_the_limiter() {
+        let r = run(
+            settings(),
+            Method::Get,
+            vec![Resp(503, &[("Retry-After", "2")]), Resp(200, &[])],
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(r.sent.len(), 2);
+        // Retry-After 2 s, but the slowed limiter imposes 2.2 s.
+        let gap = r.sent[1].0 - r.sent[0].0;
+        assert!(gap >= Duration::from_millis(2200), "{gap:?}");
+    }
+
+    #[test]
+    fn retry_after_beyond_cap_fails_without_sleeping() {
+        let r = run(
+            settings(),
+            Method::Get,
+            vec![Resp(503, &[("retry-after", "3600")])],
+        );
+        assert!(matches!(
+            r.result,
+            Err(Error::RateLimited { retry_after: Some(d) }) if d == Duration::from_secs(3600)
+        ));
+        assert!(r.elapsed < Duration::from_secs(1));
+    }
+
+    #[test]
+    fn retries_timeouts_then_succeeds() {
+        let r = run(
+            settings(),
+            Method::Get,
+            vec![Fail(TransportErrorKind::Timeout), Resp(200, &[])],
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+    }
+
+    #[test]
+    fn exhausted_attempts_return_the_last_response() {
+        let r = run(
+            settings(),
+            Method::Get,
+            vec![Resp(503, &[]), Resp(503, &[]), Resp(503, &[])],
+        );
+        assert_eq!(r.result.unwrap().status, 503);
+        assert_eq!(r.sent.len(), 3);
+    }
+
+    #[test]
+    fn post_is_not_retried_except_on_503() {
+        let r = run(settings(), Method::Post, vec![Resp(502, &[])]);
+        assert_eq!(r.result.unwrap().status, 502);
+        let r = run(
+            settings(),
+            Method::Post,
+            vec![Fail(TransportErrorKind::Timeout)],
+        );
+        assert!(matches!(r.result, Err(Error::Transport(_))));
+        let r = run(
+            settings(),
+            Method::Post,
+            vec![Resp(503, &[]), Resp(200, &[])],
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+    }
+
+    #[test]
+    fn non_transient_errors_are_not_retried() {
+        let r = run(settings(), Method::Get, vec![Fail(TransportErrorKind::Tls)]);
+        assert!(matches!(r.result, Err(Error::Transport(_))));
+        let r = run(
+            settings(),
+            Method::Get,
+            vec![Fail(TransportErrorKind::BodyTooLarge { limit: 10 })],
+        );
+        assert!(matches!(r.result, Err(Error::BodyTooLarge { limit: 10 })));
+    }
+
+    #[test]
+    fn deadline_bounds_the_whole_call() {
+        let s = Settings {
+            deadline: Duration::from_secs(3),
+            retry: RetryPolicy::default().max_attempts(10),
+            ..settings()
+        };
+        let script = (0..10)
+            .map(|_| Resp(503, &[("retry-after", "2")]))
+            .collect();
+        let r = run(s, Method::Get, script);
+        assert!(r.elapsed < Duration::from_secs(3), "{:?}", r.elapsed);
+        assert_eq!(r.result.unwrap().status, 503);
+    }
+
+    #[test]
+    fn a_slot_after_the_deadline_fails_immediately() {
+        let s = Settings {
+            deadline: Duration::from_millis(500),
+            ..settings()
+        };
+        let shared = Arc::new(Shared::new(s));
+        let t0 = Instant::now();
+        // Occupies the first slot: the next one is 1.1 s later.
+        drop(shared.limiter.as_ref().unwrap().reserve(t0));
+        let r = run_shared(&shared, Method::Get, vec![], t0);
+        assert!(matches!(
+            r.result,
+            Err(Error::RateLimited { retry_after: None })
+        ));
+        assert!(r.sent.is_empty());
+    }
+
+    #[test]
+    fn redirects_keep_https_and_drop_credentials_across_hosts() {
+        let r = run(
+            settings(),
+            Method::Get,
+            vec![
+                Resp(307, &[("location", "/ws/2/artist/y?fmt=json")]),
+                Resp(301, &[("location", "https://mirror.example/ws/2/artist/y")]),
+                Resp(200, &[]),
+            ],
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(
+            r.sent[1].1.url,
+            "https://musicbrainz.org/ws/2/artist/y?fmt=json"
+        );
+        assert!(r.sent[1].1.header("authorization").is_some());
+        assert_eq!(r.sent[2].1.url, "https://mirror.example/ws/2/artist/y");
+        assert!(r.sent[2].1.header("authorization").is_none());
+
+        let r = run(
+            settings(),
+            Method::Get,
+            vec![Resp(302, &[("location", "http://musicbrainz.org/x")])],
+        );
+        assert!(matches!(
+            r.result,
+            Err(Error::InvalidInput {
+                what: "redirect",
+                ..
+            })
+        ));
+
+        let loop_script = (0..7)
+            .map(|_| Resp(302, &[("location", "/again")]))
+            .collect();
+        let r = run(settings(), Method::Get, loop_script);
+        assert!(matches!(
+            r.result,
+            Err(Error::InvalidInput {
+                what: "redirect",
+                ..
+            })
+        ));
+        assert_eq!(r.sent.len(), 6);
+    }
+
+    #[test]
+    fn rate_limit_callback_and_shared_slowdown() {
+        let seen = Arc::new(Mutex::new(vec![]));
+        let seen2 = Arc::clone(&seen);
+        let s = Settings {
+            on_rate_limited: Some(Arc::new(move |i: &RateLimitInfo| {
+                seen2.lock().unwrap().push(i.new_interval);
+            })),
+            ..settings()
+        };
+        let shared = Arc::new(Shared::new(s));
+        let r = run_shared(
+            &shared,
+            Method::Get,
+            vec![Resp(503, &[]), Resp(200, &[])],
+            Instant::now(),
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(*seen.lock().unwrap(), vec![Duration::from_millis(2200)]);
+        assert_eq!(
+            shared.limiter.as_ref().unwrap().stats().mode,
+            crate::throttle::ThrottleMode::Slowed
+        );
+    }
+
+    #[test]
+    fn token_is_never_in_debug_output() {
+        let r = run(settings(), Method::Get, vec![Resp(200, &[])]);
+        let dbg = format!("{:?}", r.sent[0].1);
+        assert!(!dbg.contains("Bearer t"));
+        let _ = SecretString::new("unused");
+    }
+
+    /// 503 storm (ADR-014 / ADR-024): every request eventually succeeds
+    /// before its deadline, and the interval returns to nominal in ≤ 3 min.
+    #[test]
+    fn storm_of_503_is_absorbed() {
+        let s = Settings {
+            retry: RetryPolicy::default().max_attempts(10),
+            ..settings()
+        };
+        let shared = Arc::new(Shared::new(s));
+        let mut now = Instant::now();
+        // 20 requests during the storm: each gets two 503 before a 200.
+        for _ in 0..20 {
+            let r = run_shared(
+                &shared,
+                Method::Get,
+                vec![Resp(503, &[]), Resp(503, &[]), Resp(200, &[])],
+                now,
+            );
+            assert_eq!(r.result.unwrap().status, 200);
+            now += r.elapsed;
+        }
+        let limiter = shared.limiter.as_ref().unwrap();
+        assert_eq!(limiter.stats().interval, Duration::from_secs(8));
+        let storm_end = now;
+        for _ in 0..1_000 {
+            if limiter.stats().mode == crate::throttle::ThrottleMode::Nominal {
+                break;
+            }
+            let r = run_shared(&shared, Method::Get, vec![Resp(200, &[])], now);
+            assert!(r.result.is_ok());
+            now += r.elapsed;
+        }
+        assert!(
+            now - storm_end <= Duration::from_secs(180),
+            "{:?}",
+            now - storm_end
+        );
+    }
+}

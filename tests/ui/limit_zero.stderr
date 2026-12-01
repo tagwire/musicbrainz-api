@@ -1,0 +1,22 @@
+error[E0080]: evaluation panicked: Limit must be within 1..=100
+ --> $RUST/core/src/panic.rs
+  |
+  |         $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `musicbrainz_api::query::Limit::of::<0>::{constant#0}` failed here
+  |
+ ::: src/query/limit.rs
+  |
+  |         const { assert!(N >= 1 && N <= 100, "Limit must be within 1..=100") };
+  |                 ----------------------------------------------------------- in this macro invocation
+
+note: erroneous constant encountered
+ --> src/query/limit.rs
+  |
+  |         const { assert!(N >= 1 && N <= 100, "Limit must be within 1..=100") };
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: the above error was encountered while instantiating `fn Limit::of::<0>`
+ --> tests/ui/limit_zero.rs:3:13
+  |
+3 |     let _ = musicbrainz_api::query::Limit::of::<0>();
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

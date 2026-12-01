@@ -1,0 +1,320 @@
+//! Client configuration.
+
+use std::fmt;
+use std::sync::Arc;
+use std::time::Duration;
+
+mod base_url;
+mod user_agent;
+
+pub use base_url::BaseUrl;
+pub use user_agent::{Contact, UserAgent};
+
+pub use crate::pipeline::RetryPolicy;
+pub use crate::throttle::{ThrottleMode, ThrottleStats};
+
+/// The configuration is invalid, or does not allow a request.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
+pub enum ConfigError {
+    /// See [`UserAgent::new`].
+    #[error("invalid User-Agent: {reason}")]
+    InvalidUserAgent {
+        /// Why.
+        reason: String,
+    },
+    /// See [`BaseUrl::parse`].
+    #[error("invalid base URL: {reason}")]
+    InvalidBaseUrl {
+        /// Why.
+        reason: String,
+    },
+    /// A plain-HTTP base URL needs `allow_insecure_http()`.
+    #[error("plain HTTP base URL without `allow_insecure_http()`")]
+    InsecureHttp,
+    /// Credentials are never sent over plain HTTP.
+    #[error("an OAuth token cannot be used over plain HTTP")]
+    InsecureAuthentication,
+    /// Disabling or loosening the rate limiter on musicbrainz.org needs an explicit opt-in.
+    #[error(
+        "rate limiting below 1 request per second on musicbrainz.org requires \
+         `i_have_permission_to_exceed_rate_limit()`"
+    )]
+    RateLimitOptInRequired,
+    /// The request needs authentication but no token is configured.
+    #[error("this request requires an OAuth token")]
+    MissingToken,
+    /// Another invalid setting.
+    #[error("invalid setting: {reason}")]
+    InvalidSetting {
+        /// Why.
+        reason: String,
+    },
+}
+
+/// Connection and per-attempt timeouts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Timeouts {
+    connect: Duration,
+    total: Duration,
+}
+
+impl Timeouts {
+    /// Timeout to establish a connection (TLS included). Default 10 s.
+    #[must_use]
+    pub const fn connect(mut self, d: Duration) -> Self {
+        self.connect = d;
+        self
+    }
+
+    /// Timeout of one attempt, body included. Default 30 s.
+    #[must_use]
+    pub const fn total(mut self, d: Duration) -> Self {
+        self.total = d;
+        self
+    }
+
+    /// Connect timeout.
+    #[must_use]
+    pub const fn connect_timeout(&self) -> Duration {
+        self.connect
+    }
+
+    /// Total timeout of one attempt.
+    #[must_use]
+    pub const fn total_timeout(&self) -> Duration {
+        self.total
+    }
+}
+
+impl Default for Timeouts {
+    fn default() -> Self {
+        Self {
+            connect: Duration::from_secs(10),
+            total: Duration::from_secs(30),
+        }
+    }
+}
+
+/// A secret string (OAuth token), redacted in `Debug`.
+#[derive(Clone, PartialEq, Eq)]
+pub struct SecretString(String);
+
+impl SecretString {
+    /// Wraps a secret.
+    pub fn new(secret: impl Into<String>) -> Self {
+        Self(secret.into())
+    }
+
+    /// The secret itself.
+    #[must_use]
+    pub fn expose(&self) -> &str {
+        &self.0
+    }
+}
+
+impl From<String> for SecretString {
+    fn from(s: String) -> Self {
+        Self(s)
+    }
+}
+
+impl fmt::Debug for SecretString {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("\"<redacted>\"")
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum ThrottleScope {
+    Shared,
+    Isolated,
+    Disabled,
+}
+
+/// Rate limiter settings (ADR-014).
+///
+/// The limiter belongs to the **process**, not to the client: every client
+/// of a host shares it by default, whether blocking or async. A rate-limit
+/// response received by one of them slows all the others down.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Throttle {
+    pub(crate) scope: ThrottleScope,
+    pub(crate) interval: Duration,
+}
+
+impl Throttle {
+    /// Default: the process-wide limiter of the host, one request per 1.1 s.
+    #[must_use]
+    pub const fn shared() -> Self {
+        Self {
+            scope: ThrottleScope::Shared,
+            interval: Duration::from_millis(1100),
+        }
+    }
+
+    /// A limiter owned by this client only, outside the registry (tests).
+    #[must_use]
+    pub const fn isolated() -> Self {
+        Self {
+            scope: ThrottleScope::Isolated,
+            interval: Duration::from_millis(1100),
+        }
+    }
+
+    /// No rate limiting at all (local mirror). Refused for musicbrainz.org
+    /// without `i_have_permission_to_exceed_rate_limit()`: an IP ban affects
+    /// the whole machine.
+    #[must_use]
+    pub const fn disabled() -> Self {
+        Self {
+            scope: ThrottleScope::Disabled,
+            interval: Duration::ZERO,
+        }
+    }
+
+    /// Nominal interval between two requests. A shared limiter keeps the
+    /// most conservative interval requested by its clients.
+    #[must_use]
+    pub const fn interval(mut self, interval: Duration) -> Self {
+        self.interval = interval;
+        self
+    }
+}
+
+impl Default for Throttle {
+    fn default() -> Self {
+        Self::shared()
+    }
+}
+
+/// Passed to the `on_rate_limited` callback after a rate-limit response.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct RateLimitInfo {
+    /// Host that answered.
+    pub host: String,
+    /// `Retry-After` sent by the server, if any.
+    pub retry_after: Option<Duration>,
+    /// New interval of the shared limiter.
+    pub new_interval: Duration,
+}
+
+pub(crate) type RateLimitCallback = Arc<dyn Fn(&RateLimitInfo) + Send + Sync>;
+
+/// Everything a client needs, validated once at build time.
+#[derive(Clone)]
+pub(crate) struct Settings {
+    pub(crate) user_agent: Option<UserAgent>,
+    pub(crate) base_url: BaseUrl,
+    pub(crate) allow_insecure_http: bool,
+    pub(crate) token: Option<SecretString>,
+    pub(crate) timeouts: Timeouts,
+    pub(crate) max_body: usize,
+    pub(crate) throttle: Throttle,
+    pub(crate) rate_limit_opt_in: bool,
+    pub(crate) retry: RetryPolicy,
+    pub(crate) deadline: Duration,
+    pub(crate) on_rate_limited: Option<RateLimitCallback>,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            user_agent: None,
+            base_url: BaseUrl::musicbrainz(),
+            allow_insecure_http: false,
+            token: None,
+            timeouts: Timeouts::default(),
+            max_body: 32 * 1024 * 1024,
+            throttle: Throttle::shared(),
+            rate_limit_opt_in: false,
+            retry: RetryPolicy::default(),
+            deadline: Duration::from_secs(120),
+            on_rate_limited: None,
+        }
+    }
+}
+
+impl Settings {
+    /// Checks the cross-field rules.
+    pub(crate) fn validate(&self) -> Result<(), ConfigError> {
+        if !self.base_url.is_https() {
+            if !self.allow_insecure_http {
+                return Err(ConfigError::InsecureHttp);
+            }
+            if self.token.is_some() {
+                return Err(ConfigError::InsecureAuthentication);
+            }
+        }
+        let loosened = self.throttle.scope == ThrottleScope::Disabled
+            || self.throttle.interval < Duration::from_secs(1);
+        if loosened && self.base_url.is_musicbrainz_org() && !self.rate_limit_opt_in {
+            return Err(ConfigError::RateLimitOptInRequired);
+        }
+        if self.max_body == 0 {
+            return Err(ConfigError::InvalidSetting {
+                reason: "max_body must be positive".to_owned(),
+            });
+        }
+        if self.deadline.is_zero() {
+            return Err(ConfigError::InvalidSetting {
+                reason: "the deadline must be positive".to_owned(),
+            });
+        }
+        Ok(())
+    }
+}
+
+impl fmt::Debug for Settings {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Settings")
+            .field("user_agent", &self.user_agent)
+            .field("base_url", &self.base_url)
+            .field("allow_insecure_http", &self.allow_insecure_http)
+            .field("token", &self.token)
+            .field("timeouts", &self.timeouts)
+            .field("max_body", &self.max_body)
+            .field("throttle", &self.throttle)
+            .field("retry", &self.retry)
+            .field("deadline", &self.deadline)
+            .finish_non_exhaustive()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, reason = "tests")]
+    use super::*;
+
+    #[test]
+    fn token_is_redacted() {
+        let s = Settings {
+            token: Some(SecretString::new("hunter2")),
+            ..Settings::default()
+        };
+        assert!(!format!("{s:?}").contains("hunter2"));
+    }
+
+    #[test]
+    fn cross_field_rules() {
+        let http = BaseUrl::parse("http://localhost:5000").unwrap();
+        let mut s = Settings {
+            base_url: http,
+            ..Settings::default()
+        };
+        assert_eq!(s.validate(), Err(ConfigError::InsecureHttp));
+        s.allow_insecure_http = true;
+        assert_eq!(s.validate(), Ok(()));
+        s.token = Some(SecretString::new("t"));
+        assert_eq!(s.validate(), Err(ConfigError::InsecureAuthentication));
+
+        let mut mb = Settings {
+            throttle: Throttle::disabled(),
+            ..Settings::default()
+        };
+        assert_eq!(mb.validate(), Err(ConfigError::RateLimitOptInRequired));
+        mb.rate_limit_opt_in = true;
+        assert_eq!(mb.validate(), Ok(()));
+    }
+}

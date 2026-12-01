@@ -1,0 +1,185 @@
+//! Async client: `reqwest` transport on tokio, and a transport that runs
+//! without any async runtime (ADR-018: the core does not depend on tokio).
+#![cfg(all(feature = "async", feature = "ureq"))]
+#![allow(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects,
+    reason = "tests"
+)]
+
+mod common;
+
+use std::future::Future;
+use std::pin::pin;
+use std::sync::Arc;
+use std::task::{Context, Poll, Wake, Waker};
+use std::time::Duration;
+
+use common::{ARTIST_JSON, Reply, Server};
+use musicbrainz_api::config::{Throttle, Timeouts};
+use musicbrainz_api::prelude::*;
+use musicbrainz_api::transport::{
+    AsyncTransport, BlockingTransport, HttpRequest, RawResponse, TransportError, UreqTransport,
+};
+
+const NIRVANA: &str = "5b11f4ce-a62d-471e-81fc-a69a8278c7da";
+
+fn ua() -> UserAgent {
+    UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap()
+}
+
+#[cfg(feature = "reqwest")]
+#[tokio::test]
+async fn reqwest_lookup_retry_and_limits() {
+    let server = Server::start(vec![
+        Reply::new(503).header("Retry-After", "0"),
+        Reply::json(200, ARTIST_JSON),
+        Reply::json(200, &format!("{{\"pad\":\"{}\"}}", "x".repeat(5_000))),
+    ]);
+    let client = Client::builder()
+        .user_agent(ua())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::isolated().interval(Duration::from_millis(20)))
+        .max_body(1_000)
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    let artist = client
+        .lookup(id)
+        .with(ArtistInc::Tags)
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(artist.name, "Nirvana");
+    let reqs = server.received();
+    assert_eq!(reqs.len(), 2);
+    assert_eq!(
+        reqs[1].target,
+        format!("/ws/2/artist/{NIRVANA}?inc=tags&fmt=json")
+    );
+    assert!(matches!(
+        client.lookup(id).send().await,
+        Err(Error::BodyTooLarge { limit: 1_000 })
+    ));
+}
+
+#[cfg(feature = "reqwest")]
+#[tokio::test]
+async fn reqwest_follows_redirects_through_the_core() {
+    let server = Server::start(vec![
+        Reply::new(307).header("Location", &format!("/ws/2/artist/{NIRVANA}?moved=1")),
+        Reply::json(200, ARTIST_JSON),
+    ]);
+    let client = Client::builder()
+        .user_agent(ua())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::disabled())
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    assert_eq!(client.lookup(id).send().await.unwrap().name, "Nirvana");
+    assert!(server.received()[1].target.ends_with("moved=1"));
+}
+
+/// An `AsyncTransport` with no runtime at all: sends with ureq inline and
+/// sleeps with a thread-based timer future.
+struct NoRuntimeTransport(UreqTransport);
+
+struct Sleep {
+    deadline: std::time::Instant,
+    started: bool,
+}
+
+impl Future for Sleep {
+    type Output = ();
+    fn poll(mut self: std::pin::Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
+        if std::time::Instant::now() >= self.deadline {
+            return Poll::Ready(());
+        }
+        if !self.started {
+            self.started = true;
+            let waker = cx.waker().clone();
+            let deadline = self.deadline;
+            std::thread::spawn(move || {
+                std::thread::sleep(deadline.saturating_duration_since(std::time::Instant::now()));
+                waker.wake();
+            });
+        }
+        Poll::Pending
+    }
+}
+
+impl AsyncTransport for NoRuntimeTransport {
+    fn send(
+        &self,
+        req: HttpRequest,
+        timeouts: &Timeouts,
+        max_body: usize,
+    ) -> impl Future<Output = Result<RawResponse, TransportError>> + Send {
+        std::future::ready(self.0.send(req, timeouts, max_body))
+    }
+
+    fn sleep(&self, d: Duration) -> impl Future<Output = ()> + Send {
+        Sleep {
+            deadline: std::time::Instant::now() + d,
+            started: false,
+        }
+    }
+}
+
+/// Minimal executor: polls on the current thread, parks between wake-ups.
+fn block_on<F: Future>(f: F) -> F::Output {
+    struct ThreadWaker(std::thread::Thread);
+    impl Wake for ThreadWaker {
+        fn wake(self: Arc<Self>) {
+            self.0.unpark();
+        }
+    }
+    let waker = Waker::from(Arc::new(ThreadWaker(std::thread::current())));
+    let mut cx = Context::from_waker(&waker);
+    let mut f = pin!(f);
+    loop {
+        if let Poll::Ready(v) = f.as_mut().poll(&mut cx) {
+            return v;
+        }
+        std::thread::park();
+    }
+}
+
+#[test]
+fn async_client_runs_without_tokio() {
+    let server = Server::start(vec![
+        Reply::new(503).header("Retry-After", "0"),
+        Reply::json(200, ARTIST_JSON),
+    ]);
+    let client = musicbrainz_api::ClientBuilder::new_async()
+        .user_agent(ua())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::isolated().interval(Duration::from_millis(30)))
+        .transport(NoRuntimeTransport(UreqTransport::new()))
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    let artist = block_on(client.lookup(id).send()).unwrap();
+    assert_eq!(artist.name, "Nirvana");
+    assert_eq!(server.received().len(), 2);
+}
+
+/// The future of `send()` is `Send`, so it can be spawned on a multi-thread runtime.
+#[test]
+fn send_future_is_send() {
+    fn assert_send<T: Send>(_: &T) {}
+    let client = musicbrainz_api::ClientBuilder::new_async()
+        .user_agent(ua())
+        .transport(NoRuntimeTransport(UreqTransport::new()))
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    let fut = client.lookup(id).send();
+    assert_send(&fut);
+}

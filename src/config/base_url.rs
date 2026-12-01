@@ -1,0 +1,190 @@
+//! Server root URL.
+
+use std::fmt;
+
+use super::ConfigError;
+
+/// Root of a MusicBrainz server, e.g. `https://musicbrainz.org`.
+///
+/// The web service path (`/ws/2/`) is appended by the crate.
+#[derive(Clone, PartialEq, Eq)]
+pub struct BaseUrl {
+    https: bool,
+    host: String,
+    port: Option<u16>,
+    /// Path prefix without trailing slash (empty for the root).
+    prefix: String,
+}
+
+impl BaseUrl {
+    /// `https://musicbrainz.org`.
+    #[must_use]
+    pub fn musicbrainz() -> Self {
+        Self {
+            https: true,
+            host: "musicbrainz.org".to_owned(),
+            port: None,
+            prefix: String::new(),
+        }
+    }
+
+    /// Parses `http(s)://host[:port][/path]`.
+    ///
+    /// # Errors
+    ///
+    /// [`ConfigError::InvalidBaseUrl`] for another scheme, credentials, a
+    /// query, a fragment or an invalid host or port.
+    pub fn parse(input: &str) -> Result<Self, ConfigError> {
+        let err = |reason: &str| ConfigError::InvalidBaseUrl {
+            reason: format!("{reason}: `{input}`"),
+        };
+        let (https, rest) = if let Some(r) = input.strip_prefix("https://") {
+            (true, r)
+        } else if let Some(r) = input.strip_prefix("http://") {
+            (false, r)
+        } else {
+            return Err(err("the scheme must be http or https"));
+        };
+        if rest.contains(['?', '#', '@']) {
+            return Err(err("credentials, query and fragment are not allowed"));
+        }
+        let (authority, path) = rest.split_once('/').unwrap_or((rest, ""));
+        // `[v6]:port`, `[v6]`, `host:port` or `host`.
+        let (host, port) = if authority.starts_with('[') {
+            let (h, after) = authority
+                .split_once(']')
+                .ok_or_else(|| err("invalid host"))?;
+            let port = match after.strip_prefix(':') {
+                Some(p) => Some(p.parse::<u16>().map_err(|_| err("invalid port"))?),
+                None if after.is_empty() => None,
+                None => return Err(err("invalid host")),
+            };
+            (authority.get(..=h.len()).unwrap_or(authority), port)
+        } else if let Some((h, p)) = authority.split_once(':') {
+            (h, Some(p.parse::<u16>().map_err(|_| err("invalid port"))?))
+        } else {
+            (authority, None)
+        };
+        let host_ok = !host.is_empty()
+            && host
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || "-.[]:".contains(c));
+        if !host_ok {
+            return Err(err("invalid host"));
+        }
+        let path = path.trim_end_matches('/');
+        let path_ok = path
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || "-._~/".contains(c));
+        if !path_ok {
+            return Err(err("invalid path"));
+        }
+        let prefix = if path.is_empty() {
+            String::new()
+        } else {
+            format!("/{path}")
+        };
+        let default_port = if https { 443 } else { 80 };
+        Ok(Self {
+            https,
+            host: host.to_ascii_lowercase(),
+            port: port.filter(|p| *p != default_port),
+            prefix,
+        })
+    }
+
+    /// Whether the scheme is HTTPS.
+    #[must_use]
+    pub const fn is_https(&self) -> bool {
+        self.https
+    }
+
+    /// Host name.
+    #[must_use]
+    pub fn host(&self) -> &str {
+        &self.host
+    }
+
+    /// Whether this is `musicbrainz.org` or one of its sub-domains.
+    #[must_use]
+    pub fn is_musicbrainz_org(&self) -> bool {
+        self.host == "musicbrainz.org" || self.host.ends_with(".musicbrainz.org")
+    }
+
+    /// Scheme, host and port: the key of the shared rate limiter.
+    pub(crate) fn host_key(&self) -> String {
+        let scheme = if self.https { "https" } else { "http" };
+        let port = self.port.unwrap_or(if self.https { 443 } else { 80 });
+        format!("{scheme}://{}:{port}", self.host)
+    }
+
+    /// `scheme://host[:port]`.
+    pub(crate) fn origin(&self) -> String {
+        let scheme = if self.https { "https" } else { "http" };
+        match self.port {
+            Some(p) => format!("{scheme}://{}:{p}", self.host),
+            None => format!("{scheme}://{}", self.host),
+        }
+    }
+
+    /// `scheme://host[:port][/prefix]/ws/2`, without trailing slash.
+    pub(crate) fn ws_root(&self) -> String {
+        format!("{}{}/ws/2", self.origin(), self.prefix)
+    }
+}
+
+impl Default for BaseUrl {
+    fn default() -> Self {
+        Self::musicbrainz()
+    }
+}
+
+impl fmt::Display for BaseUrl {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}{}", self.origin(), self.prefix)
+    }
+}
+
+impl fmt::Debug for BaseUrl {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "BaseUrl({self})")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, reason = "tests")]
+    use super::*;
+
+    #[test]
+    fn parses_and_normalises() {
+        let u = BaseUrl::parse("https://Test.MusicBrainz.org:443/").unwrap();
+        assert_eq!(u.to_string(), "https://test.musicbrainz.org");
+        assert!(u.is_musicbrainz_org());
+        assert_eq!(u.ws_root(), "https://test.musicbrainz.org/ws/2");
+        let local = BaseUrl::parse("http://localhost:5000/mb").unwrap();
+        assert_eq!(local.ws_root(), "http://localhost:5000/mb/ws/2");
+        assert_eq!(local.host_key(), "http://localhost:5000");
+        assert!(!local.is_https());
+    }
+
+    #[test]
+    fn rejects_bad_urls() {
+        for u in [
+            "ftp://x",
+            "https://",
+            "https://u:p@host",
+            "https://host/?q",
+            "https://host:99999",
+            "https://ho st",
+            "https://evilmusicbrainz.org/a b",
+        ] {
+            assert!(BaseUrl::parse(u).is_err(), "{u}");
+        }
+        assert!(
+            !BaseUrl::parse("https://evilmusicbrainz.org")
+                .unwrap()
+                .is_musicbrainz_org()
+        );
+    }
+}
