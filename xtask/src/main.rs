@@ -2,14 +2,19 @@
 //!
 //! `cargo xtask record [--only <substring>]` records the fixtures listed in
 //! `tests/fixtures/manifest.toml` from musicbrainz.org, through the crate's
-//! own rate limiter (1 request / 1.1 s). The contact sent in the User-Agent
-//! comes from the `MB_CONTACT` environment variable (e-mail or URL).
+//! own rate limiter (1 request / 1.1 s), with the project's User-Agent
+//! ([`project::user_agent`]).
+//!
+//! Cases marked `local = true` contain CC BY-NC-SA data (tags, ratings,
+//! genres, annotations): they are written to `resources/fixtures/`, which is
+//! git-ignored and never published (ADR-015, option B).
+
+mod project;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use musicbrainz_api::BlockingClient;
-use musicbrainz_api::config::{Contact, UserAgent};
 use musicbrainz_api::endpoint::{Endpoint, PathWriter, QueryWriter};
 use musicbrainz_api::transport::RawResponse;
 use serde::Deserialize;
@@ -30,6 +35,9 @@ struct Case {
     query: Vec<(String, String)>,
     #[serde(default = "ok")]
     status: u16,
+    /// CC BY-NC-SA content: recorded under `resources/`, kept out of git.
+    #[serde(default)]
+    local: bool,
 }
 
 const fn ok() -> u16 {
@@ -69,21 +77,8 @@ fn root() -> PathBuf {
 }
 
 fn record(only: Option<&str>) -> Result<(), String> {
-    let contact = std::env::var("MB_CONTACT")
-        .map_err(|_| "set MB_CONTACT to an e-mail address or URL for the User-Agent".to_owned())?;
-    let contact = if contact.contains('@') {
-        Contact::email(contact)
-    } else {
-        Contact::url(contact)
-    };
-    let ua = UserAgent::new(
-        "musicbrainz-api-fixtures",
-        env!("CARGO_PKG_VERSION"),
-        contact,
-    )
-    .map_err(|e| e.to_string())?;
     let client = BlockingClient::builder()
-        .user_agent(ua)
+        .user_agent(project::user_agent())
         .build()
         .map_err(|e| e.to_string())?;
 
@@ -115,7 +110,12 @@ fn record(only: Option<&str>) -> Result<(), String> {
             .map_err(|e| format!("{}: not JSON: {e}", case.file))?;
         let mut text = serde_json::to_string_pretty(&value).map_err(|e| e.to_string())?;
         text.push('\n');
-        let target = fixtures.join(&case.file);
+        let base = if case.local {
+            root().join("resources/fixtures")
+        } else {
+            fixtures.clone()
+        };
+        let target = base.join(&case.file);
         if let Some(dir) = target.parent() {
             std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
         }

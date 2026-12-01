@@ -90,5 +90,9 @@ tools/backup.sh
 /specifications/
 /marketing/
 
+# Local-only resources: MusicBrainz fixtures under CC BY-NC-SA 3.0 (tags,
+# ratings, genres, annotations) must not be published (ADR-015, option B).
+/resources/
+
 # Do not blanket-ignore logs, JSON, images or archives: they can be useful fixtures
 # or documentation.

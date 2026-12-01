@@ -1,16 +1,21 @@
 # Fixtures recorded by `cargo xtask record` (see specifications/05-tests-qualite.md §2).
-# Each case: `file` (under tests/fixtures/), `path` segments below /ws/2,
-# optional `inc` list and `status` expected (default 200).
+# Each case: `file`, `path` segments below /ws/2, optional `inc` list,
+# optional `query` pairs, and the expected `status` (default 200).
+#
+# Licence (ADR-015, option B): fixtures committed to the repository contain
+# CC0 core data only. Never request `tags`, `ratings`, `genres`,
+# `annotation` (CC BY-NC-SA 3.0) in a committed case: mark such cases
+# `local = true`, they are written to the git-ignored `resources/fixtures/`.
 
-# --- Artist (phase 0) ---------------------------------------------------------
+# --- Artist (phase 0), CC0 only -------------------------------------------------
 [[case]]
 file = "artist/nirvana-minimal.json"
 path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
 
 [[case]]
-file = "artist/nirvana-full.json"
+file = "artist/nirvana-aliases.json"
 path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
-inc = ["aliases", "annotation", "tags", "ratings", "genres"]
+inc = ["aliases"]
 
 [[case]]
 file = "artist/the-beatles-aliases.json"
@@ -20,20 +25,20 @@ inc = ["aliases"]
 [[case]]
 file = "artist/bjork-person.json"
 path = ["artist", "87c5dedd-371d-4a53-9f7f-80522fb7f3cb"]
-inc = ["aliases", "tags", "genres", "ratings"]
+inc = ["aliases"]
 
 [[case]]
 file = "artist/mozart-old-dates.json"
 path = ["artist", "b972f589-fb0e-474e-b64a-803b0364fa75"]
-inc = ["aliases", "annotation"]
+inc = ["aliases"]
 
-# --- Browse (phase 0 prototype) -------------------------------------------------
+# --- Browse (phase 0 prototype), CC0 only ----------------------------------------
 [[case]]
 file = "browse-artist/by-area-united-states.json"
 path = ["artist"]
 query = [["area", "489ce91b-6658-3307-9877-795b68554c98"], ["limit", "5"]]
 
-# --- Errors -------------------------------------------------------------------
+# --- Errors ---------------------------------------------------------------------
 [[case]]
 file = "errors/artist-not-found.json"
 path = ["artist", "00000000-0000-4000-8000-000000000000"]
@@ -44,3 +49,16 @@ file = "errors/artist-invalid-inc.json"
 path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
 inc = ["not-an-include"]
 status = 400
+
+# --- Local only: CC BY-NC-SA 3.0 content, never committed --------------------------
+[[case]]
+file = "artist/nirvana-supplementary.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["tags", "ratings", "genres", "annotation"]
+local = true
+
+[[case]]
+file = "artist/bjork-supplementary.json"
+path = ["artist", "87c5dedd-371d-4a53-9f7f-80522fb7f3cb"]
+inc = ["aliases", "tags", "ratings", "genres", "annotation"]
+local = true

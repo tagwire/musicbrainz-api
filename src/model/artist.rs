@@ -160,3 +160,66 @@ pub struct Genre {
     pub disambiguation: Option<String>,
 }
 mbid_kind!(Genre, "genre");
+
+#[cfg(test)]
+mod tests {
+    //! Supplementary fields (tags, genres, ratings, annotation) are CC BY-NC-SA
+    //! data: they are never committed as recorded fixtures (ADR-015, option B),
+    //! so their decoding is covered by these hand-written examples.
+    #![allow(
+        clippy::unwrap_used,
+        clippy::float_cmp,
+        clippy::indexing_slicing,
+        reason = "tests"
+    )]
+    use super::*;
+
+    const SUPPLEMENTARY: &str = r#"{
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Example Band",
+        "sort-name": "Band, Example",
+        "tags": [{"name": "noise", "count": 3}, {"name": "shoegaze", "count": -1}],
+        "genres": [{"id": "00000000-0000-4000-8000-0000000000aa", "name": "noise rock",
+                    "disambiguation": "", "count": 2}],
+        "rating": {"value": 4.5, "votes-count": 12},
+        "annotation": "Line one.\nLine two."
+    }"#;
+
+    #[test]
+    fn decodes_supplementary_fields() {
+        let a: Artist = serde_json::from_str(SUPPLEMENTARY).unwrap();
+        let tags = a.tags.as_ref().unwrap();
+        assert_eq!((tags[0].name.as_str(), tags[1].count), ("noise", -1));
+        let genre = &a.genres.as_ref().unwrap()[0];
+        assert_eq!(
+            (genre.name.as_str(), genre.count, &genre.disambiguation),
+            ("noise rock", 2, &None)
+        );
+        let rating = a.rating.as_ref().unwrap();
+        assert_eq!((rating.value, rating.votes_count), (Some(4.5), 12));
+        assert_eq!(a.annotation.as_deref(), Some("Line one.\nLine two."));
+        let again: Artist = serde_json::from_str(&serde_json::to_string(&a).unwrap()).unwrap();
+        assert_eq!(again, a);
+    }
+
+    #[test]
+    fn requested_but_empty_is_distinct_from_not_requested() {
+        let none: Artist = serde_json::from_str(
+            r#"{"id": "00000000-0000-4000-8000-000000000001", "name": "X", "sort-name": "X"}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            (none.tags, none.rating, none.annotation),
+            (None, None, None)
+        );
+        let empty: Artist = serde_json::from_str(
+            r#"{"id": "00000000-0000-4000-8000-000000000001", "name": "X", "sort-name": "X",
+                "tags": [], "rating": {"value": null, "votes-count": 0}, "annotation": ""}"#,
+        )
+        .unwrap();
+        assert_eq!(empty.tags, Some(vec![]));
+        assert_eq!(empty.rating.unwrap().value, None);
+        // An empty annotation means "none" (M3).
+        assert_eq!(empty.annotation, None);
+    }
+}

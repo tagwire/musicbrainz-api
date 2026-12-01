@@ -1,0 +1,518 @@
+{
+  "aliases": [
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "en",
+      "name": "Beatles",
+      "primary": false,
+      "sort-name": "Beatles",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Beetles",
+      "primary": null,
+      "sort-name": "Beetles",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "is",
+      "name": "Bítlarnir",
+      "primary": false,
+      "sort-name": "Bítlarnir",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "de",
+      "name": "Die Beatles",
+      "primary": false,
+      "sort-name": "Beatles, Die",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "it",
+      "name": "I Beatles",
+      "primary": false,
+      "sort-name": "Beatles, I",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "fr",
+      "name": "Les Beatles",
+      "primary": false,
+      "sort-name": "Beatles, Les",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "es",
+      "name": "Los Beatles",
+      "primary": true,
+      "sort-name": "Beatles, Los",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "en",
+      "name": "The Beatles",
+      "primary": true,
+      "sort-name": "Beatles, The",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "en",
+      "name": "The Silver Beatles",
+      "primary": false,
+      "sort-name": "Silver Beatles, The",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "fab four",
+      "primary": null,
+      "sort-name": "fab four",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ru",
+      "name": "Битлз",
+      "primary": false,
+      "sort-name": "Битлз",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "mk",
+      "name": "Битлси",
+      "primary": false,
+      "sort-name": "Битлси",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "uk",
+      "name": "Бітлз",
+      "primary": false,
+      "sort-name": "Бітлз",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "hy",
+      "name": "Պիթլս",
+      "primary": false,
+      "sort-name": "Պիթլս",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "yi",
+      "name": "די ביטלס",
+      "primary": false,
+      "sort-name": "די ביטלס",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "he",
+      "name": "הביטלס",
+      "primary": false,
+      "sort-name": "הביטלס",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ar",
+      "name": "البيتلز",
+      "primary": false,
+      "sort-name": "البيتلز",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "fa",
+      "name": "بیتلز",
+      "primary": false,
+      "sort-name": "بیتلز",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ur",
+      "name": "بیٹلز",
+      "primary": false,
+      "sort-name": "بیٹلز",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ne",
+      "name": "द बिटल्स",
+      "primary": false,
+      "sort-name": "द बिटल्स",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "hi",
+      "name": "द बीटल्स",
+      "primary": false,
+      "sort-name": "द बीटल्स",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "bn",
+      "name": "দ্য বিটল্‌স",
+      "primary": false,
+      "sort-name": "দ্য বিটল্‌স",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "pa",
+      "name": "ਦ ਬੀਟਲਜ਼",
+      "primary": false,
+      "sort-name": "ਦ ਬੀਟਲਜ਼",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "gu",
+      "name": "ધ બિટલ્સ",
+      "primary": false,
+      "sort-name": "ધ બિટલ્સ",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ta",
+      "name": "பீட்டில்ஸ்",
+      "primary": false,
+      "sort-name": "பீட்டில்ஸ்",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "te",
+      "name": "ద బీటిల్స్",
+      "primary": false,
+      "sort-name": "ద బీటిల్స్",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "kn",
+      "name": "ದಿ ಬೀಟಲ್ಸ್",
+      "primary": false,
+      "sort-name": "ದಿ ಬೀಟಲ್ಸ್",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ml",
+      "name": "ദി ബീറ്റിൽസ്",
+      "primary": false,
+      "sort-name": "ദി ബീറ്റിൽസ്",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "th",
+      "name": "เดอะบีเทิลส์",
+      "primary": false,
+      "sort-name": "เดอะบีเทิลส์",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "my",
+      "name": "ဘီးတဲလ်အဖွဲ့",
+      "primary": false,
+      "sort-name": "ဘီးတဲလ်အဖွဲ့",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ka",
+      "name": "ბითლზი",
+      "primary": false,
+      "sort-name": "ბითლზი",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "am",
+      "name": "ዘ ቢተልስ",
+      "primary": false,
+      "sort-name": "ዘ ቢተልስ",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "sat",
+      "name": "ᱫᱚ ᱵᱤᱴᱞᱮᱥ",
+      "primary": false,
+      "sort-name": "ᱫᱚ ᱵᱤᱴᱞᱮᱥ",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ja",
+      "name": "ザ・ビートルズ",
+      "primary": false,
+      "sort-name": "ビートルズ（ザ）",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ja",
+      "name": "ビートルズ",
+      "primary": true,
+      "sort-name": "ビートルズ",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "zh_Hans",
+      "name": "披头士",
+      "primary": true,
+      "sort-name": "披头士",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "zh_Hans",
+      "name": "披头士乐队",
+      "primary": false,
+      "sort-name": "披头士乐队",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "zh_Hans_CN",
+      "name": "披头士乐队",
+      "primary": true,
+      "sort-name": "披头士乐队",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "zh_Hant",
+      "name": "披頭四",
+      "primary": true,
+      "sort-name": "披頭四",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "zh_Hant",
+      "name": "披頭四樂團",
+      "primary": false,
+      "sort-name": "披頭四樂團",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "zh_Hant",
+      "name": "披頭四樂隊",
+      "primary": false,
+      "sort-name": "披頭四樂隊",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ko",
+      "name": "더 비틀즈",
+      "primary": true,
+      "sort-name": "더 비틀즈",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ko",
+      "name": "비틀스",
+      "primary": false,
+      "sort-name": "비틀스",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    }
+  ],
+  "area": {
+    "disambiguation": "",
+    "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+    "iso-3166-1-codes": [
+      "GB"
+    ],
+    "name": "United Kingdom",
+    "sort-name": "United Kingdom",
+    "type": null,
+    "type-id": null
+  },
+  "begin-area": {
+    "disambiguation": "",
+    "id": "c249c30e-88ab-4b2f-a745-96a25bd7afee",
+    "iso-3166-2-codes": [
+      "GB-LIV"
+    ],
+    "name": "Liverpool",
+    "sort-name": "Liverpool",
+    "type": null,
+    "type-id": null
+  },
+  "country": "GB",
+  "disambiguation": "UK rock band, “The Fab Four”",
+  "end-area": null,
+  "gender": null,
+  "gender-id": null,
+  "id": "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+  "ipis": [],
+  "isnis": [
+    "0000000121707484"
+  ],
+  "life-span": {
+    "begin": "1960-03-27",
+    "end": "1970-04-10",
+    "ended": true
+  },
+  "name": "The Beatles",
+  "sort-name": "Beatles, The",
+  "type": "Group",
+  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+}

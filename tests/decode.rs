@@ -3,6 +3,9 @@
 //!
 //! Fixtures are not part of the published package (ADR-015); outside the
 //! repository this test finds no fixture and checks nothing.
+//! Committed fixtures hold CC0 data only; supplementary fields are covered
+//! by hand-written examples in the model tests, and by the local-only
+//! fixtures of `resources/` when they have been recorded.
 #![allow(clippy::unwrap_used, clippy::expect_used, reason = "tests")]
 
 use std::path::{Path, PathBuf};
@@ -12,17 +15,21 @@ use musicbrainz_api::query::Page;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
+/// Committed fixtures (`tests/fixtures/`, CC0) and, when present, the
+/// local-only ones (`resources/fixtures/`, CC BY-NC-SA, git-ignored).
 fn fixtures(dir: &str) -> Vec<PathBuf> {
-    let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("tests/fixtures")
-        .join(dir);
-    let Ok(entries) = std::fs::read_dir(&dir) else {
-        return vec![];
-    };
-    let mut files: Vec<_> = entries
-        .map(|e| e.unwrap().path())
-        .filter(|p| p.extension().is_some_and(|e| e == "json"))
-        .collect();
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let mut files = vec![];
+    for base in ["tests/fixtures", "resources/fixtures"] {
+        let Ok(entries) = std::fs::read_dir(root.join(base).join(dir)) else {
+            continue;
+        };
+        files.extend(
+            entries
+                .map(|e| e.unwrap().path())
+                .filter(|p| p.extension().is_some_and(|e| e == "json")),
+        );
+    }
     files.sort();
     files
 }
@@ -63,4 +70,28 @@ fn artist_fixtures() {
 #[test]
 fn browse_artist_fixtures() {
     check_all::<Page<Artist>>("browse-artist");
+}
+
+/// Recorded error bodies are mapped from the status first, then the body.
+#[test]
+fn error_fixtures() {
+    use musicbrainz_api::Error;
+    use musicbrainz_api::endpoint::parse_json;
+    use musicbrainz_api::transport::{Headers, RawResponse};
+
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/errors");
+    let Ok(not_found) = std::fs::read(root.join("artist-not-found.json")) else {
+        return; // outside the repository
+    };
+    let resp = RawResponse::new(404, Headers::new(), not_found);
+    assert!(parse_json::<Artist>(&resp).unwrap_err().is_not_found());
+
+    let bad = std::fs::read(root.join("artist-invalid-inc.json")).unwrap();
+    match parse_json::<Artist>(&RawResponse::new(400, Headers::new(), bad)).unwrap_err() {
+        Error::BadRequest { message, help } => {
+            assert!(message.unwrap().contains("not a valid inc parameter"));
+            assert!(help.is_some());
+        }
+        other => unreachable!("{other:?}"),
+    }
 }
