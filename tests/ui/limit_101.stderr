@@ -1,8 +1,7 @@
 error[E0080]: evaluation panicked: Limit must be within 1..=100
  --> $RUST/core/src/panic.rs
   |
-  |         $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
-  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `musicbrainz_api::query::Limit::of::<101>::{constant#0}` failed here
+  = note: evaluation of `musicbrainz_api::query::Limit::of::<101>::{constant#0}` failed here
   |
  ::: src/query/limit.rs
   |

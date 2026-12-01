@@ -63,6 +63,20 @@ jobs:
         if: runner.os != 'Linux'
         run: cargo test --all-features
 
+  ui:
+    # trybuild compares exact diagnostics: pinned toolchain, default features.
+    runs-on: ubuntu-latest
+    env:
+      UI_TOOLCHAIN: 1.100.1
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: ${{ env.UI_TOOLCHAIN }}
+      - run: cargo +${{ env.UI_TOOLCHAIN }} test --test compile_fail -- --ignored
+
   core-no-io:
     runs-on: ubuntu-latest
     steps:
