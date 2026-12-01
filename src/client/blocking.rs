@@ -20,6 +20,8 @@ macro_rules! blocking_client_doc {
         /// of the same host, blocking or async, shares it.
         ///
         /// ```no_run
+        /// # #[cfg(feature = "ureq")]
+        /// # fn main() -> Result<(), musicbrainz_api::Error> {
         /// use musicbrainz_api::prelude::*;
         ///
         /// let client = BlockingClient::builder()
@@ -27,7 +29,10 @@ macro_rules! blocking_client_doc {
         ///     .build()?;
         /// let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
         /// let artist = client.lookup(nirvana).with(ArtistInc::Aliases).send()?;
-        /// # Ok::<(), musicbrainz_api::Error>(())
+        /// # Ok(())
+        /// # }
+        /// # #[cfg(not(feature = "ureq"))]
+        /// # fn main() {}
         /// ```
         $item
     };
