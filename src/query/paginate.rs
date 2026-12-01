@@ -7,6 +7,7 @@
 //! (guard against an endless loop if the server misbehaves).
 
 use super::browse::{Browsable, Browse, Page};
+use super::search::{Scored, Search, Searchable};
 use crate::endpoint::Endpoint;
 
 /// An endpoint that returns pages and can be re-issued at another offset.
@@ -25,6 +26,18 @@ impl<E: Browsable> PagedEndpoint for Browse<E> {
 
     fn current_offset(&self) -> u32 {
         Browse::current_offset(self)
+    }
+
+    fn at_offset(&self, offset: u32) -> Self {
+        self.clone().offset(offset)
+    }
+}
+
+impl<E: Searchable> PagedEndpoint for Search<E> {
+    type Item = Scored<E>;
+
+    fn current_offset(&self) -> u32 {
+        Search::current_offset(self)
     }
 
     fn at_offset(&self, offset: u32) -> Self {
@@ -83,6 +96,7 @@ mod tests {
             count,
             offset,
             items: vec![item; n],
+            created: None,
         }
     }
 

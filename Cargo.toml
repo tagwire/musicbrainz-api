@@ -28,6 +28,8 @@ async = ["dep:futures-core"]
 reqwest = ["async", "dep:reqwest", "dep:tokio"]
 ## Spans and events. Never carries tokens or bodies.
 tracing = ["dep:tracing"]
+## `From<Timestamp>` for `jiff::Timestamp` (jiff 1.x).
+jiff_1 = ["dep:jiff_1"]
 
 [dependencies]
 percent-encoding = "2.3"
@@ -37,6 +39,7 @@ serde_path_to_error = "0.1.16"
 thiserror = "2.0"
 uuid = { version = "1.10", default-features = false, features = ["std"] }
 
+jiff_1 = { package = "jiff", version = "1", optional = true, default-features = false, features = ["std"] }
 futures-core = { version = "0.3.30", optional = true, default-features = false, features = ["std"] }
 reqwest = { version = "0.13", optional = true, default-features = false, features = ["rustls", "gzip"] }
 tokio = { version = "1.40", optional = true, default-features = false, features = ["time"] }

@@ -39,6 +39,7 @@
 //! | `async` | | Async [`Client`] and the `AsyncTransport` trait, without implementation |
 //! | `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
 //! | `tracing` | | Events `throttle.slowdown` / `throttle.recovered`; never tokens nor bodies |
+//! | `jiff_1` | | Conversion from [`model::Timestamp`] to `jiff::Timestamp` |
 #![forbid(unsafe_code)]
 #![cfg_attr(
     not(any(feature = "blocking", feature = "async")),
@@ -80,5 +81,8 @@ pub mod prelude {
     };
     pub use crate::ids::{AnyMbid, Mbid};
     pub use crate::model::{Area, Artist, PartialDate};
-    pub use crate::query::{ArtistInc, Limit};
+    pub use crate::query::{
+        ArtistInc, ArtistQuery, LabelQuery, Limit, RecordingQuery, Rel, ReleaseGroupQuery,
+        ReleaseQuery, SearchQuery,
+    };
 }

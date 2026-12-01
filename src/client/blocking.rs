@@ -11,7 +11,7 @@ use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
 use crate::query::{
     Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page, PagedEndpoint,
-    Paginator,
+    Paginator, Search, SearchBuilder, SearchPage, SearchQuery, Searchable,
 };
 use crate::transport::BlockingTransport;
 
@@ -157,6 +157,18 @@ impl<T: BlockingTransport> BlockingClient<T> {
         }
     }
 
+    /// Search with a typed or raw Lucene query:
+    /// `client.search::<Artist>(ArtistQuery::new().artist("nirvana"))`.
+    pub fn search<E: Searchable>(
+        &self,
+        query: impl Into<SearchQuery<E>>,
+    ) -> SearchBuilder<'_, Self, E> {
+        SearchBuilder {
+            client: self,
+            endpoint: Search::new(query),
+        }
+    }
+
     /// State of the rate limiter used by this client (`None` if disabled).
     #[must_use]
     pub fn throttle_stats(&self) -> Option<ThrottleStats> {
@@ -244,6 +256,33 @@ impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Items<'_, T, P> {
                 Ok(page) => self.buffer.extend(page.items),
                 Err(e) => return Some(Err(e)),
             }
+        }
+    }
+}
+
+impl<'c, T: BlockingTransport, E: Searchable> SearchBuilder<'c, BlockingClient<T>, E> {
+    /// Fetches one page of results (API default size, 25, unless `limit` is set).
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`].
+    pub fn send(self) -> Result<SearchPage<E>, Error> {
+        self.client.execute(&self.endpoint)
+    }
+
+    /// All the pages of results (100 per page unless `limit` is set).
+    pub fn pages(self) -> Pages<'c, T, Search<E>> {
+        Pages {
+            client: self.client,
+            paginator: Paginator::new(self.endpoint.for_iteration()),
+        }
+    }
+
+    /// All the results, page after page.
+    pub fn items(self) -> Items<'c, T, Search<E>> {
+        Items {
+            pages: self.pages(),
+            buffer: std::collections::VecDeque::new(),
         }
     }
 }

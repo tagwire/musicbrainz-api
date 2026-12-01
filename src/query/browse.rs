@@ -112,6 +112,24 @@ pub struct Page<T> {
     /// Items of this page. For releases, may hold fewer than `limit` items
     /// even before the end: always advance the offset by `items.len()`.
     pub items: Vec<T>,
+    /// When the search index produced the results (search only).
+    pub created: Option<crate::model::Timestamp>,
+}
+
+impl<T> Page<T> {
+    pub(crate) const fn new_search(
+        count: u32,
+        offset: u32,
+        created: Option<crate::model::Timestamp>,
+        items: Vec<T>,
+    ) -> Self {
+        Self {
+            count,
+            offset,
+            items,
+            created,
+        }
+    }
 }
 
 impl<'de, E: Browsable> Deserialize<'de> for Page<E> {
@@ -141,6 +159,7 @@ impl<'de, E: Browsable> Deserialize<'de> for Page<E> {
                         .ok_or_else(|| serde::de::Error::missing_field("<entity>-count"))?,
                     offset: offset.unwrap_or(0),
                     items: items.ok_or_else(|| serde::de::Error::missing_field(E::LIST_KEY))?,
+                    created: None,
                 })
             }
         }

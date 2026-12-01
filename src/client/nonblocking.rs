@@ -17,7 +17,7 @@ use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
 use crate::query::{
     Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page, PagedEndpoint,
-    Paginator,
+    Paginator, Search, SearchBuilder, SearchPage, SearchQuery, Searchable,
 };
 use crate::transport::AsyncTransport;
 
@@ -163,6 +163,18 @@ impl<T: AsyncTransport> Client<T> {
         BrowseStart {
             client: self,
             entity: std::marker::PhantomData,
+        }
+    }
+
+    /// Search with a typed or raw Lucene query:
+    /// `client.search::<Artist>(ArtistQuery::new().artist("nirvana"))`.
+    pub fn search<E: Searchable>(
+        &self,
+        query: impl Into<SearchQuery<E>>,
+    ) -> SearchBuilder<'_, Self, E> {
+        SearchBuilder {
+            client: self,
+            endpoint: Search::new(query),
         }
     }
 
@@ -313,6 +325,40 @@ where
                 Poll::Ready(Some(Err(e))) => return Poll::Ready(Some(Err(e))),
                 Poll::Ready(Some(Ok(page))) => this.buffer.extend(page.items),
             }
+        }
+    }
+}
+
+impl<'c, T: AsyncTransport, E: Searchable> SearchBuilder<'c, Client<T>, E> {
+    /// Fetches one page of results (API default size, 25, unless `limit` is set).
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`].
+    pub async fn send(self) -> Result<SearchPage<E>, Error> {
+        self.client.execute(&self.endpoint).await
+    }
+
+    /// All the pages of results as a stream (100 per page unless `limit` is set).
+    pub fn pages(self) -> PageStream<'c, T, Search<E>>
+    where
+        E: Send + 'c,
+    {
+        PageStream {
+            client: self.client,
+            paginator: Paginator::new(self.endpoint.for_iteration()),
+            in_flight: None,
+        }
+    }
+
+    /// All the results as a stream, page after page.
+    pub fn items(self) -> ItemStream<'c, T, Search<E>>
+    where
+        E: Send + 'c,
+    {
+        ItemStream {
+            pages: self.pages(),
+            buffer: VecDeque::new(),
         }
     }
 }

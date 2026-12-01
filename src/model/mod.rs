@@ -22,6 +22,7 @@ mod linked;
 mod relation;
 mod release;
 mod release_group;
+mod timestamp;
 mod vocabulary;
 
 pub use artist::{Area, Artist, Genre};
@@ -35,6 +36,8 @@ pub use release::{
     CoverArtArchive, Disc, LabelInfo, Medium, Release, ReleaseEvent, TextRepresentation, Track,
 };
 pub use release_group::{Label, Recording, ReleaseGroup};
+pub(crate) use timestamp::lenient_timestamp;
+pub use timestamp::{InvalidTimestamp, Timestamp};
 pub use vocabulary::{
     AliasType, AreaType, ArtistType, DataQuality, Direction, EventType, Gender, InstrumentType,
     LabelType, MediumFormat, Packaging, PlaceType, ReleaseGroupPrimaryType,

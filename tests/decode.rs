@@ -214,6 +214,45 @@ fn search_fixtures() {
     assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 
+/// The real search decoder (`created`, `count`, scores) on every fixture.
+#[test]
+fn search_pages_through_the_endpoint() {
+    use musicbrainz_api::endpoint::Endpoint;
+    use musicbrainz_api::query::{Search, SearchQuery, Searchable};
+    use musicbrainz_api::transport::{Headers, RawResponse};
+
+    fn check<E: Searchable>(dir: &str) -> usize {
+        let mut n = 0;
+        for path in fixtures(dir) {
+            let resp = RawResponse::new(200, Headers::new(), std::fs::read(&path).unwrap());
+            let page = Search::<E>::new(SearchQuery::raw("x"))
+                .parse(resp)
+                .unwrap_or_else(|e| panic!("{}: {e}", name(&path)));
+            assert!(page.created.is_some(), "{}: no created", name(&path));
+            assert!(!page.items.is_empty(), "{}: no items", name(&path));
+            assert!(page.items.iter().all(|s| s.score <= 100), "{}", name(&path));
+            assert!(
+                page.items.first().is_some_and(|s| s.score > 0),
+                "{}",
+                name(&path)
+            );
+            n += 1;
+        }
+        n
+    }
+    let n = check::<Artist>("search-artist")
+        + check::<Release>("search-release")
+        + check::<ReleaseGroup>("search-release-group")
+        + check::<Recording>("search-recording")
+        + check::<Label>("search-label");
+    if Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/fixtures/search-artist")
+        .exists()
+    {
+        assert_eq!(n, 6);
+    }
+}
+
 #[test]
 fn relation_targets() {
     let mut report = vec![];
