@@ -97,9 +97,7 @@ impl Server {
                 let Ok((stream, _)) = listener.accept() else {
                     return;
                 };
-                if let Some(r) = serve(stream, &reply) {
-                    rec.lock().unwrap().push(r);
-                }
+                serve(stream, &reply, &rec);
             }
         });
         Self { base, received }
@@ -110,7 +108,9 @@ impl Server {
     }
 }
 
-fn serve(stream: TcpStream, reply: &Reply) -> Option<Received> {
+/// Records the request **before** answering, so that a client that got its
+/// response always sees its request in `received()`.
+fn serve(stream: TcpStream, reply: &Reply, received_log: &Mutex<Vec<Received>>) -> Option<()> {
     let mut reader = BufReader::new(stream.try_clone().ok()?);
     let mut line = String::new();
     reader.read_line(&mut line).ok()?;
@@ -142,6 +142,7 @@ fn serve(stream: TcpStream, reply: &Reply) -> Option<Received> {
         target,
         headers,
     };
+    received_log.lock().unwrap().push(received);
     thread::sleep(reply.delay);
     let mut out = stream;
     let mut head = format!(
@@ -160,7 +161,7 @@ fn serve(stream: TcpStream, reply: &Reply) -> Option<Received> {
     let _ = out.write_all(head.as_bytes());
     let _ = out.write_all(&reply.body);
     let _ = out.flush();
-    Some(received)
+    Some(())
 }
 
 pub const ARTIST_JSON: &str = r#"{
