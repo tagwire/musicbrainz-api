@@ -119,6 +119,9 @@ struct State {
     at_cap_streak: u32,
     /// `Some(spacing)` while saturated.
     probe: Option<Duration>,
+    /// When the probe spacing last changed: refusals received sooner come
+    /// from requests queued before, not from a new probe.
+    probe_changed_at: Option<Instant>,
     rate_limited_total: u64,
     waited_total: Duration,
 }
@@ -162,6 +165,7 @@ impl Limiter {
                 success_streak: 0,
                 at_cap_streak: 0,
                 probe: None,
+                probe_changed_at: None,
                 rate_limited_total: 0,
                 waited_total: Duration::ZERO,
             }),
@@ -225,20 +229,29 @@ impl Limiter {
                     .min(st.config.max_interval)
                     .max(st.config.base_interval);
                 let transition = if let Some(probe) = st.probe {
-                    // Still refused while saturated: space the probes further.
-                    let longer = probe
-                        .saturating_mul(2)
-                        .min(st.config.max_probe_interval)
-                        .max(st.config.probe_interval);
-                    st.probe = Some(longer);
+                    // Still refused while saturated: space the probes further,
+                    // at most once per probe spacing. Refusals arriving sooner
+                    // answer requests queued before the last change.
+                    let due = st
+                        .probe_changed_at
+                        .is_none_or(|at| now.saturating_duration_since(at) >= probe);
+                    if due {
+                        let longer = probe
+                            .saturating_mul(2)
+                            .min(st.config.max_probe_interval)
+                            .max(st.config.probe_interval);
+                        st.probe = Some(longer);
+                        st.probe_changed_at = Some(now);
+                    }
                     Transition::Saturated {
-                        probe_interval: longer,
+                        probe_interval: st.spacing(),
                     }
                 } else if was_at_cap {
                     st.at_cap_streak = st.at_cap_streak.saturating_add(1);
                     if st.at_cap_streak >= st.config.saturation_threshold {
                         st.at_cap_streak = 0;
                         st.probe = Some(st.config.probe_interval);
+                        st.probe_changed_at = Some(now);
                         Transition::Saturated {
                             probe_interval: st.config.probe_interval,
                         }
@@ -261,6 +274,7 @@ impl Limiter {
             Adjust::Success if st.probe.is_some() => {
                 // A probe went through: leave saturation, resume at the cap.
                 st.probe = None;
+                st.probe_changed_at = None;
                 st.at_cap_streak = 0;
                 st.success_streak = 0;
                 Transition::Desaturated
@@ -428,6 +442,35 @@ mod tests {
         );
     }
 
+    /// ADR-025 (live run of 2026-12-01): refusals of requests queued before
+    /// the saturation arrive a few seconds apart; they must not space the
+    /// probes further, otherwise the spacing reaches 5 min in 2 min.
+    #[test]
+    fn queued_refusals_do_not_accelerate_the_probe_back_off() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        for _ in 0..6 {
+            slow_down(&l, t0);
+        }
+        // Refusals every 8 s for 29 s: still the first probe spacing.
+        for k in 1..=3 {
+            let t = t0 + Duration::from_secs(8 * k);
+            assert_eq!(
+                slow_down(&l, t),
+                Transition::Saturated {
+                    probe_interval: Duration::from_secs(30)
+                }
+            );
+        }
+        // A refusal one full spacing after entering saturation doubles it.
+        assert_eq!(
+            slow_down(&l, t0 + Duration::from_secs(30)),
+            Transition::Saturated {
+                probe_interval: Duration::from_secs(60)
+            }
+        );
+    }
+
     /// ADR-025: while saturated, slots are probe-spaced; refusals space them
     /// further up to 5 min; the first success leaves saturation at the cap.
     #[test]
@@ -442,14 +485,19 @@ mod tests {
         let a = l.reserve(t0).wait();
         let b = l.reserve(t0).wait();
         assert_eq!(b.checked_sub(a), Some(Duration::from_secs(30)));
+        // Each probe refused one full spacing later doubles the spacing.
+        let mut now = t0;
         let probes: Vec<_> = (0..5)
-            .map(|_| match slow_down(&l, t0) {
-                Transition::Saturated { probe_interval } => probe_interval.as_secs(),
-                other => unreachable!("{other:?}"),
+            .map(|_| {
+                now += l.stats().interval;
+                match slow_down(&l, now) {
+                    Transition::Saturated { probe_interval } => probe_interval.as_secs(),
+                    other => unreachable!("{other:?}"),
+                }
             })
             .collect();
         assert_eq!(probes, vec![60, 120, 240, 300, 300]);
-        assert_eq!(l.record(Adjust::Success, t0), Transition::Desaturated);
+        assert_eq!(l.record(Adjust::Success, now), Transition::Desaturated);
         let s = l.stats();
         assert_eq!((s.mode, s.interval), (ThrottleMode::Slowed, ms(8000)));
         // Saturation needs again 3 refusals at the cap.
