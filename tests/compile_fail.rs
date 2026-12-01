@@ -23,6 +23,7 @@ fn compile_fail() {
         "browse_twice",
         "limit_zero",
         "limit_101",
+        "include_of_another_entity",
     ] {
         t.compile_fail(format!("tests/ui/{case}.rs"));
     }

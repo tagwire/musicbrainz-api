@@ -1,12 +1,17 @@
 //! Typed requests.
 
 mod browse;
+mod filter;
 mod include;
 mod limit;
 mod lookup;
 
 pub use browse::{Browsable, Browse, BrowseBuilder, BrowseBy, BrowseStart, Page};
-pub use include::{ArtistInc, Entity, Include};
+pub use include::{
+    ArtistBrowseInc, ArtistInc, Entity, Include, LabelBrowseInc, LabelInc, RecordingBrowseInc,
+    RecordingInc, Rel, RelLevel, ReleaseBrowseInc, ReleaseGroupBrowseInc, ReleaseGroupInc,
+    ReleaseInc, Rule,
+};
 pub use limit::{InvalidLimit, Limit};
 pub use lookup::Lookup;
 
@@ -22,6 +27,20 @@ impl<C, E: Entity> LookupBuilder<'_, C, E> {
     /// Adds an include.
     pub fn with(mut self, inc: impl Into<E::LookupInc>) -> Self {
         self.endpoint = self.endpoint.with(inc);
+        self
+    }
+
+    /// Keeps only the linked release groups (or releases) of this type.
+    /// See [`Lookup::release_group_type`].
+    pub fn release_group_type(mut self, t: crate::model::ReleaseGroupType) -> Self {
+        self.endpoint = self.endpoint.release_group_type(t);
+        self
+    }
+
+    /// Keeps only the linked releases with this status.
+    /// See [`Lookup::release_status`].
+    pub fn release_status(mut self, s: crate::model::ReleaseStatus) -> Self {
+        self.endpoint = self.endpoint.release_status(s);
         self
     }
 

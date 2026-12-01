@@ -4,7 +4,7 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
-use super::common::Alias;
+use super::common::{Alias, GenreTag, Tag};
 use super::de::{empty_as_none, opt_millis, ser_opt_millis};
 use super::{
     Area, ArtistCredit, CountryCode, DataQuality, Label, LanguageCode, MediumFormat, Packaging,
@@ -102,6 +102,19 @@ pub struct Release {
     /// Aliases (`inc=aliases`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub aliases: Option<Vec<Alias>>,
+    /// Tags (`inc=tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    /// Genres (`inc=genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub genres: Option<Vec<GenreTag>>,
+    /// Annotation (`inc=annotation`).
+    #[serde(
+        default,
+        deserialize_with = "empty_as_none",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation: Option<String>,
     /// Relationships (`inc=*-rels`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub relations: Option<Vec<Relation>>,

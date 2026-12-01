@@ -6,5 +6,5 @@ error[E0308]: mismatched types
   |                |
   |                expected due to this
   |
-  = note: expected struct `Mbid<Area>`
-             found struct `Mbid<Artist>`
+  = note: expected struct `Mbid<musicbrainz_api::model::Area>`
+             found struct `Mbid<musicbrainz_api::model::Artist>`

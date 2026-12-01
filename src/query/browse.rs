@@ -1,7 +1,8 @@
-//! Browse: `GET /ws/2/<entity>?<linked>=<mbid>&limit&offset` (ADR-013).
+//! Browse: `GET /ws/2/<entity>?<linked>=<mbid>&limit&offset&inc` (ADR-013).
 //!
-//! Phase 0 prototype: validates the `browse::<E>().by(id)` ergonomics on
-//! artists browsed by area. Pagination iterators arrive in phase 1.
+//! `client.browse::<E>().by(id)`: the URL parameter follows from the type of
+//! `id`, from one table (01-reference-api.md §5) that also generates the
+//! "browsable by" lists of the documentation.
 
 use std::fmt;
 use std::marker::PhantomData;
@@ -11,17 +12,28 @@ use serde::ser::SerializeMap;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::Limit;
-use super::include::Entity;
+use super::filter::Filters;
+use super::include::{
+    ArtistBrowseInc, Entity, IncSet, Include, LabelBrowseInc, RecordingBrowseInc, ReleaseBrowseInc,
+    ReleaseGroupBrowseInc, Rule, rule,
+};
 use crate::endpoint::{Endpoint, PathWriter, QueryWriter, parse_json};
 use crate::error::Error;
 use crate::ids::{AnyMbid, Collection, Mbid};
-use crate::model::{Area, Artist};
+use crate::model::{
+    Area, Artist, Label, Recording, Release, ReleaseGroup, ReleaseGroupType, ReleaseStatus, Track,
+    Work,
+};
 use crate::transport::RawResponse;
 
 /// Entities that can be browsed. Sealed (through [`Entity`]).
 pub trait Browsable: Entity {
     /// Key of the list in a page, e.g. `"artists"`.
     const LIST_KEY: &'static str;
+    /// Includes accepted by a browse (they differ from lookup includes).
+    type BrowseInc: Include;
+    #[doc(hidden)]
+    const BROWSE_RULES: &'static [Rule];
 }
 
 /// `Self` can be browsed by entities of type `L`.
@@ -38,17 +50,56 @@ pub trait BrowseBy<L>: Browsable {
     const PARAM: &'static str;
 }
 
-impl Browsable for Artist {
-    const LIST_KEY: &'static str = "artists";
+/// The table of 01-reference-api.md §5, for the entities of phase 1.
+macro_rules! browsable {
+    ($entity:ty, $list:literal, $inc:ty, [$($rules:expr),*], { $( $linked:ty => $param:literal ),+ $(,)? }) => {
+        impl Browsable for $entity {
+            const LIST_KEY: &'static str = $list;
+            type BrowseInc = $inc;
+            const BROWSE_RULES: &'static [Rule] = &[$($rules),*];
+        }
+        $(
+            impl BrowseBy<$linked> for $entity {
+                const PARAM: &'static str = $param;
+            }
+        )+
+    };
 }
 
-// Phase 0: two pairs of the reference table; the full table comes in phase 1.
-impl BrowseBy<Area> for Artist {
-    const PARAM: &'static str = "area";
-}
-impl BrowseBy<Collection> for Artist {
-    const PARAM: &'static str = "collection";
-}
+browsable!(Artist, "artists", ArtistBrowseInc, [], {
+    Area => "area",
+    Collection => "collection",
+    Recording => "recording",
+    Release => "release",
+    ReleaseGroup => "release-group",
+    Work => "work",
+});
+browsable!(Label, "labels", LabelBrowseInc, [], {
+    Area => "area",
+    Collection => "collection",
+    Release => "release",
+});
+browsable!(Recording, "recordings", RecordingBrowseInc, [], {
+    Artist => "artist",
+    Collection => "collection",
+    Release => "release",
+    Work => "work",
+});
+// `track_artist` (an artist appearing on a track only) uses `by_track_artist`.
+browsable!(Release, "releases", ReleaseBrowseInc, [rule("isrcs", &["recordings"])], {
+    Area => "area",
+    Artist => "artist",
+    Collection => "collection",
+    Label => "label",
+    Recording => "recording",
+    ReleaseGroup => "release-group",
+    Track => "track",
+});
+browsable!(ReleaseGroup, "release-groups", ReleaseGroupBrowseInc, [], {
+    Artist => "artist",
+    Collection => "collection",
+    Release => "release",
+});
 
 /// One page of results.
 #[derive(Debug, Clone, PartialEq)]
@@ -111,6 +162,8 @@ impl<E: Browsable + Serialize> Serialize for Page<E> {
 pub struct Browse<E: Browsable> {
     param: &'static str,
     id: AnyMbid,
+    inc: IncSet,
+    filters: Filters,
     limit: Option<Limit>,
     offset: u32,
     entity: PhantomData<fn() -> E>,
@@ -123,13 +176,26 @@ impl<E: Browsable> Browse<E> {
     where
         E: BrowseBy<L>,
     {
+        Self::with_param(<E as BrowseBy<L>>::PARAM, id.erase())
+    }
+
+    fn with_param(param: &'static str, id: AnyMbid) -> Self {
         Self {
-            param: <E as BrowseBy<L>>::PARAM,
-            id: id.erase(),
+            param,
+            id,
+            inc: IncSet::default(),
+            filters: Filters::default(),
             limit: None,
             offset: 0,
             entity: PhantomData,
         }
+    }
+
+    /// Adds an include.
+    #[must_use]
+    pub fn with(mut self, inc: impl Into<E::BrowseInc>) -> Self {
+        self.inc.insert(inc.into());
+        self
     }
 
     /// Page size; without it the API default (25) applies.
@@ -145,14 +211,59 @@ impl<E: Browsable> Browse<E> {
         self.offset = offset;
         self
     }
+
+    /// Offset of the first item.
+    #[must_use]
+    pub const fn current_offset(&self) -> u32 {
+        self.offset
+    }
+}
+
+impl Browse<Release> {
+    /// Releases where the artist appears on a track without being in the
+    /// release's artist credit (`track_artist=`).
+    #[must_use]
+    pub fn by_track_artist(id: Mbid<Artist>) -> Self {
+        Self::with_param("track_artist", id.erase())
+    }
+
+    /// Keeps only releases whose release group has this type (`type=`).
+    #[must_use]
+    pub fn release_group_type(mut self, t: ReleaseGroupType) -> Self {
+        self.filters.add_type(t);
+        self
+    }
+
+    /// Keeps only releases with this status (`status=`).
+    #[must_use]
+    pub fn release_status(mut self, s: ReleaseStatus) -> Self {
+        self.filters.add_status(s);
+        self
+    }
+}
+
+impl Browse<ReleaseGroup> {
+    /// Keeps only release groups of this type (`type=`).
+    #[must_use]
+    pub fn release_group_type(mut self, t: ReleaseGroupType) -> Self {
+        self.filters.add_type(t);
+        self
+    }
 }
 
 impl<E: Browsable> Clone for Browse<E> {
     fn clone(&self) -> Self {
-        *self
+        Self {
+            param: self.param,
+            id: self.id,
+            inc: self.inc,
+            filters: self.filters.clone(),
+            limit: self.limit,
+            offset: self.offset,
+            entity: PhantomData,
+        }
     }
 }
-impl<E: Browsable> Copy for Browse<E> {}
 
 impl<E: Browsable> fmt::Debug for Browse<E> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -160,6 +271,8 @@ impl<E: Browsable> fmt::Debug for Browse<E> {
             .field("entity", &E::PATH)
             .field("param", &self.param)
             .field("id", &self.id)
+            .field("inc", &self.inc.names().collect::<Vec<_>>())
+            .field("filters", &self.filters)
             .field("limit", &self.limit)
             .field("offset", &self.offset)
             .finish()
@@ -175,12 +288,20 @@ impl<E: Browsable> Endpoint for Browse<E> {
 
     fn query(&self, out: &mut QueryWriter) {
         out.pair(self.param, &self.id.to_string());
+        if !self.inc.is_empty() {
+            out.pair_joined("inc", '+', self.inc.names());
+        }
+        self.filters.write(out);
         if let Some(limit) = self.limit {
             out.pair("limit", &limit.to_string());
         }
         if self.offset > 0 {
             out.pair("offset", &self.offset.to_string());
         }
+    }
+
+    fn validate(&self) -> Result<(), Error> {
+        self.inc.check(E::BROWSE_RULES)
     }
 
     fn parse(&self, resp: RawResponse) -> Result<Page<E>, Error> {
@@ -209,6 +330,17 @@ impl<'c, C, E: Browsable> BrowseStart<'c, C, E> {
     }
 }
 
+impl<'c, C> BrowseStart<'c, C, Release> {
+    /// Releases where the artist appears on a track only. See
+    /// [`Browse::by_track_artist`].
+    pub fn by_track_artist(self, id: Mbid<Artist>) -> BrowseBuilder<'c, C, Release> {
+        BrowseBuilder {
+            client: self.client,
+            endpoint: Browse::by_track_artist(id),
+        }
+    }
+}
+
 /// Second step of `client.browse::<E>()`: options, then `send()`.
 #[derive(Debug)]
 #[must_use = "a browse does nothing until `send()` is called"]
@@ -218,6 +350,12 @@ pub struct BrowseBuilder<'c, C, E: Browsable> {
 }
 
 impl<C, E: Browsable> BrowseBuilder<'_, C, E> {
+    /// Adds an include.
+    pub fn with(mut self, inc: impl Into<E::BrowseInc>) -> Self {
+        self.endpoint = self.endpoint.with(inc);
+        self
+    }
+
     /// Page size.
     pub fn limit(mut self, limit: Limit) -> Self {
         self.endpoint = self.endpoint.limit(limit);
@@ -234,6 +372,28 @@ impl<C, E: Browsable> BrowseBuilder<'_, C, E> {
     #[must_use]
     pub fn endpoint(self) -> Browse<E> {
         self.endpoint
+    }
+}
+
+impl<C> BrowseBuilder<'_, C, Release> {
+    /// Keeps only releases whose release group has this type.
+    pub fn release_group_type(mut self, t: ReleaseGroupType) -> Self {
+        self.endpoint = self.endpoint.release_group_type(t);
+        self
+    }
+
+    /// Keeps only releases with this status.
+    pub fn release_status(mut self, s: ReleaseStatus) -> Self {
+        self.endpoint = self.endpoint.release_status(s);
+        self
+    }
+}
+
+impl<C> BrowseBuilder<'_, C, ReleaseGroup> {
+    /// Keeps only release groups of this type.
+    pub fn release_group_type(mut self, t: ReleaseGroupType) -> Self {
+        self.endpoint = self.endpoint.release_group_type(t);
+        self
     }
 }
 
@@ -272,5 +432,24 @@ mod tests {
             build_request(&settings, &ep).unwrap().url,
             "https://musicbrainz.org/ws/2/artist?area=489ce91b-6658-3307-9877-795b68554c98&limit=5&offset=10&fmt=json"
         );
+        let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse().unwrap();
+        let releases = Browse::<Release>::by(nirvana)
+            .with(ReleaseBrowseInc::Media)
+            .release_status(ReleaseStatus::Official)
+            .release_group_type(ReleaseGroupType::Album)
+            .release_group_type(ReleaseGroupType::Ep);
+        assert_eq!(
+            build_request(&settings, &releases).unwrap().url,
+            "https://musicbrainz.org/ws/2/release?artist=5b11f4ce-a62d-471e-81fc-a69a8278c7da&inc=media&type=album|ep&status=official&fmt=json"
+        );
+        let track_artist = Browse::<Release>::by_track_artist(nirvana);
+        assert!(
+            build_request(&settings, &track_artist)
+                .unwrap()
+                .url
+                .contains("?track_artist=5b11")
+        );
+        let isrcs = Browse::<Release>::by(nirvana).with(ReleaseBrowseInc::Isrcs);
+        assert!(build_request(&settings, &isrcs).is_err());
     }
 }
