@@ -100,15 +100,13 @@ impl Call {
     pub(crate) fn advance(&mut self, event: Event, clock: Clock) -> Step {
         let state = std::mem::replace(&mut self.state, State::Finished);
         match (state, event) {
-            (State::Reserve, Event::Ready) => self.reserve(clock.mono),
+            (State::Reserve, Event::Ready) => self.reserve(clock),
             (State::Waiting(reservation), Event::Ready) => {
                 drop(reservation);
                 self.send(clock.mono)
             }
             (State::InFlight, Event::Response(resp)) => self.on_response(resp, clock),
-            (State::InFlight, Event::TransportError(err)) => {
-                self.on_transport_error(err, clock.mono)
-            }
+            (State::InFlight, Event::TransportError(err)) => self.on_transport_error(err, clock),
             (_, _) => self.finish(Err(Error::InvalidInput {
                 what: "call",
                 reason: "event received in an unexpected state".to_owned(),
@@ -121,7 +119,8 @@ impl Call {
         Step::Done(result)
     }
 
-    fn reserve(&mut self, now: Instant) -> Step {
+    fn reserve(&mut self, clock: Clock) -> Step {
+        let now = clock.mono;
         if now >= self.deadline {
             let err = self.rate_limited(None);
             return self.finish(Err(err));
@@ -129,7 +128,7 @@ impl Call {
         let Some(limiter) = &self.shared.limiter else {
             return self.send(now);
         };
-        let reservation = limiter.reserve(now);
+        let reservation = limiter.reserve_at(now, clock.wall);
         let wait = reservation.wait();
         if wait.is_zero() {
             drop(reservation);
@@ -162,7 +161,7 @@ impl Call {
             .get("retry-after")
             .and_then(|v| parse_retry_after(v, clock.wall));
         if matches!(resp.status, 301 | 302 | 303 | 307 | 308) {
-            return self.on_redirect(resp, clock.mono);
+            return self.on_redirect(resp, clock);
         }
         let retry = self.shared.settings.retry;
         let capped = retry_after.map(|d| d.min(retry.max_retry_after));
@@ -202,10 +201,10 @@ impl Call {
         }
         let backoff = retry_after.unwrap_or_else(|| self.jitter());
         let fallback = give_up(self, resp);
-        self.backoff_or(backoff, clock.mono, fallback)
+        self.backoff_or(backoff, clock, fallback)
     }
 
-    fn on_transport_error(&mut self, err: TransportError, now: Instant) -> Step {
+    fn on_transport_error(&mut self, err: TransportError, clock: Clock) -> Step {
         let retry = self.shared.settings.retry;
         // A failed connection was never sent; a timeout might have been processed.
         let allowed =
@@ -214,7 +213,7 @@ impl Call {
             return self.finish(Err(err.into()));
         }
         let backoff = self.jitter();
-        self.backoff_or(backoff, now, Err(err.into()))
+        self.backoff_or(backoff, clock, Err(err.into()))
     }
 
     /// Waits `backoff` then reserves a new slot, unless the deadline would be
@@ -222,20 +221,22 @@ impl Call {
     fn backoff_or(
         &mut self,
         backoff: Duration,
-        now: Instant,
+        clock: Clock,
         fallback: Result<RawResponse, Error>,
     ) -> Step {
+        let now = clock.mono;
         if now.checked_add(backoff).is_none_or(|t| t >= self.deadline) {
             return self.finish(fallback);
         }
         self.state = State::Reserve;
         if backoff.is_zero() {
-            return self.reserve(now);
+            return self.reserve(clock);
         }
         Step::Wait(backoff)
     }
 
-    fn on_redirect(&mut self, resp: RawResponse, now: Instant) -> Step {
+    fn on_redirect(&mut self, resp: RawResponse, clock: Clock) -> Step {
+        let now = clock.mono;
         self.report(
             Outcome {
                 status: resp.status,
@@ -278,7 +279,7 @@ impl Call {
         }
         self.request.url = target;
         self.state = State::Reserve;
-        self.reserve(now)
+        self.reserve(clock)
     }
 
     fn is_saturated(&self) -> bool {

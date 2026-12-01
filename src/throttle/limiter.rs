@@ -6,7 +6,7 @@
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime};
 
 /// Settings of a limiter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -131,6 +131,8 @@ struct State {
 pub(crate) struct Limiter {
     state: Mutex<State>,
     queued: AtomicUsize,
+    #[cfg(feature = "cross-process")]
+    machine: std::sync::OnceLock<super::cross_process::SlotFile>,
 }
 
 /// A reserved slot. Dropping it (sent, or cancelled task) releases its place
@@ -170,7 +172,16 @@ impl Limiter {
                 waited_total: Duration::ZERO,
             }),
             queued: AtomicUsize::new(0),
+            #[cfg(feature = "cross-process")]
+            machine: std::sync::OnceLock::new(),
         })
+    }
+
+    /// Shares the slots with the other processes of the machine through
+    /// `file` (first call wins).
+    #[cfg(feature = "cross-process")]
+    pub(crate) fn coordinate(&self, file: super::cross_process::SlotFile) {
+        let _ = self.machine.set(file);
     }
 
     fn lock(&self) -> MutexGuard<'_, State> {
@@ -199,15 +210,36 @@ impl Limiter {
     }
 
     /// Reserves the next free slot. The caller must wait `wait()` before sending.
+    #[cfg(test)]
     pub(crate) fn reserve(self: &Arc<Self>, now: Instant) -> Reservation {
-        let wait = {
+        self.reserve_at(now, SystemTime::now())
+    }
+
+    /// Same as [`reserve`](Self::reserve), with the wall clock used by the
+    /// machine-wide coordination.
+    pub(crate) fn reserve_at(self: &Arc<Self>, now: Instant, wall: SystemTime) -> Reservation {
+        let (local, spacing) = {
             let mut st = self.lock();
             let slot = st.next_slot.map_or(now, |next| next.max(now));
             st.next_slot = Some(add(slot, st.spacing()));
-            let wait = slot.saturating_duration_since(now);
-            st.waited_total = st.waited_total.saturating_add(wait);
-            wait
+            (slot.saturating_duration_since(now), st.spacing())
         };
+        // The machine-wide slot is taken outside the lock (file I/O).
+        #[cfg(feature = "cross-process")]
+        let wait = self
+            .machine
+            .get()
+            .and_then(|m| m.reserve(wall, spacing))
+            .map_or(local, |machine| machine.max(local));
+        #[cfg(not(feature = "cross-process"))]
+        let wait = {
+            let _ = (wall, spacing);
+            local
+        };
+        {
+            let mut st = self.lock();
+            st.waited_total = st.waited_total.saturating_add(wait);
+        }
         self.queued.fetch_add(1, Ordering::Relaxed);
         Reservation {
             limiter: Arc::clone(self),

@@ -125,6 +125,27 @@ impl<K, T, U> ClientBuilder<K, T, U> {
         self
     }
 
+    /// Shares the rate limit with the other processes of the machine
+    /// (ADR-014, level 2): a locked file per host in `$XDG_RUNTIME_DIR` or
+    /// the user's cache directory. If the file cannot be used, the client
+    /// falls back to this process only, with a `tracing` warning: never an
+    /// error. Use it when several programs or processes query MusicBrainz
+    /// from the same machine.
+    #[cfg(feature = "cross-process")]
+    pub fn coordinate_across_processes(mut self) -> Self {
+        self.settings.coordination = crate::config::Coordination::DefaultDir;
+        self
+    }
+
+    /// Same as [`coordinate_across_processes`](Self::coordinate_across_processes),
+    /// with the slot files in `dir` (e.g. a volume shared by containers).
+    /// Use a local file system: locks are unreliable over network shares.
+    #[cfg(feature = "cross-process")]
+    pub fn coordinate_across_processes_in(mut self, dir: impl Into<std::path::PathBuf>) -> Self {
+        self.settings.coordination = crate::config::Coordination::Dir(dir.into());
+        self
+    }
+
     /// Called after each rate-limit response (e.g. to show "slowing down").
     pub fn on_rate_limited(mut self, f: impl Fn(&RateLimitInfo) + Send + Sync + 'static) -> Self {
         self.settings.on_rate_limited = Some(Arc::new(f));

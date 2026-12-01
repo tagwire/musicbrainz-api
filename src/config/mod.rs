@@ -229,6 +229,26 @@ pub struct RateLimitInfo {
 
 pub(crate) type RateLimitCallback = Arc<dyn Fn(&RateLimitInfo) + Send + Sync>;
 
+/// Machine-wide coordination of the rate limiter (ADR-014, level 2).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub(crate) enum Coordination {
+    /// This process only (default).
+    #[default]
+    Off,
+    /// Slot files in the default runtime or cache directory.
+    #[cfg_attr(
+        not(feature = "cross-process"),
+        allow(dead_code, reason = "feature-gated")
+    )]
+    DefaultDir,
+    /// Slot files in this directory.
+    #[cfg_attr(
+        not(feature = "cross-process"),
+        allow(dead_code, reason = "feature-gated")
+    )]
+    Dir(std::path::PathBuf),
+}
+
 /// Everything a client needs, validated once at build time.
 #[derive(Clone)]
 pub(crate) struct Settings {
@@ -243,6 +263,7 @@ pub(crate) struct Settings {
     pub(crate) retry: RetryPolicy,
     pub(crate) deadline: Duration,
     pub(crate) on_rate_limited: Option<RateLimitCallback>,
+    pub(crate) coordination: Coordination,
 }
 
 impl Default for Settings {
@@ -259,6 +280,7 @@ impl Default for Settings {
             retry: RetryPolicy::default(),
             deadline: Duration::from_secs(120),
             on_rate_limited: None,
+            coordination: Coordination::Off,
         }
     }
 }
@@ -305,6 +327,7 @@ impl fmt::Debug for Settings {
             .field("throttle", &self.throttle)
             .field("retry", &self.retry)
             .field("deadline", &self.deadline)
+            .field("coordination", &self.coordination)
             .finish_non_exhaustive()
     }
 }
