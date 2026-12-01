@@ -79,13 +79,27 @@ fn threads_and_tasks_share_the_rate() {
     for t in threads {
         t.join().unwrap();
     }
-    let mut times = sent.lock().unwrap().clone();
-    times.sort_unstable();
-    let gaps: Vec<_> = times.windows(2).map(|w| w[1] - w[0]).collect();
-    let min_gap = gaps.iter().min().copied().unwrap();
-    // Responses come back spaced like the requests (local server, no latency jitter beyond a few ms).
+    // ADR-014 property, measured where it matters (arrival at the server):
+    // any window W holds at most ceil(W / interval) + 1 requests. A thread
+    // waking up late for its slot shortens one gap, never the average.
+    let mut arrivals: Vec<Instant> = server.received().iter().map(|r| r.at).collect();
+    arrivals.sort_unstable();
+    assert_eq!(arrivals.len(), TOTAL as usize);
+    assert_eq!(sent.lock().unwrap().len(), TOTAL as usize);
+    for window_ms in [200u64, 500, 1_000, 2_000] {
+        let window = Duration::from_millis(window_ms);
+        let bound = usize::try_from(window_ms.div_ceil(200)).unwrap() + 1;
+        for (i, start) in arrivals.iter().enumerate() {
+            let n = arrivals[i..]
+                .iter()
+                .take_while(|t| **t - *start < window)
+                .count();
+            assert!(n <= bound, "{n} requests within {window:?} (bound {bound})");
+        }
+    }
+    let span = *arrivals.last().unwrap() - arrivals[0];
     assert!(
-        min_gap >= interval - Duration::from_millis(30),
-        "min gap {min_gap:?}, gaps {gaps:?}"
+        span >= interval * (TOTAL - 1) - Duration::from_millis(50),
+        "{span:?}"
     );
 }

@@ -18,7 +18,7 @@ use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::sync::{Arc, Mutex};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 /// One scripted response.
 #[derive(Clone, Debug)]
@@ -64,6 +64,8 @@ impl Reply {
 /// A request as received by the server.
 #[derive(Clone, Debug)]
 pub struct Received {
+    /// When the request line arrived.
+    pub at: Instant,
     pub method: String,
     pub target: String,
     pub headers: Vec<(String, String)>,
@@ -112,6 +114,7 @@ fn serve(stream: TcpStream, reply: &Reply) -> Option<Received> {
     let mut reader = BufReader::new(stream.try_clone().ok()?);
     let mut line = String::new();
     reader.read_line(&mut line).ok()?;
+    let at = Instant::now();
     let mut parts = line.split_whitespace();
     let method = parts.next()?.to_owned();
     let target = parts.next()?.to_owned();
@@ -134,6 +137,7 @@ fn serve(stream: TcpStream, reply: &Reply) -> Option<Received> {
     let mut body = vec![0; content_length];
     reader.read_exact(&mut body).ok()?;
     let received = Received {
+        at,
         method,
         target,
         headers,
