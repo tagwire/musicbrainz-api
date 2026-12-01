@@ -259,10 +259,10 @@ mod tests {
         // In a thread, so that a lock that never gives up fails the test
         // instead of hanging it.
         let (tx, rx) = std::sync::mpsc::channel();
-        let waiter = other.try_clone().unwrap();
+        let handle = other.try_clone().unwrap();
         std::thread::spawn(move || {
             let start = Instant::now();
-            let result = lock_with_timeout(&waiter);
+            let result = lock_with_timeout(&handle);
             let _ = tx.send((result, start.elapsed()));
         });
         let (result, waited) = rx
