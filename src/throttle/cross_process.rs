@@ -176,7 +176,12 @@ pub(crate) fn slot_file(dir: &Path, host_key: &str) -> SlotFile {
 
 #[cfg(test)]
 mod tests {
-    #![allow(clippy::unwrap_used, clippy::arithmetic_side_effects, reason = "tests")]
+    #![allow(
+        clippy::unwrap_used,
+        clippy::expect_used,
+        clippy::arithmetic_side_effects,
+        reason = "tests"
+    )]
     use super::*;
 
     fn temp_dir(name: &str) -> PathBuf {
@@ -236,6 +241,58 @@ mod tests {
             Some(Duration::ZERO)
         );
         std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    /// The lock is waited for, then given up after `LOCK_TIMEOUT`.
+    #[test]
+    fn a_held_lock_is_waited_for_then_times_out() {
+        let dir = temp_dir("lock");
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("held.slot");
+        let holder = File::create(&path).unwrap();
+        fs4::FileExt::lock(&holder).unwrap();
+        let other = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&path)
+            .unwrap();
+        // In a thread, so that a lock that never gives up fails the test
+        // instead of hanging it.
+        let (tx, rx) = std::sync::mpsc::channel();
+        let waiter = other.try_clone().unwrap();
+        std::thread::spawn(move || {
+            let start = Instant::now();
+            let result = lock_with_timeout(&waiter);
+            let _ = tx.send((result, start.elapsed()));
+        });
+        let (result, waited) = rx
+            .recv_timeout(LOCK_TIMEOUT * 4)
+            .expect("the lock never gave up");
+        let err = result.unwrap_err();
+        assert_eq!(err.kind(), std::io::ErrorKind::TimedOut);
+        assert!(waited >= LOCK_TIMEOUT, "{waited:?}");
+        assert!(waited < LOCK_TIMEOUT * 4, "{waited:?}");
+        // Released while waiting: acquired.
+        let releaser = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(100));
+            fs4::FileExt::unlock(&holder).unwrap();
+        });
+        lock_with_timeout(&other).unwrap();
+        releaser.join().unwrap();
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn default_dir_is_under_the_user_directories() {
+        let dir = default_dir();
+        let has_home = ["HOME", "LOCALAPPDATA", "XDG_RUNTIME_DIR", "XDG_CACHE_HOME"]
+            .iter()
+            .any(|k| std::env::var_os(k).is_some_and(|v| !v.is_empty()));
+        if has_home {
+            let dir = dir.unwrap();
+            assert!(dir.ends_with("musicbrainz-api"), "{}", dir.display());
+            assert!(dir.is_absolute(), "{}", dir.display());
+        }
     }
 
     #[cfg(unix)]
