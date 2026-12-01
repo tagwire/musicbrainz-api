@@ -1,7 +1,13 @@
 //! Async client and driver.
 
+use std::collections::VecDeque;
+use std::future::Future;
+use std::pin::Pin;
 use std::sync::Arc;
+use std::task::{Context, Poll};
 use std::time::Instant;
+
+use futures_core::Stream;
 
 use super::builder::{Async, ClientBuilder, HasUserAgent};
 use crate::config::{ConfigError, ThrottleStats};
@@ -9,7 +15,10 @@ use crate::endpoint::{Endpoint, build_request};
 use crate::error::Error;
 use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
-use crate::query::{Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page};
+use crate::query::{
+    Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page, PagedEndpoint,
+    Paginator,
+};
 use crate::transport::AsyncTransport;
 
 macro_rules! client_doc {
@@ -175,13 +184,135 @@ impl<T: AsyncTransport, E: Entity> LookupBuilder<'_, Client<T>, E> {
     }
 }
 
-impl<T: AsyncTransport, E: Browsable> BrowseBuilder<'_, Client<T>, E> {
-    /// Fetches one page.
+impl<'c, T: AsyncTransport, E: Browsable> BrowseBuilder<'c, Client<T>, E> {
+    /// Fetches one page (API default size, 25, unless `limit` is set).
     ///
     /// # Errors
     ///
     /// Any [`Error`].
     pub async fn send(self) -> Result<Page<E>, Error> {
         self.client.execute(&self.endpoint).await
+    }
+
+    /// All the pages as a [`Stream`](futures_core::Stream), fetched one by
+    /// one as it is polled (100 items per page unless `limit` is set). Ends
+    /// after the first error.
+    pub fn pages(self) -> PageStream<'c, T, crate::query::Browse<E>>
+    where
+        E: Send + 'c,
+    {
+        PageStream {
+            client: self.client,
+            paginator: Paginator::new(self.endpoint.for_iteration()),
+            in_flight: None,
+        }
+    }
+
+    /// All the items as a [`Stream`](futures_core::Stream), page after page.
+    /// Ends after the first error.
+    pub fn items(self) -> ItemStream<'c, T, crate::query::Browse<E>>
+    where
+        E: Send + 'c,
+    {
+        ItemStream {
+            pages: self.pages(),
+            buffer: VecDeque::new(),
+        }
+    }
+}
+
+type PageFuture<'c, P> =
+    Pin<Box<dyn Future<Output = (P, Result<Page<<P as PagedEndpoint>::Item>, Error>)> + Send + 'c>>;
+
+/// Stream of the pages of a paginated request. See [`BrowseBuilder::pages`].
+/// Dropping it cancels the request in flight (its rate-limiter slot is lost,
+/// never exceeded).
+#[must_use = "streams do nothing unless polled"]
+pub struct PageStream<'c, T: AsyncTransport, P: PagedEndpoint> {
+    client: &'c Client<T>,
+    paginator: Paginator<P>,
+    in_flight: Option<PageFuture<'c, P>>,
+}
+
+impl<T: AsyncTransport, P: PagedEndpoint> std::fmt::Debug for PageStream<'_, T, P> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PageStream")
+            .field("in_flight", &self.in_flight.is_some())
+            .finish_non_exhaustive()
+    }
+}
+
+impl<'c, T, P> Stream for PageStream<'c, T, P>
+where
+    T: AsyncTransport,
+    P: PagedEndpoint + Send + Sync + Unpin + 'c,
+    P::Item: Send,
+{
+    type Item = Result<Page<P::Item>, Error>;
+
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+        let this = &mut *self;
+        if this.in_flight.is_none() {
+            let Some(request) = this.paginator.take() else {
+                return Poll::Ready(None);
+            };
+            let client = this.client;
+            this.in_flight = Some(Box::pin(async move {
+                let result = client.execute(&request).await;
+                (request, result)
+            }));
+        }
+        let Some(fut) = this.in_flight.as_mut() else {
+            return Poll::Ready(None);
+        };
+        match fut.as_mut().poll(cx) {
+            Poll::Pending => Poll::Pending,
+            Poll::Ready((request, result)) => {
+                this.in_flight = None;
+                if let Ok(page) = &result {
+                    this.paginator.advance(&request, page);
+                }
+                Poll::Ready(Some(result))
+            }
+        }
+    }
+}
+
+/// Stream of the items of a paginated request. See [`BrowseBuilder::items`].
+#[must_use = "streams do nothing unless polled"]
+pub struct ItemStream<'c, T: AsyncTransport, P: PagedEndpoint> {
+    pages: PageStream<'c, T, P>,
+    buffer: VecDeque<P::Item>,
+}
+
+impl<T: AsyncTransport, P: PagedEndpoint> std::fmt::Debug for ItemStream<'_, T, P> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ItemStream")
+            .field("buffered", &self.buffer.len())
+            .finish_non_exhaustive()
+    }
+}
+
+impl<'c, T, P> Stream for ItemStream<'c, T, P>
+where
+    T: AsyncTransport,
+    P: PagedEndpoint + Send + Sync + Unpin + 'c,
+    P::Item: Send + Unpin,
+{
+    type Item = Result<P::Item, Error>;
+
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+        let this = &mut *self;
+        loop {
+            if let Some(item) = this.buffer.pop_front() {
+                return Poll::Ready(Some(Ok(item)));
+            }
+            match Pin::new(&mut this.pages).poll_next(cx) {
+                Poll::Pending => return Poll::Pending,
+                Poll::Ready(None) => return Poll::Ready(None),
+                Poll::Ready(Some(Err(e))) => return Poll::Ready(Some(Err(e))),
+                Poll::Ready(Some(Ok(page))) => this.buffer.extend(page.items),
+            }
+        }
     }
 }

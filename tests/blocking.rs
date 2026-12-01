@@ -210,3 +210,49 @@ fn configuration_is_validated() {
         .unwrap_err();
     assert_eq!(err, musicbrainz_api::config::ConfigError::InsecureHttp);
 }
+
+/// Pages advance by the number of items received (500-track cap), and
+/// iterators use pages of 100 (ADR-017).
+#[test]
+fn items_walk_every_page() {
+    let server = Server::start(vec![
+        Reply::json(200, &common::release_page(5, 0, 2)),
+        Reply::json(200, &common::release_page(5, 2, 2)),
+        Reply::json(200, &common::release_page(5, 4, 1)),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let items: Vec<_> = c
+        .browse::<musicbrainz_api::model::Release>()
+        .by(nirvana())
+        .items()
+        .collect::<Result<_, _>>()
+        .unwrap();
+    assert_eq!(items.len(), 5);
+    let targets: Vec<_> = server.received().iter().map(|r| r.target.clone()).collect();
+    let base = format!("/ws/2/release?artist={NIRVANA}&limit=100");
+    assert_eq!(
+        targets,
+        [
+            format!("{base}&fmt=json"),
+            format!("{base}&offset=2&fmt=json"),
+            format!("{base}&offset=4&fmt=json"),
+        ]
+    );
+}
+
+#[test]
+fn pages_stop_after_the_first_error() {
+    let server = Server::start(vec![
+        Reply::json(200, &common::release_page(5, 0, 2)),
+        Reply::json(404, r#"{"error":"Not Found"}"#),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let pages: Vec<_> = c
+        .browse::<musicbrainz_api::model::Release>()
+        .by(nirvana())
+        .pages()
+        .collect();
+    assert_eq!(pages.len(), 2);
+    assert!(pages[0].is_ok());
+    assert!(pages[1].as_ref().unwrap_err().is_not_found());
+}

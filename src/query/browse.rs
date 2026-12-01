@@ -217,6 +217,14 @@ impl<E: Browsable> Browse<E> {
     pub const fn current_offset(&self) -> u32 {
         self.offset
     }
+
+    /// Page size for iterators: `Limit::MAX` unless set (ADR-017).
+    pub(crate) fn for_iteration(mut self) -> Self {
+        if self.limit.is_none() {
+            self.limit = Some(Limit::MAX);
+        }
+        self
+    }
 }
 
 impl Browse<Release> {

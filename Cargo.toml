@@ -23,8 +23,7 @@ blocking = []
 ## Blocking transport based on `ureq` (rustls).
 ureq = ["blocking", "dep:ureq"]
 ## Async `Client` and the `AsyncTransport` trait, without any implementation.
-## (`futures-core` joins in phase 1 for paginated streams.)
-async = []
+async = ["dep:futures-core"]
 ## Async transport based on `reqwest` (rustls); requires a tokio runtime (ADR-018).
 reqwest = ["async", "dep:reqwest", "dep:tokio"]
 ## Spans and events. Never carries tokens or bodies.
@@ -38,6 +37,7 @@ serde_path_to_error = "0.1.16"
 thiserror = "2.0"
 uuid = { version = "1.10", default-features = false, features = ["std"] }
 
+futures-core = { version = "0.3.30", optional = true, default-features = false, features = ["std"] }
 reqwest = { version = "0.13", optional = true, default-features = false, features = ["rustls", "gzip"] }
 tokio = { version = "1.40", optional = true, default-features = false, features = ["time"] }
 tracing = { version = "0.1.40", optional = true, default-features = false, features = ["std"] }

@@ -183,3 +183,35 @@ fn send_future_is_send() {
     let fut = client.lookup(id).send();
     assert_send(&fut);
 }
+
+#[cfg(feature = "reqwest")]
+#[tokio::test]
+async fn item_stream_walks_every_page() {
+    use futures_core::Stream;
+
+    let server = Server::start(vec![
+        Reply::json(200, &common::release_page(3, 0, 2)),
+        Reply::json(200, &common::release_page(3, 2, 1)),
+    ]);
+    let client = Client::builder()
+        .user_agent(ua())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::disabled())
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    let mut stream = client
+        .browse::<musicbrainz_api::model::Release>()
+        .by(id)
+        .items();
+    let mut n = 0;
+    while let Some(item) =
+        std::future::poll_fn(|cx| std::pin::Pin::new(&mut stream).poll_next(cx)).await
+    {
+        item.unwrap();
+        n += 1;
+    }
+    assert_eq!(n, 3);
+    assert_eq!(server.received().len(), 2);
+}

@@ -9,7 +9,10 @@ use crate::endpoint::{Endpoint, build_request};
 use crate::error::Error;
 use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
-use crate::query::{Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page};
+use crate::query::{
+    Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page, PagedEndpoint,
+    Paginator,
+};
 use crate::transport::BlockingTransport;
 
 macro_rules! blocking_client_doc {
@@ -172,13 +175,75 @@ impl<T: BlockingTransport, E: Entity> LookupBuilder<'_, BlockingClient<T>, E> {
     }
 }
 
-impl<T: BlockingTransport, E: Browsable> BrowseBuilder<'_, BlockingClient<T>, E> {
-    /// Fetches one page.
+impl<'c, T: BlockingTransport, E: Browsable> BrowseBuilder<'c, BlockingClient<T>, E> {
+    /// Fetches one page (API default size, 25, unless `limit` is set).
     ///
     /// # Errors
     ///
     /// Any [`Error`].
     pub fn send(self) -> Result<Page<E>, Error> {
         self.client.execute(&self.endpoint)
+    }
+
+    /// All the pages, fetched one by one as the iterator advances (100 items
+    /// per page unless `limit` is set). Stops after the first error.
+    pub fn pages(self) -> Pages<'c, T, crate::query::Browse<E>> {
+        Pages {
+            client: self.client,
+            paginator: Paginator::new(self.endpoint.for_iteration()),
+        }
+    }
+
+    /// All the items, page after page. Stops after the first error.
+    pub fn items(self) -> Items<'c, T, crate::query::Browse<E>> {
+        Items {
+            pages: self.pages(),
+            buffer: std::collections::VecDeque::new(),
+        }
+    }
+}
+
+/// Iterator over the pages of a paginated request. See
+/// [`BrowseBuilder::pages`].
+#[derive(Debug)]
+#[must_use = "iterators do nothing unless consumed"]
+pub struct Pages<'c, T: BlockingTransport, P> {
+    client: &'c BlockingClient<T>,
+    paginator: Paginator<P>,
+}
+
+impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Pages<'_, T, P> {
+    type Item = Result<Page<P::Item>, Error>;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        let request = self.paginator.take()?;
+        Some(self.client.execute(&request).inspect(|page| {
+            self.paginator.advance(&request, page);
+        }))
+    }
+}
+
+/// Iterator over the items of a paginated request. See
+/// [`BrowseBuilder::items`].
+#[derive(Debug)]
+#[must_use = "iterators do nothing unless consumed"]
+pub struct Items<'c, T: BlockingTransport, P: PagedEndpoint> {
+    pages: Pages<'c, T, P>,
+    buffer: std::collections::VecDeque<P::Item>,
+}
+
+impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Items<'_, T, P> {
+    type Item = Result<P::Item, Error>;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        loop {
+            if let Some(item) = self.buffer.pop_front() {
+                return Some(Ok(item));
+            }
+            match self.pages.next()? {
+                Ok(page) => self.buffer.extend(page.items),
+                Err(e) => return Some(Err(e)),
+            }
+        }
     }
 }

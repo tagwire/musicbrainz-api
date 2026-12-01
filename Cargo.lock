@@ -719,6 +719,7 @@ name = "musicbrainz-api"
 version = "0.0.1"
 dependencies = [
  "flate2",
+ "futures-core",
  "percent-encoding",
  "proptest",
  "reqwest",

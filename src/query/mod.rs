@@ -5,6 +5,7 @@ mod filter;
 mod include;
 mod limit;
 mod lookup;
+mod paginate;
 
 pub use browse::{Browsable, Browse, BrowseBuilder, BrowseBy, BrowseStart, Page};
 pub use include::{
@@ -14,6 +15,8 @@ pub use include::{
 };
 pub use limit::{InvalidLimit, Limit};
 pub use lookup::Lookup;
+pub use paginate::PagedEndpoint;
+pub(crate) use paginate::Paginator;
 
 /// Builder returned by `client.lookup(id)`; `send()` executes it.
 #[derive(Debug)]

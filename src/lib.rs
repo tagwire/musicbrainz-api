@@ -61,11 +61,11 @@ pub mod query;
 mod throttle;
 pub mod transport;
 
-#[cfg(feature = "blocking")]
-pub use client::BlockingClient;
-#[cfg(feature = "async")]
-pub use client::Client;
 pub use client::{Async, Blocking, ClientBuilder, DefaultTransport, HasUserAgent, NoUserAgent};
+#[cfg(feature = "blocking")]
+pub use client::{BlockingClient, Items, Pages};
+#[cfg(feature = "async")]
+pub use client::{Client, ItemStream, PageStream};
 pub use error::Error;
 
 /// Everything needed for everyday use.
