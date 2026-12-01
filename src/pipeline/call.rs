@@ -13,7 +13,7 @@ use super::mb_policy::MbPolicy;
 use super::retry::parse_retry_after;
 use crate::config::{RateLimitInfo, Timeouts};
 use crate::error::Error;
-use crate::throttle::{Adjust, Outcome, Policy, Reservation, Transition};
+use crate::throttle::{Adjust, Outcome, Policy, Reservation, ThrottleMode, Transition};
 use crate::transport::{HttpRequest, Method, RawResponse, TransportError, TransportErrorKind};
 
 const MAX_REDIRECTS: u32 = 5;
@@ -123,7 +123,8 @@ impl Call {
 
     fn reserve(&mut self, now: Instant) -> Step {
         if now >= self.deadline {
-            return self.finish(Err(Error::RateLimited { retry_after: None }));
+            let err = self.rate_limited(None);
+            return self.finish(Err(err));
         }
         let Some(limiter) = &self.shared.limiter else {
             return self.send(now);
@@ -136,7 +137,9 @@ impl Call {
         }
         if now.checked_add(wait).is_none_or(|t| t >= self.deadline) {
             // The slot would come after the deadline: fail now, clearly.
-            return self.finish(Err(Error::RateLimited { retry_after: None }));
+            drop(reservation);
+            let err = self.rate_limited(None);
+            return self.finish(Err(err));
         }
         self.state = State::Waiting(reservation);
         Step::Wait(wait)
@@ -172,21 +175,34 @@ impl Call {
             clock.mono,
         );
 
+        let is_503 = resp.status == 503;
         let retryable_status = matches!(resp.status, 502..=504);
         // ADR-011: writes are only retried on 503 (rate limit, refused before processing).
-        let allowed = self.request.method.is_idempotent() || resp.status == 503;
-        if !(retryable_status && allowed && self.attempts < retry.max_attempts) {
-            return self.finish(Ok(resp));
+        let allowed = self.request.method.is_idempotent() || is_503;
+        // ADR-025: while saturated, refusals do not use up attempts; the
+        // request waits for the probes until its deadline.
+        let attempts_left = self.attempts < retry.max_attempts || (is_503 && self.is_saturated());
+        // A final 503 becomes a RateLimited error carrying the saturation state.
+        let give_up = |call: &Self, resp: RawResponse| {
+            if is_503 {
+                Err(call.rate_limited(retry_after))
+            } else {
+                Ok(resp)
+            }
+        };
+        if !(retryable_status && allowed && attempts_left) {
+            let result = give_up(self, resp);
+            return self.finish(result);
         }
         if let Some(ra) = retry_after {
             if ra > retry.max_retry_after {
-                return self.finish(Err(Error::RateLimited {
-                    retry_after: Some(ra),
-                }));
+                let err = self.rate_limited(Some(ra));
+                return self.finish(Err(err));
             }
         }
         let backoff = retry_after.unwrap_or_else(|| self.jitter());
-        self.backoff_or(backoff, clock.mono, Ok(resp))
+        let fallback = give_up(self, resp);
+        self.backoff_or(backoff, clock.mono, fallback)
     }
 
     fn on_transport_error(&mut self, err: TransportError, now: Instant) -> Step {
@@ -265,6 +281,20 @@ impl Call {
         self.reserve(now)
     }
 
+    fn is_saturated(&self) -> bool {
+        self.shared
+            .limiter
+            .as_ref()
+            .is_some_and(|l| l.stats().mode == ThrottleMode::Saturated)
+    }
+
+    fn rate_limited(&self, retry_after: Option<Duration>) -> Error {
+        Error::RateLimited {
+            retry_after,
+            saturated: self.is_saturated(),
+        }
+    }
+
     /// Reports an outcome to the limiter and to the observers.
     fn report(&self, outcome: Outcome, raw_retry_after: Option<Duration>, now: Instant) {
         let Some(limiter) = &self.shared.limiter else {
@@ -273,7 +303,9 @@ impl Call {
         let adjust = MbPolicy.on_outcome(outcome);
         let transition = limiter.record(adjust, now);
         if let Adjust::SlowDown { .. } = adjust {
-            let new_interval = limiter.stats().interval;
+            let stats = limiter.stats();
+            let new_interval = stats.interval;
+            let saturated = stats.mode == ThrottleMode::Saturated;
             #[cfg(feature = "tracing")]
             tracing::warn!(
                 target: "musicbrainz_api::throttle",
@@ -285,16 +317,28 @@ impl Call {
                     host: self.shared.settings.base_url.host().to_owned(),
                     retry_after: raw_retry_after,
                     new_interval,
+                    saturated,
                 });
             }
         }
         #[cfg(feature = "tracing")]
-        if let Transition::Recovered { new_interval } = transition {
-            tracing::info!(
+        match transition {
+            Transition::Recovered { new_interval } => tracing::info!(
                 target: "musicbrainz_api::throttle",
                 interval_ms = u64::try_from(new_interval.as_millis()).unwrap_or(u64::MAX),
                 "throttle.recovered"
-            );
+            ),
+            Transition::Saturated { probe_interval } => tracing::warn!(
+                target: "musicbrainz_api::throttle",
+                probe_interval_s = probe_interval.as_secs(),
+                "throttle.saturated: the server keeps refusing requests at the slowest rate; \
+                 likely other clients on the same IP address, or server overload"
+            ),
+            Transition::Desaturated => tracing::info!(
+                target: "musicbrainz_api::throttle",
+                "throttle.desaturated"
+            ),
+            Transition::Unchanged | Transition::SlowedDown { .. } => {}
         }
         #[cfg(not(feature = "tracing"))]
         let _: Transition = transition;
@@ -462,7 +506,7 @@ mod tests {
         );
         assert!(matches!(
             r.result,
-            Err(Error::RateLimited { retry_after: Some(d) }) if d == Duration::from_secs(3600)
+            Err(Error::RateLimited { retry_after: Some(d), saturated: false, .. }) if d == Duration::from_secs(3600)
         ));
         assert!(r.elapsed < Duration::from_secs(1));
     }
@@ -484,7 +528,13 @@ mod tests {
             Method::Get,
             vec![Resp(503, &[]), Resp(503, &[]), Resp(503, &[])],
         );
-        assert_eq!(r.result.unwrap().status, 503);
+        assert!(matches!(
+            r.result,
+            Err(Error::RateLimited {
+                saturated: false,
+                ..
+            })
+        ));
         assert_eq!(r.sent.len(), 3);
     }
 
@@ -530,7 +580,79 @@ mod tests {
             .collect();
         let r = run(s, Method::Get, script);
         assert!(r.elapsed < Duration::from_secs(3), "{:?}", r.elapsed);
-        assert_eq!(r.result.unwrap().status, 503);
+        assert!(matches!(r.result, Err(Error::RateLimited { .. })));
+    }
+
+    /// Puts the shared limiter in saturation (ADR-025).
+    fn saturate(shared: &Shared, now: Instant) {
+        let limiter = shared.limiter.as_ref().unwrap();
+        for _ in 0..6 {
+            limiter.record(Adjust::SlowDown { min_wait: None }, now);
+        }
+        assert_eq!(limiter.stats().mode, ThrottleMode::Saturated);
+    }
+
+    /// ADR-025: during a saturation burst, a request waits for the probes
+    /// (refusals do not use up its attempts) and succeeds before its deadline.
+    #[test]
+    fn a_request_survives_a_short_saturation_burst() {
+        // Probes at +30 s, +60 s, +120 s, +240 s: a long deadline lets three
+        // refusals happen (with the default 120 s, about 1.5 min of burst).
+        let s = Settings {
+            deadline: Duration::from_secs(600),
+            ..settings()
+        };
+        let shared = Arc::new(Shared::new(s));
+        let t0 = Instant::now();
+        saturate(&shared, t0);
+        let script = vec![
+            Resp(503, &[("retry-after", "1")]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(200, &[]),
+        ];
+        let r = run_shared(&shared, Method::Get, script, t0);
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(
+            r.sent.len(),
+            4,
+            "more attempts than max_attempts while saturated"
+        );
+        // Probes are spaced 30 s, then 60 s, then 120 s: nothing in between.
+        let gaps: Vec<_> = r
+            .sent
+            .windows(2)
+            .map(|w| (w[1].0 - w[0].0).as_secs())
+            .collect();
+        assert!(gaps.iter().all(|g| *g >= 30), "{gaps:?}");
+        assert!(r.elapsed < Duration::from_secs(600));
+        let mode = shared.limiter.as_ref().unwrap().stats().mode;
+        assert_eq!(mode, ThrottleMode::Slowed);
+    }
+
+    /// ADR-025: when the deadline cannot be met, the request fails at once
+    /// and says that the saturation is external.
+    #[test]
+    fn a_saturated_deadline_fails_immediately_with_the_flag() {
+        let s = Settings {
+            deadline: Duration::from_secs(20),
+            ..settings()
+        };
+        let shared = Arc::new(Shared::new(s));
+        let t0 = Instant::now();
+        saturate(&shared, t0);
+        let r = run_shared(&shared, Method::Get, vec![], t0);
+        assert!(matches!(
+            r.result,
+            Err(Error::RateLimited {
+                saturated: true,
+                ..
+            })
+        ));
+        assert!(r.sent.is_empty());
+        assert_eq!(r.elapsed, Duration::ZERO);
+        let msg = r.result.unwrap_err().to_string();
+        assert!(msg.contains("other clients on the same IP"), "{msg}");
     }
 
     #[test]
@@ -546,7 +668,11 @@ mod tests {
         let r = run_shared(&shared, Method::Get, vec![], t0);
         assert!(matches!(
             r.result,
-            Err(Error::RateLimited { retry_after: None })
+            Err(Error::RateLimited {
+                retry_after: None,
+                saturated: false,
+                ..
+            })
         ));
         assert!(r.sent.is_empty());
     }

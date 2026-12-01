@@ -29,10 +29,23 @@ pub enum Error {
     Transport(#[source] TransportError),
     /// Still rate-limited (503) after the allowed attempts, or the wait
     /// would exceed the request deadline.
-    #[error("rate limited by the server")]
+    ///
+    /// When `saturated` is `true`, the server kept refusing requests even at
+    /// the slowest rate: the cause is external — other clients on the same
+    /// IP address (other software on the network, an IPv4 address shared by
+    /// the Internet provider) or an overloaded server (ADR-025).
+    #[error("{}", if *saturated {
+        "rate limited: the server keeps refusing requests from this IP address \
+         (other clients on the same IP, or server overload)"
+    } else {
+        "rate limited by the server"
+    })]
+    #[non_exhaustive]
     RateLimited {
         /// Delay requested by the server, if any.
         retry_after: Option<Duration>,
+        /// The limiter was saturated: the refusals do not come from this crate's traffic.
+        saturated: bool,
     },
     /// 404: the object does not exist.
     #[error("not found")]
@@ -150,7 +163,10 @@ pub(crate) fn from_status(resp: &RawResponse) -> Error {
         400 => Error::BadRequest { message, help },
         401 | 403 => Error::Unauthorized,
         404 => Error::NotFound,
-        503 => Error::RateLimited { retry_after },
+        503 => Error::RateLimited {
+            retry_after,
+            saturated: false,
+        },
         status @ 500..=599 => Error::Server { status, message },
         status => Error::UnexpectedStatus {
             status,

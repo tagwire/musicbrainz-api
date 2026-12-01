@@ -137,6 +137,30 @@ pub(crate) enum ThrottleScope {
 /// The limiter belongs to the **process**, not to the client: every client
 /// of a host shares it by default, whether blocking or async. A rate-limit
 /// response received by one of them slows all the others down.
+///
+/// # Behaviour
+///
+/// - One request every 1.1 s, no burst; retries go through the limiter.
+/// - Each `503` doubles the interval, up to 8 s; 10 consecutive successes
+///   halve it back towards 1.1 s.
+/// - **Saturation** (ADR-025): 3 consecutive `503` at 8 s mean the refusals
+///   do not come from this process. The limiter then lets only one *probe*
+///   request through every 30 s (then 60 s, 120 s… up to 5 min) until one
+///   succeeds. Requests that cannot get a slot before their deadline fail
+///   at once with [`Error::RateLimited`](crate::Error::RateLimited)
+///   `{ saturated: true, .. }`.
+///
+/// # If you keep receiving 503
+///
+/// MusicBrainz limits each **IP address** to about one request per second,
+/// shared by everything behind it. Check, in that order:
+/// - other software on the same network querying MusicBrainz (Picard,
+///   beets, Lidarr, media servers and their plugins…);
+/// - several processes of your own on the machine: enable the
+///   `cross-process` feature (phase 1) so that they share one budget;
+/// - an IPv4 address shared by your Internet provider with other
+///   subscribers;
+/// - a general overload of musicbrainz.org (the refusals stop by themselves).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Throttle {
     pub(crate) scope: ThrottleScope,
@@ -196,8 +220,11 @@ pub struct RateLimitInfo {
     pub host: String,
     /// `Retry-After` sent by the server, if any.
     pub retry_after: Option<Duration>,
-    /// New interval of the shared limiter.
+    /// New spacing of the shared limiter (the probe spacing when saturated).
     pub new_interval: Duration,
+    /// The limiter is saturated: refusals persist at the slowest rate, so
+    /// their cause is external (ADR-025).
+    pub saturated: bool,
 }
 
 pub(crate) type RateLimitCallback = Arc<dyn Fn(&RateLimitInfo) + Send + Sync>;

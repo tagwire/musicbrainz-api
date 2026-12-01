@@ -1,4 +1,5 @@
-//! Slot-based limiter with adaptive interval (ADR-014 levels 1 and 3, ADR-024).
+//! Slot-based limiter with adaptive interval (ADR-014 levels 1 and 3,
+//! ADR-024) and a circuit breaker for external saturation (ADR-025).
 //!
 //! Pure logic: every method takes the current instant as a parameter, so the
 //! limiter is fully testable with a simulated clock.
@@ -16,6 +17,13 @@ pub(crate) struct LimiterConfig {
     pub(crate) max_interval: Duration,
     /// Consecutive successes needed to halve the interval.
     pub(crate) recover_after: u32,
+    /// Consecutive rate-limit responses received at `max_interval` that mean
+    /// the saturation comes from elsewhere (ADR-025).
+    pub(crate) saturation_threshold: u32,
+    /// First spacing of probes while saturated; doubles on each refusal.
+    pub(crate) probe_interval: Duration,
+    /// Upper bound of the probe spacing.
+    pub(crate) max_probe_interval: Duration,
 }
 
 impl Default for LimiterConfig {
@@ -24,6 +32,9 @@ impl Default for LimiterConfig {
             base_interval: Duration::from_millis(1100),
             max_interval: Duration::from_secs(8),
             recover_after: 10,
+            saturation_threshold: 3,
+            probe_interval: Duration::from_secs(30),
+            max_probe_interval: Duration::from_secs(300),
         }
     }
 }
@@ -57,6 +68,10 @@ pub enum ThrottleMode {
     Nominal,
     /// Slowed down after rate-limit responses.
     Slowed,
+    /// The server keeps refusing requests even at the slowest interval: the
+    /// cause is external (other clients on the IP, server overload). Only
+    /// spaced probe requests are sent until one goes through (ADR-025).
+    Saturated,
 }
 
 /// Observable state of the rate limiter shared by all clients of a host.
@@ -65,9 +80,9 @@ pub enum ThrottleMode {
 pub struct ThrottleStats {
     /// Reservations currently waiting for their slot.
     pub queued: usize,
-    /// Current interval between two requests.
+    /// Current spacing between two requests (the probe spacing when saturated).
     pub interval: Duration,
-    /// Nominal or slowed down.
+    /// Nominal, slowed down or saturated.
     pub mode: ThrottleMode,
     /// Rate-limit responses received since the limiter was created.
     pub rate_limited_total: u64,
@@ -79,8 +94,18 @@ pub struct ThrottleStats {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Transition {
     Unchanged,
-    SlowedDown { new_interval: Duration },
-    Recovered { new_interval: Duration },
+    SlowedDown {
+        new_interval: Duration,
+    },
+    Recovered {
+        new_interval: Duration,
+    },
+    /// Entered, or stayed in, the saturated mode.
+    Saturated {
+        probe_interval: Duration,
+    },
+    /// A probe went through: back to the slowed mode.
+    Desaturated,
 }
 
 #[derive(Debug)]
@@ -90,6 +115,10 @@ struct State {
     /// Earliest instant of the next slot; `None` before the first reservation.
     next_slot: Option<Instant>,
     success_streak: u32,
+    /// Consecutive rate-limit responses received at `max_interval`.
+    at_cap_streak: u32,
+    /// `Some(spacing)` while saturated.
+    probe: Option<Duration>,
     rate_limited_total: u64,
     waited_total: Duration,
 }
@@ -131,6 +160,8 @@ impl Limiter {
                 interval: config.base_interval,
                 next_slot: None,
                 success_streak: 0,
+                at_cap_streak: 0,
+                probe: None,
                 rate_limited_total: 0,
                 waited_total: Duration::ZERO,
             }),
@@ -154,6 +185,12 @@ impl Limiter {
             .max(config.max_interval)
             .max(st.config.base_interval);
         st.config.recover_after = st.config.recover_after.max(config.recover_after);
+        st.config.probe_interval = st.config.probe_interval.max(config.probe_interval);
+        st.config.max_probe_interval = st
+            .config
+            .max_probe_interval
+            .max(config.max_probe_interval)
+            .max(st.config.probe_interval);
         st.interval = st.interval.max(st.config.base_interval);
     }
 
@@ -162,7 +199,7 @@ impl Limiter {
         let wait = {
             let mut st = self.lock();
             let slot = st.next_slot.map_or(now, |next| next.max(now));
-            st.next_slot = Some(add(slot, st.interval));
+            st.next_slot = Some(add(slot, st.spacing()));
             let wait = slot.saturating_duration_since(now);
             st.waited_total = st.waited_total.saturating_add(wait);
             wait
@@ -181,19 +218,55 @@ impl Limiter {
             Adjust::SlowDown { min_wait } => {
                 st.rate_limited_total = st.rate_limited_total.saturating_add(1);
                 st.success_streak = 0;
+                let was_at_cap = st.interval >= st.config.max_interval;
                 st.interval = st
                     .interval
                     .saturating_mul(2)
                     .min(st.config.max_interval)
                     .max(st.config.base_interval);
-                // Nobody sends before one full (new) interval, nor before Retry-After.
-                let earliest = add(now, st.interval.max(min_wait.unwrap_or(Duration::ZERO)));
+                let transition = if let Some(probe) = st.probe {
+                    // Still refused while saturated: space the probes further.
+                    let longer = probe
+                        .saturating_mul(2)
+                        .min(st.config.max_probe_interval)
+                        .max(st.config.probe_interval);
+                    st.probe = Some(longer);
+                    Transition::Saturated {
+                        probe_interval: longer,
+                    }
+                } else if was_at_cap {
+                    st.at_cap_streak = st.at_cap_streak.saturating_add(1);
+                    if st.at_cap_streak >= st.config.saturation_threshold {
+                        st.at_cap_streak = 0;
+                        st.probe = Some(st.config.probe_interval);
+                        Transition::Saturated {
+                            probe_interval: st.config.probe_interval,
+                        }
+                    } else {
+                        Transition::SlowedDown {
+                            new_interval: st.interval,
+                        }
+                    }
+                } else {
+                    st.at_cap_streak = 0;
+                    Transition::SlowedDown {
+                        new_interval: st.interval,
+                    }
+                };
+                // Nobody sends before one full (new) spacing, nor before Retry-After.
+                let earliest = add(now, st.spacing().max(min_wait.unwrap_or(Duration::ZERO)));
                 st.next_slot = Some(st.next_slot.map_or(earliest, |next| next.max(earliest)));
-                Transition::SlowedDown {
-                    new_interval: st.interval,
-                }
+                transition
+            }
+            Adjust::Success if st.probe.is_some() => {
+                // A probe went through: leave saturation, resume at the cap.
+                st.probe = None;
+                st.at_cap_streak = 0;
+                st.success_streak = 0;
+                Transition::Desaturated
             }
             Adjust::Success => {
+                st.at_cap_streak = 0;
                 if st.interval <= st.config.base_interval {
                     st.success_streak = 0;
                     return Transition::Unchanged;
@@ -219,8 +292,10 @@ impl Limiter {
         let st = self.lock();
         ThrottleStats {
             queued: self.queued.load(Ordering::Relaxed),
-            interval: st.interval,
-            mode: if st.interval > st.config.base_interval {
+            interval: st.spacing(),
+            mode: if st.probe.is_some() {
+                ThrottleMode::Saturated
+            } else if st.interval > st.config.base_interval {
                 ThrottleMode::Slowed
             } else {
                 ThrottleMode::Nominal
@@ -228,6 +303,13 @@ impl Limiter {
             rate_limited_total: st.rate_limited_total,
             waited_total: st.waited_total,
         }
+    }
+}
+
+impl State {
+    /// Spacing of the next slots: the probe spacing while saturated.
+    fn spacing(&self) -> Duration {
+        self.probe.unwrap_or(self.interval)
     }
 }
 
@@ -281,17 +363,14 @@ mod tests {
         let l = Limiter::new(LimiterConfig::default());
         let t0 = Instant::now();
         let mut intervals = vec![];
-        for _ in 0..5 {
+        for _ in 0..4 {
             if let Transition::SlowedDown { new_interval } =
                 l.record(Adjust::SlowDown { min_wait: None }, t0)
             {
                 intervals.push(new_interval);
             }
         }
-        assert_eq!(
-            intervals,
-            vec![ms(2200), ms(4400), ms(8000), ms(8000), ms(8000)]
-        );
+        assert_eq!(intervals, vec![ms(2200), ms(4400), ms(8000), ms(8000)]);
         l.record(
             Adjust::SlowDown {
                 min_wait: Some(Duration::from_secs(30)),
@@ -301,7 +380,85 @@ mod tests {
         assert_eq!(l.reserve(t0).wait(), Duration::from_secs(30));
         let s = l.stats();
         assert_eq!(s.mode, ThrottleMode::Slowed);
-        assert_eq!(s.rate_limited_total, 6);
+        assert_eq!(s.rate_limited_total, 5);
+    }
+
+    fn slow_down(l: &Limiter, now: Instant) -> Transition {
+        l.record(Adjust::SlowDown { min_wait: None }, now)
+    }
+
+    /// ADR-025: 3 consecutive refusals at the cap mean an external saturation.
+    #[test]
+    fn saturation_after_three_refusals_at_the_cap() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        for _ in 0..3 {
+            slow_down(&l, t0); // 2.2 s, 4.4 s, 8 s: reaching the cap
+        }
+        assert_eq!(
+            slow_down(&l, t0),
+            Transition::SlowedDown {
+                new_interval: ms(8000)
+            }
+        );
+        // A success at the cap resets the count of refusals at the cap.
+        l.record(Adjust::Success, t0);
+        assert_eq!(
+            slow_down(&l, t0),
+            Transition::SlowedDown {
+                new_interval: ms(8000)
+            }
+        );
+        assert_eq!(
+            slow_down(&l, t0),
+            Transition::SlowedDown {
+                new_interval: ms(8000)
+            }
+        );
+        assert_eq!(
+            slow_down(&l, t0),
+            Transition::Saturated {
+                probe_interval: Duration::from_secs(30)
+            }
+        );
+        let s = l.stats();
+        assert_eq!(
+            (s.mode, s.interval),
+            (ThrottleMode::Saturated, Duration::from_secs(30))
+        );
+    }
+
+    /// ADR-025: while saturated, slots are probe-spaced; refusals space them
+    /// further up to 5 min; the first success leaves saturation at the cap.
+    #[test]
+    fn probes_back_off_then_a_success_desaturates() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        for _ in 0..6 {
+            slow_down(&l, t0);
+        }
+        assert_eq!(l.stats().mode, ThrottleMode::Saturated);
+        // Two waiting requests: one probe every 30 s.
+        let a = l.reserve(t0).wait();
+        let b = l.reserve(t0).wait();
+        assert_eq!(b.checked_sub(a), Some(Duration::from_secs(30)));
+        let probes: Vec<_> = (0..5)
+            .map(|_| match slow_down(&l, t0) {
+                Transition::Saturated { probe_interval } => probe_interval.as_secs(),
+                other => unreachable!("{other:?}"),
+            })
+            .collect();
+        assert_eq!(probes, vec![60, 120, 240, 300, 300]);
+        assert_eq!(l.record(Adjust::Success, t0), Transition::Desaturated);
+        let s = l.stats();
+        assert_eq!((s.mode, s.interval), (ThrottleMode::Slowed, ms(8000)));
+        // Saturation needs again 3 refusals at the cap.
+        assert_eq!(
+            slow_down(&l, t0),
+            Transition::SlowedDown {
+                new_interval: ms(8000)
+            }
+        );
     }
 
     /// ADR-024: from 8 s back to nominal by halving every 10 successes, in ≤ 3 min.
