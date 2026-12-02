@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
 ### Added
 
 - `AsyncTransport::now()`, a provided method that defaults to
@@ -28,7 +30,6 @@ adheres to [Semantic Versioning](https://semver.org/).
   limiter slows down, the request is retried (writes included, as it was
   not processed), and a final one becomes `Error::RateLimited`. It was an
   `UnexpectedStatus` before.
-
 - A shared limiter applies the strictest settings among the clients of its
   host that are still alive, instead of the strictest ever requested in the
   process. Dropping a client (with its clones and in-flight requests)
@@ -105,5 +106,6 @@ First published version.
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
 
-[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/tagwire/musicbrainz-api/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tagwire/musicbrainz-api/releases/tag/v0.1.0

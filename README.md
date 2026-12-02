@@ -8,7 +8,7 @@ Rust client for the [MusicBrainz](https://musicbrainz.org) web service
 (WS/2), built on its public documentation. An independent project, not
 affiliated with the MetaBrainz Foundation.
 
-> **Status: pre-release (0.1).** Read access to every MusicBrainz entity:
+> **Status: pre-release (0.2).** Read access to every MusicBrainz entity:
 > lookup, browse and search. The API may still change before 1.0.
 
 ## Why another client
@@ -31,14 +31,14 @@ affiliated with the MetaBrainz Foundation.
 
 ```toml
 [dependencies]
-musicbrainz-api = "0.1"
+musicbrainz-api = "0.2"
 ```
 
 For the async client, replace the default transport:
 
 ```toml
 [dependencies]
-musicbrainz-api = { version = "0.1", default-features = false, features = ["reqwest"] }
+musicbrainz-api = { version = "0.2", default-features = false, features = ["reqwest"] }
 ```
 
 ## Coverage
@@ -316,7 +316,7 @@ example to keep the blocking client and enable `tracing`:
 
 ```toml
 [dependencies]
-musicbrainz-api = { version = "0.1", features = ["tracing"] }
+musicbrainz-api = { version = "0.2", features = ["tracing"] }
 ```
 
 ## Minimum Supported Rust Version
