@@ -745,3 +745,21 @@ inc = ["aliases", "instrument-rels", "url-rels"]
 file = "iswc/teen-spirit.json"
 path = ["iswc", "T-070.243.691-6"]
 inc = ["aliases"]
+
+# Lookups by URL text (repeated `resource`).
+
+[[case]]
+file = "url/by-resource-wikidata.json"
+path = ["url"]
+query = [["resource", "https://www.wikidata.org/wiki/Q3518840"], ["inc", "artist-rels"]]
+
+[[case]]
+file = "url-list/two-known-one-unknown.json"
+path = ["url"]
+query = [["resource", "https://www.wikidata.org/wiki/Q3518840"], ["resource", "https://www.youtube.com/watch?v=pkcJEvMcnEg"], ["resource", "https://unknown.example/nothing"]]
+
+[[case]]
+file = "errors/url-unknown-not-found.json"
+path = ["url"]
+query = [["resource", "https://unknown.example/nothing"]]
+status = 404

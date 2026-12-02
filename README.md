@@ -47,7 +47,8 @@ musicbrainz-api = { git = "https://github.com/tagwire/musicbrainz-api" }
 | URL | ✅ | | ✅ |
 
 Recordings and works are also found by code: `client.by_isrc(isrc)`,
-`client.by_iswc(iswc)`. Disc ID and URL lookups, annotation, CD stub and
+`client.by_iswc(iswc)`; URLs by their text: `client.by_urls(urls)` (any
+number, sent 100 per request). Disc ID lookups, annotation, CD stub and
 tag search, collections and submissions come in later versions.
 
 ## Examples

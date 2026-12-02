@@ -15,6 +15,8 @@ adheres to [Semantic Versioning](https://semver.org/).
   instruments and series (by collection), with their browse includes.
 - Lookups by code: `by_isrc` (recordings) and `by_iswc` (works), with the
   validated `Isrc` and `Iswc` types; an unknown code gives an empty list.
+- `by_urls`: the URLs known to MusicBrainz among any number of URLs, in
+  requests of 100; unknown URLs are left out, never an error.
 - Typed search queries for areas, events, instruments, places, series,
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.

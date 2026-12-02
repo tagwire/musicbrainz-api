@@ -16,9 +16,9 @@ use crate::error::Error;
 use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
 use crate::query::{
-    Browsable, BrowseBuilder, BrowseStart, ByCode, ByCodeBuilder, Entity, Lookup, LookupBuilder,
-    LookupCode, Page, PagedEndpoint, Paginator, Search, SearchBuilder, SearchPage, SearchQuery,
-    Searchable,
+    Browsable, BrowseBuilder, BrowseStart, ByCode, ByCodeBuilder, ByUrlsBuilder, Entity, Lookup,
+    LookupBuilder, LookupCode, Page, PagedEndpoint, Paginator, Search, SearchBuilder, SearchPage,
+    SearchQuery, Searchable,
 };
 use crate::transport::AsyncTransport;
 
@@ -171,6 +171,19 @@ impl<T: AsyncTransport> Client<T> {
         ByCodeBuilder {
             client: self,
             endpoint: ByCode::new(iswc),
+        }
+    }
+
+    /// URLs known to MusicBrainz among these (unknown ones are left out),
+    /// in requests of 100 URLs.
+    pub fn by_urls(
+        &self,
+        urls: impl IntoIterator<Item = impl AsRef<str>>,
+    ) -> ByUrlsBuilder<'_, Self> {
+        ByUrlsBuilder {
+            client: self,
+            resources: urls.into_iter().map(|u| u.as_ref().to_owned()).collect(),
+            inc: Vec::new(),
         }
     }
 
@@ -391,5 +404,20 @@ where
     /// Any [`Error`]; an unknown code gives an empty list, not an error.
     pub async fn send(self) -> Result<Vec<K::Item>, Error> {
         self.client.execute(&self.endpoint).await
+    }
+}
+
+impl<T: AsyncTransport> ByUrlsBuilder<'_, Client<T>> {
+    /// Executes the lookup, one request per 100 URLs.
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`] of one of the requests; unknown URLs are not errors.
+    pub async fn send(self) -> Result<Vec<crate::model::Url>, Error> {
+        let mut urls = Vec::new();
+        for endpoint in self.endpoints() {
+            urls.extend(self.client.execute(&endpoint).await?);
+        }
+        Ok(urls)
     }
 }

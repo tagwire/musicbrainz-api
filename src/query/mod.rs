@@ -2,6 +2,7 @@
 
 mod browse;
 mod by_code;
+mod by_url;
 mod filter;
 mod include;
 mod limit;
@@ -11,6 +12,7 @@ mod search;
 
 pub use browse::{Browsable, Browse, BrowseBuilder, BrowseBy, BrowseStart, Page};
 pub use by_code::{ByCode, ByCodeBuilder, LookupCode};
+pub use by_url::{ByUrlsBuilder, MAX_URLS_PER_REQUEST, UrlLookup};
 pub use include::{
     AreaBrowseInc, AreaInc, ArtistBrowseInc, ArtistInc, Entity, EventBrowseInc, EventInc,
     GenreBrowseInc, GenreInc, Include, InstrumentBrowseInc, InstrumentInc, LabelBrowseInc,

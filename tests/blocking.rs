@@ -299,3 +299,48 @@ fn search_items_walk_every_page_with_scores() {
     );
     assert!(targets[1].contains("&offset=2&"));
 }
+
+/// `by_urls`: one request per 100 URLs, results joined; a single unknown
+/// URL (404) gives an empty list.
+#[test]
+fn by_urls_splits_and_joins() {
+    let url = |n: u32| {
+        format!(r#"{{"id": "00000000-0000-4000-8000-{n:012}", "resource": "https://e.org/{n}"}}"#)
+    };
+    let list = |items: &[u32]| {
+        let urls: Vec<_> = items.iter().map(|n| url(*n)).collect();
+        format!(
+            r#"{{"url-count": {}, "url-offset": 0, "urls": [{}]}}"#,
+            items.len(),
+            urls.join(",")
+        )
+    };
+    let server = Server::start(vec![
+        Reply::json(200, &list(&[1, 2])),
+        Reply::json(200, &list(&[120])),
+        Reply::json(404, r#"{"error": "Not Found"}"#),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let inputs: Vec<String> = (0..150).map(|n| format!("https://e.org/{n}")).collect();
+    let found = c.by_urls(&inputs).send().unwrap();
+    let resources: Vec<_> = found.iter().map(|u| u.resource.as_str()).collect();
+    assert_eq!(
+        resources,
+        ["https://e.org/1", "https://e.org/2", "https://e.org/120"]
+    );
+    let received = server.received();
+    assert_eq!(received.len(), 2);
+    assert_eq!(received[0].target.matches("resource=").count(), 100);
+    assert_eq!(received[1].target.matches("resource=").count(), 50);
+    assert!(
+        received[1]
+            .target
+            .contains("resource=https:%2F%2Fe.org%2F149")
+    );
+
+    let unknown = c.by_urls(["https://unknown.example/"]).send().unwrap();
+    assert_eq!(unknown.len(), 0);
+    // No URL: no request.
+    assert_eq!(c.by_urls(Vec::<String>::new()).send().unwrap().len(), 0);
+    assert_eq!(server.received().len(), 3);
+}

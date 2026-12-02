@@ -193,6 +193,7 @@ fn entity_fixtures() {
     check_entities::<Url>("url", &mut report);
     check_lists::<Recording>("isrc", "recordings", &mut report);
     check_lists::<Work>("iswc", "works", &mut report);
+    check_lists::<Url>("url-list", "urls", &mut report);
     assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 
