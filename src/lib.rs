@@ -1,8 +1,8 @@
-//! Unofficial client for the [MusicBrainz](https://musicbrainz.org) web
+//! Client for the [MusicBrainz](https://musicbrainz.org) web
 //! service (WS/2).
 //!
-//! **Status: pre-release (0.1).** Lookup, browse and search of artists,
-//! releases, release groups, recordings and labels. The
+//! **Status: pre-release (0.1).** Lookup, browse and search of every
+//! MusicBrainz entity. The
 //! [README](https://github.com/tagwire/musicbrainz-api#examples) has more
 //! examples: browse with automatic pagination, search, async, errors.
 //!

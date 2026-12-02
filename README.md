@@ -1,11 +1,16 @@
 # musicbrainz-api
 
-Unofficial Rust client for the [MusicBrainz](https://musicbrainz.org) web
-service (WS/2). Not affiliated with the MetaBrainz Foundation.
+[![CI](https://github.com/tagwire/musicbrainz-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tagwire/musicbrainz-api/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+[![MSRV 1.85](https://img.shields.io/badge/MSRV-1.85-orange.svg)](#minimum-supported-rust-version)
 
-> **Status: pre-release (0.1).** Read-only access to the core entities:
-> artists, releases, release groups, recordings and labels. Not published on
-> crates.io yet; the API may still change.
+Rust client for the [MusicBrainz](https://musicbrainz.org) web service
+(WS/2), built on its public documentation. An independent project, not
+affiliated with the MetaBrainz Foundation.
+
+> **Status: pre-release (0.1).** Read access to every MusicBrainz entity:
+> lookup, browse and search. Not published on crates.io yet; the API may
+> still change.
 
 ## Why another client
 
