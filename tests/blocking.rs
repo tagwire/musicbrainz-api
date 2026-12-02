@@ -1,0 +1,212 @@
+//! Blocking client + `ureq` transport against a local scripted server.
+#![cfg(feature = "ureq")]
+#![allow(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects,
+    reason = "tests"
+)]
+
+mod common;
+
+use std::io::Write;
+use std::time::{Duration, Instant};
+
+use common::{ARTIST_JSON, Reply, Server};
+use musicbrainz_api::config::Throttle;
+use musicbrainz_api::prelude::*;
+
+const NIRVANA: &str = "5b11f4ce-a62d-471e-81fc-a69a8278c7da";
+
+fn client(server: &Server, throttle: Throttle) -> BlockingClient {
+    BlockingClient::builder()
+        .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(throttle)
+        .retry(RetryPolicy::default().backoff(Duration::from_millis(10), Duration::from_millis(50)))
+        .build()
+        .unwrap()
+}
+
+fn nirvana() -> Mbid<Artist> {
+    NIRVANA.parse().unwrap()
+}
+
+#[test]
+fn lookup_builds_the_exact_request_and_decodes() {
+    let server = Server::start(vec![Reply::json(200, ARTIST_JSON)]);
+    let c = client(&server, Throttle::disabled());
+    let artist = c
+        .lookup(nirvana())
+        .with(ArtistInc::Genres)
+        .with(ArtistInc::Aliases)
+        .send()
+        .unwrap();
+    assert_eq!(artist.name, "Nirvana");
+    assert_eq!(artist.disambiguation, None);
+    assert_eq!(artist.aliases, Some(vec![]));
+    assert_eq!(artist.country.unwrap().as_str(), "US");
+    assert_eq!(artist.life_span.unwrap().end.unwrap().year(), Some(1994));
+
+    let req = &server.received()[0];
+    assert_eq!(req.method, "GET");
+    assert_eq!(
+        req.target,
+        format!("/ws/2/artist/{NIRVANA}?inc=aliases+genres&fmt=json")
+    );
+    assert_eq!(req.header("accept"), Some("application/json"));
+    assert!(
+        req.header("user-agent")
+            .unwrap()
+            .starts_with("Test/1.0 ( test@example.org ) musicbrainz-api/")
+    );
+    assert_eq!(req.header("authorization"), None);
+}
+
+#[test]
+fn status_errors_are_mapped() {
+    let server = Server::start(vec![
+        Reply::json(404, r#"{"error":"Not Found"}"#),
+        Reply::json(400, r#"{"error":"Invalid inc","help":"doc"}"#),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    assert!(c.lookup(nirvana()).send().unwrap_err().is_not_found());
+    match c.lookup(nirvana()).send().unwrap_err() {
+        Error::BadRequest { message, .. } => assert_eq!(message.as_deref(), Some("Invalid inc")),
+        other => unreachable!("{other:?}"),
+    }
+}
+
+#[test]
+fn retries_503_then_succeeds() {
+    let server = Server::start(vec![
+        Reply::new(503).header("Retry-After", "0"),
+        Reply::json(200, ARTIST_JSON),
+    ]);
+    let c = client(
+        &server,
+        Throttle::isolated().interval(Duration::from_millis(50)),
+    );
+    assert_eq!(c.lookup(nirvana()).send().unwrap().name, "Nirvana");
+    assert_eq!(server.received().len(), 2);
+    let stats = c.throttle_stats().unwrap();
+    assert_eq!(stats.rate_limited_total, 1);
+}
+
+#[test]
+fn body_limit_stops_reading() {
+    let big = format!("{{\"pad\":\"{}\"}}", "x".repeat(10_000));
+    let server = Server::start(vec![Reply::json(200, &big)]);
+    let c = BlockingClient::builder()
+        .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::disabled())
+        .max_body(1_000)
+        .build()
+        .unwrap();
+    assert!(matches!(
+        c.lookup(nirvana()).send(),
+        Err(Error::BodyTooLarge { limit: 1_000 })
+    ));
+}
+
+#[test]
+fn timeout_is_a_transport_error() {
+    let server = Server::start(vec![
+        Reply::json(200, ARTIST_JSON).delay(Duration::from_secs(2)),
+    ]);
+    let c = BlockingClient::builder()
+        .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::disabled())
+        .timeouts(Timeouts::default().total(Duration::from_millis(300)))
+        .retry(RetryPolicy::default().max_attempts(1))
+        .build()
+        .unwrap();
+    let start = Instant::now();
+    let err = c.lookup(nirvana()).send().unwrap_err();
+    assert!(matches!(err, Error::Transport(_)), "{err:?}");
+    assert!(err.is_retryable());
+    assert!(start.elapsed() < Duration::from_millis(1500));
+}
+
+#[test]
+fn redirects_are_followed_by_the_core() {
+    let server = Server::start(vec![
+        Reply::new(302).header(
+            "Location",
+            &format!("/ws/2/artist/{NIRVANA}?fmt=json&moved=1"),
+        ),
+        Reply::json(200, ARTIST_JSON),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    assert_eq!(c.lookup(nirvana()).send().unwrap().name, "Nirvana");
+    assert!(server.received()[1].target.ends_with("moved=1"));
+}
+
+#[test]
+fn gzip_bodies_are_decompressed() {
+    let mut enc = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+    enc.write_all(ARTIST_JSON.as_bytes()).unwrap();
+    let gz = enc.finish().unwrap();
+    let server = Server::start(vec![
+        Reply::new(200)
+            .header("Content-Type", "application/json")
+            .header("Content-Encoding", "gzip")
+            .body(gz),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    assert_eq!(c.lookup(nirvana()).send().unwrap().name, "Nirvana");
+    assert!(
+        server.received()[0]
+            .header("accept-encoding")
+            .unwrap_or_default()
+            .contains("gzip")
+    );
+}
+
+/// ADR-014: two independent clients of the same host share one limiter.
+#[test]
+fn clients_of_the_same_host_share_the_limiter() {
+    let replies = (0..4).map(|_| Reply::json(200, ARTIST_JSON)).collect();
+    let server = Server::start(replies);
+    let interval = Duration::from_millis(250);
+    let a = client(&server, Throttle::shared().interval(interval));
+    let b = client(&server, Throttle::shared().interval(interval));
+    let start = Instant::now();
+    let handles: Vec<_> = [a.clone(), b.clone(), a, b]
+        .into_iter()
+        .map(|c| std::thread::spawn(move || c.lookup(nirvana()).send().map(|_| Instant::now())))
+        .collect();
+    let mut done: Vec<_> = handles
+        .into_iter()
+        .map(|h| h.join().unwrap().unwrap())
+        .collect();
+    done.sort_unstable();
+    // 4 requests, 1 immediate slot then 3 intervals.
+    assert!(start.elapsed() >= interval * 3, "{:?}", start.elapsed());
+}
+
+#[test]
+fn configuration_is_validated() {
+    let ua = || UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap();
+    let err = BlockingClient::builder()
+        .user_agent(ua())
+        .throttle(Throttle::disabled())
+        .build()
+        .unwrap_err();
+    assert_eq!(
+        err,
+        musicbrainz_api::config::ConfigError::RateLimitOptInRequired
+    );
+    let err = BlockingClient::builder()
+        .user_agent(ua())
+        .base_url(BaseUrl::parse("http://localhost:1").unwrap())
+        .build()
+        .unwrap_err();
+    assert_eq!(err, musicbrainz_api::config::ConfigError::InsecureHttp);
+}

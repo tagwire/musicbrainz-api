@@ -1,0 +1,7 @@
+error[E0599]: no method named `by` found for struct `BrowseBuilder<'c, C, E>` in the current scope
+  --> tests/ui/browse_twice.rs:10:47
+   |
+10 |     let _ = client.browse::<Artist>().by(usa).by(usa);
+   |                    ------------------         ^^ method not found in `BrowseBuilder<'_, musicbrainz_api::BlockingClient, musicbrainz_api::model::Artist>`
+   |                    |
+   |                    method `by` is available on `BrowseStart<'_, musicbrainz_api::BlockingClient, musicbrainz_api::model::Artist>`

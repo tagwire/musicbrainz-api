@@ -1,0 +1,32 @@
+//! Identifiers. Every identifier is validated when it is built, so an invalid
+//! value can never be inserted into a request URL.
+
+pub(crate) mod mbid;
+
+pub use mbid::{AnyMbid, Collection, Mbid, MbidKind, Track};
+
+/// An identifier could not be parsed.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error("invalid {what}: {reason}")]
+pub struct InvalidId {
+    what: &'static str,
+    reason: String,
+}
+
+impl InvalidId {
+    pub(crate) const fn new(what: &'static str, reason: String) -> Self {
+        Self { what, reason }
+    }
+
+    /// The kind of identifier that was expected (e.g. `"mbid"`).
+    #[must_use]
+    pub const fn what(&self) -> &'static str {
+        self.what
+    }
+
+    /// Why the input was rejected.
+    #[must_use]
+    pub fn reason(&self) -> &str {
+        &self.reason
+    }
+}

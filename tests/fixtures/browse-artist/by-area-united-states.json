@@ -1,0 +1,155 @@
+{
+  "artist-count": 389297,
+  "artist-offset": 0,
+  "artists": [
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "begin-area": null,
+      "country": "US",
+      "disambiguation": "",
+      "end-area": null,
+      "gender": null,
+      "gender-id": null,
+      "id": "08ec36be-dbd9-4d7c-9574-1552cb97fde3",
+      "ipis": [],
+      "isnis": [],
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": false
+      },
+      "name": "_CJ___",
+      "sort-name": "_CJ___",
+      "type": "Person",
+      "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+    },
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "begin-area": null,
+      "country": "US",
+      "disambiguation": "",
+      "end-area": null,
+      "gender": null,
+      "gender-id": null,
+      "id": "4c0f0923-f1da-4a36-b4d5-59dd04660334",
+      "ipis": [],
+      "isnis": [],
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": false
+      },
+      "name": "_ and The Secret Formula",
+      "sort-name": "_ and Secret Formula, The",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "29a709d8-0320-493e-8d0c-f2c386662b7f",
+        "name": "Chicago",
+        "sort-name": "Chicago",
+        "type": null,
+        "type-id": null
+      },
+      "begin-area": null,
+      "country": "US",
+      "disambiguation": "alias from electronic artist Concave Reflection, from Chicago, Illinois",
+      "end-area": null,
+      "gender": "Male",
+      "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+      "id": "6afeb6b7-539e-40b5-a482-6e8006783b14",
+      "ipis": [],
+      "isnis": [],
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": false
+      },
+      "name": "_\"/._.\\\"_",
+      "sort-name": "_\"/._.\\\"_",
+      "type": "Person",
+      "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+    },
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "1f40c6e1-47ba-4e35-996f-fe6ee5840e62",
+        "name": "Los Angeles",
+        "sort-name": "Los Angeles",
+        "type": null,
+        "type-id": null
+      },
+      "begin-area": null,
+      "country": "US",
+      "disambiguation": "Los Angeles electronic music artist, fka kuumo",
+      "end-area": null,
+      "gender": null,
+      "gender-id": null,
+      "id": "cb872d42-6277-49cc-9a53-9e877985732b",
+      "ipis": [],
+      "isnis": [],
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": false
+      },
+      "name": "_chris elrik",
+      "sort-name": "_chris elrik",
+      "type": "Person",
+      "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+    },
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "8c2196d9-b7be-4051-90d1-ac81895355f1",
+        "iso-3166-2-codes": [
+          "US-IL"
+        ],
+        "name": "Illinois",
+        "sort-name": "Illinois",
+        "type": null,
+        "type-id": null
+      },
+      "begin-area": null,
+      "country": "US",
+      "disambiguation": "Njiqahdda bassist & drummer; black metal, psychedelic rock",
+      "end-area": null,
+      "gender": null,
+      "gender-id": null,
+      "id": "f808593a-f5f6-4025-9b68-bf6f6a06f0f0",
+      "ipis": [],
+      "isnis": [],
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": false
+      },
+      "name": "_",
+      "sort-name": "_",
+      "type": "Person",
+      "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+//! Unofficial client for the [MusicBrainz](https://musicbrainz.org) web
+//! service (WS/2).
+//!
+//! **Status: phase 0 prototype.** Only artist lookups are available.
+//!
+//! - **Reliable rate limiting** (ADR-014): one limiter per host shared by
+//!   the whole process, 1 request / 1.1 s, no burst, retries go through it,
+//!   and it slows down automatically on `503` responses.
+//! - **I/O-free core**: request building, retries, rate limiting and parsing
+//!   are pure code; transports only send, receive and sleep.
+//! - **Types that prevent mistakes**: `Mbid<Artist>` is not an
+//!   `Mbid<Release>`, includes are typed per entity, a client cannot be built
+//!   without a User-Agent.
+//! - **Tolerant models**: an unknown value never fails a response.
+//!
+//! ```no_run
+//! # #[cfg(feature = "ureq")]
+//! # fn main() -> Result<(), musicbrainz_api::Error> {
+//! use musicbrainz_api::prelude::*;
+//!
+//! let client = BlockingClient::builder()
+//!     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+//!     .build()?;
+//! let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+//! let artist = client.lookup(nirvana).with(ArtistInc::Aliases).send()?;
+//! assert_eq!(artist.name, "Nirvana");
+//! # Ok(())
+//! # }
+//! # #[cfg(not(feature = "ureq"))]
+//! # fn main() {}
+//! ```
+//!
+//! # Features
+//!
+//! | Feature | Default | Effect |
+//! |---|:-:|---|
+//! | `blocking` | ✅ | [`BlockingClient`] and the blocking transport trait |
+//! | `ureq` | ✅ | Blocking transport based on `ureq` (rustls) |
+//! | `async` | | Async [`Client`] and the `AsyncTransport` trait, without implementation |
+//! | `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
+//! | `tracing` | | Events `throttle.slowdown` / `throttle.recovered`; never tokens nor bodies |
+#![forbid(unsafe_code)]
+#![cfg_attr(
+    not(any(feature = "blocking", feature = "async")),
+    allow(
+        dead_code,
+        unused_imports,
+        reason = "without a client feature, only the pure core is compiled"
+    )
+)]
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
+mod client;
+pub mod config;
+pub mod endpoint;
+mod error;
+pub mod ids;
+pub mod model;
+mod pipeline;
+pub mod query;
+mod throttle;
+pub mod transport;
+
+#[cfg(feature = "blocking")]
+pub use client::BlockingClient;
+#[cfg(feature = "async")]
+pub use client::Client;
+pub use client::{Async, Blocking, ClientBuilder, DefaultTransport, HasUserAgent, NoUserAgent};
+pub use error::Error;
+
+/// Everything needed for everyday use.
+pub mod prelude {
+    #[cfg(feature = "blocking")]
+    pub use crate::BlockingClient;
+    #[cfg(feature = "async")]
+    pub use crate::Client;
+    pub use crate::Error;
+    pub use crate::config::{
+        BaseUrl, Contact, RetryPolicy, SecretString, Throttle, Timeouts, UserAgent,
+    };
+    pub use crate::ids::{AnyMbid, Mbid};
+    pub use crate::model::{Area, Artist, PartialDate};
+    pub use crate::query::{ArtistInc, Limit};
+}

@@ -1,0 +1,146 @@
+//! Typestate builder: a client cannot be built without a User-Agent.
+
+use std::marker::PhantomData;
+use std::sync::Arc;
+use std::time::Duration;
+
+use crate::config::{
+    BaseUrl, RateLimitInfo, RetryPolicy, SecretString, Settings, Throttle, Timeouts, UserAgent,
+};
+
+/// Builder state: no User-Agent yet, `build()` is not available.
+#[derive(Debug)]
+pub enum NoUserAgent {}
+/// Builder state: User-Agent set, `build()` is available.
+#[derive(Debug)]
+pub enum HasUserAgent {}
+/// No transport chosen: `build()` uses the default transport of the feature set.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct DefaultTransport;
+/// Marker: builds a [`BlockingClient`](crate::BlockingClient).
+#[derive(Debug)]
+pub enum Blocking {}
+/// Marker: builds an async [`Client`](crate::Client).
+#[derive(Debug)]
+pub enum Async {}
+
+/// Client builder. Obtained with `BlockingClient::builder()`,
+/// `Client::builder()`, [`ClientBuilder::blocking`] or
+/// [`ClientBuilder::new_async`].
+#[derive(Debug)]
+#[must_use]
+pub struct ClientBuilder<K, T = DefaultTransport, U = NoUserAgent> {
+    pub(crate) settings: Settings,
+    pub(crate) transport: T,
+    marker: PhantomData<fn() -> (K, U)>,
+}
+
+impl ClientBuilder<Blocking> {
+    /// Builder of a blocking client.
+    pub fn blocking() -> Self {
+        Self::empty()
+    }
+}
+
+impl ClientBuilder<Async> {
+    /// Builder of an async client.
+    pub fn new_async() -> Self {
+        Self::empty()
+    }
+}
+
+impl<K> ClientBuilder<K> {
+    pub(crate) fn empty() -> Self {
+        Self {
+            settings: Settings::default(),
+            transport: DefaultTransport,
+            marker: PhantomData,
+        }
+    }
+}
+
+impl<K, T, U> ClientBuilder<K, T, U> {
+    /// User-Agent identifying the application (mandatory).
+    pub fn user_agent(self, user_agent: UserAgent) -> ClientBuilder<K, T, HasUserAgent> {
+        let mut settings = self.settings;
+        settings.user_agent = Some(user_agent);
+        ClientBuilder {
+            settings,
+            transport: self.transport,
+            marker: PhantomData,
+        }
+    }
+
+    /// Custom transport.
+    pub fn transport<T2>(self, transport: T2) -> ClientBuilder<K, T2, U> {
+        ClientBuilder {
+            settings: self.settings,
+            transport,
+            marker: PhantomData,
+        }
+    }
+
+    /// Server root. Default `https://musicbrainz.org`.
+    pub fn base_url(mut self, base_url: BaseUrl) -> Self {
+        self.settings.base_url = base_url;
+        self
+    }
+
+    /// Allows a plain-HTTP base URL (local mirror). Credentials are still
+    /// never sent over plain HTTP.
+    pub fn allow_insecure_http(mut self) -> Self {
+        self.settings.allow_insecure_http = true;
+        self
+    }
+
+    /// OAuth2 bearer token, sent only to requests that need it.
+    pub fn oauth_token(mut self, token: SecretString) -> Self {
+        self.settings.token = Some(token);
+        self
+    }
+
+    /// Connection and per-attempt timeouts.
+    pub fn timeouts(mut self, timeouts: Timeouts) -> Self {
+        self.settings.timeouts = timeouts;
+        self
+    }
+
+    /// Maximum response body size. Default 32 MiB.
+    pub fn max_body(mut self, bytes: usize) -> Self {
+        self.settings.max_body = bytes;
+        self
+    }
+
+    /// Rate limiter settings. Default [`Throttle::shared()`].
+    pub fn throttle(mut self, throttle: Throttle) -> Self {
+        self.settings.throttle = throttle;
+        self
+    }
+
+    /// Explicit opt-in to disable or loosen rate limiting on
+    /// musicbrainz.org. Only with the operators' permission: an IP ban
+    /// affects the whole machine.
+    pub fn i_have_permission_to_exceed_rate_limit(mut self) -> Self {
+        self.settings.rate_limit_opt_in = true;
+        self
+    }
+
+    /// Called after each rate-limit response (e.g. to show "slowing down").
+    pub fn on_rate_limited(mut self, f: impl Fn(&RateLimitInfo) + Send + Sync + 'static) -> Self {
+        self.settings.on_rate_limited = Some(Arc::new(f));
+        self
+    }
+
+    /// Retry policy.
+    pub fn retry(mut self, retry: RetryPolicy) -> Self {
+        self.settings.retry = retry;
+        self
+    }
+
+    /// Longest duration of a request, waiting for the limiter and retries
+    /// included. Default 120 s.
+    pub fn deadline(mut self, deadline: Duration) -> Self {
+        self.settings.deadline = deadline;
+        self
+    }
+}

@@ -1,0 +1,192 @@
+{
+  "aliases": [
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Biork",
+      "primary": null,
+      "sort-name": "Biork",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Bj rk",
+      "primary": null,
+      "sort-name": "Bj rk",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "en",
+      "name": "Bjork",
+      "primary": false,
+      "sort-name": "Bjork",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "BjÃ¶rk",
+      "primary": null,
+      "sort-name": "BjÃ¶rk",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Bjõrk",
+      "primary": null,
+      "sort-name": "Bjõrk",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Björk Gudmudsdóttir",
+      "primary": null,
+      "sort-name": "Björk Gudmudsdóttir",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Björk Gudmundsdottir",
+      "primary": null,
+      "sort-name": "Björk Gudmundsdottir",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": "1965-11-21",
+      "end": null,
+      "ended": false,
+      "locale": "is",
+      "name": "Björk Guðmundsdóttir",
+      "primary": false,
+      "sort-name": "Guðmundsdóttir, Björk",
+      "type": "Legal name",
+      "type-id": "d4dcd0c0-b341-3612-a332-c0ce797b25cf"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Bjørk",
+      "primary": null,
+      "sort-name": "Bjørk",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Bjцrk",
+      "primary": null,
+      "sort-name": "Bjцrk",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "B󠀱j󠀱ör󠀱k",
+      "primary": null,
+      "sort-name": "B󠀱j󠀱ör󠀱k",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Βjörk",
+      "primary": null,
+      "sort-name": "Βjörk",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ja",
+      "name": "ビョーク",
+      "primary": true,
+      "sort-name": "Björk",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    }
+  ],
+  "area": {
+    "disambiguation": "",
+    "id": "48802a32-075a-3805-a183-277c66047693",
+    "iso-3166-1-codes": [
+      "IS"
+    ],
+    "name": "Iceland",
+    "sort-name": "Iceland",
+    "type": null,
+    "type-id": null
+  },
+  "begin-area": {
+    "disambiguation": "",
+    "id": "e498a3ef-704c-462e-b144-6e6fc108a6f2",
+    "iso-3166-2-codes": [
+      "IS-0"
+    ],
+    "name": "Reykjavík",
+    "sort-name": "Reykjavík",
+    "type": null,
+    "type-id": null
+  },
+  "country": "IS",
+  "disambiguation": "",
+  "end-area": null,
+  "gender": "Female",
+  "gender-id": "93452b5a-a947-30c8-934f-6a4056b151c2",
+  "id": "87c5dedd-371d-4a53-9f7f-80522fb7f3cb",
+  "ipis": [
+    "00055405100",
+    "00256617158",
+    "00284222376"
+  ],
+  "isnis": [
+    "0000000110013823"
+  ],
+  "life-span": {
+    "begin": "1965-11-21",
+    "end": null,
+    "ended": false
+  },
+  "name": "Björk",
+  "sort-name": "Björk",
+  "type": "Person",
+  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+}
