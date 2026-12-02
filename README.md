@@ -205,6 +205,8 @@ A `503` comes from one of two limits, and the error tells which one in
 - `RateLimitScope::Global`: the MusicBrainz server is busy for **every**
   client ("The MusicBrainz web server is currently busy"). Nothing on your
   side causes it; it passes by itself, sometimes after several minutes.
+- `RateLimitScope::Search`: the same for the search server only; lookups
+  and browses may still pass.
 - `RateLimitScope::Ip`: your **IP address** exceeds about one request per
   second. The budget is shared by everything behind that address: look for
   other software querying MusicBrainz on your network (Picard, beets,

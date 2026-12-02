@@ -137,6 +137,9 @@ fn rate_limited_message(saturated: bool, scope: RateLimitScope) -> &'static str 
         (_, RateLimitScope::Global) => {
             "rate limited: the MusicBrainz server is busy for every client; try again later"
         }
+        (_, RateLimitScope::Search) => {
+            "rate limited: the MusicBrainz search server is busy for every client; try again later"
+        }
         (true, RateLimitScope::Ip) => {
             "rate limited: the server keeps refusing requests from this IP address \
              (other clients on the same IP)"
@@ -234,6 +237,7 @@ mod tests {
         };
         assert!(err.to_string().contains("busy for every client"));
         assert!(message(true, RateLimitScope::Global).contains("busy for every client"));
+        assert!(message(false, RateLimitScope::Search).contains("search server is busy"));
         assert!(message(true, RateLimitScope::Ip).contains("this IP address"));
         assert!(message(true, RateLimitScope::UserAgent).contains("User-Agent"));
         assert!(message(true, RateLimitScope::Unknown).contains("server overload"));

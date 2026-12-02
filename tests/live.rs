@@ -234,11 +234,11 @@ fn mixed_request(c: &BlockingClient, n: u32) -> Result<(), Error> {
 struct Session {
     /// Start of the current slowed-down period.
     slowed_since: Option<Instant>,
-    /// The current period saw a refusal that is not the global limit.
+    /// The current period saw a refusal that is not a server-wide limit.
     period_not_global: bool,
     /// Successes in the current period.
     period_ok: u32,
-    /// Periods slowed down by the global limit only: time and successes.
+    /// Periods slowed down by server-wide limits only (global, search): time and successes.
     global_time: Duration,
     global_ok: u32,
     /// Longest return to nominal after refusals that were not all global.
@@ -260,7 +260,9 @@ impl Session {
                 } else {
                     self.global_time += took;
                     self.global_ok += self.period_ok;
-                    log(format!("nominal again after {took:?} (global limit only)"));
+                    log(format!(
+                        "nominal again after {took:?} (server-wide limits only)"
+                    ));
                 }
                 self.slowed_since = None;
                 self.period_not_global = false;
@@ -278,8 +280,9 @@ impl Session {
 /// ADR-024 calibration session: requests from 2 threads for
 /// `MB_LIVE_SECONDS` (default 1 h), then the 4 criteria are measured.
 /// Refusals are classified by limit (ADR-026): only those of the IP limit
-/// count towards the share of 503, and the periods slowed down by the
-/// global limit alone (MusicBrainz busy for everybody) are left out of the
+/// count towards the share of 503, and the periods slowed down by
+/// server-wide limits alone (the server or its search server busy for
+/// everybody) are left out of the
 /// throughput and of the return to nominal. The criteria are reported, not
 /// asserted: they depend on the network and on the server's load.
 #[test]
@@ -309,7 +312,7 @@ fn calibration_session() {
         move |i: &musicbrainz_api::config::RateLimitInfo| {
             let mut st = session.lock().unwrap();
             *st.refusals.entry(format!("{:?}", i.scope)).or_default() += 1;
-            if i.scope != RateLimitScope::Global {
+            if !matches!(i.scope, RateLimitScope::Global | RateLimitScope::Search) {
                 st.period_not_global = true;
             }
             log(format!(
@@ -393,9 +396,9 @@ fn calibration_session() {
     let report = format!(
         "duration: {elapsed:?}\nsuccesses: {ok}\nfailures: {failures}\n\
          503 by limit: {:?}\n\
-         slowed down by the global limit only: {global_time:?} ({global_ok} successes)\n\
+         slowed down by server-wide limits only (global, search): {global_time:?} ({global_ok} successes)\n\
          final interval: {:?}\nmode: {:?}\nwaited_total: {:?}\n\n\
-         ADR-024 criteria (global-limit periods left out, ADR-026)\n\
+         ADR-024 criteria (server-wide limit periods left out, ADR-026)\n\
          - IP or unknown 503 share < 1 %: {share_ip:.2} % {}\n\
          - useful throughput >= 0.85 req/s: {throughput:.3} req/s {}\n\
          - return to nominal <= 3 min: longest {longest:?}{} {}\n\
