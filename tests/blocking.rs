@@ -429,3 +429,32 @@ fn collections_are_looked_up_and_listed_by_editor() {
     assert!(c.collections_of(&editor).include_private().send().is_err());
     assert_eq!(server.received().len(), 2);
 }
+
+/// MBA-3: a shared limiter applies the strictest interval among the live
+/// clients of a host; replacing a client with a laxer one lowers it again.
+#[test]
+fn the_shared_interval_follows_the_live_clients() {
+    let build = |interval: u64| {
+        BlockingClient::builder()
+            .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
+            .base_url(BaseUrl::parse("https://mba3.invalid/ws/2").unwrap())
+            .throttle(Throttle::shared().interval(Duration::from_secs(interval)))
+            .build()
+            .unwrap()
+    };
+    let interval = |c: &BlockingClient| c.throttle_stats().unwrap().interval;
+    let relaxed = build(1);
+    let strict = build(10);
+    let clone = strict.clone();
+    assert_eq!(interval(&relaxed), Duration::from_secs(10));
+    drop(strict);
+    // A clone keeps the client alive.
+    assert_eq!(interval(&relaxed), Duration::from_secs(10));
+    drop(clone);
+    assert_eq!(interval(&relaxed), Duration::from_secs(1));
+    // Rebuilding with another interval is how an application changes it.
+    let replacement = build(3);
+    assert_eq!(interval(&relaxed), Duration::from_secs(3));
+    drop(replacement);
+    assert_eq!(interval(&relaxed), Duration::from_secs(1));
+}

@@ -18,7 +18,7 @@ mod registry;
 #[cfg(feature = "cross-process")]
 pub(crate) use cross_process::{default_dir, slot_file};
 pub(crate) use limiter::{
-    Adjust, Limiter, LimiterConfig, Outcome, Policy, Reservation, Transition,
+    Adjust, Demand, Limiter, LimiterConfig, Outcome, Policy, Reservation, Transition,
 };
 pub use limiter::{ThrottleMode, ThrottleStats};
 pub(crate) use registry::shared;

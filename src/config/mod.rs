@@ -203,8 +203,17 @@ impl Throttle {
         }
     }
 
-    /// Nominal interval between two requests. A shared limiter keeps the
-    /// most conservative interval requested by its clients.
+    /// Nominal interval between two requests.
+    ///
+    /// A shared limiter applies the most conservative interval among the
+    /// clients of its host that are still alive: one client cannot loosen
+    /// what another asked. A client's interval stops applying once the
+    /// client, its clones and its in-flight requests are gone. To change the
+    /// interval while the process runs, build a new client and drop the old
+    /// one.
+    ///
+    /// On `musicbrainz.org`, an interval below 1 s requires
+    /// [`i_have_permission_to_exceed_rate_limit`](crate::ClientBuilder::i_have_permission_to_exceed_rate_limit).
     #[must_use]
     pub const fn interval(mut self, interval: Duration) -> Self {
         self.interval = interval;

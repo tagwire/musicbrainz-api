@@ -12,17 +12,15 @@ static REGISTRY: LazyLock<Mutex<HashMap<String, Arc<Limiter>>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
 
 /// Returns the limiter shared by every client of `host_key`
-/// (scheme + host + port). If it already exists, it is made at least as
-/// conservative as `config`.
+/// (scheme + host + port), created with `config` if it does not exist yet.
+/// Each client then registers its own settings with [`Limiter::join`].
 pub(crate) fn shared(host_key: &str, config: LimiterConfig) -> Arc<Limiter> {
     let mut registry = REGISTRY.lock().unwrap_or_else(PoisonError::into_inner);
-    if let Some(existing) = registry.get(host_key) {
-        existing.tighten(config);
-        return Arc::clone(existing);
-    }
-    let limiter = Limiter::new(config);
-    registry.insert(host_key.to_owned(), Arc::clone(&limiter));
-    limiter
+    Arc::clone(
+        registry
+            .entry(host_key.to_owned())
+            .or_insert_with(|| Limiter::new(config)),
+    )
 }
 
 #[cfg(test)]
