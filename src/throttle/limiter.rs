@@ -945,7 +945,10 @@ mod tests {
         assert_eq!(stats.rate_limited_total, 0);
         // A far-off moment saturates instead of overflowing.
         let far = Limiter::new(LimiterConfig::default());
-        far.defer_until(t0, wall, wall + Duration::from_secs(u64::MAX / 4));
+        // 1,000 years: within the range of `SystemTime` on every platform
+        // (Windows' is the narrowest), beyond what `Instant` may hold.
+        let thousand_years = Duration::from_secs(1_000 * 365 * 86_400);
+        far.defer_until(t0, wall, wall + thousand_years);
         assert!(far.reserve(t0).wait() >= FAR_FUTURE);
     }
 
