@@ -15,6 +15,14 @@ adheres to [Semantic Versioning](https://semver.org/).
   when the server refused the request, `NoSlotBeforeDeadline` when the
   limiter's next slot came after the deadline.
 
+### Changed
+
+- A shared limiter applies the strictest settings among the clients of its
+  host that are still alive, instead of the strictest ever requested in the
+  process. Dropping a client (with its clones and in-flight requests)
+  withdraws its interval, so an application can lower its interval again
+  by replacing its client.
+
 ### Fixed
 
 - Under tokio's paused time, waits no longer pile up: `ReqwestTransport`

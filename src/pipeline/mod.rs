@@ -14,13 +14,16 @@ pub(crate) use call::{Call, Clock, Event, Step};
 pub use retry::RetryPolicy;
 
 use crate::config::{Settings, ThrottleScope};
-use crate::throttle::{self, Limiter, LimiterConfig};
+use crate::throttle::{self, Demand, Limiter, LimiterConfig};
 
 /// State shared by the clones of a client.
 #[derive(Debug)]
 pub(crate) struct Shared {
     pub(crate) settings: Settings,
     pub(crate) limiter: Option<Arc<Limiter>>,
+    /// The client's settings, applied by the limiter until the last clone
+    /// of the client and its last in-flight request are gone.
+    _demand: Option<Demand>,
 }
 
 impl Shared {
@@ -34,11 +37,14 @@ impl Shared {
             max_interval: config.max_interval.max(config.base_interval),
             ..config
         };
-        let limiter = match settings.throttle.scope {
-            ThrottleScope::Shared => Some(throttle::shared(&settings.base_url.host_key(), config)),
-            ThrottleScope::Isolated => Some(Limiter::new(config)),
+        let demand = match settings.throttle.scope {
+            ThrottleScope::Shared => {
+                Some(throttle::shared(&settings.base_url.host_key(), config).join(config))
+            }
+            ThrottleScope::Isolated => Some(Limiter::new(config).join(config)),
             ThrottleScope::Disabled => None,
         };
+        let limiter = demand.as_ref().map(|d| Arc::clone(d.limiter()));
         #[cfg(feature = "cross-process")]
         if let Some(limiter) = &limiter {
             use crate::config::Coordination;
@@ -51,6 +57,10 @@ impl Shared {
                 limiter.coordinate(throttle::slot_file(&dir, &settings.base_url.host_key()));
             }
         }
-        Self { settings, limiter }
+        Self {
+            settings,
+            limiter,
+            _demand: demand,
+        }
     }
 }

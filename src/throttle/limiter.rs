@@ -29,6 +29,26 @@ pub(crate) struct LimiterConfig {
     pub(crate) max_probe_interval: Duration,
 }
 
+impl LimiterConfig {
+    /// The most conservative of two configurations, field by field.
+    fn strictest(self, other: Self) -> Self {
+        let base_interval = self.base_interval.max(other.base_interval);
+        let probe_interval = self.probe_interval.max(other.probe_interval);
+        Self {
+            base_interval,
+            max_interval: self.max_interval.max(other.max_interval).max(base_interval),
+            recover_after: self.recover_after.max(other.recover_after),
+            recover_quiet: self.recover_quiet.max(other.recover_quiet),
+            saturation_threshold: self.saturation_threshold.min(other.saturation_threshold),
+            probe_interval,
+            max_probe_interval: self
+                .max_probe_interval
+                .max(other.max_probe_interval)
+                .max(probe_interval),
+        }
+    }
+}
+
 impl Default for LimiterConfig {
     fn default() -> Self {
         Self {
@@ -131,6 +151,10 @@ struct State {
     probe_changed_at: Option<Instant>,
     rate_limited_total: u64,
     waited_total: Duration,
+    /// Configurations of the live clients ([`Demand`]), by id. The limiter
+    /// applies the strictest one.
+    demands: Vec<(u64, LimiterConfig)>,
+    next_demand: u64,
 }
 
 /// Rate limiter: hands out slots in arrival order, spaced by the current interval.
@@ -164,6 +188,29 @@ impl Drop for Reservation {
     }
 }
 
+/// The settings a client asks of a limiter, for as long as the client
+/// lives. Dropping it withdraws them: the limiter then applies the
+/// strictest settings among the clients left.
+#[derive(Debug)]
+pub(crate) struct Demand {
+    limiter: Arc<Limiter>,
+    id: u64,
+}
+
+impl Demand {
+    pub(crate) const fn limiter(&self) -> &Arc<Limiter> {
+        &self.limiter
+    }
+}
+
+impl Drop for Demand {
+    fn drop(&mut self) {
+        let mut st = self.limiter.lock();
+        st.demands.retain(|(id, _)| *id != self.id);
+        st.apply_demands();
+    }
+}
+
 impl Limiter {
     pub(crate) fn new(config: LimiterConfig) -> Arc<Self> {
         Arc::new(Self {
@@ -178,6 +225,8 @@ impl Limiter {
                 probe_changed_at: None,
                 rate_limited_total: 0,
                 waited_total: Duration::ZERO,
+                demands: Vec::new(),
+                next_demand: 0,
             }),
             queued: AtomicUsize::new(0),
             #[cfg(feature = "cross-process")]
@@ -198,24 +247,21 @@ impl Limiter {
         self.state.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    /// Makes the limiter at least as conservative as `config`.
-    pub(crate) fn tighten(&self, config: LimiterConfig) {
+    /// Registers the settings of a client for as long as the returned
+    /// [`Demand`] lives. The limiter applies the strictest settings among
+    /// its live demands: one client cannot loosen what another asked, and
+    /// the settings of a dropped client stop applying.
+    pub(crate) fn join(self: &Arc<Self>, config: LimiterConfig) -> Demand {
         let mut st = self.lock();
-        st.config.base_interval = st.config.base_interval.max(config.base_interval);
-        st.config.max_interval = st
-            .config
-            .max_interval
-            .max(config.max_interval)
-            .max(st.config.base_interval);
-        st.config.recover_after = st.config.recover_after.max(config.recover_after);
-        st.config.recover_quiet = st.config.recover_quiet.max(config.recover_quiet);
-        st.config.probe_interval = st.config.probe_interval.max(config.probe_interval);
-        st.config.max_probe_interval = st
-            .config
-            .max_probe_interval
-            .max(config.max_probe_interval)
-            .max(st.config.probe_interval);
-        st.interval = st.interval.max(st.config.base_interval);
+        let id = st.next_demand;
+        st.next_demand = st.next_demand.wrapping_add(1);
+        st.demands.push((id, config));
+        st.apply_demands();
+        drop(st);
+        Demand {
+            limiter: Arc::clone(self),
+            id,
+        }
     }
 
     /// Reserves the next free slot. The caller must wait `wait()` before sending.
@@ -398,6 +444,32 @@ impl Limiter {
 }
 
 impl State {
+    /// Applies the strictest configuration of the live demands. Without any
+    /// demand left, the last configuration stays until the next client.
+    ///
+    /// At the nominal interval, the limiter moves to the new one. When
+    /// slowed down, the interval stays where it is within the new bounds,
+    /// and recovery brings it back to the new nominal interval. Slots
+    /// already reserved keep their spacing: under-use, never excess.
+    fn apply_demands(&mut self) {
+        let Some(config) = self
+            .demands
+            .iter()
+            .map(|(_, c)| *c)
+            .reduce(LimiterConfig::strictest)
+        else {
+            return;
+        };
+        let nominal = self.interval <= self.config.base_interval;
+        self.config = config;
+        self.interval = if nominal {
+            config.base_interval
+        } else {
+            self.interval
+                .clamp(config.base_interval, config.max_interval)
+        };
+    }
+
     /// Spacing of the next slots: the probe spacing while saturated.
     fn spacing(&self) -> Duration {
         self.probe.unwrap_or(self.interval)
@@ -837,19 +909,21 @@ mod tests {
         );
     }
 
+    /// MBA-3: the strictest settings of the live clients apply; when the
+    /// strictest client is dropped, the interval goes back down.
     #[test]
-    fn tighten_keeps_the_most_conservative_settings() {
+    fn the_strictest_live_demand_applies() {
         let l = Limiter::new(LimiterConfig::default());
-        l.tighten(LimiterConfig {
+        let default = l.join(LimiterConfig::default());
+        let slow = l.join(LimiterConfig {
             base_interval: Duration::from_secs(2),
             ..LimiterConfig::default()
         });
-        l.tighten(LimiterConfig {
+        let patient = l.join(LimiterConfig {
             recover_after: 1_000,
             recover_quiet: Duration::from_secs(1_000),
             ..LimiterConfig::default()
         });
-        l.tighten(LimiterConfig::default());
         assert_eq!(l.stats().interval, Duration::from_secs(2));
         // The slowest recovery is kept: neither 10 successes nor 15 s suffice.
         let t0 = Instant::now();
@@ -858,6 +932,59 @@ mod tests {
             let at = t0 + Duration::from_secs(60 * i);
             assert_eq!(l.record(Adjust::Success, at), Transition::Unchanged);
         }
+        assert_eq!(l.stats().interval, Duration::from_secs(4));
+        // Dropping the patient client restores the default recovery; the
+        // slowed interval is kept until then.
+        drop(patient);
+        assert_eq!(l.stats().interval, Duration::from_secs(4));
+        let later = t0 + Duration::from_secs(2_000);
+        assert!(matches!(
+            l.record(Adjust::Success, later),
+            Transition::Recovered { .. }
+        ));
+        assert_eq!(l.stats().interval, Duration::from_secs(2));
+        assert_eq!(l.stats().mode, ThrottleMode::Nominal);
+        // Dropping the slow client lowers the nominal interval.
+        drop(slow);
+        assert_eq!(l.stats().interval, BASE);
+        assert_eq!(l.stats().mode, ThrottleMode::Nominal);
+        // Without any client left, the last settings stay until the next one.
+        drop(default);
+        assert_eq!(l.stats().interval, BASE);
+        let _next = l.join(LimiterConfig {
+            base_interval: Duration::from_secs(3),
+            ..LimiterConfig::default()
+        });
+        assert_eq!(l.stats().interval, Duration::from_secs(3));
+    }
+
+    /// MBA-3: a slowed interval stays within the bounds of the new settings.
+    #[test]
+    fn a_slowed_interval_follows_the_new_bounds() {
+        let l = Limiter::new(LimiterConfig::default());
+        let _default = l.join(LimiterConfig::default());
+        let slow = l.join(LimiterConfig {
+            base_interval: Duration::from_secs(10),
+            max_interval: Duration::from_secs(10),
+            ..LimiterConfig::default()
+        });
+        l.record(Adjust::SlowDown { min_wait: None }, Instant::now());
+        assert_eq!(l.stats().interval, Duration::from_secs(10));
+        assert_eq!(l.stats().mode, ThrottleMode::Nominal);
+        drop(slow);
+        // It was nominal at 10 s: it is nominal at 1.1 s now.
+        assert_eq!(l.stats().interval, BASE);
+        let slow = l.join(LimiterConfig {
+            base_interval: Duration::from_secs(5),
+            max_interval: Duration::from_secs(20),
+            ..LimiterConfig::default()
+        });
+        l.record(Adjust::SlowDown { min_wait: None }, Instant::now());
+        assert_eq!(l.stats().interval, Duration::from_secs(10));
+        drop(slow);
+        // Slowed at 10 s: clamped to the default cap of 8 s.
+        assert_eq!(l.stats().interval, Duration::from_secs(8));
+        assert_eq!(l.stats().mode, ThrottleMode::Slowed);
     }
 
     proptest::proptest! {
