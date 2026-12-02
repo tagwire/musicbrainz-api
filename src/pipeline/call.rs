@@ -12,7 +12,7 @@ use super::Shared;
 use super::mb_policy::MbPolicy;
 use super::retry::parse_retry_after;
 use crate::config::{RateLimitInfo, RateLimitScope, Timeouts};
-use crate::error::Error;
+use crate::error::{Error, RateLimitCause};
 use crate::throttle::{Adjust, Outcome, Policy, Reservation, ThrottleMode, Transition};
 use crate::transport::{HttpRequest, Method, RawResponse, TransportError, TransportErrorKind};
 
@@ -130,7 +130,7 @@ impl Call {
     fn reserve(&mut self, clock: Clock) -> Step {
         let now = clock.mono;
         if now >= self.deadline {
-            let err = self.rate_limited(None);
+            let err = self.rate_limited(None, RateLimitCause::NoSlotBeforeDeadline);
             return self.finish(Err(err));
         }
         let Some(limiter) = &self.shared.limiter else {
@@ -140,7 +140,7 @@ impl Call {
         let Some(reservation) = limiter.reserve_within(now, clock.wall, remaining) else {
             // The slot would come after the deadline: fail now, clearly,
             // without taking it.
-            let err = self.rate_limited(None);
+            let err = self.rate_limited(None, RateLimitCause::NoSlotBeforeDeadline);
             return self.finish(Err(err));
         };
         let wait = reservation.wait();
@@ -207,7 +207,7 @@ impl Call {
         // A final 503 becomes a RateLimited error carrying the saturation state.
         let give_up = |call: &Self, resp: RawResponse| {
             if is_503 {
-                Err(call.rate_limited(retry_after))
+                Err(call.rate_limited(retry_after, RateLimitCause::Refused))
             } else {
                 Ok(resp)
             }
@@ -218,7 +218,7 @@ impl Call {
         }
         if let Some(ra) = retry_after {
             if ra > retry.max_retry_after {
-                let err = self.rate_limited(Some(ra));
+                let err = self.rate_limited(Some(ra), RateLimitCause::Refused);
                 return self.finish(Err(err));
             }
         }
@@ -312,11 +312,12 @@ impl Call {
             .is_some_and(|l| l.stats().mode == ThrottleMode::Saturated)
     }
 
-    fn rate_limited(&self, retry_after: Option<Duration>) -> Error {
+    fn rate_limited(&self, retry_after: Option<Duration>, cause: RateLimitCause) -> Error {
         Error::RateLimited {
             retry_after,
             saturated: self.is_saturated(),
             scope: self.scope,
+            cause,
         }
     }
 
@@ -533,7 +534,7 @@ mod tests {
         );
         assert!(matches!(
             r.result,
-            Err(Error::RateLimited { retry_after: Some(d), saturated: false, .. }) if d == Duration::from_secs(3600)
+            Err(Error::RateLimited { retry_after: Some(d), saturated: false, cause: RateLimitCause::Refused, .. }) if d == Duration::from_secs(3600)
         ));
         assert!(r.elapsed < Duration::from_secs(1));
     }
@@ -572,6 +573,7 @@ mod tests {
             r.result,
             Err(Error::RateLimited {
                 saturated: false,
+                cause: RateLimitCause::Refused,
                 ..
             })
         ));
@@ -751,6 +753,7 @@ mod tests {
             r.result,
             Err(Error::RateLimited {
                 saturated: true,
+                cause: RateLimitCause::NoSlotBeforeDeadline,
                 ..
             })
         ));
@@ -776,10 +779,17 @@ mod tests {
             Err(Error::RateLimited {
                 retry_after: None,
                 saturated: false,
+                cause: RateLimitCause::NoSlotBeforeDeadline,
                 ..
             })
         ));
         assert!(r.sent.is_empty());
+        // MBA-2: no 503 was received, so the message does not blame the server.
+        let msg = r.result.unwrap_err().to_string();
+        assert_eq!(
+            msg,
+            "rate limited: the next request slot comes after the deadline"
+        );
     }
 
     #[test]
@@ -852,6 +862,7 @@ mod tests {
             r.result,
             Err(Error::RateLimited {
                 scope: RateLimitScope::Global,
+                cause: RateLimitCause::NoSlotBeforeDeadline,
                 ..
             })
         ));

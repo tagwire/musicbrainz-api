@@ -11,12 +11,18 @@ adheres to [Semantic Versioning](https://semver.org/).
 - `AsyncTransport::now()`, a provided method that defaults to
   `Instant::now()`: the async client reads the time from the transport, on
   the clock its `sleep` waits on.
+- `RateLimitCause` and a `cause` field in `Error::RateLimited`: `Refused`
+  when the server refused the request, `NoSlotBeforeDeadline` when the
+  limiter's next slot came after the deadline.
 
 ### Fixed
 
 - Under tokio's paused time, waits no longer pile up: `ReqwestTransport`
   reads tokio's clock, so the limiter and the deadline see the time its
   sleeps let pass.
+- A request that fails on its deadline without any refusal no longer says
+  "rate limited by the server": the message now says that the next request
+  slot comes after the deadline.
 
 ## [0.1.0] - 2026-12-02
 

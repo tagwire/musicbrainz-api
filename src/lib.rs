@@ -71,7 +71,7 @@ pub use client::{Async, Blocking, ClientBuilder, DefaultTransport, HasUserAgent,
 pub use client::{BlockingClient, Items, Pages};
 #[cfg(feature = "async")]
 pub use client::{Client, ItemStream, PageStream};
-pub use error::Error;
+pub use error::{Error, RateLimitCause};
 
 /// Compiles the README examples (they need every transport).
 #[cfg(all(doctest, feature = "ureq", feature = "reqwest"))]
@@ -115,7 +115,6 @@ pub mod prelude {
     pub use crate::BlockingClient;
     #[cfg(feature = "async")]
     pub use crate::Client;
-    pub use crate::Error;
     pub use crate::config::{
         BaseUrl, Contact, RateLimitScope, RetryPolicy, SecretString, Throttle, Timeouts, UserAgent,
     };
@@ -125,4 +124,5 @@ pub mod prelude {
         ArtistInc, ArtistQuery, LabelQuery, Limit, RecordingQuery, Rel, ReleaseGroupQuery,
         ReleaseQuery, SearchQuery,
     };
+    pub use crate::{Error, RateLimitCause};
 }
