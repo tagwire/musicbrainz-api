@@ -57,7 +57,7 @@ ureq = { version = "3.1", optional = true, default-features = false, features = 
 flate2 = "1.0.30"
 proptest = "1.5"
 serde_ignored = "0.1.10"
-tokio = { version = "1.40", features = ["macros", "rt-multi-thread", "time", "net", "io-util"] }
+tokio = { version = "1.40", features = ["macros", "rt-multi-thread", "time", "net", "io-util", "test-util"] }
 trybuild = "1.0.100"
 
 [lints.rust]

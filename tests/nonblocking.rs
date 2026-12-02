@@ -215,3 +215,63 @@ async fn item_stream_walks_every_page() {
     assert_eq!(n, 3);
     assert_eq!(server.received().len(), 2);
 }
+
+/// Answers every request with the same artist, without any network, and
+/// sleeps and reads the time on tokio's clock.
+#[cfg(feature = "reqwest")]
+struct TokioClockTransport;
+
+#[cfg(feature = "reqwest")]
+impl AsyncTransport for TokioClockTransport {
+    fn send(
+        &self,
+        _req: HttpRequest,
+        _timeouts: &Timeouts,
+        _max_body: usize,
+    ) -> impl Future<Output = Result<RawResponse, TransportError>> + Send {
+        std::future::ready(Ok(RawResponse::new(
+            200,
+            musicbrainz_api::transport::Headers::new(),
+            ARTIST_JSON.as_bytes().to_vec(),
+        )))
+    }
+
+    fn sleep(&self, d: Duration) -> impl Future<Output = ()> + Send {
+        tokio::time::sleep(d)
+    }
+
+    fn now(&self) -> std::time::Instant {
+        tokio::time::Instant::now().into_std()
+    }
+}
+
+/// MBA-1: under tokio's paused time, the core reads the transport's clock,
+/// so waits do not pile up. 10 lookups take 9 intervals of virtual time,
+/// and none fails on a 10 s deadline.
+#[cfg(feature = "reqwest")]
+#[tokio::test(start_paused = true)]
+async fn paused_time_spaces_requests_by_one_interval() {
+    let client = musicbrainz_api::ClientBuilder::new_async()
+        .user_agent(ua())
+        .transport(TokioClockTransport)
+        .throttle(Throttle::isolated())
+        .deadline(Duration::from_secs(10))
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    let start = tokio::time::Instant::now();
+    for _ in 0..12 {
+        client.lookup(id).send().await.unwrap();
+    }
+    assert_eq!(start.elapsed(), Duration::from_millis(1100) * 11);
+}
+
+/// MBA-1: `ReqwestTransport` reads the clock its sleeps use.
+#[cfg(feature = "reqwest")]
+#[tokio::test(start_paused = true)]
+async fn reqwest_transport_reads_tokio_time() {
+    let transport = musicbrainz_api::transport::ReqwestTransport::new().unwrap();
+    let before = transport.now();
+    tokio::time::sleep(Duration::from_secs(3_600)).await;
+    assert!(transport.now() - before >= Duration::from_secs(3_600));
+}

@@ -26,9 +26,11 @@ pub(crate) struct Clock {
 }
 
 impl Clock {
-    pub(crate) fn now() -> Self {
+    /// `mono` from the transport's clock; the wall clock is always the
+    /// system's (HTTP dates and the cross-process file are real time).
+    pub(crate) fn at(mono: Instant) -> Self {
         Self {
-            mono: Instant::now(),
+            mono,
             wall: SystemTime::now(),
         }
     }

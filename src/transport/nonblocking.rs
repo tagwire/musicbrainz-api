@@ -1,16 +1,16 @@
 //! Async transport trait.
 
 use std::future::Future;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use super::{HttpRequest, RawResponse, TransportError};
 use crate::config::Timeouts;
 
-/// Sends one request asynchronously, and sleeps.
+/// Sends one request asynchronously, sleeps, and tells the time.
 ///
 /// The transport provides `sleep` so that the core does not depend on any
-/// runtime. See the [module documentation](crate::transport) for the
-/// contract.
+/// runtime, and `now` so that the core reads the clock that `sleep` waits
+/// on. See the [module documentation](crate::transport) for the contract.
 ///
 /// # Other runtimes
 ///
@@ -49,4 +49,22 @@ pub trait AsyncTransport: Send + Sync {
 
     /// Sleeps for `d`.
     fn sleep(&self, d: Duration) -> impl Future<Output = ()> + Send;
+
+    /// Current monotonic time, on the clock that [`sleep`](Self::sleep)
+    /// waits on. The limiter, the retries and the request deadline read it.
+    ///
+    /// The default is [`Instant::now`]. Override it when `sleep` uses a
+    /// runtime clock that can differ from the system clock, such as tokio
+    /// with paused time in tests: return
+    /// `tokio::time::Instant::now().into_std()`, as
+    /// [`ReqwestTransport`](crate::transport::ReqwestTransport) does.
+    /// Otherwise each wait would end before the core sees time pass, and
+    /// the limiter would push every new request further back.
+    ///
+    /// A shared limiter (`Throttle::shared()`) has one clock: clients whose
+    /// transports read different clocks must not share it. Use
+    /// `Throttle::isolated()` in paused-time tests.
+    fn now(&self) -> Instant {
+        Instant::now()
+    }
 }
