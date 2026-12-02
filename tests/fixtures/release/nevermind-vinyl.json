@@ -1,0 +1,80 @@
+{
+  "artist-credit": [
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "1980s–1990s US grunge band",
+        "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+        "name": "Nirvana",
+        "sort-name": "Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "joinphrase": "",
+      "name": "Nirvana"
+    }
+  ],
+  "asin": null,
+  "barcode": "720642442517",
+  "country": "US",
+  "cover-art-archive": {
+    "artwork": true,
+    "back": true,
+    "count": 6,
+    "darkened": false,
+    "front": true
+  },
+  "date": "1991-09-24",
+  "disambiguation": "",
+  "id": "006cb56d-6eff-4b7d-853f-ecd2db97f3b2",
+  "label-info": [
+    {
+      "catalog-number": "DGC-24425",
+      "label": {
+        "disambiguation": "DGC logo with any subtitle (\"David Geffen Company\", \"DGC Records\", \"Geffen Records, Inc.\")",
+        "id": "68803e28-86fe-4a95-985f-8e493795ab31",
+        "label-code": 6406,
+        "name": "DGC Records",
+        "sort-name": "DGC Records",
+        "type": "Imprint",
+        "type-id": "b6285b2a-3514-3d43-80df-fcf528824ded"
+      }
+    }
+  ],
+  "media": [
+    {
+      "format": "Vinyl",
+      "format-id": "10e17707-9751-3aaf-95b2-2432acd5374c",
+      "id": "bba3fdf4-19cd-377d-9776-bcaf7ab29902",
+      "position": 1,
+      "title": "",
+      "track-count": 12
+    }
+  ],
+  "packaging": null,
+  "packaging-id": null,
+  "quality": "normal",
+  "release-events": [
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "date": "1991-09-24"
+    }
+  ],
+  "status": "Official",
+  "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+  "text-representation": {
+    "language": "eng",
+    "script": "Latn"
+  },
+  "title": "Nevermind"
+}

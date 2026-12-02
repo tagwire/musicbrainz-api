@@ -1,0 +1,3558 @@
+{
+  "aliases": [
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Nevermind (30th Anniversary Super Deluxe)",
+      "primary": null,
+      "sort-name": "Nevermind (30th Anniversary Super Deluxe)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Nevermind (Super Deluxe Edition)",
+      "primary": null,
+      "sort-name": "Nevermind (Super Deluxe Edition)",
+      "type": null,
+      "type-id": null
+    }
+  ],
+  "artist-credit": [
+    {
+      "artist": {
+        "aliases": [
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "en",
+            "name": "Nirvana",
+            "primary": true,
+            "sort-name": "Nirvana",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Nirvana US",
+            "primary": null,
+            "sort-name": "Nirvana US",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "ja",
+            "name": "ニルヴァーナ",
+            "primary": true,
+            "sort-name": "ニルヴァーナ",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          }
+        ],
+        "country": "US",
+        "disambiguation": "1980s–1990s US grunge band",
+        "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+        "name": "Nirvana",
+        "sort-name": "Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "joinphrase": "",
+      "name": "Nirvana"
+    }
+  ],
+  "disambiguation": "",
+  "first-release-date": "1991-09-24",
+  "id": "1b022e01-4da6-387b-8658-8678046e4cef",
+  "primary-type": "Album",
+  "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+  "relations": [
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "2f13a3e5-5e4a-42cd-80c4-08baba6185bb",
+        "name": "Gary Gersh",
+        "sort-name": "Gersh, Gary",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "artists and repertoire",
+      "type-id": "25dd0db4-189f-436c-a610-aacb979f13e2"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "art direction",
+        "id": "18acec19-11e8-46f1-a775-69930b7da481",
+        "name": "Vartan",
+        "sort-name": "Vartan",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "creative direction",
+      "type-id": "e035ac25-a2ff-48a6-9fb6-077692c67241"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": null,
+              "disambiguation": "add compilations to this artist",
+              "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+              "name": "Various Artists",
+              "sort-name": "Various Artists",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Various Artists"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "2011-09-12",
+        "id": "1a0f6d49-40b0-4380-9992-ce1908830b73",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "A Tribute to Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "cover",
+      "type-id": "cf02e524-9d5b-46b7-a88e-329737395818"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": null,
+              "disambiguation": "add compilations to this artist",
+              "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+              "name": "Various Artists",
+              "sort-name": "Various Artists",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Various Artists"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "2011-10-25",
+        "id": "e66efbd6-a1c5-4af7-bf6c-ef9c6166dab7",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Come as You Are: A 20th Anniversary Tribute to Nirvana’s ‘Nevermind’"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "cover",
+      "type-id": "cf02e524-9d5b-46b7-a88e-329737395818"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "US singer‐songwriter",
+              "id": "6cb35b9f-1972-404a-8882-e915c39d33da",
+              "name": "Kevin Devine",
+              "sort-name": "Devine, Kevin",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Kevin Devine"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "2011-09-24",
+        "id": "93c8366a-9dc1-4b9a-84e9-2e75b255af8d",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "cover",
+      "type-id": "cf02e524-9d5b-46b7-a88e-329737395818"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": null,
+              "disambiguation": "add compilations to this artist",
+              "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+              "name": "Various Artists",
+              "sort-name": "Various Artists",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Various Artists"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "2012-04-04",
+        "id": "b8898324-1b0f-4347-a757-69f485eb1bb0",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Nevermind Tribute"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "cover",
+      "type-id": "cf02e524-9d5b-46b7-a88e-329737395818"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": null,
+              "disambiguation": "Finnish content creator",
+              "id": "3c7b60d7-29b6-45e7-8ab8-cfcb5a5ebe51",
+              "name": "Herne",
+              "sort-name": "Herne",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Herne"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "2023-04-28",
+        "id": "fda511a8-e30a-4b72-8b08-fa4260085559",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Nirvana’s Nevermind but with the Crash Bandicoot soundfont"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "cover",
+      "type-id": "cf02e524-9d5b-46b7-a88e-329737395818"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "CA",
+              "disambiguation": "",
+              "id": "a637b877-7146-47d1-b825-bcc3f9aee764",
+              "name": "Something is Real",
+              "sort-name": "Something is Real",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Something is Real"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "2023-02-11",
+        "id": "78127f1a-98a4-48e3-9931-3471eeabaeeb",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Nirvana’s Nevermind but with the SM64 soundfont"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "cover",
+      "type-id": "cf02e524-9d5b-46b7-a88e-329737395818"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": null,
+              "disambiguation": "add compilations to this artist",
+              "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+              "name": "Various Artists",
+              "sort-name": "Various Artists",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Various Artists"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "2011-07-19",
+        "id": "09e133a5-0b64-4b80-bf73-2660e218d0d2",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Spin Presents Newermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "cover",
+      "type-id": "cf02e524-9d5b-46b7-a88e-329737395818"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "",
+              "id": "56cfe6aa-b464-43d2-bec7-8ec52f313e7d",
+              "name": "Vitamin String Quartet",
+              "sort-name": "Vitamin String Quartet",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": " feat. ",
+            "name": "Vitamin String Quartet"
+          },
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "a Vitamin String Quartet",
+              "id": "12cb608d-039e-4863-b12f-ed0d22854a41",
+              "name": "Tallywood Strings",
+              "sort-name": "Tallywood Strings",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Tallywood Strings"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "2005-02-15",
+        "id": "6f44118f-5f9e-3bbd-af80-45100d543091",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "The String Quartet Tribute to Nirvana’s Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "cover",
+      "type-id": "cf02e524-9d5b-46b7-a88e-329737395818"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": null,
+              "disambiguation": "add compilations to this artist",
+              "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+              "name": "Various Artists",
+              "sort-name": "Various Artists",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Various Artists"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "2011-09-24",
+        "id": "34d2c312-6498-42dc-bd1f-0dbd2937ee95",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "БК Presents: A Tribute to Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "cover",
+      "type-id": "cf02e524-9d5b-46b7-a88e-329737395818"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1992-01",
+        "id": "6970c348-86ce-3902-bee3-d2ebabc2643d",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Come as You Are"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "single from",
+      "type-id": "fcf680a9-6871-4519-8c4b-8c6549575b35"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1992-11-30",
+        "id": "5d8050da-e5c9-3a1b-9e39-0a73620218c0",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "In Bloom"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "single from",
+      "type-id": "fcf680a9-6871-4519-8c4b-8c6549575b35"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1992-07-20",
+        "id": "be95ba52-8a66-3769-82ad-b5024e993ad7",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Lithium"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "single from",
+      "type-id": "fcf680a9-6871-4519-8c4b-8c6549575b35"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1991",
+        "id": "26583a66-240c-46e7-81fa-7a817af10618",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "On a Plain"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "single from",
+      "type-id": "fcf680a9-6871-4519-8c4b-8c6549575b35"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "release_group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": null,
+              "type-id": null
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1991-09-10",
+        "id": "03345972-d2f8-36bb-b49a-03a9ceccb7a7",
+        "primary-type": null,
+        "primary-type-id": null,
+        "releases": [],
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Smells Like Teen Spirit"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "single from",
+      "type-id": "fcf680a9-6871-4519-8c4b-8c6549575b35"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "685"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 686,
+      "series": {
+        "disambiguation": "2005 edition",
+        "id": "4bc2a338-e1d8-4546-8a61-640da8aaf888",
+        "name": "1001 Albums You Must Hear Before You Die",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "34"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 34,
+      "series": {
+        "disambiguation": "",
+        "id": "4bf41050-6fa9-41a6-8398-15bdab4b0352",
+        "name": "Absolute Radio’s The 100 Collection",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "9"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 9,
+      "series": {
+        "disambiguation": "",
+        "id": "d1d985e6-94ea-4c68-a7ac-63b98b6c0318",
+        "name": "Apple Music: 100 Best Albums",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 162,
+      "series": {
+        "disambiguation": "",
+        "id": "263a0d87-6208-4534-b766-2c20c86ae3a3",
+        "name": "Discothèque Idéale Qobuz / Qobuz Ideal Discography",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "1992"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 9,
+      "series": {
+        "disambiguation": "",
+        "id": "16a89a2d-1d9e-4a29-a59b-a5e88304a75d",
+        "name": "Grammy Award: Best Alternative Music Album nominees",
+        "type": "Release group award",
+        "type-id": "133524ac-b9e4-4c6f-becb-774ab963de2f"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "3"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 3,
+      "series": {
+        "disambiguation": "",
+        "id": "c664540a-c40a-4e2b-983f-0e343cf3f337",
+        "name": "Jaguaro: One Hundred Albums You Should Remove From Your Collection Immediately",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 14,
+      "series": {
+        "disambiguation": "",
+        "id": "a449f973-4b7a-4539-b225-aa26cf64adef",
+        "name": "Music Canada Certified Diamond Albums",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "series": {
+        "disambiguation": "canonical album list from musicgenretree.org – one representative release per genre",
+        "id": "8902a102-15c9-4bd2-82af-931fa1546990",
+        "name": "Music Genre Tree",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "46"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 46,
+      "series": {
+        "disambiguation": "",
+        "id": "54fa6fc6-412d-4f4c-938d-cba0ca9ce6d6",
+        "name": "Offizielle deutsche Charts – Album-Jahrescharts 2025",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 9,
+      "series": {
+        "disambiguation": "",
+        "id": "7fc27dba-0e98-4122-a923-d10fd8de7c56",
+        "name": "Pitchfork: The 25 Best Grunge Albums of the 90s",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "10"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 10,
+      "series": {
+        "disambiguation": "2022-09-28",
+        "id": "4d544556-8519-4a20-b854-af57256d9717",
+        "name": "Pitchfork: The 150 Best Albums of the 1990s",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "10"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 10,
+      "series": {
+        "disambiguation": "2016-04-06",
+        "id": "08680475-5910-4454-bf74-c8a317366f9e",
+        "name": "Rolling Stone: 40 Greatest Punk Albums of All Time",
+        "type": "Release group award",
+        "type-id": "133524ac-b9e4-4c6f-becb-774ab963de2f"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "1"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 1,
+      "series": {
+        "disambiguation": "2019-04-01",
+        "id": "5f94b783-4aec-4e62-83a4-29644e457d90",
+        "name": "Rolling Stone: 50 Greatest Grunge Albums",
+        "type": "Release group award",
+        "type-id": "133524ac-b9e4-4c6f-becb-774ab963de2f"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "17"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 17,
+      "series": {
+        "disambiguation": "",
+        "id": "ec97d21b-c3d0-48d4-9476-f5efbdb5c397",
+        "name": "Rolling Stone: 500 Greatest Albums of All Time: 2003 edition",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "17"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 17,
+      "series": {
+        "disambiguation": "",
+        "id": "8668518f-4a1e-4802-8b0d-81703ced6418",
+        "name": "Rolling Stone: 500 Greatest Albums of All Time: 2012 edition",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "6"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 6,
+      "series": {
+        "disambiguation": "",
+        "id": "6a4b53b9-2756-4afe-93f2-306039d41910",
+        "name": "Rolling Stone: 500 Greatest Albums of All Time: 2020 edition",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "6"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 6,
+      "series": {
+        "disambiguation": "",
+        "id": "bb3d9d84-75b8-4e67-8ad7-dcc38f764bf3",
+        "name": "Rolling Stone: 500 Greatest Albums of All Time: 2023 edition",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "4"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 4,
+      "series": {
+        "disambiguation": "",
+        "id": "acf170fe-b358-4140-9e32-93a9c7afa544",
+        "name": "The Guardian 100 Best Albums Ever",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "10"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 10,
+      "series": {
+        "disambiguation": "",
+        "id": "89d67b7e-f8eb-4d0d-a4a1-515b9d0b0f63",
+        "name": "Treble: The 150 Best Albums of the 1990s",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "9"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 9,
+      "series": {
+        "disambiguation": "",
+        "id": "c5412478-1173-490c-a989-bd51f5b7c3aa",
+        "name": "Uncut: The 500 Greatest Albums of the 1990s",
+        "type": "Release group series",
+        "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "allmusic",
+      "type-id": "a50a1d20-2b20-4d2c-9a29-eb771dd78386",
+      "url": {
+        "id": "3934a8ed-e03d-435b-a683-a54956c78c4e",
+        "resource": "https://www.allmusic.com/album/mw0000185616"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discography entry",
+      "type-id": "5849de4a-78ae-4876-975d-2181107e70b7",
+      "url": {
+        "id": "54732164-aa67-424d-b5cd-e5df0901303b",
+        "resource": "https://www.last.fm/music/Nirvana/Nevermind"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discogs",
+      "type-id": "99e550f3-5ab4-3110-b5b9-fe01d970b126",
+      "url": {
+        "id": "68f283c8-b8db-4b07-97b3-f04a4ce660a6",
+        "resource": "https://www.discogs.com/master/13814"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "lyrics",
+      "type-id": "156344d3-da8b-40c6-8b10-7b1c22727124",
+      "url": {
+        "id": "d6aa30ed-13c2-476b-ab17-6c687a651b93",
+        "resource": "https://genius.com/albums/Nirvana/Nevermind"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "38320e40-9f4a-3ae7-8cb2-3f3c9c5d856d",
+      "url": {
+        "id": "56ff5350-3163-4e17-aa7c-8c01e96365d9",
+        "resource": "http://musicmoz.org/Bands_and_Artists/N/Nirvana/Discography/Nevermind/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "38320e40-9f4a-3ae7-8cb2-3f3c9c5d856d",
+      "url": {
+        "id": "0aa9696e-0054-404c-bf92-977ddf05da18",
+        "resource": "https://rateyourmusic.com/release/album/nirvana/nevermind/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "38320e40-9f4a-3ae7-8cb2-3f3c9c5d856d",
+      "url": {
+        "id": "7e8eb6fb-b842-4de3-8753-3dd7d58c1273",
+        "resource": "https://www.offiziellecharts.de/charts/album-details-1360"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "38320e40-9f4a-3ae7-8cb2-3f3c9c5d856d",
+      "url": {
+        "id": "ded87724-9006-4f5a-a55f-2dae7620a7e2",
+        "resource": "http://www.musik-sammler.de/album/26430"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "review",
+      "type-id": "c3ac9c3b-f546-4d15-873f-b294d2c1b708",
+      "url": {
+        "id": "e41e0acb-c1a9-4fb2-b351-ecc3530d67d5",
+        "resource": "https://www.bbc.co.uk/music/reviews/9pj9"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "review",
+      "type-id": "c3ac9c3b-f546-4d15-873f-b294d2c1b708",
+      "url": {
+        "id": "c928c84d-b64f-46d3-b663-1c927c69a6f0",
+        "resource": "https://www.bbc.co.uk/music/reviews/f8dp"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "review",
+      "type-id": "c3ac9c3b-f546-4d15-873f-b294d2c1b708",
+      "url": {
+        "id": "58684358-89fa-4e5f-910e-75f93eeae4b9",
+        "resource": "http://www.metacritic.com/music/nevermind-20th-anniversary-edition/nirvana"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "wikidata",
+      "type-id": "b988d08c-5d86-4a57-9557-c83b399e3580",
+      "url": {
+        "id": "b8ca25ef-7132-4bd3-a8d7-a125f78c033f",
+        "resource": "https://www.wikidata.org/wiki/Q17444"
+      }
+    }
+  ],
+  "releases": [
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "AU",
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "eccae410-7577-4daa-b602-92d305828331",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+            "iso-3166-1-codes": [
+              "AU"
+            ],
+            "name": "Australia",
+            "sort-name": "Australia",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "XE",
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "3c19711b-b9df-495b-a610-634b1fc48763",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+            "iso-3166-1-codes": [
+              "XE"
+            ],
+            "name": "Europe",
+            "sort-name": "Europe",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "0720642442524",
+      "country": "US",
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "8e061dc4-790e-4587-ba53-011e7852f88d",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442517",
+      "country": "US",
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "f922ec87-4758-421d-a839-3193455345ff",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442517",
+      "country": "US",
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "006cb56d-6eff-4b7d-853f-ecd2db97f3b2",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "US",
+      "date": "1991-09-24",
+      "disambiguation": "First press error, no Endless Nameless",
+      "id": "c12262e2-7185-4942-87ee-da27ddd45ddf",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "US",
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "AU",
+      "date": "1991-09",
+      "disambiguation": "",
+      "id": "1a86752d-278c-4640-a455-b6a73d349a89",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+            "iso-3166-1-codes": [
+              "AU"
+            ],
+            "name": "Australia",
+            "sort-name": "Australia",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "4988067002709",
+      "country": "JP",
+      "date": "1991-11-07",
+      "disambiguation": "",
+      "id": "f8cf1736-f25b-4fdc-bd6c-96ead7eb2f1d",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+            "iso-3166-1-codes": [
+              "JP"
+            ],
+            "name": "Japan",
+            "sort-name": "Japan",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-11-07"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "CA",
+      "date": "1991",
+      "disambiguation": "",
+      "id": "7fb7f5b1-1b4a-4179-a14a-27af0ad53ca7",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+            "iso-3166-1-codes": [
+              "CA"
+            ],
+            "name": "Canada",
+            "sort-name": "Canada",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "777497492006",
+      "country": "CA",
+      "date": "1991",
+      "disambiguation": "columbia house edition",
+      "id": "4cbf7629-4695-3885-9aca-a639e62ba4ab",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+            "iso-3166-1-codes": [
+              "CA"
+            ],
+            "name": "Canada",
+            "sort-name": "Canada",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "77749749200602",
+      "country": "CA",
+      "date": "1991",
+      "disambiguation": "Club Edition",
+      "id": "350a8190-2c4b-4010-9bd2-437857325ac5",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+            "iso-3166-1-codes": [
+              "CA"
+            ],
+            "name": "Canada",
+            "sort-name": "Canada",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442517",
+      "country": "XE",
+      "date": "1991",
+      "disambiguation": "",
+      "id": "704a8006-4ec5-424c-afe2-f4561c4dd79c",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+            "iso-3166-1-codes": [
+              "XE"
+            ],
+            "name": "Europe",
+            "sort-name": "Europe",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "XE",
+      "date": "1991",
+      "disambiguation": "Sonopress Pressing - no DCS opposite the matrix code",
+      "id": "474c4801-3b48-47dd-aee6-3163176b5f64",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+            "iso-3166-1-codes": [
+              "XE"
+            ],
+            "name": "Europe",
+            "sort-name": "Europe",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "XE",
+      "date": "1991",
+      "disambiguation": "First press error, no \"Endless, Nameless\"",
+      "id": "c4682a8e-0213-4173-a604-81b882f074e3",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+            "iso-3166-1-codes": [
+              "XE"
+            ],
+            "name": "Europe",
+            "sort-name": "Europe",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "DE",
+      "date": "1991",
+      "disambiguation": "",
+      "id": "88b363cb-86b2-431f-84b4-525d4aa7aa62",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+            "iso-3166-1-codes": [
+              "DE"
+            ],
+            "name": "Germany",
+            "sort-name": "Germany",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442548",
+      "country": "SA",
+      "date": "1991",
+      "disambiguation": "",
+      "id": "201d5e28-2de4-4e6f-830a-d55c98e57641",
+      "packaging": "Cassette Case",
+      "packaging-id": "c70b737a-0114-39a9-88f7-82843e54f906",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "9705be0d-51fb-3990-8726-ec9f56c66ba0",
+            "iso-3166-1-codes": [
+              "SA"
+            ],
+            "name": "Saudi Arabia",
+            "sort-name": "Saudi Arabia",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "0720642442517",
+      "country": "GB",
+      "date": "1991",
+      "disambiguation": "",
+      "id": "3723c24b-a5a7-3295-b8ab-409a0650efac",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-codes": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "",
+      "country": "US",
+      "date": "1991",
+      "disambiguation": "club edition",
+      "id": "347666eb-86f7-488a-a427-895f6f7ac203",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442548",
+      "country": "US",
+      "date": "1991",
+      "disambiguation": "",
+      "id": "9546f873-a3d1-4d37-8d32-5e6b6623fa26",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": null
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "ES",
+      "date": "1992",
+      "disambiguation": "",
+      "id": "b03ae882-7616-485a-a4c6-2da96cf7932c",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "471c46a7-afc5-31c4-923c-d0444f5053a4",
+            "iso-3166-1-codes": [
+              "ES"
+            ],
+            "name": "Spain",
+            "sort-name": "Spain",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1992"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "015775166622",
+      "country": "US",
+      "date": "1996-03-12",
+      "disambiguation": "",
+      "id": "9dce399d-3ec7-34a4-97d0-b4bac54e5f08",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1996-03-12"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "015775125810",
+      "country": "US",
+      "date": "1996-04",
+      "disambiguation": "200 gram, remastered",
+      "id": "7fcef9db-4772-4960-8bd3-cbad0d5432ca",
+      "packaging": "Gatefold Cover",
+      "packaging-id": "e724a489-a7e8-30a1-a17c-30dfd6831202",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1996-04"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "015775125810",
+      "country": "JP",
+      "date": "1996",
+      "disambiguation": "200 gram, remastered",
+      "id": "0436a889-bd7f-49ce-a899-6df9d61d3ca0",
+      "packaging": "Gatefold Cover",
+      "packaging-id": "e724a489-a7e8-30a1-a17c-30dfd6831202",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+            "iso-3166-1-codes": [
+              "JP"
+            ],
+            "name": "Japan",
+            "sort-name": "Japan",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1996"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "Nirvana",
+                "primary": true,
+                "sort-name": "Nirvana",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Nirvana US",
+                "primary": null,
+                "sort-name": "Nirvana US",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "ja",
+                "name": "ニルヴァーナ",
+                "primary": true,
+                "sort-name": "ニルヴァーナ",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              }
+            ],
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "barcode": "720642442524",
+      "country": "SA",
+      "date": "1997",
+      "disambiguation": "",
+      "id": "84aed658-3a84-42d0-97f6-1eb3594a2175",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "9705be0d-51fb-3990-8726-ec9f56c66ba0",
+            "iso-3166-1-codes": [
+              "SA"
+            ],
+            "name": "Saudi Arabia",
+            "sort-name": "Saudi Arabia",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1997"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    }
+  ],
+  "secondary-type-ids": [],
+  "secondary-types": [],
+  "title": "Nevermind"
+}

@@ -1,0 +1,145 @@
+{
+  "label-count": 50212,
+  "label-offset": 0,
+  "labels": [
+    {
+      "aliases": [],
+      "area": {
+        "disambiguation": "",
+        "id": "0eeb01c2-6e31-46ad-96b8-319749f731d2",
+        "name": "Philadelphia",
+        "sort-name": "Philadelphia",
+        "type": null,
+        "type-id": null
+      },
+      "country": null,
+      "disambiguation": "",
+      "id": "23013e4c-a78f-4e16-95e6-ec7cf01a9362",
+      "ipis": [],
+      "isnis": [],
+      "label-code": null,
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": false
+      },
+      "name": "_bruxist",
+      "sort-name": "_bruxist",
+      "type": "Original Production",
+      "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+    },
+    {
+      "aliases": [],
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "country": "US",
+      "disambiguation": "",
+      "id": "45413539-75ef-49d4-8ccd-996cc73446ac",
+      "ipis": [],
+      "isnis": [],
+      "label-code": null,
+      "life-span": {
+        "begin": "1992-08",
+        "end": null,
+        "ended": true
+      },
+      "name": "-ismist",
+      "sort-name": "-ismist",
+      "type": "Original Production",
+      "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+    },
+    {
+      "aliases": [],
+      "area": {
+        "disambiguation": "",
+        "id": "63fea4b5-9559-4531-a6a5-be934276ec3b",
+        "name": "Oberlin",
+        "sort-name": "Oberlin",
+        "type": null,
+        "type-id": null
+      },
+      "country": null,
+      "disambiguation": "Noise",
+      "id": "7995d5be-fc43-4300-813a-a9ea4a82ff94",
+      "ipis": [],
+      "isnis": [],
+      "label-code": null,
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": false
+      },
+      "name": "_____electronics",
+      "sort-name": "_____electronics",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "aliases": [],
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "country": "US",
+      "disambiguation": "",
+      "id": "b48ebfbc-054a-4c42-a070-435a7aadb986",
+      "ipis": [],
+      "isnis": [],
+      "label-code": null,
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": false
+      },
+      "name": "____ Forest Records",
+      "sort-name": "____ Forest Records",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "aliases": [],
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "country": "US",
+      "disambiguation": "",
+      "id": "f24a18cb-fb3a-4847-b10f-632e28061915",
+      "ipis": [],
+      "isnis": [],
+      "label-code": null,
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": false
+      },
+      "name": "_underscore",
+      "sort-name": "_underscore",
+      "type": "Original Production",
+      "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+    }
+  ]
+}

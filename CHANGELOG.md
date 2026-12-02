@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
+adheres to [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - Unreleased
+
+First version. Not published on crates.io.
+
+### Added
+
+- Blocking client (`ureq`, default) and async client (`reqwest`, tokio),
+  with custom transports through the `BlockingTransport` and
+  `AsyncTransport` traits. The client cannot be built without a User-Agent.
+- Lookup, browse and search of artists, releases, release groups,
+  recordings and labels.
+- Includes typed per entity, with `rels` and dependency checks before the
+  request; release type and status filters.
+- Browse restricted at compile time to the links MusicBrainz supports.
+- Automatic pagination: `pages()` / `items()` iterators, and streams for
+  the async client.
+- Typed Lucene query builders with escaped values, and raw queries.
+- Typed identifiers (`Mbid<Artist>`), partial dates, ISO codes, own
+  `Timestamp` type with an optional `jiff` conversion (`jiff_1`).
+- Tolerant models: unknown values are kept as `Unknown(String)`, never an
+  error.
+- Rate limiting shared by the whole process: 1 request every 1.1 s, no
+  burst, retries included; slows down on `503` and recovers after 10
+  successes or 15 s without `503`; detects external saturation and then only
+  sends spaced probes (`Error::RateLimited { saturated: true, .. }`).
+- `RateLimitScope` in `Error::RateLimited` and `RateLimitInfo`: tells a
+  server-wide limit (MusicBrainz or its search server busy for everybody)
+  from the IP limit, from the `X-RateLimit-Zone` header.
+- Rate-limit refusals do not use up retry attempts while a limiter is
+  active: only the deadline bounds them.
+- Rate shared between the processes of a machine (`cross-process`).
+- `tracing` events for the rate limiter.

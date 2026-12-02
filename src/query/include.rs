@@ -1,10 +1,17 @@
 //! Includes (`inc=`), typed per entity and per context (ADR-006).
 //!
-//! Every include of the API has a fixed position in [`NAMES`]; a set of
+//! Every include of the API has a fixed position in `NAMES`; a set of
 //! includes is a bitset rendered in that order, so the same request always
 //! produces the same URL (stable cache keys and fixtures).
+//!
+//! Including another entity's include does not compile; dependencies between
+//! includes (e.g. `isrcs` needs `recordings`) are checked at run time, before
+//! anything is sent, and fail with [`Error::InvalidInput`].
+//!
+//! The `user-*` includes arrive with authentication (phase 3).
 
-use crate::model::Artist;
+use crate::error::Error;
+use crate::model::{Artist, Label, Recording, Release, ReleaseGroup};
 
 /// Every include name, in rendering order.
 const NAMES: [&str; 36] = [
@@ -66,7 +73,23 @@ pub trait Include: Copy + sealed::Sealed {
     }
 
     #[doc(hidden)]
-    fn position(self) -> u8;
+    fn position(self) -> u8 {
+        let name = self.api_name();
+        let pos = NAMES.iter().position(|n| *n == name).unwrap_or(NAMES.len());
+        u8::try_from(pos).unwrap_or(u8::MAX)
+    }
+}
+
+/// A dependency: `include` is only valid with at least one of `needs_any`.
+#[doc(hidden)]
+#[derive(Debug, Clone, Copy)]
+pub struct Rule {
+    include: &'static str,
+    needs_any: &'static [&'static str],
+}
+
+pub(crate) const fn rule(include: &'static str, needs_any: &'static [&'static str]) -> Rule {
+    Rule { include, needs_any }
 }
 
 /// Ordered, deduplicated set of includes.
@@ -96,52 +119,258 @@ impl IncSet {
             .map(|(_, n)| *n)
     }
 
+    pub(crate) fn contains(self, name: &str) -> bool {
+        self.names().any(|n| n == name)
+    }
+
     pub(crate) fn requires_auth(self) -> bool {
         self.names().any(|n| n.starts_with("user-"))
     }
+
+    /// Checks the dependencies of `rules`, plus the rule common to every
+    /// entity: a level modifier needs a relationship include.
+    pub(crate) fn check(self, rules: &[Rule]) -> Result<(), Error> {
+        for r in rules {
+            if self.contains(r.include) && !r.needs_any.iter().any(|n| self.contains(n)) {
+                return Err(Error::InvalidInput {
+                    what: "includes",
+                    reason: format!("`{}` needs one of: {}", r.include, r.needs_any.join(", ")),
+                });
+            }
+        }
+        let has_level = self.names().any(|n| n.ends_with("-level-rels"));
+        let has_rels = self
+            .names()
+            .any(|n| n.ends_with("-rels") && !n.ends_with("-level-rels"));
+        if has_level && !has_rels {
+            return Err(Error::InvalidInput {
+                what: "includes",
+                reason: "a level modifier (`*-level-rels`) needs a relationship include".to_owned(),
+            });
+        }
+        Ok(())
+    }
 }
 
-/// Declares an include enum for one entity and context.
+/// Declares an include enum; `+ rels` adds `Rel(Rel)`, `+ levels` adds
+/// `Level(RelLevel)`, with the matching `From` conversions.
 macro_rules! include_enum {
+    ($(#[$meta:meta])* $name:ident { $($body:tt)* }) => {
+        include_enum!(@impl $(#[$meta])* $name { $($body)* } []);
+    };
+    ($(#[$meta:meta])* $name:ident { $($body:tt)* } + rels) => {
+        include_enum!(@impl $(#[$meta])* $name { $($body)* } [Rel(Rel)]);
+    };
+    ($(#[$meta:meta])* $name:ident { $($body:tt)* } + rels + levels) => {
+        include_enum!(@impl $(#[$meta])* $name { $($body)* } [Rel(Rel), Level(RelLevel)]);
+    };
     (
-        $(#[$meta:meta])*
-        $name:ident { $( $(#[$vmeta:meta])* $variant:ident = $api:literal ),+ $(,)? }
+        @impl $(#[$meta:meta])* $name:ident {
+            $( $(#[$vmeta:meta])* $variant:ident = $api:literal ),* $(,)?
+        } [ $( $ev:ident ( $et:ident ) ),* ]
     ) => {
         $(#[$meta])*
         #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
         #[non_exhaustive]
         pub enum $name {
-            $( $(#[$vmeta])* #[doc = concat!("`inc=", $api, "`")] $variant, )+
+            $( $(#[$vmeta])* #[doc = concat!("`inc=", $api, "`")] $variant, )*
+            $( #[doc = concat!("See [`", stringify!($et), "`].")] $ev($et), )*
         }
 
         impl sealed::Sealed for $name {}
 
         impl Include for $name {
             fn api_name(self) -> &'static str {
-                match self { $( Self::$variant => $api, )+ }
-            }
-
-            fn position(self) -> u8 {
-                let name = self.api_name();
-                let pos = NAMES.iter().position(|n| *n == name).unwrap_or(NAMES.len());
-                u8::try_from(pos).unwrap_or(u8::MAX)
+                match self {
+                    $( Self::$variant => $api, )*
+                    $( Self::$ev(inner) => inner.api_name(), )*
+                }
             }
         }
+
+        $(
+            impl From<$et> for $name {
+                fn from(inner: $et) -> Self {
+                    Self::$ev(inner)
+                }
+            }
+        )*
     };
+}
+
+include_enum! {
+    /// Relationship includes: `X-rels` returns the relationships **to
+    /// entities of type X**. Valid for every entity.
+    Rel {
+        Area = "area-rels",
+        Artist = "artist-rels",
+        Event = "event-rels",
+        Genre = "genre-rels",
+        Instrument = "instrument-rels",
+        Label = "label-rels",
+        Place = "place-rels",
+        Recording = "recording-rels",
+        Release = "release-rels",
+        ReleaseGroup = "release-group-rels",
+        Series = "series-rels",
+        Url = "url-rels",
+        Work = "work-rels",
+    }
+}
+
+include_enum! {
+    /// Level modifiers: they extend relationship includes to the recordings
+    /// or works of a release (with `recordings`). Meaningless alone.
+    RelLevel {
+        Recording = "recording-level-rels",
+        Work = "work-level-rels",
+        ReleaseGroup = "release-group-level-rels",
+    }
 }
 
 include_enum! {
     /// Includes of an artist lookup.
     ///
-    /// Phase 0 covers the includes whose data the [`Artist`] model can hold;
-    /// sub-queries (`releases`…) and relationships arrive with their models.
+    /// Sub-queries return at most 25 linked entities: browse for all of them.
     ArtistInc {
+        Recordings = "recordings",
+        Releases = "releases",
+        ReleaseGroups = "release-groups",
+        Works = "works",
+        /// Needs `Releases`.
+        VariousArtists = "various-artists",
+        Media = "media",
+        DiscIds = "discids",
+        Isrcs = "isrcs",
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
         Ratings = "ratings",
         Genres = "genres",
-    }
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a release lookup.
+    ReleaseInc {
+        ArtistCredits = "artist-credits",
+        Labels = "labels",
+        Recordings = "recordings",
+        ReleaseGroups = "release-groups",
+        Media = "media",
+        DiscIds = "discids",
+        /// Needs `Recordings`.
+        Isrcs = "isrcs",
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Genres = "genres",
+    } + rels + levels
+}
+
+include_enum! {
+    /// Includes of a release group lookup.
+    ReleaseGroupInc {
+        Releases = "releases",
+        ArtistCredits = "artist-credits",
+        Media = "media",
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a recording lookup.
+    RecordingInc {
+        Releases = "releases",
+        ReleaseGroups = "release-groups",
+        ArtistCredits = "artist-credits",
+        Media = "media",
+        Isrcs = "isrcs",
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a label lookup.
+    LabelInc {
+        Releases = "releases",
+        Media = "media",
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of an artist browse.
+    ArtistBrowseInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a release browse (no ratings).
+    ReleaseBrowseInc {
+        ArtistCredits = "artist-credits",
+        Labels = "labels",
+        Recordings = "recordings",
+        ReleaseGroups = "release-groups",
+        Media = "media",
+        DiscIds = "discids",
+        /// Needs `Recordings`.
+        Isrcs = "isrcs",
+        Annotation = "annotation",
+        Tags = "tags",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a release group browse.
+    ReleaseGroupBrowseInc {
+        ArtistCredits = "artist-credits",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a recording browse.
+    RecordingBrowseInc {
+        ArtistCredits = "artist-credits",
+        Isrcs = "isrcs",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a label browse.
+    LabelBrowseInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
 }
 
 /// Entities that can be looked up by MBID.
@@ -152,11 +381,47 @@ pub trait Entity: crate::ids::MbidKind + serde::de::DeserializeOwned {
     const PATH: &'static str;
     /// Includes accepted by a lookup.
     type LookupInc: Include;
+    #[doc(hidden)]
+    const LOOKUP_RULES: &'static [Rule];
 }
 
 impl Entity for Artist {
     const PATH: &'static str = "artist";
     type LookupInc = ArtistInc;
+    const LOOKUP_RULES: &'static [Rule] = &[
+        rule("various-artists", &["releases"]),
+        rule("media", &["releases"]),
+        rule("discids", &["releases"]),
+        rule("isrcs", &["recordings"]),
+    ];
+}
+
+impl Entity for Release {
+    const PATH: &'static str = "release";
+    type LookupInc = ReleaseInc;
+    const LOOKUP_RULES: &'static [Rule] = &[
+        rule("isrcs", &["recordings"]),
+        rule("recording-level-rels", &["recordings"]),
+        rule("work-level-rels", &["recordings"]),
+    ];
+}
+
+impl Entity for ReleaseGroup {
+    const PATH: &'static str = "release-group";
+    type LookupInc = ReleaseGroupInc;
+    const LOOKUP_RULES: &'static [Rule] = &[rule("media", &["releases"])];
+}
+
+impl Entity for Recording {
+    const PATH: &'static str = "recording";
+    type LookupInc = RecordingInc;
+    const LOOKUP_RULES: &'static [Rule] = &[rule("media", &["releases"])];
+}
+
+impl Entity for Label {
+    const PATH: &'static str = "label";
+    type LookupInc = LabelInc;
+    const LOOKUP_RULES: &'static [Rule] = &[rule("media", &["releases"])];
 }
 
 #[cfg(test)]
@@ -169,14 +434,15 @@ mod tests {
         dedup.sort_unstable();
         dedup.dedup();
         assert_eq!(dedup.len(), NAMES.len());
-        for inc in [
-            ArtistInc::Aliases,
-            ArtistInc::Annotation,
-            ArtistInc::Tags,
-            ArtistInc::Ratings,
-            ArtistInc::Genres,
-        ] {
-            assert!(usize::from(inc.position()) < NAMES.len());
+        let positions = [
+            ArtistInc::Aliases.position(),
+            ArtistInc::Rel(Rel::Url).position(),
+            ReleaseInc::Level(RelLevel::Recording).position(),
+            RecordingInc::Isrcs.position(),
+            ReleaseBrowseInc::Isrcs.position(),
+        ];
+        for p in positions {
+            assert!(usize::from(p) < NAMES.len());
         }
     }
 
@@ -184,9 +450,49 @@ mod tests {
     fn set_is_ordered_and_deduplicated() {
         let mut s = IncSet::default();
         s.insert(ArtistInc::Genres);
+        s.insert(ArtistInc::from(Rel::Url));
         s.insert(ArtistInc::Aliases);
         s.insert(ArtistInc::Genres);
-        assert_eq!(s.names().collect::<Vec<_>>(), ["aliases", "genres"]);
+        assert_eq!(
+            s.names().collect::<Vec<_>>(),
+            ["aliases", "genres", "url-rels"]
+        );
         assert!(!s.requires_auth());
+    }
+
+    fn set<I: Include>(incs: &[I]) -> IncSet {
+        let mut s = IncSet::default();
+        for i in incs {
+            s.insert(*i);
+        }
+        s
+    }
+
+    #[test]
+    fn dependencies_are_checked() {
+        let ok = set(&[ArtistInc::Releases, ArtistInc::VariousArtists]);
+        assert!(ok.check(Artist::LOOKUP_RULES).is_ok());
+        let missing = set(&[ArtistInc::VariousArtists]);
+        assert!(missing.check(Artist::LOOKUP_RULES).is_err());
+        let isrcs = set(&[ReleaseInc::Isrcs]);
+        assert!(isrcs.check(Release::LOOKUP_RULES).is_err());
+        // A level modifier needs a relationship include, and recordings.
+        let level = set(&[
+            ReleaseInc::Recordings,
+            ReleaseInc::Level(RelLevel::Recording),
+        ]);
+        assert!(level.check(Release::LOOKUP_RULES).is_err());
+        let level_ok = set(&[
+            ReleaseInc::Recordings,
+            ReleaseInc::Level(RelLevel::Recording),
+            ReleaseInc::Rel(Rel::Artist),
+        ]);
+        assert!(level_ok.check(Release::LOOKUP_RULES).is_ok());
+        // Recording ISRCs need nothing else.
+        assert!(
+            set(&[RecordingInc::Isrcs])
+                .check(Recording::LOOKUP_RULES)
+                .is_ok()
+        );
     }
 }

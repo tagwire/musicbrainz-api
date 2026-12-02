@@ -1,0 +1,181 @@
+{
+  "artists": [
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "ニルヴァーナ",
+          "primary": true,
+          "sort-name": "ニルヴァーナ",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "Nirvana",
+          "primary": true,
+          "sort-name": "Nirvana",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Nirvana US",
+          "primary": null,
+          "sort-name": "Nirvana US",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "begin-area": {
+        "id": "a640b45c-c173-49b1-8030-973603e895b5",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Aberdeen",
+        "sort-name": "Aberdeen",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "country": "US",
+      "disambiguation": "1980s–1990s US grunge band",
+      "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+      "isnis": [
+        "0000000123486830"
+      ],
+      "life-span": {
+        "begin": "1987",
+        "end": "1994-04-05",
+        "ended": true
+      },
+      "name": "Nirvana",
+      "score": 100,
+      "sort-name": "Nirvana",
+      "type": "Group",
+      "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+    },
+    {
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "US",
+      "id": "c3a64a25-251b-4d03-afba-1471440245b8",
+      "life-span": {
+        "begin": "2009",
+        "ended": null
+      },
+      "name": "Approaching Nirvana",
+      "score": 75,
+      "sort-name": "Approaching Nirvana",
+      "type": "Group",
+      "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+    },
+    {
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "US",
+      "gender": "female",
+      "gender-id": "93452b5a-a947-30c8-934f-6a4056b151c2",
+      "id": "206419e0-3a7a-49ce-8437-4e757767d02b",
+      "isnis": [
+        "0000000467312551"
+      ],
+      "life-span": {
+        "ended": null
+      },
+      "name": "Nirvana Savoury",
+      "score": 56,
+      "sort-name": "Savoury, Nirvana",
+      "type": "Person",
+      "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+    },
+    {
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "begin-area": {
+        "id": "29a709d8-0320-493e-8d0c-f2c386662b7f",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Chicago",
+        "sort-name": "Chicago",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "country": "US",
+      "disambiguation": "Nirvana tribute band from Chicago",
+      "id": "e43ad11b-5d29-45ae-90f7-73ac47fb815d",
+      "life-span": {
+        "ended": null
+      },
+      "name": "Smells Like Nirvana",
+      "score": 53,
+      "sort-name": "Smells Like Nirvana",
+      "type": "Group",
+      "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+    },
+    {
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "US",
+      "id": "4a59229c-67b6-4577-8a32-1ff3c3b94371",
+      "life-span": {
+        "ended": null
+      },
+      "name": "Nirvani - A Nirvana Tribute Experience",
+      "score": 48,
+      "sort-name": "Nirvani - A Nirvana Tribute Experience",
+      "type": "Group",
+      "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+    }
+  ],
+  "count": 5,
+  "created": "2026-12-01T20:11:43.893Z",
+  "offset": 0
+}

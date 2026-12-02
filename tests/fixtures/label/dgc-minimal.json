@@ -1,0 +1,28 @@
+{
+  "area": {
+    "disambiguation": "",
+    "id": "489ce91b-6658-3307-9877-795b68554c98",
+    "iso-3166-1-codes": [
+      "US"
+    ],
+    "name": "United States",
+    "sort-name": "United States",
+    "type": null,
+    "type-id": null
+  },
+  "country": "US",
+  "disambiguation": "DGC logo with any subtitle (\"David Geffen Company\", \"DGC Records\", \"Geffen Records, Inc.\")",
+  "id": "68803e28-86fe-4a95-985f-8e493795ab31",
+  "ipis": [],
+  "isnis": [],
+  "label-code": 6406,
+  "life-span": {
+    "begin": "1990",
+    "end": null,
+    "ended": true
+  },
+  "name": "DGC Records",
+  "sort-name": "DGC Records",
+  "type": "Imprint",
+  "type-id": "b6285b2a-3514-3d43-80df-fcf528824ded"
+}

@@ -1,4 +1,4 @@
-error[E0277]: `musicbrainz_api::model::Artist` cannot be browsed by `Genre`
+error[E0277]: `musicbrainz_api::model::Artist` cannot be browsed by `musicbrainz_api::model::Genre`
   --> tests/ui/browse_not_allowed.rs:11:42
    |
 11 |     let _ = client.browse::<Artist>().by(rock);
@@ -6,16 +6,15 @@ error[E0277]: `musicbrainz_api::model::Artist` cannot be browsed by `Genre`
    |                                       |
    |                                       required by a bound introduced by this call
    |
-   = help: the trait `BrowseBy<Genre>` is not implemented for `musicbrainz_api::model::Artist`
+   = help: the trait `BrowseBy<musicbrainz_api::model::Genre>` is not implemented for `musicbrainz_api::model::Artist`
    = note: see the "browsable by" table in the documentation of `musicbrainz_api::model::Artist`
-help: `musicbrainz_api::model::Artist` implements trait `BrowseBy<L>`
-  --> src/query/browse.rs
-   |
-   | impl BrowseBy<Area> for Artist {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BrowseBy<Area>`
-...
-   | impl BrowseBy<Collection> for Artist {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BrowseBy<Collection>`
+   = help: `musicbrainz_api::model::Artist` implements trait `BrowseBy<L>`:
+             BrowseBy<Collection>
+             BrowseBy<musicbrainz_api::model::Area>
+             BrowseBy<musicbrainz_api::model::Recording>
+             BrowseBy<musicbrainz_api::model::Release>
+             BrowseBy<musicbrainz_api::model::ReleaseGroup>
+             BrowseBy<musicbrainz_api::model::Work>
 note: required by a bound in `BrowseStart::<'c, C, E>::by`
   --> src/query/browse.rs
    |

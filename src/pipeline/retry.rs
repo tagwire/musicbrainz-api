@@ -27,6 +27,10 @@ impl Default for RetryPolicy {
 
 impl RetryPolicy {
     /// Total number of attempts, first one included (minimum 1). Default 3.
+    ///
+    /// Rate-limit refusals (`503`) do not count when a rate limiter is
+    /// active: the limiter spaces their retries and only the deadline
+    /// bounds them. They count when the limiter is disabled.
     #[must_use]
     pub const fn max_attempts(mut self, n: u32) -> Self {
         self.max_attempts = if n == 0 { 1 } else { n };

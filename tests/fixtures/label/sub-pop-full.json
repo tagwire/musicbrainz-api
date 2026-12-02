@@ -1,0 +1,1659 @@
+{
+  "aliases": [
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "en",
+      "name": "S>U>B P<O<P",
+      "primary": false,
+      "sort-name": "S>U>B P<O<P",
+      "type": "Label name",
+      "type-id": "3a1a0c48-d885-3b89-87b2-9e8a483c5675"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Sub Pop",
+      "primary": null,
+      "sort-name": "Sub Pop",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Sub Pop Germany",
+      "primary": null,
+      "sort-name": "Sub Pop Germany",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "en",
+      "name": "Sub Pop Records",
+      "primary": false,
+      "sort-name": "Sub Pop Records",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Sub Pop Records (Germany)",
+      "primary": null,
+      "sort-name": "Sub Pop Records (Germany)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "SubPop",
+      "primary": null,
+      "sort-name": "SubPop",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Subterranean Pop",
+      "primary": null,
+      "sort-name": "Subterranean Pop",
+      "type": null,
+      "type-id": null
+    }
+  ],
+  "area": {
+    "disambiguation": "",
+    "id": "489ce91b-6658-3307-9877-795b68554c98",
+    "iso-3166-1-codes": [
+      "US"
+    ],
+    "name": "United States",
+    "sort-name": "United States",
+    "type": null,
+    "type-id": null
+  },
+  "country": "US",
+  "disambiguation": "",
+  "id": "38dc88de-7720-4100-9d5b-3cdc41b0c474",
+  "ipis": [],
+  "isnis": [],
+  "label-code": 8323,
+  "life-span": {
+    "begin": "1979",
+    "end": null,
+    "ended": false
+  },
+  "name": "Sub Pop Records",
+  "relations": [
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "illustrator and graphic designer",
+        "id": "3f49e375-3990-45de-9a9d-00fa56ea035c",
+        "name": "Sasha Barr",
+        "sort-name": "Barr, Sasha",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "2007",
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "creative position at",
+      "type-id": "85d1947c-1986-42f0-947c-80aab72a548f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "f5230572-06e4-453c-a1dd-7a4b560da3bb",
+        "name": "Bruce Pavitt",
+        "sort-name": "Pavitt, Bruce",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "label founder",
+      "type-id": "577996f3-7ff9-45cf-877e-740fb1267a63"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "db119f91-d077-43d8-8beb-0ee5b4323645",
+        "name": "Jon Poneman",
+        "sort-name": "Poneman, Jon",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "label founder",
+      "type-id": "577996f3-7ff9-45cf-877e-740fb1267a63"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "fc578469-4f38-4029-9e2f-0a4c9103277a",
+        "name": "Grand Archives",
+        "sort-name": "Grand Archives",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "2007-04-09",
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "recording contract",
+      "type-id": "b336d682-592f-4486-9f45-3d5d59895bdc"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "e162b2eb-6a42-4240-8c1b-c94d9a0acb73",
+        "name": "CocoRosie",
+        "sort-name": "CocoRosie",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "2010-02",
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "recording contract",
+      "type-id": "b336d682-592f-4486-9f45-3d5d59895bdc"
+    },
+    {
+      "artist": {
+        "country": "CA",
+        "disambiguation": "Toronto-based duo of Bria Salmena and Duncan Hay Jennings",
+        "id": "554e9bbe-8198-497e-9a36-a7f767ca6a52",
+        "name": "Bria",
+        "sort-name": "Bria",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "2020",
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "recording contract",
+      "type-id": "b336d682-592f-4486-9f45-3d5d59895bdc"
+    },
+    {
+      "artist": {
+        "country": "CA",
+        "disambiguation": "indie rock band from Montreal",
+        "id": "dd37309c-94bf-42c6-9a35-636ddedbb8f0",
+        "name": "Corridor",
+        "sort-name": "Corridor",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "recording contract",
+      "type-id": "b336d682-592f-4486-9f45-3d5d59895bdc"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "Jonathan Meiburg of Shearwater plus members of Cross Record",
+        "id": "1bbb1699-b892-4db5-8d27-d3d3580cde04",
+        "name": "Loma",
+        "sort-name": "Loma",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "recording contract",
+      "type-id": "b336d682-592f-4486-9f45-3d5d59895bdc"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "label": {
+        "disambiguation": "",
+        "id": "0cf56645-50ec-4411-aeb6-c9f4ce0f8edb",
+        "label-code": null,
+        "name": "Hardly Art",
+        "sort-name": "Hardly Art",
+        "type": "Original Production",
+        "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "label",
+      "type": "label ownership",
+      "type-id": "ab7a9be0-c060-4852-8f2e-4faf5b33231e"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "label": {
+        "disambiguation": "",
+        "id": "95937f47-582f-4a38-b98f-e3bc9ee87a41",
+        "label-code": null,
+        "name": "Next Ambiance",
+        "sort-name": "Next Ambiance",
+        "type": "Imprint",
+        "type-id": "b6285b2a-3514-3d43-80df-fcf528824ded"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "label",
+      "type": "label ownership",
+      "type-id": "ab7a9be0-c060-4852-8f2e-4faf5b33231e"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "bandcamp",
+      "type-id": "c535de4c-a112-4974-b138-5e0daa56eab5",
+      "url": {
+        "id": "f645091e-5074-4372-908d-5df8db30eef8",
+        "resource": "https://subpop.bandcamp.com/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "blog",
+      "type-id": "1b431eba-0d25-4f27-9151-1bb607f5c8f8",
+      "url": {
+        "id": "1e2e4c58-1a08-403c-a829-efae3dd536a0",
+        "resource": "https://subpop.tumblr.com/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "catalog site",
+      "type-id": "5ac35a29-d29b-4390-b279-587bcd42fc73",
+      "url": {
+        "id": "d0fa6696-c1b2-4d8f-8967-549ec14723db",
+        "resource": "https://www.subpop.com/discography/singles_club"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discogs",
+      "type-id": "5b987f87-25bc-4a2d-b3f1-3618795b8207",
+      "url": {
+        "id": "9bbc59a6-1be0-41ed-bfe0-4d7ae92f7dbd",
+        "resource": "https://www.discogs.com/label/5131"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discogs",
+      "type-id": "5b987f87-25bc-4a2d-b3f1-3618795b8207",
+      "url": {
+        "id": "b6a7d114-8744-4646-94b8-e388233d3f41",
+        "resource": "https://www.discogs.com/label/77343"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "IMDb",
+      "type-id": "dfd36bc7-0c06-49fa-8b79-96978778c716",
+      "url": {
+        "id": "bc88dd1d-3fb1-4843-8866-f11b98d30ad5",
+        "resource": "https://www.imdb.com/company/co0109498/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "myspace",
+      "type-id": "240ba9dc-9898-4505-9bf7-32a53a695612",
+      "url": {
+        "id": "289131d4-2cde-4a57-83d4-e232303834ae",
+        "resource": "https://myspace.com/subpoprecords"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "official site",
+      "type-id": "fe108f43-acb9-4ad1-8be3-57e6ec5b17b6",
+      "url": {
+        "id": "3d91e4b8-63e4-4d58-8a46-4d12703b4e6a",
+        "resource": "https://www.subpop.com/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "other databases",
+      "type-id": "83eca2b3-5ae1-43f5-a732-56fa9a8591b1",
+      "url": {
+        "id": "55ec64fd-8b55-4013-93ff-677ba0f6723f",
+        "resource": "https://rateyourmusic.com/label/sub_pop_records/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "dc1a65f4-6458-4f3d-bbb1-57e58668d6e7",
+      "url": {
+        "id": "97653e77-725e-49dd-87a4-095810334091",
+        "resource": "https://music.apple.com/us/label/1544001416"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "dc1a65f4-6458-4f3d-bbb1-57e58668d6e7",
+      "url": {
+        "id": "278f1350-ed1f-470b-b816-845b2f6349b3",
+        "resource": "https://ototoy.jp/labels/226857"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "dc1a65f4-6458-4f3d-bbb1-57e58668d6e7",
+      "url": {
+        "id": "bd48922e-0d7b-4ce1-9c7a-141520ca7c8a",
+        "resource": "https://www.qobuz.com/au-en/label/sub-pop-records-7/download-streaming-albums/10198081"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "dc1a65f4-6458-4f3d-bbb1-57e58668d6e7",
+      "url": {
+        "id": "13b3dabe-a9e2-443c-8e96-fd9898c52a40",
+        "resource": "https://www.qobuz.com/gb-en/label/sub-pop-records-7/download-streaming-albums/10198081"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "dc1a65f4-6458-4f3d-bbb1-57e58668d6e7",
+      "url": {
+        "id": "aea3089a-70b5-4900-9799-390d3376adc2",
+        "resource": "https://www.qobuz.com/uk-en/label/sub-pop-records-7/download-streaming-albums/10198081"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "purchase for download",
+      "type-id": "dc1a65f4-6458-4f3d-bbb1-57e58668d6e7",
+      "url": {
+        "id": "0f2baf67-7dbf-47c4-963e-334594b1a8d4",
+        "resource": "https://www.qobuz.com/us-en/label/sub-pop-records-7/download-streaming-albums/10198081"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "social network",
+      "type-id": "5d217d99-bc05-4a76-836d-c91eec4ba818",
+      "url": {
+        "id": "0c831b91-36d9-4d9d-b94d-c9090576787f",
+        "resource": "https://bsky.app/profile/subpop.bsky.social"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "social network",
+      "type-id": "5d217d99-bc05-4a76-836d-c91eec4ba818",
+      "url": {
+        "id": "d8913e1b-e45d-4c2f-90fe-0dd93aa3df1c",
+        "resource": "https://twitter.com/subpop"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "social network",
+      "type-id": "5d217d99-bc05-4a76-836d-c91eec4ba818",
+      "url": {
+        "id": "f3ecadda-1a33-45a7-8ce3-16911be0eff8",
+        "resource": "https://www.facebook.com/subpoprecords"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "social network",
+      "type-id": "5d217d99-bc05-4a76-836d-c91eec4ba818",
+      "url": {
+        "id": "29ce8984-d3e5-4f42-b49a-1d301dff9d57",
+        "resource": "https://www.instagram.com/subpop/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "soundcloud",
+      "type-id": "a31d05ba-3b82-47b2-ab8b-1fe73b5459e2",
+      "url": {
+        "id": "2da47d12-d9fd-47c2-bf4d-9cccb82bc0e1",
+        "resource": "https://soundcloud.com/subpop"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "cbe05bdd-a877-4cc6-8060-7ba43a2516ef",
+      "url": {
+        "id": "bd48922e-0d7b-4ce1-9c7a-141520ca7c8a",
+        "resource": "https://www.qobuz.com/au-en/label/sub-pop-records-7/download-streaming-albums/10198081"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "cbe05bdd-a877-4cc6-8060-7ba43a2516ef",
+      "url": {
+        "id": "13b3dabe-a9e2-443c-8e96-fd9898c52a40",
+        "resource": "https://www.qobuz.com/gb-en/label/sub-pop-records-7/download-streaming-albums/10198081"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "cbe05bdd-a877-4cc6-8060-7ba43a2516ef",
+      "url": {
+        "id": "aea3089a-70b5-4900-9799-390d3376adc2",
+        "resource": "https://www.qobuz.com/uk-en/label/sub-pop-records-7/download-streaming-albums/10198081"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "streaming",
+      "type-id": "cbe05bdd-a877-4cc6-8060-7ba43a2516ef",
+      "url": {
+        "id": "0f2baf67-7dbf-47c4-963e-334594b1a8d4",
+        "resource": "https://www.qobuz.com/us-en/label/sub-pop-records-7/download-streaming-albums/10198081"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "wikidata",
+      "type-id": "75d87e83-d927-4580-ba63-44dc76256f98",
+      "url": {
+        "id": "d56f7283-51d3-4367-9965-1bccdb67dc79",
+        "resource": "https://www.wikidata.org/wiki/Q778673"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "youtube",
+      "type-id": "d9c71059-ba9d-4135-b909-481d12cf84e3",
+      "url": {
+        "id": "07323191-15b7-4258-ac58-1c0061566152",
+        "resource": "https://www.youtube.com/subpop"
+      }
+    }
+  ],
+  "releases": [
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1981",
+      "disambiguation": "",
+      "id": "29ca0008-9958-4063-a1b4-a5fa22b0aef7",
+      "packaging": "Cassette Case",
+      "packaging-id": "c70b737a-0114-39a9-88f7-82843e54f906",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1981"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Sub Pop 5"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1982",
+      "disambiguation": "",
+      "id": "0682426d-4a11-4072-80de-55c8479dd266",
+      "packaging": "Cassette Case",
+      "packaging-id": "c70b737a-0114-39a9-88f7-82843e54f906",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1982"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Sub Pop 7"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1983",
+      "disambiguation": "",
+      "id": "934e2bc8-111f-4a73-8dd2-e193a8b453a9",
+      "packaging": "Cassette Case",
+      "packaging-id": "c70b737a-0114-39a9-88f7-82843e54f906",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1983"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Sub Pop 9"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1986-07",
+      "disambiguation": "",
+      "id": "89f0b875-208d-4edd-83ef-5297d8d5e0f2",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1986-07"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Sub Pop 100"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1987-06-02",
+      "disambiguation": "",
+      "id": "6ea0f8bc-a9ea-4b34-b1cc-26069e43cd80",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1987-06-02"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Hunted Down / Nothing to Say"
+    },
+    {
+      "aliases": [],
+      "barcode": "7091286306675",
+      "country": "US",
+      "date": "1987-10-01",
+      "disambiguation": "",
+      "id": "25dfcf83-cbad-4782-9caa-ed18ef30cd51",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1987-10-01"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Screaming Life"
+    },
+    {
+      "aliases": [],
+      "barcode": "",
+      "country": "US",
+      "date": "1987",
+      "disambiguation": "",
+      "id": "383c55c0-8c49-451a-9f47-5b49a4d6cfe4",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1987"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Dry as a Bone"
+    },
+    {
+      "aliases": [],
+      "barcode": "",
+      "country": "US",
+      "date": "1987",
+      "disambiguation": "yellow insert",
+      "id": "4d416066-9c09-4eaa-9bdd-16a2fd63aa71",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1987"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": null,
+        "script": null
+      },
+      "title": "Dry as a Bone"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1988-05-01",
+      "disambiguation": "",
+      "id": "57f57400-da68-44e3-ae4a-f2d555aa1927",
+      "packaging": "Cassette Case",
+      "packaging-id": "c70b737a-0114-39a9-88f7-82843e54f906",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-05-01"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": null,
+        "script": null
+      },
+      "title": "Rehab Doll"
+    },
+    {
+      "aliases": [],
+      "barcode": "",
+      "country": "US",
+      "date": "1988-05",
+      "disambiguation": "",
+      "id": "2ea5b043-01ee-489a-ba55-60706f725fd7",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-05"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Clear Black Paper"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1988-06-01",
+      "disambiguation": "",
+      "id": "0a15cea0-3fe5-404d-ada1-282f90b64713",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-06-01"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Trapped / Guts"
+    },
+    {
+      "aliases": [],
+      "barcode": "",
+      "country": "US",
+      "date": "1988-06",
+      "disambiguation": "",
+      "id": "7097f4a8-1db9-4541-85ed-8e3883b2482a",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-06"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Two Way Street / Six Foot Under"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1988-08-01",
+      "disambiguation": "",
+      "id": "920cabfb-c14d-47e2-b0fd-efa93d736d31",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-08-01"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Touch Me I'm Sick / Sweet Young Thing Ain't Sweet No More"
+    },
+    {
+      "aliases": [],
+      "barcode": "",
+      "country": "US",
+      "date": "1988-08",
+      "disambiguation": "",
+      "id": "464bb80c-cb2a-42c3-b3f0-e64fb32445d3",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-08"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Daisy / Ritual Device"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1988-08",
+      "disambiguation": "",
+      "id": "49b565f7-d9eb-42d8-872c-37db8fb30d5f",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-08"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fopp"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1988-09",
+      "disambiguation": "",
+      "id": "18887c7d-f99f-4106-bd04-db2cd259fed0",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-09"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Hit It Or Quit It"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1988-11",
+      "disambiguation": "",
+      "id": "2c84c9b3-d1d4-48c0-a825-a360f26a5dde",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-11"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Love Buzz / Big Cheese"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1988-12-31",
+      "disambiguation": "",
+      "id": "20ba742e-7cce-4ee2-a985-3dd799c03b91",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-12-31"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Primal Rock Therapy"
+    },
+    {
+      "aliases": [],
+      "barcode": "",
+      "country": "US",
+      "date": "1988-12",
+      "disambiguation": "",
+      "id": "ca07944c-da0d-43d9-bbc5-b69f924a8477",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-12"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Touch Me I'm Sick / Halloween"
+    },
+    {
+      "aliases": [],
+      "barcode": "098787002522",
+      "country": "US",
+      "date": "1988-12",
+      "disambiguation": "",
+      "id": "74ed4fb7-e763-48ad-a21c-eb860e844c7c",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-12"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Sub Pop 200"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1988",
+      "disambiguation": "",
+      "id": "b307e32b-b4f3-45af-8a41-21b2416a3177",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Superfuzz Bigmuff"
+    },
+    {
+      "aliases": [],
+      "barcode": "",
+      "country": "GB",
+      "date": "1988",
+      "disambiguation": "",
+      "id": "2d777b66-1010-4e55-881f-cdf0a7f15659",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-codes": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Sub Pop 200"
+    },
+    {
+      "aliases": [],
+      "barcode": "",
+      "country": "US",
+      "date": "1988",
+      "disambiguation": "",
+      "id": "ecaf789d-1459-4209-ba6e-6d4dd8b013a4",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Rehab Doll"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1989-01",
+      "disambiguation": "",
+      "id": "14392969-5083-454c-bc98-8640c88257b9",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989-01"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Drug Machine"
+    },
+    {
+      "aliases": [],
+      "barcode": null,
+      "country": "US",
+      "date": "1989-02",
+      "disambiguation": "",
+      "id": "b1336456-a81d-41da-b469-1ffbc3740fc0",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989-02"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Chess & Crimes"
+    }
+  ],
+  "sort-name": "Sub Pop Records",
+  "type": "Original Production",
+  "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+}

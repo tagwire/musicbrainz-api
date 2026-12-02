@@ -62,3 +62,538 @@ file = "artist/bjork-supplementary.json"
 path = ["artist", "87c5dedd-371d-4a53-9f7f-80522fb7f3cb"]
 inc = ["aliases", "tags", "ratings", "genres", "annotation"]
 local = true
+
+# ==================================================================================
+# Phase 1: Artist, Release, ReleaseGroup, Recording, Label
+# Committed cases are stripped of CC BY-NC-SA keys by the recorder.
+# ==================================================================================
+
+# --- Lookups ----------------------------------------------------------------------
+[[case]]
+file = "artist/nirvana-subqueries.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["recordings", "releases", "release-groups", "works"]
+
+[[case]]
+file = "artist/nirvana-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["artist-rels", "url-rels", "label-rels", "release-group-rels", "series-rels", "place-rels", "event-rels", "genre-rels"]
+
+[[case]]
+file = "release/nevermind-cd-minimal.json"
+path = ["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"]
+
+[[case]]
+file = "release/nevermind-cd-full.json"
+path = ["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/nevermind-cd-rels.json"
+path = ["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"]
+inc = ["recordings", "artist-rels", "label-rels", "url-rels", "release-rels", "release-group-rels", "recording-rels", "work-rels", "recording-level-rels", "work-level-rels"]
+
+[[case]]
+file = "release/nevermind-vinyl.json"
+path = ["release", "006cb56d-6eff-4b7d-853f-ecd2db97f3b2"]
+inc = ["artist-credits", "labels", "media"]
+
+[[case]]
+file = "release-group/nevermind-minimal.json"
+path = ["release-group", "1b022e01-4da6-387b-8658-8678046e4cef"]
+
+[[case]]
+file = "release-group/nevermind-full.json"
+path = ["release-group", "1b022e01-4da6-387b-8658-8678046e4cef"]
+inc = ["releases", "artist-credits", "aliases", "url-rels", "release-group-rels", "artist-rels", "series-rels"]
+
+[[case]]
+file = "release-group/incesticide-compilation.json"
+path = ["release-group", "01cf1391-141b-3c87-8650-45ade6e59070"]
+inc = ["artist-credits"]
+
+[[case]]
+file = "recording/teen-spirit-minimal.json"
+path = ["recording", "5fb524f1-8cc8-4c04-a921-e34c0a911ea7"]
+
+[[case]]
+file = "recording/teen-spirit-full.json"
+path = ["recording", "5fb524f1-8cc8-4c04-a921-e34c0a911ea7"]
+inc = ["releases", "release-groups", "artist-credits", "isrcs", "aliases"]
+
+[[case]]
+file = "recording/teen-spirit-rels.json"
+path = ["recording", "5fb524f1-8cc8-4c04-a921-e34c0a911ea7"]
+inc = ["artist-rels", "work-rels", "recording-rels", "url-rels", "release-rels", "instrument-rels", "place-rels", "area-rels"]
+
+[[case]]
+file = "label/dgc-minimal.json"
+path = ["label", "68803e28-86fe-4a95-985f-8e493795ab31"]
+
+[[case]]
+file = "label/sub-pop-full.json"
+path = ["label", "38dc88de-7720-4100-9d5b-3cdc41b0c474"]
+inc = ["releases", "aliases", "label-rels", "url-rels", "artist-rels", "area-rels"]
+
+# --- Browse: one page per allowed pair ----------------------------------------------
+[[case]]
+file = "browse-artist/by-recording.json"
+path = ["artist"]
+query = [["recording", "5fb524f1-8cc8-4c04-a921-e34c0a911ea7"]]
+
+[[case]]
+file = "browse-artist/by-release.json"
+path = ["artist"]
+query = [["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"]]
+inc = ["aliases"]
+
+[[case]]
+file = "browse-artist/by-release-group.json"
+path = ["artist"]
+query = [["release-group", "1b022e01-4da6-387b-8658-8678046e4cef"]]
+
+[[case]]
+file = "browse-release/by-artist.json"
+path = ["release"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "10"]]
+inc = ["artist-credits", "labels", "media", "release-groups"]
+
+[[case]]
+file = "browse-release/by-artist-500-tracks.json"
+path = ["release"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "100"]]
+inc = ["recordings"]
+
+[[case]]
+file = "browse-release/by-label.json"
+path = ["release"]
+query = [["label", "68803e28-86fe-4a95-985f-8e493795ab31"], ["limit", "5"]]
+
+[[case]]
+file = "browse-release/by-recording.json"
+path = ["release"]
+query = [["recording", "5fb524f1-8cc8-4c04-a921-e34c0a911ea7"], ["limit", "5"]]
+
+[[case]]
+file = "browse-release/by-release-group-official.json"
+path = ["release"]
+query = [["release-group", "1b022e01-4da6-387b-8658-8678046e4cef"], ["status", "official"], ["limit", "5"]]
+inc = ["media", "discids"]
+
+[[case]]
+file = "browse-release/by-track-artist.json"
+path = ["release"]
+query = [["track_artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]
+
+[[case]]
+file = "browse-release/by-area.json"
+path = ["release"]
+query = [["area", "489ce91b-6658-3307-9877-795b68554c98"], ["limit", "5"]]
+
+[[case]]
+file = "browse-release-group/by-artist-albums.json"
+path = ["release-group"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["type", "album|ep"], ["limit", "10"]]
+inc = ["artist-credits"]
+
+[[case]]
+file = "browse-release-group/by-release.json"
+path = ["release-group"]
+query = [["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"]]
+
+[[case]]
+file = "browse-recording/by-artist.json"
+path = ["recording"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "10"]]
+inc = ["artist-credits", "isrcs"]
+
+[[case]]
+file = "browse-recording/by-release.json"
+path = ["recording"]
+query = [["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"]]
+
+[[case]]
+file = "browse-label/by-release.json"
+path = ["label"]
+query = [["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"]]
+
+[[case]]
+file = "browse-label/by-area.json"
+path = ["label"]
+query = [["area", "489ce91b-6658-3307-9877-795b68554c98"], ["limit", "5"]]
+inc = ["aliases"]
+
+# --- Search (tags are included by the API and stripped by the recorder) ------------
+[[case]]
+file = "search-artist/nirvana.json"
+path = ["artist"]
+query = [["query", "artist:nirvana AND country:US"], ["limit", "5"]]
+
+[[case]]
+file = "search-release/nevermind.json"
+path = ["release"]
+query = [["query", "release:nevermind AND arid:5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]
+
+[[case]]
+file = "search-release-group/nevermind.json"
+path = ["release-group"]
+query = [["query", "releasegroup:nevermind AND primarytype:album"], ["limit", "5"]]
+
+[[case]]
+file = "search-recording/teen-spirit.json"
+path = ["recording"]
+query = [["query", "recording:\"smells like teen spirit\" AND arid:5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]
+
+[[case]]
+file = "search-label/sub-pop.json"
+path = ["label"]
+query = [["query", "label:\"sub pop\""], ["limit", "5"]]
+
+[[case]]
+file = "search-artist/dismax.json"
+path = ["artist"]
+query = [["query", "nirvana (band)"], ["dismax", "true"], ["limit", "3"]]
+
+# --- Phase 1, wider coverage (05-tests-qualite.md §2), CC0 only --------------------
+
+# Releases: statuses, formats, several media, no media, odd scripts.
+[[case]]
+file = "release/bleach-cd.json"
+path = ["release", "02b23593-ad18-4c8c-b30a-5c96b4796289"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/bootleg-vinyl.json"
+path = ["release", "0444b84e-15af-47a4-810a-773258eb9395"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/nevermind-12in-vinyl.json"
+path = ["release", "0fb1bdd3-1443-4569-943f-fc69c6424f99"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/bootleg-cd-cdr.json"
+path = ["release", "1aadc9c4-bcf1-4ad4-9485-7cb0c094f0ad"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/no-media.json"
+path = ["release", "1eaf5726-74ef-46ea-afb7-abe602a2c606"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/nevermind-cassette.json"
+path = ["release", "201d5e28-2de4-4e6f-830a-d55c98e57641"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/bootleg-three-cds.json"
+path = ["release", "2bb62a23-3cbc-453c-b09f-2d75fa553622"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/love-buzz-7in.json"
+path = ["release", "2c84c9b3-d1d4-48c0-a825-a360f26a5dde"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/bootleg-no-format.json"
+path = ["release", "3934d4ba-00d8-4e1f-9582-71590112b6c6"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/promotion-demo-cassette.json"
+path = ["release", "4e3c24c8-f0ae-45c5-a7f1-54715b0e315e"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/no-script.json"
+path = ["release", "695cf41c-a7bc-4968-b7e5-e84d89ec3074"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/no-status.json"
+path = ["release", "9417d98c-1c55-473a-9fd0-c22a99b2e034"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/nevermind-2021-two-cds.json"
+path = ["release", "af67f638-b9ff-4b76-9135-f9588ccdd281"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/nevermind-blu-ray.json"
+path = ["release", "bcc627eb-1fc6-4b4c-a9d7-40161d3da800"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+[[case]]
+file = "release/promotion-12in.json"
+path = ["release", "f922ec87-4758-421d-a839-3193455345ff"]
+inc = ["artist-credits", "labels", "recordings", "release-groups", "media", "discids", "isrcs", "aliases"]
+
+# Release groups, labels, artists, recordings of other kinds.
+[[case]]
+file = "release-group/nevermind-live-compilation.json"
+path = ["release-group", "59af7c7e-fd87-33e1-8f5a-eece2b9e0425"]
+inc = ["releases", "artist-credits", "aliases"]
+
+[[case]]
+file = "label/original-production.json"
+path = ["label", "23013e4c-a78f-4e16-95e6-ec7cf01a9362"]
+inc = ["aliases"]
+
+[[case]]
+file = "label/no-type.json"
+path = ["label", "7995d5be-fc43-4300-813a-a9ea4a82ff94"]
+inc = ["aliases"]
+
+[[case]]
+file = "label/publisher.json"
+path = ["label", "819d1971-7ed7-4dff-9dbb-1dbcc5d1a2ac"]
+inc = ["aliases", "url-rels"]
+
+[[case]]
+file = "artist/various-artists.json"
+path = ["artist", "89ad4ac3-39f7-470e-963a-56509c546377"]
+
+[[case]]
+file = "artist/no-type.json"
+path = ["artist", "4c0f0923-f1da-4a36-b4d5-59dd04660334"]
+inc = ["aliases"]
+
+[[case]]
+file = "artist/person-female.json"
+path = ["artist", "206419e0-3a7a-49ce-8437-4e757767d02b"]
+inc = ["aliases"]
+
+[[case]]
+file = "artist/radiohead-subqueries.json"
+path = ["artist", "a74b1b7f-71a5-4011-9441-d0b5e4122711"]
+inc = ["release-groups", "aliases"]
+
+[[case]]
+file = "artist/queen-aliases.json"
+path = ["artist", "0383dadf-2a4e-4d10-a46a-e9e041da8eb3"]
+inc = ["aliases"]
+
+[[case]]
+file = "artist/bach-aliases.json"
+path = ["artist", "24f1766e-9635-4d58-a4d4-9413f9f98a4c"]
+inc = ["aliases"]
+
+[[case]]
+file = "recording/no-length.json"
+path = ["recording", "1f53ffcb-3124-439e-bdc9-38add7dac7e9"]
+inc = ["artist-credits", "isrcs"]
+
+[[case]]
+file = "recording/breed.json"
+path = ["recording", "0cf9f95f-70e7-4f2e-8075-5d8ba38dd4a3"]
+inc = ["artist-credits", "releases"]
+
+# Each relationship include on its own (Nirvana), and the level includes.
+[[case]]
+file = "artist/nirvana-area-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["area-rels"]
+
+[[case]]
+file = "artist/nirvana-artist-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["artist-rels"]
+
+[[case]]
+file = "artist/nirvana-event-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["event-rels"]
+
+[[case]]
+file = "artist/nirvana-genre-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["genre-rels"]
+
+[[case]]
+file = "artist/nirvana-instrument-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["instrument-rels"]
+
+[[case]]
+file = "artist/nirvana-label-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["label-rels"]
+
+[[case]]
+file = "artist/nirvana-place-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["place-rels"]
+
+[[case]]
+file = "artist/nirvana-recording-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["recording-rels"]
+
+[[case]]
+file = "artist/nirvana-release-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["release-rels"]
+
+[[case]]
+file = "artist/nirvana-release-group-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["release-group-rels"]
+
+[[case]]
+file = "artist/nirvana-series-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["series-rels"]
+
+[[case]]
+file = "artist/nirvana-url-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["url-rels"]
+
+[[case]]
+file = "artist/nirvana-work-rels.json"
+path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
+inc = ["work-rels"]
+
+[[case]]
+file = "release/nevermind-cd-recording-level-rels.json"
+path = ["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"]
+inc = ["recordings", "artist-rels", "recording-level-rels"]
+
+[[case]]
+file = "release/nevermind-cd-work-level-rels.json"
+path = ["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"]
+inc = ["recordings", "work-rels", "recording-level-rels", "work-level-rels"]
+
+# Browses not covered yet.
+[[case]]
+file = "browse-artist/by-work.json"
+path = ["artist"]
+query = [["work", "9840e142-269d-3fa3-9805-041a9235c18a"], ["limit", "5"]]
+
+[[case]]
+file = "browse-recording/by-work.json"
+path = ["recording"]
+query = [["work", "9840e142-269d-3fa3-9805-041a9235c18a"], ["limit", "5"]]
+
+[[case]]
+file = "browse-release/by-track.json"
+path = ["release"]
+query = [["track", "bf8015c9-360a-3387-96c6-977139f567de"], ["limit", "5"]]
+
+[[case]]
+file = "browse-release-group/by-artist-singles.json"
+path = ["release-group"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["type", "single"], ["limit", "10"]]
+
+[[case]]
+file = "browse-release/by-artist-promotion.json"
+path = ["release"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["status", "promotion"], ["inc", "media"], ["limit", "10"]]
+
+[[case]]
+file = "browse-label/by-release-full.json"
+path = ["label"]
+query = [["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"], ["inc", "aliases"]]
+
+# Searches aimed at rarer values: scripts, formats, types, statuses.
+[[case]]
+file = "search-release/script-japanese.json"
+path = ["release"]
+query = [["query", "script:Jpan"], ["limit", "5"]]
+
+[[case]]
+file = "search-release/script-cyrillic.json"
+path = ["release"]
+query = [["query", "script:Cyrl"], ["limit", "5"]]
+
+[[case]]
+file = "search-release/digital-media.json"
+path = ["release"]
+query = [["query", "format:\"Digital Media\" AND status:official"], ["limit", "5"]]
+
+[[case]]
+file = "search-release/pseudo-release.json"
+path = ["release"]
+query = [["query", "status:pseudo-release"], ["limit", "5"]]
+
+[[case]]
+file = "search-release/various-artists.json"
+path = ["release"]
+query = [["query", "arid:89ad4ac3-39f7-470e-963a-56509c546377"], ["limit", "5"]]
+
+[[case]]
+file = "search-release-group/soundtrack.json"
+path = ["release-group"]
+query = [["query", "secondarytype:soundtrack"], ["limit", "5"]]
+
+[[case]]
+file = "search-release-group/single.json"
+path = ["release-group"]
+query = [["query", "primarytype:single AND artist:radiohead"], ["limit", "5"]]
+
+[[case]]
+file = "search-artist/orchestra.json"
+path = ["artist"]
+query = [["query", "type:orchestra"], ["limit", "5"]]
+
+[[case]]
+file = "search-artist/choir.json"
+path = ["artist"]
+query = [["query", "type:choir"], ["limit", "5"]]
+
+[[case]]
+file = "search-artist/character.json"
+path = ["artist"]
+query = [["query", "type:character"], ["limit", "5"]]
+
+[[case]]
+file = "search-artist/non-binary.json"
+path = ["artist"]
+query = [["query", "gender:\"non-binary\""], ["limit", "5"]]
+
+[[case]]
+file = "search-label/reissue-production.json"
+path = ["label"]
+query = [["query", "type:\"reissue production\""], ["limit", "5"]]
+
+[[case]]
+file = "search-recording/video.json"
+path = ["recording"]
+query = [["query", "video:true AND artist:radiohead"], ["limit", "5"]]
+
+[[case]]
+file = "search-recording/offset.json"
+path = ["recording"]
+query = [["query", "recording:yesterday"], ["limit", "5"], ["offset", "100"]]
+
+# Errors.
+[[case]]
+file = "errors/release-not-found.json"
+path = ["release", "00000000-0000-4000-8000-000000000000"]
+status = 404
+
+[[case]]
+file = "errors/recording-not-found.json"
+path = ["recording", "00000000-0000-4000-8000-000000000000"]
+status = 404
+
+[[case]]
+file = "errors/invalid-mbid.json"
+path = ["artist", "not-an-mbid"]
+status = 400
+
+[[case]]
+file = "errors/browse-without-link.json"
+path = ["release"]
+query = [["limit", "5"]]
+status = 400
+
+[[case]]
+file = "errors/search-empty-query.json"
+path = ["artist"]
+query = [["query", ""]]
+status = 400

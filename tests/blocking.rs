@@ -210,3 +210,92 @@ fn configuration_is_validated() {
         .unwrap_err();
     assert_eq!(err, musicbrainz_api::config::ConfigError::InsecureHttp);
 }
+
+/// Pages advance by the number of items received (500-track cap), and
+/// iterators use pages of 100 (ADR-017).
+#[test]
+fn items_walk_every_page() {
+    let server = Server::start(vec![
+        Reply::json(200, &common::release_page(5, 0, 2)),
+        Reply::json(200, &common::release_page(5, 2, 2)),
+        Reply::json(200, &common::release_page(5, 4, 1)),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let items: Vec<_> = c
+        .browse::<musicbrainz_api::model::Release>()
+        .by(nirvana())
+        .items()
+        .collect::<Result<_, _>>()
+        .unwrap();
+    assert_eq!(items.len(), 5);
+    let targets: Vec<_> = server.received().iter().map(|r| r.target.clone()).collect();
+    let base = format!("/ws/2/release?artist={NIRVANA}&limit=100");
+    assert_eq!(
+        targets,
+        [
+            format!("{base}&fmt=json"),
+            format!("{base}&offset=2&fmt=json"),
+            format!("{base}&offset=4&fmt=json"),
+        ]
+    );
+}
+
+#[test]
+fn pages_stop_after_the_first_error() {
+    let server = Server::start(vec![
+        Reply::json(200, &common::release_page(5, 0, 2)),
+        Reply::json(404, r#"{"error":"Not Found"}"#),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let pages: Vec<_> = c
+        .browse::<musicbrainz_api::model::Release>()
+        .by(nirvana())
+        .pages()
+        .collect();
+    assert_eq!(pages.len(), 2);
+    assert!(pages[0].is_ok());
+    assert!(pages[1].as_ref().unwrap_err().is_not_found());
+}
+
+#[test]
+fn search_items_walk_every_page_with_scores() {
+    use musicbrainz_api::query::ArtistQuery;
+    let page = |offset: u32, names: &[&str]| {
+        let items: Vec<String> = names
+            .iter()
+            .enumerate()
+            .map(|(i, n)| {
+                format!(
+                    r#"{{"id": "00000000-0000-4000-8000-00000000000{i}", "name": "{n}", "sort-name": "{n}", "score": {}}}"#,
+                    100 - i
+                )
+            })
+            .collect();
+        format!(
+            r#"{{"created": "2026-12-01T20:12:15.867Z", "count": 3, "offset": {offset}, "artists": [{}]}}"#,
+            items.join(",")
+        )
+    };
+    let server = Server::start(vec![
+        Reply::json(200, &page(0, &["A", "B"])),
+        Reply::json(200, &page(2, &["C"])),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let results: Vec<_> = c
+        .search::<Artist>(
+            ArtistQuery::new()
+                .artist("x y")
+                .country("US".parse().unwrap()),
+        )
+        .items()
+        .collect::<Result<_, _>>()
+        .unwrap();
+    let names: Vec<_> = results.iter().map(|s| s.item.name.as_str()).collect();
+    assert_eq!(names, ["A", "B", "C"]);
+    let targets: Vec<_> = server.received().iter().map(|r| r.target.clone()).collect();
+    assert_eq!(
+        targets[0],
+        "/ws/2/artist?query=artist:%22x%20y%22%20AND%20country:%22US%22&limit=100&fmt=json"
+    );
+    assert!(targets[1].contains("&offset=2&"));
+}

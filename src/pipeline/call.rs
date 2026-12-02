@@ -11,7 +11,7 @@ use std::time::{Duration, Instant, SystemTime};
 use super::Shared;
 use super::mb_policy::MbPolicy;
 use super::retry::parse_retry_after;
-use crate::config::{RateLimitInfo, Timeouts};
+use crate::config::{RateLimitInfo, RateLimitScope, Timeouts};
 use crate::error::Error;
 use crate::throttle::{Adjust, Outcome, Policy, Reservation, ThrottleMode, Transition};
 use crate::transport::{HttpRequest, Method, RawResponse, TransportError, TransportErrorKind};
@@ -72,6 +72,10 @@ pub(crate) struct Call {
     state: State,
     attempts: u32,
     redirects: u32,
+    /// Limit named by the last `503` of this call (ADR-026), and the raw
+    /// zone header it came from.
+    scope: RateLimitScope,
+    zone: Option<String>,
     deadline: Instant,
     rng: u64,
 }
@@ -86,6 +90,8 @@ impl Call {
             state: State::Reserve,
             attempts: 0,
             redirects: 0,
+            scope: RateLimitScope::Unknown,
+            zone: None,
             deadline,
             rng,
         }
@@ -100,15 +106,13 @@ impl Call {
     pub(crate) fn advance(&mut self, event: Event, clock: Clock) -> Step {
         let state = std::mem::replace(&mut self.state, State::Finished);
         match (state, event) {
-            (State::Reserve, Event::Ready) => self.reserve(clock.mono),
+            (State::Reserve, Event::Ready) => self.reserve(clock),
             (State::Waiting(reservation), Event::Ready) => {
                 drop(reservation);
                 self.send(clock.mono)
             }
             (State::InFlight, Event::Response(resp)) => self.on_response(resp, clock),
-            (State::InFlight, Event::TransportError(err)) => {
-                self.on_transport_error(err, clock.mono)
-            }
+            (State::InFlight, Event::TransportError(err)) => self.on_transport_error(err, clock),
             (_, _) => self.finish(Err(Error::InvalidInput {
                 what: "call",
                 reason: "event received in an unexpected state".to_owned(),
@@ -121,7 +125,8 @@ impl Call {
         Step::Done(result)
     }
 
-    fn reserve(&mut self, now: Instant) -> Step {
+    fn reserve(&mut self, clock: Clock) -> Step {
+        let now = clock.mono;
         if now >= self.deadline {
             let err = self.rate_limited(None);
             return self.finish(Err(err));
@@ -129,17 +134,17 @@ impl Call {
         let Some(limiter) = &self.shared.limiter else {
             return self.send(now);
         };
-        let reservation = limiter.reserve(now);
+        let remaining = self.deadline.saturating_duration_since(now);
+        let Some(reservation) = limiter.reserve_within(now, clock.wall, remaining) else {
+            // The slot would come after the deadline: fail now, clearly,
+            // without taking it.
+            let err = self.rate_limited(None);
+            return self.finish(Err(err));
+        };
         let wait = reservation.wait();
         if wait.is_zero() {
             drop(reservation);
             return self.send(now);
-        }
-        if now.checked_add(wait).is_none_or(|t| t >= self.deadline) {
-            // The slot would come after the deadline: fail now, clearly.
-            drop(reservation);
-            let err = self.rate_limited(None);
-            return self.finish(Err(err));
         }
         self.state = State::Waiting(reservation);
         Step::Wait(wait)
@@ -162,10 +167,21 @@ impl Call {
             .get("retry-after")
             .and_then(|v| parse_retry_after(v, clock.wall));
         if matches!(resp.status, 301 | 302 | 303 | 307 | 308) {
-            return self.on_redirect(resp, clock.mono);
+            return self.on_redirect(resp, clock);
         }
         let retry = self.shared.settings.retry;
         let capped = retry_after.map(|d| d.min(retry.max_retry_after));
+        if resp.status == 503 {
+            self.scope = RateLimitScope::from_headers(&resp.headers);
+            self.zone = RateLimitScope::raw_zone(&resp.headers).map(str::to_owned);
+            #[cfg(feature = "tracing")]
+            tracing::debug!(
+                target: "musicbrainz_api::throttle",
+                scope = ?self.scope,
+                zone = self.zone.as_deref().unwrap_or(""),
+                "throttle.refused"
+            );
+        }
         self.report(
             Outcome {
                 status: resp.status,
@@ -179,9 +195,13 @@ impl Call {
         let retryable_status = matches!(resp.status, 502..=504);
         // ADR-011: writes are only retried on 503 (rate limit, refused before processing).
         let allowed = self.request.method.is_idempotent() || is_503;
-        // ADR-025: while saturated, refusals do not use up attempts; the
-        // request waits for the probes until its deadline.
-        let attempts_left = self.attempts < retry.max_attempts || (is_503 && self.is_saturated());
+        // ADR-024 amendment: with a limiter, a rate-limit refusal gives its
+        // attempt back. The limiter already spaces the retries, so only the
+        // deadline bounds them. Without a limiter, refusals use up attempts.
+        if is_503 && self.shared.limiter.is_some() {
+            self.attempts = self.attempts.saturating_sub(1);
+        }
+        let attempts_left = self.attempts < retry.max_attempts;
         // A final 503 becomes a RateLimited error carrying the saturation state.
         let give_up = |call: &Self, resp: RawResponse| {
             if is_503 {
@@ -202,10 +222,10 @@ impl Call {
         }
         let backoff = retry_after.unwrap_or_else(|| self.jitter());
         let fallback = give_up(self, resp);
-        self.backoff_or(backoff, clock.mono, fallback)
+        self.backoff_or(backoff, clock, fallback)
     }
 
-    fn on_transport_error(&mut self, err: TransportError, now: Instant) -> Step {
+    fn on_transport_error(&mut self, err: TransportError, clock: Clock) -> Step {
         let retry = self.shared.settings.retry;
         // A failed connection was never sent; a timeout might have been processed.
         let allowed =
@@ -214,7 +234,7 @@ impl Call {
             return self.finish(Err(err.into()));
         }
         let backoff = self.jitter();
-        self.backoff_or(backoff, now, Err(err.into()))
+        self.backoff_or(backoff, clock, Err(err.into()))
     }
 
     /// Waits `backoff` then reserves a new slot, unless the deadline would be
@@ -222,20 +242,22 @@ impl Call {
     fn backoff_or(
         &mut self,
         backoff: Duration,
-        now: Instant,
+        clock: Clock,
         fallback: Result<RawResponse, Error>,
     ) -> Step {
+        let now = clock.mono;
         if now.checked_add(backoff).is_none_or(|t| t >= self.deadline) {
             return self.finish(fallback);
         }
         self.state = State::Reserve;
         if backoff.is_zero() {
-            return self.reserve(now);
+            return self.reserve(clock);
         }
         Step::Wait(backoff)
     }
 
-    fn on_redirect(&mut self, resp: RawResponse, now: Instant) -> Step {
+    fn on_redirect(&mut self, resp: RawResponse, clock: Clock) -> Step {
+        let now = clock.mono;
         self.report(
             Outcome {
                 status: resp.status,
@@ -278,7 +300,7 @@ impl Call {
         }
         self.request.url = target;
         self.state = State::Reserve;
-        self.reserve(now)
+        self.reserve(clock)
     }
 
     fn is_saturated(&self) -> bool {
@@ -292,6 +314,7 @@ impl Call {
         Error::RateLimited {
             retry_after,
             saturated: self.is_saturated(),
+            scope: self.scope,
         }
     }
 
@@ -318,6 +341,8 @@ impl Call {
                     retry_after: raw_retry_after,
                     new_interval,
                     saturated,
+                    scope: self.scope,
+                    zone: self.zone.clone(),
                 });
             }
         }
@@ -526,6 +551,19 @@ mod tests {
         let r = run(
             settings(),
             Method::Get,
+            vec![Resp(502, &[]), Resp(504, &[]), Resp(502, &[])],
+        );
+        assert_eq!(r.result.unwrap().status, 502);
+        assert_eq!(r.sent.len(), 3);
+        // Without a limiter, refusals use up attempts too.
+        let s = Settings {
+            throttle: Throttle::disabled(),
+            rate_limit_opt_in: true,
+            ..settings()
+        };
+        let r = run(
+            s,
+            Method::Get,
             vec![Resp(503, &[]), Resp(503, &[]), Resp(503, &[])],
         );
         assert!(matches!(
@@ -536,6 +574,36 @@ mod tests {
             })
         ));
         assert_eq!(r.sent.len(), 3);
+    }
+
+    /// ADR-024 amendment: with a limiter, refusals give their attempt back;
+    /// only the deadline bounds them. Other failures still count.
+    #[test]
+    fn refusals_do_not_use_up_attempts() {
+        let script = vec![
+            Resp(503, &[("retry-after", "1")]),
+            Resp(502, &[]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(502, &[]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(200, &[]),
+        ];
+        let r = run(settings(), Method::Get, script);
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(r.sent.len(), 8);
+        // The third 502 is the third counted attempt: given up.
+        let script = vec![
+            Resp(502, &[]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(502, &[]),
+            Resp(502, &[]),
+            Resp(200, &[]),
+        ];
+        let r = run(settings(), Method::Get, script);
+        assert_eq!(r.result.unwrap().status, 502);
+        assert_eq!(r.sent.len(), 4);
     }
 
     #[test]
@@ -590,6 +658,41 @@ mod tests {
             limiter.record(Adjust::SlowDown { min_wait: None }, now);
         }
         assert_eq!(limiter.stats().mode, ThrottleMode::Saturated);
+    }
+
+    /// Requests failing at once on their deadline do not take the probe
+    /// slot: once it is due, the next request is sent. (Live session of
+    /// 2026-12-02: millions of refused reservations had pushed the slot a
+    /// year ahead, and the process never sent a request again.)
+    #[test]
+    fn deadline_failures_do_not_push_the_next_slot_back() {
+        let s = Settings {
+            deadline: Duration::from_secs(10),
+            ..settings()
+        };
+        let shared = Arc::new(Shared::new(s));
+        let t0 = Instant::now();
+        saturate(&shared, t0);
+        for i in 0..10_000 {
+            let r = run_shared(&shared, Method::Get, vec![], t0 + Duration::from_millis(i));
+            assert!(matches!(
+                r.result,
+                Err(Error::RateLimited {
+                    saturated: true,
+                    ..
+                })
+            ));
+            assert!(r.sent.is_empty());
+        }
+        // The probe slot (30 s after saturation) is still there.
+        let r = run_shared(
+            &shared,
+            Method::Get,
+            vec![Resp(200, &[])],
+            t0 + Duration::from_secs(25),
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(r.sent[0].0, t0 + Duration::from_secs(30));
     }
 
     /// ADR-025: during a saturation burst, a request waits for the probes
@@ -722,6 +825,58 @@ mod tests {
             })
         ));
         assert_eq!(r.sent.len(), 6);
+    }
+
+    /// ADR-026: the scope of the last 503 reaches the callback and the
+    /// final error, including a deadline failure without a response.
+    #[test]
+    fn the_scope_of_the_last_refusal_is_reported() {
+        let seen = Arc::new(Mutex::new(vec![]));
+        let seen2 = Arc::clone(&seen);
+        let s = Settings {
+            deadline: Duration::from_secs(5),
+            on_rate_limited: Some(Arc::new(move |i: &RateLimitInfo| {
+                seen2.lock().unwrap().push((i.scope, i.zone.clone()));
+            })),
+            ..settings()
+        };
+        let global = &[("retry-after", "1"), ("x-ratelimit-zone", "global")][..];
+        let ip = &[("retry-after", "1"), ("x-ratelimit-zone", "ip")][..];
+        // The third attempt would come after the deadline: it fails
+        // without sending, with the scope of the last refusal.
+        let script = vec![Resp(503, ip), Resp(503, global)];
+        let r = run(s, Method::Get, script);
+        assert!(matches!(
+            r.result,
+            Err(Error::RateLimited {
+                scope: RateLimitScope::Global,
+                ..
+            })
+        ));
+        assert_eq!(
+            *seen.lock().unwrap(),
+            vec![
+                (RateLimitScope::Ip, Some("ip".to_owned())),
+                (RateLimitScope::Global, Some("global".to_owned()))
+            ]
+        );
+        // No refusal at all: unknown.
+        let s = Settings {
+            deadline: Duration::from_secs(5),
+            ..settings()
+        };
+        let shared = Arc::new(Shared::new(s));
+        let t0 = Instant::now();
+        saturate(&shared, t0);
+        let r = run_shared(&shared, Method::Get, vec![], t0);
+        assert!(matches!(
+            r.result,
+            Err(Error::RateLimited {
+                scope: RateLimitScope::Unknown,
+                saturated: true,
+                ..
+            })
+        ));
     }
 
     #[test]

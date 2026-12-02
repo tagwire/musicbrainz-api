@@ -1,0 +1,1076 @@
+{
+  "release-count": 1321,
+  "release-offset": 0,
+  "releases": [
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "asin": null,
+      "barcode": "098787003420",
+      "country": "CA",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 6,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1989",
+      "disambiguation": "",
+      "id": "02b23593-ad18-4c8c-b30a-5c96b4796289",
+      "label-info": [
+        {
+          "catalog-number": "98787-0034-2",
+          "label": {
+            "disambiguation": "imprint of Warner Music Canada Co.",
+            "id": "7306f7ec-97d1-45d8-bda5-d51c5c901b4c",
+            "label-code": null,
+            "name": "Warner Music Canada",
+            "sort-name": "Warner Music Canada",
+            "type": "Imprint",
+            "type-id": "b6285b2a-3514-3d43-80df-fcf528824ded"
+          }
+        },
+        {
+          "catalog-number": "SPCD 34",
+          "label": {
+            "disambiguation": "",
+            "id": "38dc88de-7720-4100-9d5b-3cdc41b0c474",
+            "label-code": 8323,
+            "name": "Sub Pop Records",
+            "sort-name": "Sub Pop Records",
+            "type": "Original Production",
+            "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+          }
+        }
+      ],
+      "media": [
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "71734d57-7a05-3a4b-988d-aff9ff996758",
+          "position": 1,
+          "title": "",
+          "track-count": 13
+        }
+      ],
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+            "iso-3166-1-codes": [
+              "CA"
+            ],
+            "name": "Canada",
+            "sort-name": "Canada",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989"
+        }
+      ],
+      "release-group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": "Group",
+              "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1989-06-15",
+        "id": "f1afec0b-26dd-3db5-9aa1-c91229a74a24",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Bleach"
+      },
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Bleach"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "asin": null,
+      "barcode": "",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 2,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1990-01",
+      "disambiguation": "",
+      "id": "0444b84e-15af-47a4-810a-773258eb9395",
+      "label-info": [
+        {
+          "catalog-number": "[none]",
+          "label": {
+            "disambiguation": "Nirvana bootlegs",
+            "id": "7ae9cfea-b112-4f64-ae45-4d03a5838123",
+            "label-code": null,
+            "name": "Out of Order Records",
+            "sort-name": "Out of Order Records",
+            "type": null,
+            "type-id": null
+          }
+        }
+      ],
+      "media": [
+        {
+          "format": "Vinyl",
+          "format-id": "10e17707-9751-3aaf-95b2-2432acd5374c",
+          "id": "7b372e98-2e45-36d2-a45f-225a856b1fd4",
+          "position": 1,
+          "title": "",
+          "track-count": 11
+        }
+      ],
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1990-01"
+        }
+      ],
+      "release-group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": "Group",
+              "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1990-01",
+        "id": "603761e1-7d54-41d3-b56b-f012a449f163",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+        ],
+        "secondary-types": [
+          "Live"
+        ],
+        "title": "1987‐04‐17: KAOS-FM, The Evergreen State College, Olympia, WA, USA"
+      },
+      "status": "Bootleg",
+      "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Never Mind the Bollocks Here’s Nirvana"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "asin": "B000B6TRO8",
+      "barcode": "5018615200826",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 4,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1989-12",
+      "disambiguation": "",
+      "id": "180abab4-8480-4d1b-9a9c-db3d5e864390",
+      "label-info": [
+        {
+          "catalog-number": "TUPCD 8",
+          "label": {
+            "disambiguation": "",
+            "id": "8779e3b0-f222-47fa-a985-f3037c8de7a7",
+            "label-code": null,
+            "name": "Tupelo Recording Company",
+            "sort-name": "Tupelo Recording Company",
+            "type": "Publisher",
+            "type-id": "e9ad53b0-e3d0-3885-a10b-8193d501338c"
+          }
+        }
+      ],
+      "media": [
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "289cfa88-b533-3a22-a222-bd4cd6dd6034",
+          "position": 1,
+          "title": "",
+          "track-count": 4
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-codes": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989-12"
+        }
+      ],
+      "release-group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": "Group",
+              "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1989-12",
+        "id": "f4704ade-d0d8-3015-a9f9-a4972df288fc",
+        "primary-type": "EP",
+        "primary-type-id": "6d0c5bf6-7a33-3420-a519-44fc63eedebf",
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Blew"
+      },
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Blew"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "asin": null,
+      "barcode": null,
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 4,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1988-11",
+      "disambiguation": "",
+      "id": "2c84c9b3-d1d4-48c0-a825-a360f26a5dde",
+      "label-info": [
+        {
+          "catalog-number": "SP 23",
+          "label": {
+            "disambiguation": "",
+            "id": "38dc88de-7720-4100-9d5b-3cdc41b0c474",
+            "label-code": 8323,
+            "name": "Sub Pop Records",
+            "sort-name": "Sub Pop Records",
+            "type": "Original Production",
+            "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+          }
+        }
+      ],
+      "media": [
+        {
+          "format": "7\" Vinyl",
+          "format-id": "1d5a48e4-e94a-36dc-84e2-0c5f9f880aa7",
+          "id": "c296c892-36ef-30a0-97b5-05fc36b970b2",
+          "position": 1,
+          "title": "",
+          "track-count": 2
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1988-11"
+        }
+      ],
+      "release-group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": "Group",
+              "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1988-11",
+        "id": "04f53329-d0d0-3b0d-856a-1e2cbcde0e69",
+        "primary-type": "Single",
+        "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Love Buzz"
+      },
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Love Buzz / Big Cheese"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "asin": "B000092DLJ",
+      "barcode": "5018615200628",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 4,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1989-08",
+      "disambiguation": "",
+      "id": "581f7289-93cc-4629-97d6-4c1eae38db17",
+      "label-info": [
+        {
+          "catalog-number": "TUP CD6",
+          "label": {
+            "disambiguation": "",
+            "id": "8779e3b0-f222-47fa-a985-f3037c8de7a7",
+            "label-code": null,
+            "name": "Tupelo Recording Company",
+            "sort-name": "Tupelo Recording Company",
+            "type": "Publisher",
+            "type-id": "e9ad53b0-e3d0-3885-a10b-8193d501338c"
+          }
+        },
+        {
+          "catalog-number": "TUPCD6",
+          "label": {
+            "disambiguation": "",
+            "id": "8779e3b0-f222-47fa-a985-f3037c8de7a7",
+            "label-code": null,
+            "name": "Tupelo Recording Company",
+            "sort-name": "Tupelo Recording Company",
+            "type": "Publisher",
+            "type-id": "e9ad53b0-e3d0-3885-a10b-8193d501338c"
+          }
+        }
+      ],
+      "media": [
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "b69ca1e8-a70f-381e-87d7-64b0adcb08f7",
+          "position": 1,
+          "title": "",
+          "track-count": 11
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-codes": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989-08"
+        }
+      ],
+      "release-group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": "Group",
+              "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1989-06-15",
+        "id": "f1afec0b-26dd-3db5-9aa1-c91229a74a24",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Bleach"
+      },
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Bleach"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "asin": null,
+      "barcode": "",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": false,
+        "count": 1,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1989",
+      "disambiguation": "",
+      "id": "8950b138-feaa-4ff7-b2c0-65f36247d7c8",
+      "label-info": [
+        {
+          "catalog-number": "BP 94",
+          "label": null
+        }
+      ],
+      "media": [
+        {
+          "format": "7\" Vinyl",
+          "format-id": "1d5a48e4-e94a-36dc-84e2-0c5f9f880aa7",
+          "id": "7b912523-1b16-32f6-9716-6422a6f39fbb",
+          "position": 1,
+          "title": "",
+          "track-count": 3
+        }
+      ],
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989"
+        }
+      ],
+      "release-group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": "Group",
+              "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1989",
+        "id": "f8cf49f9-439e-3bed-8657-8645dfe4fae3",
+        "primary-type": "EP",
+        "primary-type-id": "6d0c5bf6-7a33-3420-a519-44fc63eedebf",
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Acoustic EP"
+      },
+      "status": "Bootleg",
+      "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Acoustic EP"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "asin": null,
+      "barcode": "5018615200819",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 5,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1989-12",
+      "disambiguation": "",
+      "id": "a5829c6e-ad99-38cf-bf98-2dcbee359c09",
+      "label-info": [
+        {
+          "catalog-number": "TUPEP 8",
+          "label": {
+            "disambiguation": "",
+            "id": "8779e3b0-f222-47fa-a985-f3037c8de7a7",
+            "label-code": null,
+            "name": "Tupelo Recording Company",
+            "sort-name": "Tupelo Recording Company",
+            "type": "Publisher",
+            "type-id": "e9ad53b0-e3d0-3885-a10b-8193d501338c"
+          }
+        }
+      ],
+      "media": [
+        {
+          "format": "12\" Vinyl",
+          "format-id": "3e9080b0-5e6c-34ab-bd15-f526b6306a64",
+          "id": "dec6a699-4a4f-3571-9f08-521238dd348c",
+          "position": 1,
+          "title": "",
+          "track-count": 4
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-codes": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989-12"
+        }
+      ],
+      "release-group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": "Group",
+              "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1989-12",
+        "id": "f4704ade-d0d8-3015-a9f9-a4972df288fc",
+        "primary-type": "EP",
+        "primary-type-id": "6d0c5bf6-7a33-3420-a519-44fc63eedebf",
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Blew"
+      },
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Blew"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "asin": null,
+      "barcode": null,
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 2,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1989-06-15",
+      "disambiguation": "",
+      "id": "a714af56-fb41-481c-9fdf-4f1b86effffa",
+      "label-info": [
+        {
+          "catalog-number": "SP 34",
+          "label": {
+            "disambiguation": "",
+            "id": "38dc88de-7720-4100-9d5b-3cdc41b0c474",
+            "label-code": 8323,
+            "name": "Sub Pop Records",
+            "sort-name": "Sub Pop Records",
+            "type": "Original Production",
+            "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+          }
+        }
+      ],
+      "media": [
+        {
+          "format": "12\" Vinyl",
+          "format-id": "3e9080b0-5e6c-34ab-bd15-f526b6306a64",
+          "id": "62bcd59e-d04f-4d6e-958e-110f45eb5737",
+          "position": 1,
+          "title": "",
+          "track-count": 11
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989-06-15"
+        }
+      ],
+      "release-group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": "Group",
+              "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1989-06-15",
+        "id": "f1afec0b-26dd-3db5-9aa1-c91229a74a24",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Bleach"
+      },
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Bleach"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "asin": null,
+      "barcode": "5018615200611",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 4,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1989-08",
+      "disambiguation": "",
+      "id": "b7184186-6884-44cd-91ed-62370f880e5d",
+      "label-info": [
+        {
+          "catalog-number": "TUPLP6",
+          "label": {
+            "disambiguation": "",
+            "id": "8779e3b0-f222-47fa-a985-f3037c8de7a7",
+            "label-code": null,
+            "name": "Tupelo Recording Company",
+            "sort-name": "Tupelo Recording Company",
+            "type": "Publisher",
+            "type-id": "e9ad53b0-e3d0-3885-a10b-8193d501338c"
+          }
+        }
+      ],
+      "media": [
+        {
+          "format": "12\" Vinyl",
+          "format-id": "3e9080b0-5e6c-34ab-bd15-f526b6306a64",
+          "id": "5b52a949-82be-3fed-9ac5-99b595082d07",
+          "position": 1,
+          "title": "",
+          "track-count": 11
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-codes": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989-08"
+        }
+      ],
+      "release-group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": "Group",
+              "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1989-06-15",
+        "id": "f1afec0b-26dd-3db5-9aa1-c91229a74a24",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Bleach"
+      },
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Bleach"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "asin": "B000092DLJ",
+      "barcode": "5018615200628",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": false,
+        "count": 1,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1989",
+      "disambiguation": "",
+      "id": "d3d44548-b2ed-3ddc-a9e0-3f5ee544c1c9",
+      "label-info": [
+        {
+          "catalog-number": "TUPCD6",
+          "label": {
+            "disambiguation": "",
+            "id": "8779e3b0-f222-47fa-a985-f3037c8de7a7",
+            "label-code": null,
+            "name": "Tupelo Recording Company",
+            "sort-name": "Tupelo Recording Company",
+            "type": "Publisher",
+            "type-id": "e9ad53b0-e3d0-3885-a10b-8193d501338c"
+          }
+        }
+      ],
+      "media": [
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "7556dae6-1153-3db4-890e-30373ff950b0",
+          "position": 1,
+          "title": "",
+          "track-count": 13
+        }
+      ],
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-codes": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989"
+        }
+      ],
+      "release-group": {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "1980s–1990s US grunge band",
+              "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+              "name": "Nirvana",
+              "sort-name": "Nirvana",
+              "type": "Group",
+              "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+            },
+            "joinphrase": "",
+            "name": "Nirvana"
+          }
+        ],
+        "disambiguation": "",
+        "first-release-date": "1989-06-15",
+        "id": "f1afec0b-26dd-3db5-9aa1-c91229a74a24",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Bleach"
+      },
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Bleach"
+    }
+  ]
+}

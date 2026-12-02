@@ -1,0 +1,33 @@
+error[E0277]: the trait bound `ArtistInc: From<ReleaseInc>` is not satisfied
+  --> tests/ui/include_of_another_entity.rs:11:41
+   |
+11 |     let _ = client.lookup(nirvana).with(ReleaseInc::Labels);
+   |                                    ---- ^^^^^^^^^^^^^^^^^^ the trait `From<ReleaseInc>` is not implemented for `ArtistInc`
+   |                                    |
+   |                                    required by a bound introduced by this call
+   |
+help: the trait `From<ReleaseInc>` is not implemented for `ArtistInc`
+      but trait `From<musicbrainz_api::query::Rel>` is implemented for it
+  --> src/query/include.rs
+   |
+   |               impl From<$et> for $name {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+   | / include_enum! {
+   | |     /// Includes of an artist lookup.
+   | |     ///
+   | |     /// Sub-queries return at most 25 linked entities: browse for all of them.
+...  |
+   | |     } + rels
+   | | }
+   | |_- in this macro invocation
+   = help: for that trait implementation, expected `musicbrainz_api::query::Rel`, found `ReleaseInc`
+   = note: required for `ReleaseInc` to implement `Into<ArtistInc>`
+note: required by a bound in `LookupBuilder::<'_, C, E>::with`
+  --> src/query/mod.rs
+   |
+   | impl<C, E: Entity> LookupBuilder<'_, C, E> {
+   |     /// Adds an include.
+   |     pub fn with(mut self, inc: impl Into<E::LookupInc>) -> Self {
+   |                                     ^^^^^^^^^^^^^^^^^^ required by this bound in `LookupBuilder::<'_, C, E>::with`
+   = note: this error originates in the macro `include_enum` (in Nightly builds, run with -Z macro-backtrace for more info)

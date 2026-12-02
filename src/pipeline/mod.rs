@@ -39,6 +39,18 @@ impl Shared {
             ThrottleScope::Isolated => Some(Limiter::new(config)),
             ThrottleScope::Disabled => None,
         };
+        #[cfg(feature = "cross-process")]
+        if let Some(limiter) = &limiter {
+            use crate::config::Coordination;
+            let dir = match &settings.coordination {
+                Coordination::Off => None,
+                Coordination::DefaultDir => throttle::default_dir(),
+                Coordination::Dir(d) => Some(d.clone()),
+            };
+            if let Some(dir) = dir {
+                limiter.coordinate(throttle::slot_file(&dir, &settings.base_url.host_key()));
+            }
+        }
         Self { settings, limiter }
     }
 }

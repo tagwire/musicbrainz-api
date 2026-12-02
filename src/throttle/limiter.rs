@@ -6,7 +6,7 @@
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime};
 
 /// Settings of a limiter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -17,6 +17,9 @@ pub(crate) struct LimiterConfig {
     pub(crate) max_interval: Duration,
     /// Consecutive successes needed to halve the interval.
     pub(crate) recover_after: u32,
+    /// A success this long after the last rate-limit response or the last
+    /// step also halves the interval, whichever comes first (ADR-024).
+    pub(crate) recover_quiet: Duration,
     /// Consecutive rate-limit responses received at `max_interval` that mean
     /// the saturation comes from elsewhere (ADR-025).
     pub(crate) saturation_threshold: u32,
@@ -32,6 +35,7 @@ impl Default for LimiterConfig {
             base_interval: Duration::from_millis(1100),
             max_interval: Duration::from_secs(8),
             recover_after: 10,
+            recover_quiet: Duration::from_secs(15),
             saturation_threshold: 3,
             probe_interval: Duration::from_secs(30),
             max_probe_interval: Duration::from_secs(300),
@@ -115,6 +119,9 @@ struct State {
     /// Earliest instant of the next slot; `None` before the first reservation.
     next_slot: Option<Instant>,
     success_streak: u32,
+    /// Last rate-limit response or interval step: the start of the quiet
+    /// period that also allows a recovery step.
+    last_change_at: Option<Instant>,
     /// Consecutive rate-limit responses received at `max_interval`.
     at_cap_streak: u32,
     /// `Some(spacing)` while saturated.
@@ -131,6 +138,8 @@ struct State {
 pub(crate) struct Limiter {
     state: Mutex<State>,
     queued: AtomicUsize,
+    #[cfg(feature = "cross-process")]
+    machine: std::sync::OnceLock<super::cross_process::SlotFile>,
 }
 
 /// A reserved slot. Dropping it (sent, or cancelled task) releases its place
@@ -163,6 +172,7 @@ impl Limiter {
                 interval: config.base_interval,
                 next_slot: None,
                 success_streak: 0,
+                last_change_at: None,
                 at_cap_streak: 0,
                 probe: None,
                 probe_changed_at: None,
@@ -170,7 +180,16 @@ impl Limiter {
                 waited_total: Duration::ZERO,
             }),
             queued: AtomicUsize::new(0),
+            #[cfg(feature = "cross-process")]
+            machine: std::sync::OnceLock::new(),
         })
+    }
+
+    /// Shares the slots with the other processes of the machine through
+    /// `file` (first call wins).
+    #[cfg(feature = "cross-process")]
+    pub(crate) fn coordinate(&self, file: super::cross_process::SlotFile) {
+        let _ = self.machine.set(file);
     }
 
     fn lock(&self) -> MutexGuard<'_, State> {
@@ -189,6 +208,7 @@ impl Limiter {
             .max(config.max_interval)
             .max(st.config.base_interval);
         st.config.recover_after = st.config.recover_after.max(config.recover_after);
+        st.config.recover_quiet = st.config.recover_quiet.max(config.recover_quiet);
         st.config.probe_interval = st.config.probe_interval.max(config.probe_interval);
         st.config.max_probe_interval = st
             .config
@@ -199,20 +219,66 @@ impl Limiter {
     }
 
     /// Reserves the next free slot. The caller must wait `wait()` before sending.
+    #[cfg(test)]
     pub(crate) fn reserve(self: &Arc<Self>, now: Instant) -> Reservation {
-        let wait = {
+        self.reserve_within(now, SystemTime::now(), Duration::MAX)
+            .unwrap_or_else(|| unreachable!("no slot is beyond Duration::MAX"))
+    }
+
+    /// Reserves the next free slot if the wait is shorter than `max_wait`;
+    /// otherwise takes nothing and returns `None`. A refused reservation
+    /// must not push the next slot back: requests failing at once on their
+    /// deadline would otherwise lock the limiter out for good. `wall` is the
+    /// clock of the machine-wide coordination.
+    pub(crate) fn reserve_within(
+        self: &Arc<Self>,
+        now: Instant,
+        wall: SystemTime,
+        max_wait: Duration,
+    ) -> Option<Reservation> {
+        let (local, spacing, taken) = {
             let mut st = self.lock();
-            let slot = st.next_slot.map_or(now, |next| next.max(now));
-            st.next_slot = Some(add(slot, st.spacing()));
-            let wait = slot.saturating_duration_since(now);
-            st.waited_total = st.waited_total.saturating_add(wait);
-            wait
+            let previous = st.next_slot;
+            let slot = previous.map_or(now, |next| next.max(now));
+            let local = slot.saturating_duration_since(now);
+            if local >= max_wait && !local.is_zero() {
+                return None;
+            }
+            let next = add(slot, st.spacing());
+            st.next_slot = Some(next);
+            (local, st.spacing(), (previous, next))
         };
+        // The machine-wide slot is taken outside the lock (file I/O).
+        #[cfg(feature = "cross-process")]
+        let wait = self
+            .machine
+            .get()
+            .and_then(|m| m.reserve(wall, spacing, max_wait))
+            .map_or(local, |machine| machine.max(local));
+        #[cfg(not(feature = "cross-process"))]
+        let wait = {
+            let _ = (wall, spacing);
+            local
+        };
+        if wait >= max_wait && !wait.is_zero() {
+            // Refused by the machine-wide slot: give the local slot back,
+            // unless another reservation came after it.
+            let mut st = self.lock();
+            let (previous, next) = taken;
+            if st.next_slot == Some(next) {
+                st.next_slot = previous;
+            }
+            return None;
+        }
+        {
+            let mut st = self.lock();
+            st.waited_total = st.waited_total.saturating_add(wait);
+        }
         self.queued.fetch_add(1, Ordering::Relaxed);
-        Reservation {
+        Some(Reservation {
             limiter: Arc::clone(self),
             wait,
-        }
+        })
     }
 
     /// Applies a policy decision.
@@ -222,6 +288,7 @@ impl Limiter {
             Adjust::SlowDown { min_wait } => {
                 st.rate_limited_total = st.rate_limited_total.saturating_add(1);
                 st.success_streak = 0;
+                st.last_change_at = Some(now);
                 let was_at_cap = st.interval >= st.config.max_interval;
                 st.interval = st
                     .interval
@@ -277,6 +344,12 @@ impl Limiter {
                 st.probe_changed_at = None;
                 st.at_cap_streak = 0;
                 st.success_streak = 0;
+                st.last_change_at = Some(now);
+                // The next slot was spaced for probes (up to 5 min): bring it
+                // back to one interval, or no request with a shorter deadline
+                // could ever get a slot.
+                let resume = add(now, st.interval);
+                st.next_slot = Some(st.next_slot.map_or(resume, |next| next.min(resume)));
                 Transition::Desaturated
             }
             Adjust::Success => {
@@ -286,10 +359,14 @@ impl Limiter {
                     return Transition::Unchanged;
                 }
                 st.success_streak = st.success_streak.saturating_add(1);
-                if st.success_streak < st.config.recover_after {
+                let quiet = st
+                    .last_change_at
+                    .is_some_and(|at| now.saturating_duration_since(at) >= st.config.recover_quiet);
+                if st.success_streak < st.config.recover_after && !quiet {
                     return Transition::Unchanged;
                 }
                 st.success_streak = 0;
+                st.last_change_at = Some(now);
                 st.interval = st
                     .interval
                     .checked_div(2)
@@ -509,9 +586,10 @@ mod tests {
         );
     }
 
-    /// ADR-024: from 8 s back to nominal by halving every 10 successes, in ≤ 3 min.
+    /// ADR-024: from 8 s back to nominal in ≤ 1 min, each step taken after
+    /// 15 s without a rate-limit response.
     #[test]
-    fn recovery_halves_every_ten_successes_within_three_minutes() {
+    fn recovery_from_the_cap_takes_under_a_minute() {
         let l = Limiter::new(LimiterConfig::default());
         let mut now = Instant::now();
         for _ in 0..4 {
@@ -532,7 +610,7 @@ mod tests {
             }
         }
         assert_eq!(steps, vec![ms(4000), ms(2000), BASE]);
-        assert!(now - start <= Duration::from_secs(180), "{:?}", now - start);
+        assert!(now - start <= Duration::from_secs(60), "{:?}", now - start);
     }
 
     #[test]
@@ -555,6 +633,166 @@ mod tests {
                 new_interval: ms(2200)
             }
         );
+    }
+
+    /// ADR-024: a success 15 s after the last rate-limit response or the
+    /// last step halves the interval, even with fewer than 10 successes.
+    #[test]
+    fn a_quiet_period_halves_the_interval() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        for _ in 0..4 {
+            l.record(Adjust::SlowDown { min_wait: None }, t0);
+        }
+        let quiet = LimiterConfig::default().recover_quiet;
+        let almost = quiet.checked_sub(ms(1)).unwrap();
+        assert_eq!(
+            l.record(Adjust::Success, t0 + almost),
+            Transition::Unchanged
+        );
+        assert_eq!(
+            l.record(Adjust::Success, t0 + quiet),
+            Transition::Recovered {
+                new_interval: ms(4000)
+            }
+        );
+        // The step restarts the quiet period.
+        let t1 = t0 + quiet;
+        assert_eq!(
+            l.record(Adjust::Success, t1 + almost),
+            Transition::Unchanged
+        );
+        assert_eq!(
+            l.record(Adjust::Success, t1 + quiet),
+            Transition::Recovered {
+                new_interval: ms(2000)
+            }
+        );
+        // So does a rate-limit response.
+        let t2 = t1 + quiet + ms(1);
+        l.record(Adjust::SlowDown { min_wait: None }, t2);
+        assert_eq!(
+            l.record(Adjust::Success, t2 + almost),
+            Transition::Unchanged
+        );
+        assert_eq!(
+            l.record(Adjust::Success, t2 + quiet),
+            Transition::Recovered {
+                new_interval: ms(2000)
+            }
+        );
+    }
+
+    /// Leaving saturation restarts the quiet period: no immediate step.
+    #[test]
+    fn desaturation_restarts_the_quiet_period() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        while l.stats().mode != ThrottleMode::Saturated {
+            slow_down(&l, t0);
+        }
+        let quiet = LimiterConfig::default().recover_quiet;
+        let almost = quiet.checked_sub(ms(1)).unwrap();
+        let t1 = t0 + quiet * 4;
+        assert_eq!(l.record(Adjust::Success, t1), Transition::Desaturated);
+        assert_eq!(
+            l.record(Adjust::Success, t1 + almost),
+            Transition::Unchanged
+        );
+        assert_eq!(
+            l.record(Adjust::Success, t1 + quiet),
+            Transition::Recovered {
+                new_interval: ms(4000)
+            }
+        );
+    }
+
+    /// Leaving saturation brings the next slot back to one interval, not
+    /// one probe spacing. (Live session of 2026-12-02: after a successful
+    /// probe at a 240 s spacing, every request with the default 120 s
+    /// deadline failed at once.)
+    #[test]
+    fn desaturation_brings_the_next_slot_back() {
+        let l = Limiter::new(LimiterConfig::default());
+        let mut now = Instant::now();
+        while l.stats().mode != ThrottleMode::Saturated {
+            slow_down(&l, now);
+        }
+        // Probes refused for a while: spacing 30 s, then 60 s, then 120 s.
+        for _ in 0..3 {
+            now += l.stats().interval;
+            slow_down(&l, now);
+        }
+        assert_eq!(l.stats().interval, Duration::from_secs(240));
+        // The probe that succeeds took its slot; the next one is 240 s later.
+        let probe = l.reserve(now);
+        now += probe.wait();
+        drop(probe);
+        assert_eq!(l.record(Adjust::Success, now), Transition::Desaturated);
+        assert_eq!(l.reserve(now).wait(), Duration::from_secs(8));
+        // A next slot already closer is kept.
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        while l.stats().mode != ThrottleMode::Saturated {
+            slow_down(&l, t0);
+        }
+        let late = t0 + Duration::from_secs(1_000);
+        assert_eq!(l.record(Adjust::Success, late), Transition::Desaturated);
+        assert_eq!(l.reserve(late).wait(), Duration::ZERO);
+    }
+
+    /// A reservation refused for being too late takes nothing.
+    #[test]
+    fn a_refused_reservation_takes_nothing() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        let wall = SystemTime::now();
+        drop(l.reserve(t0));
+        for _ in 0..100 {
+            assert!(l.reserve_within(t0, wall, ms(1_000)).is_none());
+            assert!(l.reserve_within(t0, wall, BASE).is_none());
+        }
+        assert_eq!(l.stats().queued, 0);
+        // Just long enough: the very next slot.
+        let r = l.reserve_within(t0, wall, BASE + ms(1)).unwrap();
+        assert_eq!(r.wait(), BASE);
+        // A free slot is never refused, even with no time left.
+        let later = t0 + ms(10_000);
+        assert_eq!(
+            l.reserve_within(later, wall, Duration::ZERO)
+                .unwrap()
+                .wait(),
+            Duration::ZERO
+        );
+    }
+
+    /// Refused by the machine-wide slot: the local slot is given back.
+    #[cfg(feature = "cross-process")]
+    #[test]
+    fn a_machine_refusal_gives_the_local_slot_back() {
+        // No `{:?}` of an `Instant` here: on Windows it holds a `:`.
+        let nanos = SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let dir =
+            std::env::temp_dir().join(format!("mb-limiter-refusal-{}-{nanos}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let wall = SystemTime::now();
+        // Another process holds the machine slot 10 s ahead.
+        let other = super::super::cross_process::slot_file(&dir, "h");
+        for _ in 0..10 {
+            other.reserve(wall, Duration::from_secs(1), Duration::MAX);
+        }
+        let l = Limiter::new(LimiterConfig::default());
+        l.coordinate(super::super::cross_process::slot_file(&dir, "h"));
+        let t0 = Instant::now();
+        assert!(l.reserve_within(t0, wall, ms(5_000)).is_none());
+        // The machine slot frees up: the local slot is still the first one.
+        std::fs::remove_dir_all(&dir).unwrap();
+        let r = l.reserve_within(t0, wall, Duration::MAX).unwrap();
+        assert_eq!(r.wait(), Duration::ZERO);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
@@ -606,8 +844,20 @@ mod tests {
             base_interval: Duration::from_secs(2),
             ..LimiterConfig::default()
         });
+        l.tighten(LimiterConfig {
+            recover_after: 1_000,
+            recover_quiet: Duration::from_secs(1_000),
+            ..LimiterConfig::default()
+        });
         l.tighten(LimiterConfig::default());
         assert_eq!(l.stats().interval, Duration::from_secs(2));
+        // The slowest recovery is kept: neither 10 successes nor 15 s suffice.
+        let t0 = Instant::now();
+        l.record(Adjust::SlowDown { min_wait: None }, t0);
+        for i in 1..=16 {
+            let at = t0 + Duration::from_secs(60 * i);
+            assert_eq!(l.record(Adjust::Success, at), Transition::Unchanged);
+        }
     }
 
     proptest::proptest! {

@@ -1,0 +1,10 @@
+# cargo-mutants configuration (05-tests-qualite.md: no surviving mutant in throttle/).
+# Each exclusion is an *equivalent* mutant: no test can observe it.
+exclude_re = [
+    # `<` vs `<=` on the exact 500 ms boundary of the lock timeout.
+    'cross_process.rs.*replace < with <= in lock_with_timeout',
+    # The `!` only decides whether the one-time tracing warning is emitted.
+    'cross_process.rs.*delete ! in SlotFile::reserve',
+    # A read error other than end-of-file cannot be provoked on a regular file.
+    'cross_process.rs.*match guard e.kind\(\) == std::io::ErrorKind::UnexpectedEof with true',
+]

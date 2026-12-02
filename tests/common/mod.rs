@@ -174,3 +174,10 @@ pub const ARTIST_JSON: &str = r#"{
   "life-span": {"begin": "1987", "end": "1994-04-05", "ended": true},
   "aliases": []
 }"#;
+
+/// A page of `n` releases out of `count`, at `offset` (browse format).
+pub fn release_page(count: u32, offset: u32, n: usize) -> String {
+    let item = r#"{"id": "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d", "title": "Nevermind"}"#;
+    let items = vec![item; n].join(",");
+    format!(r#"{{"release-count": {count}, "release-offset": {offset}, "releases": [{items}]}}"#)
+}

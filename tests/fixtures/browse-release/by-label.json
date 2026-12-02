@@ -1,0 +1,211 @@
+{
+  "release-count": 761,
+  "release-offset": 0,
+  "releases": [
+    {
+      "asin": "B000065M0F",
+      "barcode": "075992429726",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 6,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1990-06-26",
+      "disambiguation": "",
+      "id": "358d5ce1-15fd-4a92-9be0-618e055994d5",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1990-06-26"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Goo"
+    },
+    {
+      "asin": "B000003TA2",
+      "barcode": "720642429723",
+      "country": "CA",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 2,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1990-06-26",
+      "disambiguation": "",
+      "id": "3e095e00-39aa-4f8f-be4b-cf8da2661060",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+            "iso-3166-1-codes": [
+              "CA"
+            ],
+            "name": "Canada",
+            "sort-name": "Canada",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1990-06-26"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Goo"
+    },
+    {
+      "asin": null,
+      "barcode": "07599242462",
+      "country": "DE",
+      "cover-art-archive": {
+        "artwork": false,
+        "back": false,
+        "count": 0,
+        "darkened": false,
+        "front": false
+      },
+      "date": "1989",
+      "disambiguation": "",
+      "id": "5a305f13-2a24-317b-a290-7ef22999bd33",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+            "iso-3166-1-codes": [
+              "DE"
+            ],
+            "name": "Germany",
+            "sort-name": "Germany",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1989"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Rickie Lee Jones"
+    },
+    {
+      "asin": null,
+      "barcode": "",
+      "country": "ES",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": false,
+        "count": 2,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1982",
+      "disambiguation": "",
+      "id": "960e9cea-fbea-48c7-bfec-62264da62118",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "471c46a7-afc5-31c4-923c-d0444f5053a4",
+            "iso-3166-1-codes": [
+              "ES"
+            ],
+            "name": "Spain",
+            "sort-name": "Spain",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1982"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Asia"
+    },
+    {
+      "asin": "B000065M0F",
+      "barcode": "075992429726",
+      "country": "DE",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 2,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1990-06-26",
+      "disambiguation": "",
+      "id": "fc3df7fe-de8d-364b-96f6-dddcd6889331",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+            "iso-3166-1-codes": [
+              "DE"
+            ],
+            "name": "Germany",
+            "sort-name": "Germany",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1990-06-26"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Goo"
+    }
+  ]
+}

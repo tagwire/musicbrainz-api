@@ -9,7 +9,10 @@ use crate::endpoint::{Endpoint, build_request};
 use crate::error::Error;
 use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
-use crate::query::{Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page};
+use crate::query::{
+    Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page, PagedEndpoint,
+    Paginator, Search, SearchBuilder, SearchPage, SearchQuery, Searchable,
+};
 use crate::transport::BlockingTransport;
 
 macro_rules! blocking_client_doc {
@@ -147,10 +150,45 @@ impl<T: BlockingTransport> BlockingClient<T> {
 
     /// Browse: `client.browse::<Artist>().by(area_id)`. Exactly one `by`
     /// is required; the URL parameter follows from the identifier's type.
+    ///
+    /// ```no_run
+    /// # #[cfg(feature = "ureq")]
+    /// # fn main() -> Result<(), musicbrainz_api::Error> {
+    /// use musicbrainz_api::model::Release;
+    /// use musicbrainz_api::prelude::*;
+    ///
+    /// # let client = BlockingClient::builder()
+    /// #     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+    /// #     .build()?;
+    /// let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+    /// // One page.
+    /// let page = client.browse::<Release>().by(nirvana).limit(Limit::MAX).send()?;
+    /// println!("{} of {} releases", page.items.len(), page.count);
+    /// // Every release, fetching the next pages on demand.
+    /// for release in client.browse::<Release>().by(nirvana).items() {
+    ///     println!("{}", release?.title);
+    /// }
+    /// # Ok(())
+    /// # }
+    /// # #[cfg(not(feature = "ureq"))]
+    /// # fn main() {}
+    /// ```
     pub fn browse<E: Browsable>(&self) -> BrowseStart<'_, Self, E> {
         BrowseStart {
             client: self,
             entity: std::marker::PhantomData,
+        }
+    }
+
+    /// Search with a typed or raw Lucene query:
+    /// `client.search::<Artist>(ArtistQuery::new().artist("nirvana"))`.
+    pub fn search<E: Searchable>(
+        &self,
+        query: impl Into<SearchQuery<E>>,
+    ) -> SearchBuilder<'_, Self, E> {
+        SearchBuilder {
+            client: self,
+            endpoint: Search::new(query),
         }
     }
 
@@ -172,13 +210,102 @@ impl<T: BlockingTransport, E: Entity> LookupBuilder<'_, BlockingClient<T>, E> {
     }
 }
 
-impl<T: BlockingTransport, E: Browsable> BrowseBuilder<'_, BlockingClient<T>, E> {
-    /// Fetches one page.
+impl<'c, T: BlockingTransport, E: Browsable> BrowseBuilder<'c, BlockingClient<T>, E> {
+    /// Fetches one page (API default size, 25, unless `limit` is set).
     ///
     /// # Errors
     ///
     /// Any [`Error`].
     pub fn send(self) -> Result<Page<E>, Error> {
         self.client.execute(&self.endpoint)
+    }
+
+    /// All the pages, fetched one by one as the iterator advances (100 items
+    /// per page unless `limit` is set). Stops after the first error.
+    pub fn pages(self) -> Pages<'c, T, crate::query::Browse<E>> {
+        Pages {
+            client: self.client,
+            paginator: Paginator::new(self.endpoint.for_iteration()),
+        }
+    }
+
+    /// All the items, page after page. Stops after the first error.
+    pub fn items(self) -> Items<'c, T, crate::query::Browse<E>> {
+        Items {
+            pages: self.pages(),
+            buffer: std::collections::VecDeque::new(),
+        }
+    }
+}
+
+/// Iterator over the pages of a paginated request. See
+/// [`BrowseBuilder::pages`].
+#[derive(Debug)]
+#[must_use = "iterators do nothing unless consumed"]
+pub struct Pages<'c, T: BlockingTransport, P> {
+    client: &'c BlockingClient<T>,
+    paginator: Paginator<P>,
+}
+
+impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Pages<'_, T, P> {
+    type Item = Result<Page<P::Item>, Error>;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        let request = self.paginator.take()?;
+        Some(self.client.execute(&request).inspect(|page| {
+            self.paginator.advance(&request, page);
+        }))
+    }
+}
+
+/// Iterator over the items of a paginated request. See
+/// [`BrowseBuilder::items`].
+#[derive(Debug)]
+#[must_use = "iterators do nothing unless consumed"]
+pub struct Items<'c, T: BlockingTransport, P: PagedEndpoint> {
+    pages: Pages<'c, T, P>,
+    buffer: std::collections::VecDeque<P::Item>,
+}
+
+impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Items<'_, T, P> {
+    type Item = Result<P::Item, Error>;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        loop {
+            if let Some(item) = self.buffer.pop_front() {
+                return Some(Ok(item));
+            }
+            match self.pages.next()? {
+                Ok(page) => self.buffer.extend(page.items),
+                Err(e) => return Some(Err(e)),
+            }
+        }
+    }
+}
+
+impl<'c, T: BlockingTransport, E: Searchable> SearchBuilder<'c, BlockingClient<T>, E> {
+    /// Fetches one page of results (API default size, 25, unless `limit` is set).
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`].
+    pub fn send(self) -> Result<SearchPage<E>, Error> {
+        self.client.execute(&self.endpoint)
+    }
+
+    /// All the pages of results (100 per page unless `limit` is set).
+    pub fn pages(self) -> Pages<'c, T, Search<E>> {
+        Pages {
+            client: self.client,
+            paginator: Paginator::new(self.endpoint.for_iteration()),
+        }
+    }
+
+    /// All the results, page after page.
+    pub fn items(self) -> Items<'c, T, Search<E>> {
+        Items {
+            pages: self.pages(),
+            buffer: std::collections::VecDeque::new(),
+        }
     }
 }

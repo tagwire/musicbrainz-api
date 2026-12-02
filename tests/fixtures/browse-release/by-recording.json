@@ -1,0 +1,211 @@
+{
+  "release-count": 164,
+  "release-offset": 0,
+  "releases": [
+    {
+      "asin": null,
+      "barcode": "720642442517",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 6,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "006cb56d-6eff-4b7d-853f-ecd2db97f3b2",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "asin": null,
+      "barcode": "720642442524",
+      "country": "XE",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 4,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "3c19711b-b9df-495b-a610-634b1fc48763",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+            "iso-3166-1-codes": [
+              "XE"
+            ],
+            "name": "Europe",
+            "sort-name": "Europe",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "asin": "B000003TA4",
+      "barcode": "720642442524",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 3,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d",
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    },
+    {
+      "asin": null,
+      "barcode": "720641905044",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 5,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1991-09-10",
+      "disambiguation": "",
+      "id": "e1c5d5fa-b1cb-388b-9027-055aa29a382b",
+      "packaging": "Slipcase",
+      "packaging-id": "36201b8a-ebda-4f35-9383-72e22bdb68a1",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-10"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Smells Like Teen Spirit"
+    },
+    {
+      "asin": null,
+      "barcode": "720642442517",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": false,
+        "back": false,
+        "count": 0,
+        "darkened": false,
+        "front": false
+      },
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "f922ec87-4758-421d-a839-3193455345ff",
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    }
+  ]
+}
