@@ -5,6 +5,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
 use std::task::{Context, Poll};
+use std::time::SystemTime;
 
 use futures_core::Stream;
 
@@ -261,6 +262,27 @@ impl<T: AsyncTransport> Client<T> {
     #[must_use]
     pub fn throttle_stats(&self) -> Option<ThrottleStats> {
         self.shared.limiter.as_ref().map(|l| l.stats())
+    }
+
+    /// Holds back every request of this client's limiter until `until`.
+    ///
+    /// Use it to honour a server delay that outlives the process: store the
+    /// end of a `Retry-After` received through
+    /// [`on_rate_limited`](crate::ClientBuilder::on_rate_limited) or in
+    /// [`Error::RateLimited`], then call this method after the restart. A
+    /// shared limiter holds back every client of the host in the process.
+    ///
+    /// The deferral can only delay requests: a moment in the past changes
+    /// nothing, and an earlier moment does not cancel a later one. It is not
+    /// capped, so a stored value must be checked by the caller. Requests
+    /// whose deadline comes before `until` fail at once with
+    /// [`RateLimitCause::NoSlotBeforeDeadline`](crate::RateLimitCause::NoSlotBeforeDeadline),
+    /// without waiting. The deferral is not shared with other processes,
+    /// and it has no effect when the limiter is disabled.
+    pub fn defer_until(&self, until: SystemTime) {
+        if let Some(limiter) = &self.shared.limiter {
+            limiter.defer_until(self.transport.now(), SystemTime::now(), until);
+        }
     }
 }
 

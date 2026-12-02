@@ -327,6 +327,21 @@ impl Limiter {
         })
     }
 
+    /// Nobody sends before `until` (wall clock), for instance to honour a
+    /// server delay stored before a restart. `now` and `wall` are the same
+    /// moment on the two clocks. A moment in the past changes nothing; a
+    /// later slot already reserved stays. This is not a rate-limit
+    /// response: the interval, the saturation state and the statistics do
+    /// not change.
+    pub(crate) fn defer_until(&self, now: Instant, wall: SystemTime, until: SystemTime) {
+        let Ok(delay) = until.duration_since(wall) else {
+            return;
+        };
+        let earliest = add(now, delay);
+        let mut st = self.lock();
+        st.next_slot = Some(st.next_slot.map_or(earliest, |next| next.max(earliest)));
+    }
+
     /// Applies a policy decision.
     pub(crate) fn record(&self, adjust: Adjust, now: Instant) -> Transition {
         let mut st = self.lock();
@@ -907,6 +922,34 @@ mod tests {
             l.record(Adjust::Success, Instant::now()),
             Transition::Unchanged
         );
+    }
+
+    /// MBA-4: a deferral pushes the next slot back, never forward, and is
+    /// not a rate-limit response.
+    #[test]
+    fn a_deferral_pushes_the_next_slot_back() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        let wall = SystemTime::now();
+        l.defer_until(t0, wall, wall + Duration::from_secs(90));
+        assert_eq!(l.reserve(t0).wait(), Duration::from_secs(90));
+        // The following slot is one interval after the deferred one.
+        assert_eq!(l.reserve(t0).wait(), Duration::from_secs(90) + BASE);
+        // An earlier or past moment does not bring the slots forward.
+        l.defer_until(t0, wall, wall + Duration::from_secs(10));
+        l.defer_until(t0, wall, wall - Duration::from_secs(10));
+        assert_eq!(l.reserve(t0).wait(), Duration::from_secs(90) + BASE * 2);
+        let stats = l.stats();
+        assert_eq!(stats.interval, BASE);
+        assert_eq!(stats.mode, ThrottleMode::Nominal);
+        assert_eq!(stats.rate_limited_total, 0);
+        // A far-off moment saturates instead of overflowing.
+        let far = Limiter::new(LimiterConfig::default());
+        // 1,000 years: within the range of `SystemTime` on every platform
+        // (Windows' is the narrowest), beyond what `Instant` may hold.
+        let thousand_years = Duration::from_secs(1_000 * 365 * 86_400);
+        far.defer_until(t0, wall, wall + thousand_years);
+        assert!(far.reserve(t0).wait() >= FAR_FUTURE);
     }
 
     /// MBA-3: the strictest settings of the live clients apply; when the
