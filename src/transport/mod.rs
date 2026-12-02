@@ -1,7 +1,7 @@
 //! Transports: the only code that touches the network.
 //!
 //! A transport sends one [`HttpRequest`] and returns a [`RawResponse`]
-//! (async transports can also sleep). Everything else — rate limiting,
+//! (async transports also sleep and give the time their sleeps use). Everything else — rate limiting,
 //! retries, redirects, authentication, parsing — lives in the I/O-free core,
 //! so it behaves identically whatever the transport.
 //!

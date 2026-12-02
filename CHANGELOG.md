@@ -6,6 +6,18 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `AsyncTransport::now()`, a provided method that defaults to
+  `Instant::now()`: the async client reads the time from the transport, on
+  the clock its `sleep` waits on.
+
+### Fixed
+
+- Under tokio's paused time, waits no longer pile up: `ReqwestTransport`
+  reads tokio's clock, so the limiter and the deadline see the time its
+  sleeps let pass.
+
 ## [0.1.0] - 2026-12-02
 
 First published version.

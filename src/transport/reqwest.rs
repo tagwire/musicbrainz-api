@@ -1,6 +1,6 @@
 //! Async transport based on `reqwest` (requires tokio, ADR-018).
 
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use super::{
     AsyncTransport, Headers, HttpRequest, Method, RawResponse, TransportError, TransportErrorKind,
@@ -100,5 +100,10 @@ impl AsyncTransport for ReqwestTransport {
 
     async fn sleep(&self, d: Duration) {
         tokio::time::sleep(d).await;
+    }
+
+    /// tokio's clock, which `sleep` waits on (paused time included).
+    fn now(&self) -> Instant {
+        tokio::time::Instant::now().into_std()
     }
 }

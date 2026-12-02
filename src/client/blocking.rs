@@ -126,7 +126,8 @@ impl<T: BlockingTransport> BlockingClient<T> {
         let mut call = Call::new(Arc::clone(&self.shared), request, Instant::now());
         let mut event = Event::Ready;
         loop {
-            match call.advance(event, Clock::now()) {
+            // The thread sleeps on the system clock, which the core reads too.
+            match call.advance(event, Clock::at(Instant::now())) {
                 Step::Wait(d) => {
                     std::thread::sleep(d);
                     event = Event::Ready;

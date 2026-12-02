@@ -5,7 +5,6 @@ use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
 use std::task::{Context, Poll};
-use std::time::Instant;
 
 use futures_core::Stream;
 
@@ -132,10 +131,10 @@ impl<T: AsyncTransport> Client<T> {
     pub async fn execute<E: Endpoint + Sync + ?Sized>(&self, ep: &E) -> Result<E::Output, Error> {
         let request = build_request(&self.shared.settings, ep)?;
         let max_body = self.shared.settings.max_body;
-        let mut call = Call::new(Arc::clone(&self.shared), request, Instant::now());
+        let mut call = Call::new(Arc::clone(&self.shared), request, self.transport.now());
         let mut event = Event::Ready;
         loop {
-            match call.advance(event, Clock::now()) {
+            match call.advance(event, Clock::at(self.transport.now())) {
                 Step::Wait(d) => {
                     self.transport.sleep(d).await;
                     event = Event::Ready;
