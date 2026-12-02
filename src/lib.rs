@@ -78,6 +78,37 @@ pub use error::Error;
 #[doc = include_str!("../README.md")]
 struct ReadmeDoctests;
 
+/// Internal parsers exposed to the fuzz targets only (`cargo fuzz` sets
+/// `cfg(fuzzing)`); not part of the API.
+#[cfg(fuzzing)]
+#[doc(hidden)]
+pub mod __fuzz {
+    use std::time::{Duration, SystemTime};
+
+    /// See `pipeline::retry::parse_retry_after`.
+    #[must_use]
+    pub fn parse_retry_after(value: &str, wall: SystemTime) -> Option<Duration> {
+        crate::pipeline::retry::parse_retry_after(value, wall)
+    }
+
+    /// See `RateLimitScope::from_headers`.
+    #[must_use]
+    pub fn rate_limit_scope(
+        headers: &crate::transport::Headers,
+    ) -> (crate::config::RateLimitScope, Option<String>) {
+        (
+            crate::config::RateLimitScope::from_headers(headers),
+            crate::config::RateLimitScope::raw_zone(headers).map(str::to_owned),
+        )
+    }
+
+    /// See `query::search::quote`.
+    #[must_use]
+    pub fn lucene_quote(value: &str) -> String {
+        crate::query::search::quote(value)
+    }
+}
+
 /// Everything needed for everyday use.
 pub mod prelude {
     #[cfg(feature = "blocking")]

@@ -1,0 +1,29 @@
+# Fuzz targets
+
+Run with [cargo-fuzz](https://github.com/rust-fuzz/cargo-fuzz) on nightly,
+from this directory:
+
+```text
+cargo +nightly fuzz run <target> -- -max_total_time=600
+```
+
+| Target | Input | Property |
+|---|---|---|
+| `decode_json` | any bytes | decoding every model never panics; what decodes serialises to JSON that decodes again |
+| `responses` | status, headers, body | every kind of endpoint parses any response without panicking |
+| `text_parsers` | any string | identifiers, `Timestamp` and vocabularies parse back from their display form; lenient parsers (`PartialDate`, codes) never panic |
+| `headers` | `Retry-After`, 503 headers | no panic; a delay in seconds is read exactly |
+| `lucene` | any string | a search value is always one literal Lucene phrase |
+
+Seeding `decode_json` with the fixtures reaches deep structures much faster:
+
+```text
+mkdir -p corpus/decode_json
+find ../tests/fixtures -name '*.json' -size -200k -exec cp {} corpus/decode_json/ \;
+```
+
+This crate is outside the main workspace. It reaches a few internal parsers
+through `musicbrainz_api::__fuzz`, which exists only under `cfg(fuzzing)`
+(set by `cargo fuzz`) and is not part of the API. The weekly `Fuzz` workflow
+runs each target for 10 minutes; the `fuzz-check` CI job keeps the crate
+compiling and lint-clean.

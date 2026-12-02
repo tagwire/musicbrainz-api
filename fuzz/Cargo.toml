@@ -1,0 +1,53 @@
+[package]
+name = "musicbrainz-api-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# Outside the main workspace: built by `cargo fuzz` on nightly.
+[workspace]
+
+[dependencies]
+arbitrary = { version = "1", features = ["derive"] }
+libfuzzer-sys = "0.4"
+musicbrainz-api = { path = "..", default-features = false }
+serde = "1"
+serde_json = "1"
+
+[[bin]]
+name = "decode_json"
+path = "fuzz_targets/decode_json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "responses"
+path = "fuzz_targets/responses.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "text_parsers"
+path = "fuzz_targets/text_parsers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "headers"
+path = "fuzz_targets/headers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "lucene"
+path = "fuzz_targets/lucene.rs"
+test = false
+doc = false
+bench = false

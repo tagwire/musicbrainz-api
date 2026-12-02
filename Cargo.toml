@@ -1,5 +1,7 @@
 [workspace]
 members = ["xtask"]
+# Built by `cargo fuzz` on nightly, with its own lock file.
+exclude = ["fuzz"]
 resolver = "3"
 
 [package]
@@ -61,7 +63,7 @@ trybuild = "1.0.100"
 unsafe_code = "forbid"
 missing_docs = "warn"
 unreachable_pub = "warn"
-unexpected_cfgs = { level = "warn", check-cfg = ["cfg(docsrs)"] }
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(docsrs)", "cfg(fuzzing)"] }
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }

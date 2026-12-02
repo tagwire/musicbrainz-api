@@ -10,7 +10,7 @@ mod include;
 mod limit;
 mod lookup;
 mod paginate;
-mod search;
+pub(crate) mod search;
 
 pub use browse::{Browsable, Browse, BrowseBuilder, BrowseBy, BrowseStart, Page};
 pub use by_code::{ByCode, ByCodeBuilder, LookupCode};
