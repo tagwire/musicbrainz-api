@@ -150,6 +150,29 @@ impl<T: BlockingTransport> BlockingClient<T> {
 
     /// Browse: `client.browse::<Artist>().by(area_id)`. Exactly one `by`
     /// is required; the URL parameter follows from the identifier's type.
+    ///
+    /// ```no_run
+    /// # #[cfg(feature = "ureq")]
+    /// # fn main() -> Result<(), musicbrainz_api::Error> {
+    /// use musicbrainz_api::model::Release;
+    /// use musicbrainz_api::prelude::*;
+    ///
+    /// # let client = BlockingClient::builder()
+    /// #     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+    /// #     .build()?;
+    /// let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+    /// // One page.
+    /// let page = client.browse::<Release>().by(nirvana).limit(Limit::MAX).send()?;
+    /// println!("{} of {} releases", page.items.len(), page.count);
+    /// // Every release, fetching the next pages on demand.
+    /// for release in client.browse::<Release>().by(nirvana).items() {
+    ///     println!("{}", release?.title);
+    /// }
+    /// # Ok(())
+    /// # }
+    /// # #[cfg(not(feature = "ureq"))]
+    /// # fn main() {}
+    /// ```
     pub fn browse<E: Browsable>(&self) -> BrowseStart<'_, Self, E> {
         BrowseStart {
             client: self,

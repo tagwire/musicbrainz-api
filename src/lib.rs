@@ -1,7 +1,10 @@
 //! Unofficial client for the [MusicBrainz](https://musicbrainz.org) web
 //! service (WS/2).
 //!
-//! **Status: phase 0 prototype.** Only artist lookups are available.
+//! **Status: pre-release (0.1).** Lookup, browse and search of artists,
+//! releases, release groups, recordings and labels. The
+//! [README](https://github.com/tagwire/musicbrainz-api#examples) has more
+//! examples: browse with automatic pagination, search, async, errors.
 //!
 //! - **Reliable rate limiting** (ADR-014): one limiter per host shared by
 //!   the whole process, 1 request / 1.1 s, no burst, retries go through it,
@@ -39,6 +42,7 @@
 //! | `async` | | Async [`Client`] and the `AsyncTransport` trait, without implementation |
 //! | `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
 //! | `tracing` | | Events `throttle.slowdown` / `throttle.recovered`; never tokens nor bodies |
+//! | `cross-process` | | Rate shared between the processes of a machine (locked file) |
 //! | `jiff_1` | | Conversion from [`model::Timestamp`] to `jiff::Timestamp` |
 #![forbid(unsafe_code)]
 #![cfg_attr(
@@ -68,6 +72,11 @@ pub use client::{BlockingClient, Items, Pages};
 #[cfg(feature = "async")]
 pub use client::{Client, ItemStream, PageStream};
 pub use error::Error;
+
+/// Compiles the README examples (they need every transport).
+#[cfg(all(doctest, feature = "ureq", feature = "reqwest"))]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
 
 /// Everything needed for everyday use.
 pub mod prelude {

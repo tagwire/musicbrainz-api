@@ -3,8 +3,9 @@
 Unofficial Rust client for the [MusicBrainz](https://musicbrainz.org) web
 service (WS/2). Not affiliated with the MetaBrainz Foundation.
 
-> **Status: early prototype (phase 0).** Only artist lookups are available.
-> The API will change before 0.1.
+> **Status: pre-release (0.1).** Read-only access to the core entities:
+> artists, releases, release groups, recordings and labels. Not published on
+> crates.io yet; the API may still change.
 
 ## Why another client
 
@@ -22,7 +23,36 @@ service (WS/2). Not affiliated with the MetaBrainz Foundation.
   User-Agent.
 - **Tolerant models.** An unknown value from the API never fails a response.
 
-## Example
+## Installation
+
+Not on crates.io yet: depend on the repository.
+
+```toml
+[dependencies]
+musicbrainz-api = { git = "https://github.com/tagwire/musicbrainz-api" }
+```
+
+## Coverage
+
+| | Lookup | Browse | Search |
+|---|:-:|:-:|:-:|
+| Artist | ✅ | ✅ | ✅ |
+| Release | ✅ | ✅ | ✅ |
+| Release group | ✅ | ✅ | ✅ |
+| Recording | ✅ | ✅ | ✅ |
+| Label | ✅ | ✅ | ✅ |
+
+Other entities (area, event, work…), non-MBID lookups (disc ID, ISRC…),
+collections and submissions come in later versions. Works, places, events
+and the other linked entities are already decoded inside relationships.
+
+## Examples
+
+Every application must identify itself with a User-Agent: a name, a
+version and a contact (e-mail or URL). `build()` is not available without
+one.
+
+### Lookup
 
 ```rust,no_run
 use musicbrainz_api::prelude::*;
@@ -33,11 +63,134 @@ fn main() -> Result<(), musicbrainz_api::Error> {
         .build()?;
 
     let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
-    let artist = client.lookup(nirvana).with(ArtistInc::Aliases).send()?;
+    let artist = client
+        .lookup(nirvana)
+        .with(ArtistInc::Aliases)
+        .with(Rel::Url)
+        .send()?;
     println!("{} ({:?})", artist.name, artist.country);
     Ok(())
 }
 ```
+
+Includes are typed per entity: `ArtistInc::Recordings` does not compile on
+a release lookup, and dependencies between includes are checked before any
+request is sent.
+
+### Browse, with automatic pagination
+
+```rust,no_run
+use musicbrainz_api::model::{ReleaseGroup, ReleaseGroupType};
+use musicbrainz_api::prelude::*;
+
+fn main() -> Result<(), musicbrainz_api::Error> {
+    let client = BlockingClient::builder()
+        .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+        .build()?;
+
+    let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+    // Every album, page after page (100 per request), at the allowed rate.
+    for album in client
+        .browse::<ReleaseGroup>()
+        .by(nirvana)
+        .release_group_type(ReleaseGroupType::Album)
+        .items()
+    {
+        let album = album?;
+        let year = album.first_release_date.map(|d| d.to_string());
+        println!("{} {}", year.unwrap_or_default(), album.title);
+    }
+    Ok(())
+}
+```
+
+`by` accepts only the entities MusicBrainz can browse by: browsing
+release groups by a label is a compile error. Use `.send()` for a single
+page, `.pages()` for whole pages.
+
+### Search
+
+```rust,no_run
+use musicbrainz_api::model::{CountryCode, Release};
+use musicbrainz_api::prelude::*;
+
+fn main() -> Result<(), musicbrainz_api::Error> {
+    let client = BlockingClient::builder()
+        .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+        .build()?;
+
+    // release:"nevermind" AND artist:"nirvana" AND country:"US"
+    let query = ReleaseQuery::new()
+        .release("nevermind")
+        .artist("nirvana")
+        .country("US".parse::<CountryCode>()?);
+    let page = client.search::<Release>(query).limit(Limit::of::<10>()).send()?;
+    println!("{} results", page.count);
+    for hit in page.items {
+        println!("{:3} {} ({})", hit.score, hit.item.title, hit.item.id);
+    }
+    Ok(())
+}
+```
+
+Values are always quoted and escaped, so user input cannot change the
+meaning of the query. `SearchQuery::raw` accepts hand-written Lucene.
+
+### Async
+
+With the `reqwest` feature (tokio runtime):
+
+```rust,no_run
+use musicbrainz_api::prelude::*;
+
+#[tokio::main]
+async fn main() -> Result<(), musicbrainz_api::Error> {
+    let client = Client::builder()
+        .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+        .build()?;
+
+    let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+    let artist = client.lookup(nirvana).send().await?;
+    println!("{}", artist.name);
+    Ok(())
+}
+```
+
+`pages()` and `items()` return a `futures_core::Stream`. Blocking and async
+clients of the same process share one rate limiter.
+
+### Errors
+
+```rust,no_run
+use musicbrainz_api::prelude::*;
+
+fn main() -> Result<(), musicbrainz_api::Error> {
+    let client = BlockingClient::builder()
+        .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+        .build()?;
+
+    let id: Mbid<Artist> = "00000000-0000-0000-0000-000000000000".parse()?;
+    match client.lookup(id).send() {
+        Ok(artist) => println!("{}", artist.name),
+        Err(e) if e.is_not_found() => println!("no such artist"),
+        Err(Error::RateLimited { saturated: true, .. }) => {
+            println!("MusicBrainz refuses this IP for now; try again later");
+        }
+        Err(e) => return Err(e),
+    }
+    Ok(())
+}
+```
+
+Rate-limit responses (`503`), timeouts and `502`/`504` are retried
+automatically, within a deadline (120 s by default).
+
+### Several processes on one machine
+
+The limiter is shared by the whole process. When several processes query
+MusicBrainz from the same machine (a CLI run in parallel, workers…), enable
+the `cross-process` feature and call `coordinate_across_processes()` on the
+builder: they then share the rate through a locked file.
 
 A shorter name is one line away: `use musicbrainz_api as mb;`.
 
@@ -60,6 +213,8 @@ overload of musicbrainz.org.
 | `async` | | Async `Client` and the `AsyncTransport` trait, without implementation |
 | `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
 | `tracing` | | Rate-limiter events; never tokens nor bodies |
+| `cross-process` | | Rate shared between the processes of a machine (locked file) |
+| `jiff_1` | | Conversion from `Timestamp` to `jiff::Timestamp` |
 
 ## Minimum Supported Rust Version
 

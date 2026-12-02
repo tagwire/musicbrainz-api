@@ -761,7 +761,7 @@ dependencies = [
 
 [[package]]
 name = "musicbrainz-api"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "flate2",
  "fs4",

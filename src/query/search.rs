@@ -4,6 +4,35 @@
 //! taken from the search server's schemas (`metabrainz/mbsssss`, the source
 //! of the documentation's tables). Every value is escaped and quoted, so a
 //! value can never change the structure of the query.
+//!
+//! ```
+//! use musicbrainz_api::model::ReleaseGroupType;
+//! use musicbrainz_api::query::{ReleaseGroupQuery, ReleaseQuery};
+//!
+//! // Clauses are joined with AND unless `or()` is called.
+//! let q = ReleaseQuery::new().release("nevermind").artist("nirvana");
+//! assert_eq!(q.to_lucene(), r#"release:"nevermind" AND artist:"nirvana""#);
+//!
+//! // User input is escaped: quotes cannot close the phrase.
+//! let q = ReleaseQuery::new().release(r#"say "hi""#);
+//! assert_eq!(q.to_lucene(), r#"release:"say \"hi\"""#);
+//!
+//! // OR, NOT and groups.
+//! let q = ReleaseGroupQuery::new()
+//!     .artist("nirvana")
+//!     .group(
+//!         ReleaseGroupQuery::new()
+//!             .kind(ReleaseGroupType::Album)
+//!             .or()
+//!             .kind(ReleaseGroupType::Ep),
+//!     )
+//!     .not()
+//!     .release_group("live");
+//! assert_eq!(
+//!     q.to_lucene(),
+//!     r#"artist:"nirvana" AND (type:"Album" OR type:"EP") AND NOT releasegroup:"live""#,
+//! );
+//! ```
 
 use std::fmt;
 use std::marker::PhantomData;
@@ -56,6 +85,14 @@ pub struct SearchQuery<E> {
 impl<E> SearchQuery<E> {
     /// A raw Lucene query, sent as is: escaping is the caller's
     /// responsibility.
+    ///
+    /// ```
+    /// use musicbrainz_api::model::Artist;
+    /// use musicbrainz_api::query::SearchQuery;
+    ///
+    /// let q = SearchQuery::<Artist>::raw("artist:nirv* AND country:US");
+    /// assert_eq!(q.as_str(), "artist:nirv* AND country:US");
+    /// ```
     #[must_use]
     pub fn raw(text: impl Into<String>) -> Self {
         Self {
