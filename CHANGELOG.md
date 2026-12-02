@@ -30,8 +30,8 @@ First version. Not published on crates.io.
   successes or 15 s without `503`; detects external saturation and then only
   sends spaced probes (`Error::RateLimited { saturated: true, .. }`).
 - `RateLimitScope` in `Error::RateLimited` and `RateLimitInfo`: tells a
-  server-wide limit (MusicBrainz busy for everybody) from the IP limit,
-  from the `X-RateLimit-Zone` header.
+  server-wide limit (MusicBrainz or its search server busy for everybody)
+  from the IP limit, from the `X-RateLimit-Zone` header.
 - Rate-limit refusals do not use up retry attempts while a limiter is
   active: only the deadline bounds them.
 - Rate shared between the processes of a machine (`cross-process`).

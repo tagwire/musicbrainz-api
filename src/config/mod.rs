@@ -223,12 +223,16 @@ impl Default for Throttle {
 ///
 /// MusicBrainz enforces several limits. Only [`Ip`](Self::Ip) depends on the
 /// traffic of this machine and its network; [`Global`](Self::Global) means
-/// the whole server is busy, for every client.
+/// the whole server is busy, and [`Search`](Self::Search) the search
+/// server, for every client.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 #[non_exhaustive]
 pub enum RateLimitScope {
     /// The server-wide limit: MusicBrainz is busy for everybody.
     Global,
+    /// The limit of the search server (`X-RateLimit-Zone: search`): searches
+    /// are refused for everybody, lookups and browses may still pass.
+    Search,
     /// The limit of the client's IP address (about one request per second).
     Ip,
     /// A limit on the User-Agent.
@@ -254,6 +258,8 @@ impl RateLimitScope {
         let value = value.trim().to_ascii_lowercase();
         if value == "global" {
             Self::Global
+        } else if value == "search" {
+            Self::Search
         } else if value == "ip" || value.starts_with("ip=") || value.starts_with("ip:") {
             Self::Ip
         } else if value == "ua" || value.starts_with("ua=") || value.contains("user-agent") {
@@ -436,6 +442,10 @@ mod tests {
         assert_eq!(
             scope(&[("x-ratelimit-zone", "per-user-agent")]),
             RateLimitScope::UserAgent
+        );
+        assert_eq!(
+            scope(&[("x-ratelimit-zone", "search")]),
+            RateLimitScope::Search
         );
         assert_eq!(
             scope(&[("x-ratelimit-zone", "iPhone")]),
