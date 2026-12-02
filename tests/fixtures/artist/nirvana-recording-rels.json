@@ -1,0 +1,1549 @@
+{
+  "area": {
+    "disambiguation": "",
+    "id": "489ce91b-6658-3307-9877-795b68554c98",
+    "iso-3166-1-codes": [
+      "US"
+    ],
+    "name": "United States",
+    "sort-name": "United States",
+    "type": null,
+    "type-id": null
+  },
+  "begin-area": {
+    "disambiguation": "",
+    "id": "a640b45c-c173-49b1-8030-973603e895b5",
+    "name": "Aberdeen",
+    "sort-name": "Aberdeen",
+    "type": null,
+    "type-id": null
+  },
+  "country": "US",
+  "disambiguation": "1980s–1990s US grunge band",
+  "end-area": null,
+  "gender": null,
+  "gender-id": null,
+  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+  "ipis": [],
+  "isnis": [
+    "0000000123486830"
+  ],
+  "life-span": {
+    "begin": "1987",
+    "end": "1994-04-05",
+    "ended": true
+  },
+  "name": "Nirvana",
+  "relations": [
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "0cf9f95f-70e7-4f2e-8075-5d8ba38dd4a3",
+        "length": 183840,
+        "title": "Breed",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "original studio mix",
+        "id": "70ac6733-068f-4613-b06b-bea17cfbcc30",
+        "length": 219026,
+        "title": "Come as You Are",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "1f77ce61-179b-40fb-a90c-45a9e234dcf2",
+        "length": 179106,
+        "title": "Curmudgeon",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "11cc49bd-f531-4cdd-9b59-e1f59b06c1d7",
+        "length": 223880,
+        "title": "Drain You",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "b14446e7-1212-4a83-b6e7-82d665227c4d",
+        "length": 403293,
+        "title": "Endless, Nameless",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "Nevermind version",
+        "id": "593e9317-a327-4a31-b796-416c62dcf49d",
+        "length": 255000,
+        "title": "In Bloom",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "3fac712c-4196-4865-8c1a-94231a7da309",
+        "length": 257040,
+        "title": "Lithium",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "aef0677b-93b4-4c66-be74-10120d0e6f5a",
+        "length": 156800,
+        "title": "Lounge Act",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "ea61d42b-9a76-47fd-bcf7-df911640c309",
+        "length": 196373,
+        "title": "On a Plain",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "d088ed9e-1921-4568-ae75-fba8b15ed206",
+        "length": 177000,
+        "title": "Polly",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "5fb524f1-8cc8-4c04-a921-e34c0a911ea7",
+        "length": 301133,
+        "title": "Smells Like Teen Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "d506a8b2-4ba9-49b9-941f-40d1295ebd29",
+        "length": 1235066,
+        "title": "Something in the Way / Endless, Nameless",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "8bf26383-8b9b-4252-9cb3-0efa4d3f47f1",
+        "length": 212466,
+        "title": "Stay Away",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "dbaa10b1-d46a-4960-8b50-4e2d80c8113c",
+        "length": 143000,
+        "title": "Territorial Pissings",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "engineer",
+      "type-id": "5dcc52af-7064-4051-8d62-7d80f4c3c907"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "1992-02-14",
+      "direction": "forward",
+      "end": "1992-02-14",
+      "ended": true,
+      "recording": {
+        "disambiguation": "live, 1992‐02‐14: 大阪国際交流センター, Osaka, Japan",
+        "id": "ed178907-12c4-4960-8e95-46bec3446cb5",
+        "length": 19013,
+        "title": "Intro",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "performer",
+      "type-id": "628a9658-f54c-4142-b0c0-95f031b544da"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "1992-02-16",
+      "direction": "forward",
+      "end": "1992-02-16",
+      "ended": true,
+      "recording": {
+        "disambiguation": "live, 1992‐02‐16: 名古屋CLUB QUATTRO, Nagoya, Japan",
+        "id": "b3181431-760f-4002-855f-3cce4a1bf499",
+        "length": 53960,
+        "title": "Intro",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "performer",
+      "type-id": "628a9658-f54c-4142-b0c0-95f031b544da"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "with Beavis and Butt-Head intro",
+        "id": "f07efd29-7102-4314-81b1-0de74ba494eb",
+        "length": 242026,
+        "title": "I Hate Myself and I Want to Die",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "performer",
+      "type-id": "628a9658-f54c-4142-b0c0-95f031b544da"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "b1494c77-c494-408f-a76e-249f2ce04102",
+        "length": 171960,
+        "title": "About a Girl",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "7cf8b65e-a6f5-49fe-b2d2-cf49f8370c34",
+        "length": 189853,
+        "title": "All Apologies",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1993‐11‐18: Sony Music Studios, New York, NY, USA",
+        "id": "7e9f5ff5-8fdd-4292-a4cf-4ab5d5d4ef35",
+        "length": 227933,
+        "title": "All Apologies",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "161a2ef7-1dac-43d2-8167-827f9e2e9666",
+        "length": 275026,
+        "title": "Aneurysm",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "bc165198-c792-4b65-b47c-6abbd436e518",
+        "length": 133426,
+        "title": "Been a Son",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "41f21e90-9611-494e-a6ea-071d694ad1e1",
+        "length": 199720,
+        "title": "Blew",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "05f801ed-4168-4a57-812a-978c77f5aad4",
+        "length": 192080,
+        "title": "Breed",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "0cf9f95f-70e7-4f2e-8075-5d8ba38dd4a3",
+        "length": 183840,
+        "title": "Breed",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "original studio mix",
+        "id": "70ac6733-068f-4613-b06b-bea17cfbcc30",
+        "length": 219026,
+        "title": "Come as You Are",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "d759d547-76fc-4c50-a253-091c1443c1fc",
+        "length": 216333,
+        "title": "Come as You Are",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "4e9e5e57-1049-43c6-bc5d-74201cfef566",
+        "length": 285463,
+        "title": "Come as You Are (rehearsal)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "1f77ce61-179b-40fb-a90c-45a9e234dcf2",
+        "length": 179106,
+        "title": "Curmudgeon",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "36bdee87-52b4-4ee6-805e-59d56c25aa2e",
+        "length": 223826,
+        "title": "D-7",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "6a5b2e57-8c1f-4dd1-af44-d4dc1163d3e6",
+        "length": 218440,
+        "title": "Drain You",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "11cc49bd-f531-4cdd-9b59-e1f59b06c1d7",
+        "length": 223880,
+        "title": "Drain You",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "19833db4-9752-4b60-9b6f-90b7dd6acc09",
+        "length": 152400,
+        "title": "Dumb",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "b14446e7-1212-4a83-b6e7-82d665227c4d",
+        "length": 403293,
+        "title": "Endless, Nameless",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "Nevermind version",
+        "id": "593e9317-a327-4a31-b796-416c62dcf49d",
+        "length": 255000,
+        "title": "In Bloom",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "71144c3f-8f90-4de6-a038-65f11c1734af",
+        "length": 276160,
+        "title": "In Bloom",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "029bf059-10c4-450c-95a2-57c1746f57fe",
+        "length": 261813,
+        "title": "Lithium",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "3fac712c-4196-4865-8c1a-94231a7da309",
+        "length": 257040,
+        "title": "Lithium",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "d4cd938f-e8b4-496d-a025-c5b81dd8cf22",
+        "length": 156786,
+        "title": "Lounge Act",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "aef0677b-93b4-4c66-be74-10120d0e6f5a",
+        "length": 156800,
+        "title": "Lounge Act",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "46969827-825c-4e4a-b547-7c7dcf9acf6e",
+        "length": 172440,
+        "title": "Negative Creep",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "021a6456-d926-4ef3-af96-963098c94068",
+        "length": 180293,
+        "title": "On a Plain",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "ea61d42b-9a76-47fd-bcf7-df911640c309",
+        "length": 196373,
+        "title": "On a Plain",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "3694e999-5288-4c1c-8869-e01c0cd22cb5",
+        "length": 280132,
+        "title": "Plateau (rehearsal)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "0a9bd729-37ff-40f8-9685-51bef1c7ad8b",
+        "length": 168626,
+        "title": "Polly",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "d088ed9e-1921-4568-ae75-fba8b15ed206",
+        "length": 177000,
+        "title": "Polly",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "22b602be-2446-4fe6-b2ee-238e519b00ea",
+        "length": 245000,
+        "title": "Polly (rehearsal)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "60fc5753-479b-419f-a016-3fb19ca2ba9e",
+        "length": 163280,
+        "title": "School",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "0343d3cf-f4ce-46fe-a25a-0e63474c0c36",
+        "length": 126120,
+        "title": "Sliver",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "5fb524f1-8cc8-4c04-a921-e34c0a911ea7",
+        "length": 301133,
+        "title": "Smells Like Teen Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "0ef2f43e-51d4-4930-9052-3820358044d5",
+        "length": 279933,
+        "title": "Smells Like Teen Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "a8b173dd-311d-4a15-bf10-44f7dbc44055",
+        "length": 285186,
+        "title": "Smells Like Teen Spirit",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "3589823f-b494-4b2d-aab3-c2e500f81175",
+        "length": 232000,
+        "title": "Something in the Way",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1993‐11‐18: MTV Unplugged, Sony Studios, New York, NY, USA",
+        "id": "c15254c7-79ae-4d39-81b7-61fdddadc5bf",
+        "length": 241533,
+        "title": "Something in the Way",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "d506a8b2-4ba9-49b9-941f-40d1295ebd29",
+        "length": 1235066,
+        "title": "Something in the Way / Endless, Nameless",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "c17e7b75-0ca5-4ead-9129-788bb7a71afd",
+        "length": 186866,
+        "title": "Spank Thru",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "ba96bc14-0f2d-4e36-a160-54923de12355",
+        "length": 212933,
+        "title": "Stay Away",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "8bf26383-8b9b-4252-9cb3-0efa4d3f47f1",
+        "length": 212466,
+        "title": "Stay Away",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "691f2317-33b9-4421-9c8f-a766c63a1052",
+        "length": 269826,
+        "title": "Territorial Pissings",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "dbaa10b1-d46a-4960-8b50-4e2d80c8113c",
+        "length": 143000,
+        "title": "Territorial Pissings",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1993-11-18: Sony Studios New York, NY, USA",
+        "id": "ea72cbff-c51e-4564-b802-3572bf0e4101",
+        "length": 229906,
+        "title": "The Man Who Sold the World",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "c91b7f06-76b8-405b-97a7-219f12143858",
+        "length": 278417,
+        "title": "The Man Who Sold the World (rehearsal)",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "6ca304d0-4230-4248-ad6f-a7191051c35f",
+        "length": 136560,
+        "title": "The Money Will Roll Right In",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {
+        "executive": "e0039285-6667-4f94-80d6-aa6520c6d359"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "executive"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1992-08-30: Richfield Avenue, Reading, UK",
+        "id": "fd176340-0dd0-45b0-adac-6ff2b03b4e64",
+        "length": 110573,
+        "title": "Tourette’s",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "live, 1993‐11‐18: MTV Unplugged, Sony Studios, New York, NY, USA",
+        "id": "49d5edae-4f85-4b40-bb30-30b4f71dbbae",
+        "length": 306066,
+        "title": "Where Did You Sleep Last Night",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "producer",
+      "type-id": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "first variant",
+        "id": "a27585f5-e9d8-4af5-9d73-d0e8ce9163d7",
+        "length": 252000,
+        "title": "Window in the Skies",
+        "video": true
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "video appearance",
+      "type-id": "601fc03e-1058-4ee6-a546-b914d55aa6ba"
+    },
+    {
+      "attribute-ids": {
+        "guest": "b3045913-62ac-433e-9211-ac683cdf6b5c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guest"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "813d414a-beb1-4f41-af72-99f86701fce7",
+        "length": 183666,
+        "title": "Rape Me",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "vocal",
+      "type-id": "0fdbe3c6-7700-4a31-ae54-b53f06ae1cfa"
+    }
+  ],
+  "sort-name": "Nirvana",
+  "type": "Group",
+  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+}

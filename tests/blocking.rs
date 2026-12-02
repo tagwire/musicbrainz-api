@@ -299,3 +299,133 @@ fn search_items_walk_every_page_with_scores() {
     );
     assert!(targets[1].contains("&offset=2&"));
 }
+
+/// `by_urls`: one request per 100 URLs, results joined; a single unknown
+/// URL (404) gives an empty list.
+#[test]
+fn by_urls_splits_and_joins() {
+    let url = |n: u32| {
+        format!(r#"{{"id": "00000000-0000-4000-8000-{n:012}", "resource": "https://e.org/{n}"}}"#)
+    };
+    let list = |items: &[u32]| {
+        let urls: Vec<_> = items.iter().map(|n| url(*n)).collect();
+        format!(
+            r#"{{"url-count": {}, "url-offset": 0, "urls": [{}]}}"#,
+            items.len(),
+            urls.join(",")
+        )
+    };
+    let server = Server::start(vec![
+        Reply::json(200, &list(&[1, 2])),
+        Reply::json(200, &list(&[120])),
+        Reply::json(404, r#"{"error": "Not Found"}"#),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let inputs: Vec<String> = (0..150).map(|n| format!("https://e.org/{n}")).collect();
+    let found = c.by_urls(&inputs).send().unwrap();
+    let resources: Vec<_> = found.iter().map(|u| u.resource.as_str()).collect();
+    assert_eq!(
+        resources,
+        ["https://e.org/1", "https://e.org/2", "https://e.org/120"]
+    );
+    let received = server.received();
+    assert_eq!(received.len(), 2);
+    assert_eq!(received[0].target.matches("resource=").count(), 100);
+    assert_eq!(received[1].target.matches("resource=").count(), 50);
+    assert!(
+        received[1]
+            .target
+            .contains("resource=https:%2F%2Fe.org%2F149")
+    );
+
+    let unknown = c.by_urls(["https://unknown.example/"]).send().unwrap();
+    assert_eq!(unknown.len(), 0);
+    // No URL: no request.
+    assert_eq!(c.by_urls(Vec::<String>::new()).send().unwrap().len(), 0);
+    assert_eq!(server.received().len(), 3);
+}
+
+/// `genre/all`: pages of 100 until `count`, and the text list in one
+/// request with `fmt=txt` and `Accept: text/plain`.
+#[test]
+fn genres_page_through_and_names_come_as_text() {
+    let genre = |n: u32| {
+        format!(
+            r#"{{"id": "00000000-0000-4000-8000-{n:012}", "name": "g{n}", "disambiguation": ""}}"#
+        )
+    };
+    let page = |offset: u32, items: std::ops::Range<u32>| {
+        let genres: Vec<_> = items.map(genre).collect();
+        format!(
+            r#"{{"genre-count": 102, "genre-offset": {offset}, "genres": [{}]}}"#,
+            genres.join(",")
+        )
+    };
+    let server = Server::start(vec![
+        Reply::json(200, &page(0, 0..100)),
+        Reply::json(200, &page(100, 100..102)),
+        Reply::new(200)
+            .header("Content-Type", "text/plain; charset=utf-8")
+            .body(b"2 tone\n2-step\nzydeco".to_vec()),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let names: Vec<String> = c.genres().items().map(|g| g.unwrap().name).collect();
+    assert_eq!(names.len(), 102);
+    assert_eq!(names[101], "g101");
+    assert_eq!(
+        c.genre_names().send().unwrap(),
+        ["2 tone", "2-step", "zydeco"]
+    );
+    let received = server.received();
+    assert_eq!(received[0].target, "/ws/2/genre/all?limit=100&fmt=json");
+    assert_eq!(
+        received[1].target,
+        "/ws/2/genre/all?limit=100&offset=100&fmt=json"
+    );
+    assert_eq!(received[2].target, "/ws/2/genre/all?fmt=txt");
+}
+
+/// A collection's description, then an editor's collections page by page.
+#[test]
+fn collections_are_looked_up_and_listed_by_editor() {
+    let collection = |n: u32, kind: &str, count: &str| {
+        format!(
+            r#"{{"id": "00000000-0000-4000-8000-{n:012}", "name": "C{n}",
+                "editor": "Some Editor", "entity-type": "{kind}", "{count}": {n}}}"#
+        )
+    };
+    let server = Server::start(vec![
+        Reply::json(200, &collection(7, "release", "release-count")),
+        Reply::json(
+            200,
+            &format!(
+                r#"{{"collection-count": 2, "collection-offset": 0, "collections": [{}, {}]}}"#,
+                collection(1, "event", "event-count"),
+                collection(2, "work", "work-count")
+            ),
+        ),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let id = "00000000-0000-4000-8000-000000000007".parse().unwrap();
+    let found = c.collection(id).send().unwrap();
+    assert_eq!((found.name.as_str(), found.item_count), ("C7", 7));
+    let editor: musicbrainz_api::ids::EditorName = "Some Editor".parse().unwrap();
+    let all: Vec<_> = c
+        .collections_of(&editor)
+        .items()
+        .map(|r| r.unwrap().item_count)
+        .collect();
+    assert_eq!(all, [1, 2]);
+    let received = server.received();
+    assert_eq!(
+        received[0].target,
+        "/ws/2/collection/00000000-0000-4000-8000-000000000007?fmt=json"
+    );
+    assert_eq!(
+        received[1].target,
+        "/ws/2/collection?editor=Some%20Editor&limit=100&fmt=json"
+    );
+    // Private collections without a token: refused before sending.
+    assert!(c.collections_of(&editor).include_private().send().is_err());
+    assert_eq!(server.received().len(), 2);
+}

@@ -1,0 +1,505 @@
+{
+  "count": 352,
+  "created": "2026-12-02T07:22:42.275Z",
+  "instruments": [
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "walaycho",
+          "primary": true,
+          "sort-name": "walaycho",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "walaycho",
+          "primary": true,
+          "sort-name": "walaycho",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "ワライチョ",
+          "primary": true,
+          "sort-name": "waraicho",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "hualaycho",
+          "primary": null,
+          "sort-name": "hualaycho",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "qu",
+          "name": "walaychu",
+          "primary": true,
+          "sort-name": "walaychu",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        }
+      ],
+      "description": "Smaller than the charango, it has 10 strings.",
+      "disambiguation": "Smallest member of charango family",
+      "id": "7548dc7a-4f44-451e-84b6-b2c673b7e0a1",
+      "name": "walaycho",
+      "score": 100,
+      "type": "String instrument",
+      "type-id": "cc00f97f-cf3d-3ae2-9163-041cb1a0d726"
+    },
+    {
+      "description": "The bolon is a traditional harp-lute played in several African countries.",
+      "id": "54076fb4-ce44-4f9a-b579-f42318bd14a0",
+      "name": "bolon",
+      "score": 100,
+      "type": "String instrument",
+      "type-id": "cc00f97f-cf3d-3ae2-9163-041cb1a0d726"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "Resonatorgitarre",
+          "primary": true,
+          "sort-name": "Resonatorgitarre",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "リゾネーター・ギター",
+          "primary": true,
+          "sort-name": "リゾネーター・ギター",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fi",
+          "name": "dobro",
+          "primary": null,
+          "sort-name": "dobro",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "resonator guitar",
+          "primary": true,
+          "sort-name": "resonator guitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "guitare à résonateur",
+          "primary": true,
+          "sort-name": "guitare à résonateur",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fi",
+          "name": "resonaattorikitara",
+          "primary": true,
+          "sort-name": "resonaattorikitara",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "et",
+          "name": "resonaatorkitarr",
+          "primary": true,
+          "sort-name": "resonaatorkitarr",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nl",
+          "name": "resonatorgitaar",
+          "primary": true,
+          "sort-name": "resonatorgitaar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "Dobro",
+          "primary": null,
+          "sort-name": "Dobro",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nl",
+          "name": "dobro",
+          "primary": null,
+          "sort-name": "dobro",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "et",
+          "name": "dobro",
+          "primary": null,
+          "sort-name": "dobro",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "dobro",
+          "primary": null,
+          "sort-name": "dobro",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "dobro",
+          "primary": null,
+          "sort-name": "dobro",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "dobro",
+          "primary": true,
+          "sort-name": "dobro",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        }
+      ],
+      "description": "Dobro, resonator guitar",
+      "id": "4ffe5341-4d63-4b1f-8b00-b008954bc7a4",
+      "name": "resonator guitar",
+      "score": 100,
+      "type": "String instrument",
+      "type-id": "cc00f97f-cf3d-3ae2-9163-041cb1a0d726"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "Mandocello",
+          "primary": true,
+          "sort-name": "Mandocello",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "mandocello",
+          "primary": true,
+          "sort-name": "mandocello",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "et",
+          "name": "mandotšello",
+          "primary": true,
+          "sort-name": "mandotšello",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nl",
+          "name": "mandoloncello",
+          "primary": true,
+          "sort-name": "mandoloncello",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "mandoloncelle",
+          "primary": true,
+          "sort-name": "mandoloncelle",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "mandoloncello",
+          "primary": null,
+          "sort-name": "mandoloncello",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "マンドロンチェロ",
+          "primary": true,
+          "sort-name": "mandoronchero",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "it",
+          "name": "mandoloncello",
+          "primary": true,
+          "sort-name": "mandoloncello",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "oc",
+          "name": "mandoloncèl",
+          "primary": true,
+          "sort-name": "mandoloncèl",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "it",
+          "name": "liuto cantabile",
+          "primary": null,
+          "sort-name": "liuto cantabile",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "it",
+          "name": "liuto moderno",
+          "primary": null,
+          "sort-name": "liuto moderno",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "mandoloncello",
+          "primary": true,
+          "sort-name": "mandoloncello",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "sv",
+          "name": "mandocello",
+          "primary": true,
+          "sort-name": "mandocello",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "uk",
+          "name": "мандочель",
+          "primary": true,
+          "sort-name": "mandochelʹ",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nn",
+          "name": "mandocello",
+          "primary": true,
+          "sort-name": "mandocello",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "pt",
+          "name": "bandoloncelo",
+          "primary": true,
+          "sort-name": "bandoloncelo",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        }
+      ],
+      "description": "The mandocello is a plucked string instrument of the mandolin family, the equivalent to the cello in the violin family.",
+      "id": "03de7e59-d275-4b21-b16a-ab363e909df6",
+      "name": "mandocello",
+      "score": 100,
+      "type": "String instrument",
+      "type-id": "cc00f97f-cf3d-3ae2-9163-041cb1a0d726"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "E-Geige",
+          "primary": true,
+          "sort-name": "E-Geige",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "エレクトリック・ヴァイオリン",
+          "primary": true,
+          "sort-name": "エレクトリック・ヴァイオリン",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "violín eléctrico",
+          "primary": true,
+          "sort-name": "violín eléctrico",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "electric violin",
+          "primary": true,
+          "sort-name": "electric violin",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "el",
+          "name": "ηλεκτρικό βιολί",
+          "primary": true,
+          "sort-name": "ηλεκτρικό βιολί",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "da",
+          "name": "el-violin",
+          "primary": true,
+          "sort-name": "el-violin",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "et",
+          "name": "elektriviiul",
+          "primary": true,
+          "sort-name": "elektriviiul",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fi",
+          "name": "sähköviulu",
+          "primary": true,
+          "sort-name": "sähköviulu",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nl",
+          "name": "elektrische viool",
+          "primary": true,
+          "sort-name": "elektrische viool",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "violon électrique",
+          "primary": true,
+          "sort-name": "violon électrique",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        }
+      ],
+      "id": "5f4d4cf9-40fb-494d-8266-747b0289a84d",
+      "name": "electric violin",
+      "score": 100,
+      "type": "String instrument",
+      "type-id": "cc00f97f-cf3d-3ae2-9163-041cb1a0d726"
+    }
+  ],
+  "offset": 0
+}

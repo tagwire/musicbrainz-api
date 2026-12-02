@@ -1,0 +1,1320 @@
+{
+  "area": {
+    "disambiguation": "",
+    "id": "489ce91b-6658-3307-9877-795b68554c98",
+    "iso-3166-1-codes": [
+      "US"
+    ],
+    "name": "United States",
+    "sort-name": "United States",
+    "type": null,
+    "type-id": null
+  },
+  "begin-area": {
+    "disambiguation": "",
+    "id": "a640b45c-c173-49b1-8030-973603e895b5",
+    "name": "Aberdeen",
+    "sort-name": "Aberdeen",
+    "type": null,
+    "type-id": null
+  },
+  "country": "US",
+  "disambiguation": "1980s–1990s US grunge band",
+  "end-area": null,
+  "gender": null,
+  "gender-id": null,
+  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+  "ipis": [],
+  "isnis": [
+    "0000000123486830"
+  ],
+  "life-span": {
+    "begin": "1987",
+    "end": "1994-04-05",
+    "ended": true
+  },
+  "name": "Nirvana",
+  "relations": [
+    {
+      "artist": {
+        "country": "GB",
+        "disambiguation": "guitarist",
+        "id": "258e917c-4cf0-4a1a-a07d-dacfe6b93398",
+        "name": "John Duncan",
+        "sort-name": "Duncan, John",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar"
+      ],
+      "begin": "1993-07-23",
+      "direction": "backward",
+      "end": "1993-07-23",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrumental supporting musician",
+      "type-id": "ed6a7891-ce70-4e08-9839-1f2f62270497"
+    },
+    {
+      "artist": {
+        "country": "GB",
+        "disambiguation": "guitarist",
+        "id": "258e917c-4cf0-4a1a-a07d-dacfe6b93398",
+        "name": "John Duncan",
+        "sort-name": "Duncan, John",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar"
+      ],
+      "begin": "1993-07-23",
+      "direction": "backward",
+      "end": "1993-09",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrumental supporting musician",
+      "type-id": "ed6a7891-ce70-4e08-9839-1f2f62270497"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "American cellist",
+        "id": "279575ec-fe30-455f-adb1-7a627a0badba",
+        "name": "Lori Goldston",
+        "sort-name": "Goldston, Lori",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "cello": "0db03a60-1142-4b25-ab1b-72027d0dc357"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "cello"
+      ],
+      "begin": "1993-07-23",
+      "direction": "backward",
+      "end": "1994-01",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrumental supporting musician",
+      "type-id": "ed6a7891-ce70-4e08-9839-1f2f62270497"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "3da65013-dfdd-40c7-b9c7-e4c829862c66",
+        "name": "Pat Smear",
+        "sort-name": "Smear, Pat",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar"
+      ],
+      "begin": "1993-08-09",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrumental supporting musician",
+      "type-id": "ed6a7891-ce70-4e08-9839-1f2f62270497"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "e8508092-0f85-46ef-8564-6dfdacffe01a",
+        "name": "Melora Creager",
+        "sort-name": "Creager, Melora",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "cello": "0db03a60-1142-4b25-ab1b-72027d0dc357"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "cello"
+      ],
+      "begin": "1994-02",
+      "direction": "backward",
+      "end": "1994-03-01",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "instrumental supporting musician",
+      "type-id": "ed6a7891-ce70-4e08-9839-1f2f62270497"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "86d3f2c7-2a19-4249-ad7c-6feec74118d7",
+        "name": "Aaron Burckhard",
+        "sort-name": "Burckhard, Aaron",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1987",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "9b93a71b-1484-4bea-b096-f660c1161f8a",
+        "name": "Dale Crover",
+        "sort-name": "Crover, Dale",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1988",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "lead vocals": "8e2a3255-87c2-4809-a174-98cb3704f1a5",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "lead vocals",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "background vocals": "75052401-7340-4e5b-a71d-ea024a128849",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "background vocals",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ac05e29f-0561-4445-bb26-5562d2389531",
+        "name": "Krist Novoselic",
+        "sort-name": "Novoselic, Krist",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "accordion": "bdf08ac2-b9c2-4391-85e5-9a7716bdd690",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "accordion",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ac05e29f-0561-4445-bb26-5562d2389531",
+        "name": "Krist Novoselic",
+        "sort-name": "Novoselic, Krist",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c",
+        "other vocals": "c359be96-620a-435c-bd25-2eb0ce81a22e"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "original",
+        "other vocals"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ac05e29f-0561-4445-bb26-5562d2389531",
+        "name": "Krist Novoselic",
+        "sort-name": "Novoselic, Krist",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "bass guitar": "17f9f065-2312-4a24-8309-6f6dd63e2e33",
+        "original": "4fd3b255-a7d7-4424-9a63-40fa543b601c"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "bass guitar",
+        "original"
+      ],
+      "begin": "1987",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "e2f28104-72bb-4c8f-b0f9-78d4eaf492fd",
+        "name": "Chad Channing",
+        "sort-name": "Channing, Chad",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1988-05",
+      "direction": "backward",
+      "end": "1990-06",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "Nirvana's 3rd drummer",
+        "id": "6740416b-a0ab-4a46-9ee5-8cd9c69c6442",
+        "name": "Dave Foster",
+        "sort-name": "Foster, Dave",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1988",
+      "direction": "backward",
+      "end": "1988",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "797dc323-fc39-4597-98cc-d10493f67326",
+        "name": "Jason Everman",
+        "sort-name": "Everman, Jason",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "background vocals": "75052401-7340-4e5b-a71d-ea024a128849"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "background vocals"
+      ],
+      "begin": "1989-02",
+      "direction": "backward",
+      "end": "1989-07",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "797dc323-fc39-4597-98cc-d10493f67326",
+        "name": "Jason Everman",
+        "sort-name": "Everman, Jason",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "guitar": "63021302-86cd-4aee-80df-2270d54f4978"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "guitar"
+      ],
+      "begin": "1989-02",
+      "direction": "backward",
+      "end": "1989-07",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "Mudhoney drummer",
+        "id": "3402566b-20dc-47f1-973b-2af1dedae702",
+        "name": "Dan Peters",
+        "sort-name": "Peters, Dan",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1990-07",
+      "direction": "backward",
+      "end": "1990-09-24",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "4d5f891d-9bce-45ae-ad86-912dd27252fa",
+        "name": "Dave Grohl",
+        "sort-name": "Grohl, Dave",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "background vocals": "75052401-7340-4e5b-a71d-ea024a128849"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "background vocals"
+      ],
+      "begin": "1990-09-24",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "4d5f891d-9bce-45ae-ad86-912dd27252fa",
+        "name": "Dave Grohl",
+        "sort-name": "Grohl, Dave",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1990-09-24",
+      "direction": "backward",
+      "end": "1994-04-05",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "9b93a71b-1484-4bea-b096-f660c1161f8a",
+        "name": "Dale Crover",
+        "sort-name": "Crover, Dale",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "drums (drum set)": "12092505-6ee1-46af-a15a-b5b468b6b155"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "drums (drum set)"
+      ],
+      "begin": "1990",
+      "direction": "backward",
+      "end": "1990",
+      "ended": true,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "member of band",
+      "type-id": "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+    },
+    {
+      "artist": {
+        "country": "CA",
+        "disambiguation": "fictitious band",
+        "id": "f33b3d7b-776d-412e-9820-b32201f07999",
+        "name": "Nirvanna the Band",
+        "sort-name": "Nirvanna the Band",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "named after artist",
+      "type-id": "1af24726-5b1f-4b07-826e-5351723f504b"
+    },
+    {
+      "artist": {
+        "country": "AR",
+        "disambiguation": "Argentinian Nirvana tribute band",
+        "id": "7ebf3107-78ee-45b2-a83e-9a57a3e5a4d6",
+        "name": "Seattle Supersonics",
+        "sort-name": "Supersonics, Seattle",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "2010",
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "BE",
+        "disambiguation": "Belgian Nirvana tribute",
+        "id": "807afed3-f6cb-4c5b-96ed-160d7b8b5419",
+        "name": "The Creep",
+        "sort-name": "Creep, The",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "\"Elvis fronted Nirvana\" tribute band",
+        "id": "521018bd-81ce-4280-944a-04fc0b1e52e5",
+        "name": "Elvana",
+        "sort-name": "Elvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "BE",
+        "disambiguation": "Belgian Nirvana folk tribute",
+        "id": "01b45344-7ff3-4a95-b72d-ab7ad4921c53",
+        "name": "Folk Nevermind",
+        "sort-name": "Folk Nevermind",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "Foo Fighters & Nirvana tribute band from Portland Oregon",
+        "id": "64106f4c-129a-4745-81f5-441ec9c8c62c",
+        "name": "FooVana",
+        "sort-name": "FooVana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "50c213ed-a109-4677-9b7b-d57ef580dd2d",
+        "name": "Goat Punishment",
+        "sort-name": "Goat Punishment",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "The Sounds of Seattle",
+        "id": "836a22e2-7c0b-49dd-8173-aab53de1c8e6",
+        "name": "Grunge",
+        "sort-name": "Grunge",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "",
+        "id": "2719b18e-0a01-4f09-9919-4416507ec051",
+        "name": "Grunge Type Thing",
+        "sort-name": "Grunge Type Thing",
+        "type": null,
+        "type-id": null
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "DE",
+        "disambiguation": "Nirvana cover band",
+        "id": "5bf1baba-0d4a-4610-9f6d-f84f2a96c7ce",
+        "name": "Love Buzz",
+        "sort-name": "Love Buzz",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "AU",
+        "disambiguation": "Australian grunge tribute band; fka Riot Act",
+        "id": "406d394a-bca2-4c3e-bd97-4d77b7b644e9",
+        "name": "The Masters of Grunge",
+        "sort-name": "Masters of Grunge, The",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "Nirvana tribute band",
+        "id": "ad1c4fad-d645-4deb-bab5-eb1c41cf3a39",
+        "name": "Nervana",
+        "sort-name": "Nervana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "BE",
+        "disambiguation": "Belgian Nirvana tribute band",
+        "id": "5563d826-456c-4124-8022-7bc5c280fa27",
+        "name": "Nier Van A",
+        "sort-name": "Nier Van A",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "BR",
+        "disambiguation": "Brazilian Nirvana cover band",
+        "id": "e5a4c61b-1613-4841-8706-33d99b1e7ba5",
+        "name": "Nirvana Experience",
+        "sort-name": "Nirvana Experience",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "Finnish Nirvana tribute band",
+        "id": "1d7c7a00-a650-47a3-8073-9b33cafbed5c",
+        "name": "Nirvana Tribute",
+        "sort-name": "Nirvana Tribute",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "GB",
+        "disambiguation": "UK Nirvana Tribute band - formerly Nervana until 2016",
+        "id": "cd2a35bb-e454-4f9e-b384-580505890aef",
+        "name": "Nirvana Tribute",
+        "sort-name": "Nirvana Tribute",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "GB",
+        "disambiguation": "tribute band",
+        "id": "8f32371e-4bac-4090-ba13-2c1cd1aeab0d",
+        "name": "Nirvana UK",
+        "sort-name": "Nirvana UK",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "A tribute to Nirvana",
+        "id": "7f443295-95ce-4d84-99a5-32e201b4206d",
+        "name": "Nirvanna",
+        "sort-name": "Nirvanna",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "",
+        "id": "79c692c2-e98b-4f21-9046-42b3385d0c19",
+        "name": "Nirvanot",
+        "sort-name": "Nirvanot",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "tribute band",
+        "id": "0aa15710-f6be-4aae-9b55-abbd23d1df79",
+        "name": "Nivrana",
+        "sort-name": "Nivrana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "e434db02-61e6-41e6-8c88-c824d068e70d",
+        "name": "Orphanage Road",
+        "sort-name": "Orphanage Road",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "BE",
+        "disambiguation": "Belgian Nirvana tribute band",
+        "id": "8e795a15-7f99-402a-bf8a-8949d23c7716",
+        "name": "The Servants",
+        "sort-name": "Servants, The",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "Nirvana tribute band from Chicago",
+        "id": "e43ad11b-5d29-45ae-90f7-73ac47fb815d",
+        "name": "Smells Like Nirvana",
+        "sort-name": "Smells Like Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "GB",
+        "disambiguation": "",
+        "id": "c00c1f94-55b6-4306-8457-1d46fc823ec1",
+        "name": "Smells Like Nirvana U.K",
+        "sort-name": "Smells Like Nirvana U.K",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "AR",
+        "disambiguation": "Argentinean Nirvana tribute band",
+        "id": "422fe360-839a-4581-8f0d-eccd3d059aae",
+        "name": "Stomachal Ache",
+        "sort-name": "Stomachal Ache",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "Nirvana Tribute Band",
+        "id": "8774449c-736f-4188-b1f5-b8f7cf9dc420",
+        "name": "Unit Shifter",
+        "sort-name": "Unit Shifter",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": null,
+        "disambiguation": "Nirvana tribute band",
+        "id": "fc3e1185-da06-48fa-86e7-df43fec418ee",
+        "name": "Zircus",
+        "sort-name": "Zircus",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "tribute",
+      "type-id": "a6f62641-2f58-470e-b02b-88d7b984dc9f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "3da65013-dfdd-40c7-b9c7-e4c829862c66",
+        "name": "Pat Smear",
+        "sort-name": "Smear, Pat",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-credits": {},
+      "attribute-ids": {
+        "background vocals": "75052401-7340-4e5b-a71d-ea024a128849"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "background vocals"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "vocal supporting musician",
+      "type-id": "610d39a4-3fa0-4848-a8c9-f46d7b5cc02e"
+    }
+  ],
+  "sort-name": "Nirvana",
+  "type": "Group",
+  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+}

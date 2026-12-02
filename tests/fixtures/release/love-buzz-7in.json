@@ -1,0 +1,459 @@
+{
+  "aliases": [],
+  "artist-credit": [
+    {
+      "artist": {
+        "aliases": [
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "en",
+            "name": "Nirvana",
+            "primary": true,
+            "sort-name": "Nirvana",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Nirvana US",
+            "primary": null,
+            "sort-name": "Nirvana US",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "ja",
+            "name": "ニルヴァーナ",
+            "primary": true,
+            "sort-name": "ニルヴァーナ",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          }
+        ],
+        "country": "US",
+        "disambiguation": "1980s–1990s US grunge band",
+        "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+        "name": "Nirvana",
+        "sort-name": "Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "joinphrase": "",
+      "name": "Nirvana"
+    }
+  ],
+  "asin": null,
+  "barcode": null,
+  "country": "US",
+  "cover-art-archive": {
+    "artwork": true,
+    "back": true,
+    "count": 4,
+    "darkened": false,
+    "front": true
+  },
+  "date": "1988-11",
+  "disambiguation": "",
+  "id": "2c84c9b3-d1d4-48c0-a825-a360f26a5dde",
+  "label-info": [
+    {
+      "catalog-number": "SP 23",
+      "label": {
+        "aliases": [
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "en",
+            "name": "S>U>B P<O<P",
+            "primary": false,
+            "sort-name": "S>U>B P<O<P",
+            "type": "Label name",
+            "type-id": "3a1a0c48-d885-3b89-87b2-9e8a483c5675"
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Sub Pop",
+            "primary": null,
+            "sort-name": "Sub Pop",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Sub Pop Germany",
+            "primary": null,
+            "sort-name": "Sub Pop Germany",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "en",
+            "name": "Sub Pop Records",
+            "primary": false,
+            "sort-name": "Sub Pop Records",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Sub Pop Records (Germany)",
+            "primary": null,
+            "sort-name": "Sub Pop Records (Germany)",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "SubPop",
+            "primary": null,
+            "sort-name": "SubPop",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Subterranean Pop",
+            "primary": null,
+            "sort-name": "Subterranean Pop",
+            "type": null,
+            "type-id": null
+          }
+        ],
+        "disambiguation": "",
+        "id": "38dc88de-7720-4100-9d5b-3cdc41b0c474",
+        "label-code": 8323,
+        "name": "Sub Pop Records",
+        "sort-name": "Sub Pop Records",
+        "type": "Original Production",
+        "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+      }
+    }
+  ],
+  "media": [
+    {
+      "discs": [],
+      "format": "7\" Vinyl",
+      "format-id": "1d5a48e4-e94a-36dc-84e2-0c5f9f880aa7",
+      "id": "c296c892-36ef-30a0-97b5-05fc36b970b2",
+      "position": 1,
+      "title": "",
+      "track-count": 2,
+      "track-offset": 0,
+      "tracks": [
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "6fa7cb57-dee9-32c8-9655-798b361b9c69",
+          "length": 215000,
+          "number": "A",
+          "position": 1,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Love Buzz (7\" single version)",
+                "primary": null,
+                "sort-name": "Love Buzz (7\" single version)",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Love Buzz (single mix)",
+                "primary": null,
+                "sort-name": "Love Buzz (single mix)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1988-11",
+            "id": "9c2cc0f6-63a6-499d-9084-21b311910364",
+            "isrcs": [],
+            "length": 224373,
+            "title": "Love Buzz",
+            "video": false
+          },
+          "title": "Love Buzz"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "5b1c0d49-6972-3bfb-adb2-1a8a9f62750e",
+          "length": 222000,
+          "number": "B",
+          "position": 2,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Big Cheese (7\" single version)",
+                "primary": null,
+                "sort-name": "Big Cheese (7\" single version)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1988-11",
+            "id": "0d2bbaa1-2de0-4c84-bdc2-f6bec799dd01",
+            "isrcs": [],
+            "length": 221000,
+            "title": "Big Cheese",
+            "video": false
+          },
+          "title": "Big Cheese"
+        }
+      ]
+    }
+  ],
+  "packaging": null,
+  "packaging-id": null,
+  "quality": "normal",
+  "release-events": [
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "date": "1988-11"
+    }
+  ],
+  "release-group": {
+    "aliases": [],
+    "artist-credit": [
+      {
+        "artist": {
+          "aliases": [
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": "en",
+              "name": "Nirvana",
+              "primary": true,
+              "sort-name": "Nirvana",
+              "type": "Artist name",
+              "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": null,
+              "name": "Nirvana US",
+              "primary": null,
+              "sort-name": "Nirvana US",
+              "type": null,
+              "type-id": null
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": "ja",
+              "name": "ニルヴァーナ",
+              "primary": true,
+              "sort-name": "ニルヴァーナ",
+              "type": "Artist name",
+              "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+            }
+          ],
+          "country": "US",
+          "disambiguation": "1980s–1990s US grunge band",
+          "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+          "name": "Nirvana",
+          "sort-name": "Nirvana",
+          "type": "Group",
+          "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+        },
+        "joinphrase": "",
+        "name": "Nirvana"
+      }
+    ],
+    "disambiguation": "",
+    "first-release-date": "1988-11",
+    "id": "04f53329-d0d0-3b0d-856a-1e2cbcde0e69",
+    "primary-type": "Single",
+    "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+    "secondary-type-ids": [],
+    "secondary-types": [],
+    "title": "Love Buzz"
+  },
+  "status": "Official",
+  "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+  "text-representation": {
+    "language": "eng",
+    "script": "Latn"
+  },
+  "title": "Love Buzz / Big Cheese"
+}

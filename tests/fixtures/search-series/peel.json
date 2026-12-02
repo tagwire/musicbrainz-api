@@ -1,0 +1,56 @@
+{
+  "count": 8,
+  "created": "2026-12-02T07:22:46.595Z",
+  "offset": 0,
+  "series": [
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The John Peel Sessions",
+          "primary": null,
+          "sort-name": "John Peel Sessions, The",
+          "type": "Series name",
+          "type-id": "0c615dbc-c7d6-39b3-b8da-bef465ce3046"
+        }
+      ],
+      "id": "62c4d728-35d2-4b92-a4c3-f0e2f914ceae",
+      "name": "The Peel Sessions",
+      "score": 100,
+      "type": "Release group series",
+      "type-id": "4c1c4949-7b6c-3a2d-9d54-a50a27e4fa77"
+    },
+    {
+      "disambiguation": "Warp Records, released 1999-2000, CDs",
+      "id": "2303dbba-cd4b-494a-a74b-d453a7477725",
+      "name": "The Peel Sessions",
+      "score": 100,
+      "type": "Release series",
+      "type-id": "52b90f1e-ff62-3bd0-b254-5d91ced5d757"
+    },
+    {
+      "disambiguation": "Warp Records, released 1999-2000, vinyl",
+      "id": "47b186d9-9dd8-4762-8c81-9348b214f8e7",
+      "name": "The Peel Sessions",
+      "score": 100,
+      "type": "Release series",
+      "type-id": "52b90f1e-ff62-3bd0-b254-5d91ced5d757"
+    },
+    {
+      "id": "c13108dc-26fd-4d1c-ae0c-92c67913ee6d",
+      "name": "The Microdisney Peel Sessions",
+      "score": 89,
+      "type": "Recording series",
+      "type-id": "dd968243-7128-30a2-81f0-79843430a8e2"
+    },
+    {
+      "id": "ce5a352d-c904-466c-b561-993fe3a5f0dd",
+      "name": "John Peel's Record Box",
+      "score": 89,
+      "type": "Release series",
+      "type-id": "52b90f1e-ff62-3bd0-b254-5d91ced5d757"
+    }
+  ]
+}

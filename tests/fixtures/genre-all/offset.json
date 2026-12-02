@@ -1,0 +1,31 @@
+{
+  "genre-count": 2228,
+  "genre-offset": 2200,
+  "genres": [
+    {
+      "disambiguation": "",
+      "id": "10422532-2aea-4c9e-ad1c-536f372cbc0f",
+      "name": "ytpmv"
+    },
+    {
+      "disambiguation": "",
+      "id": "1dbdfc67-0e10-4073-81c0-f4a7793561b1",
+      "name": "yu-mex"
+    },
+    {
+      "disambiguation": "",
+      "id": "f8b8e9f5-f475-46ac-95b4-8e9a889e6a1c",
+      "name": "yue opera"
+    },
+    {
+      "disambiguation": "",
+      "id": "b95d5ef3-9fd0-4277-92bd-c28418663e3b",
+      "name": "yukar"
+    },
+    {
+      "disambiguation": "",
+      "id": "2de05713-08b6-4d65-951a-5ac6383c8a7d",
+      "name": "zamacueca"
+    }
+  ]
+}

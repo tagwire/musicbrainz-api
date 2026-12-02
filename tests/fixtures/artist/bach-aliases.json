@@ -1,0 +1,480 @@
+{
+  "aliases": [
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "en",
+      "name": "Bach",
+      "primary": false,
+      "sort-name": "Bach",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Bach",
+      "primary": null,
+      "sort-name": "Bach",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Bach (1685-1750)",
+      "primary": null,
+      "sort-name": "Bach (1685-1750)",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "J S Bach",
+      "primary": null,
+      "sort-name": "J S Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "cs",
+      "name": "J. S. Bach",
+      "primary": false,
+      "sort-name": "Bach, J. S.",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "J. S. Bacj",
+      "primary": null,
+      "sort-name": "J. S. Bacj",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "lv",
+      "name": "J. S. Bahs",
+      "primary": false,
+      "sort-name": "Bahs, J. S.",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "J.S Bach",
+      "primary": null,
+      "sort-name": "J.S Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "J.S. Bach",
+      "primary": null,
+      "sort-name": "J.S. Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "lv",
+      "name": "J.S. Bahs",
+      "primary": false,
+      "sort-name": "Bahs, J.S.",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "J.S.Bach",
+      "primary": null,
+      "sort-name": "J.S.Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "lv",
+      "name": "J.S.Bahs",
+      "primary": false,
+      "sort-name": "Bahs, J.S.",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "J.S.Bash",
+      "primary": null,
+      "sort-name": "J.S.Bash",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "JS Bach",
+      "primary": null,
+      "sort-name": "JS Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "pl_PL",
+      "name": "Jan Sebastian Bach",
+      "primary": true,
+      "sort-name": "Bach, Jan Sebastian",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Jan Sebastian Bach",
+      "primary": null,
+      "sort-name": "Jan Sebastian Bach",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "fr",
+      "name": "Jean‐Sébastien Bach",
+      "primary": true,
+      "sort-name": "Bach, Jean‐Sébastien",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Johan Sebastian Bach",
+      "primary": null,
+      "sort-name": "Johan Sebastian Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Johann S. Bach",
+      "primary": null,
+      "sort-name": "Johann S. Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Johann Sabastian Bach",
+      "primary": null,
+      "sort-name": "Johann Sabastian Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Johann Savastian Bach",
+      "primary": null,
+      "sort-name": "Johann Savastian Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Johann Sebasitan Bach",
+      "primary": null,
+      "sort-name": "Johann Sebasitan Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "de",
+      "name": "Johann Sebastian Bach",
+      "primary": true,
+      "sort-name": "Bach, Johann Sebastian",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "en",
+      "name": "Johann Sebastian Bach",
+      "primary": true,
+      "sort-name": "Bach, Johann Sebastian",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "en",
+      "name": "Johann Sebastian Bach",
+      "primary": false,
+      "sort-name": "Bach, Johann Sebastian",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "fr",
+      "name": "Johann Sebastian Bach",
+      "primary": false,
+      "sort-name": "Bach, Johann Sebastian",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Johann Sebastion Bach",
+      "primary": null,
+      "sort-name": "Johann Sebastion Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Johann Sebastuan Bach",
+      "primary": null,
+      "sort-name": "Johann Sebastuan Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Johann Sebstian Bach",
+      "primary": null,
+      "sort-name": "Johann Sebstian Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Johann-sebastian Bach",
+      "primary": null,
+      "sort-name": "Johann-sebastian Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Johnann Sebastian Bach",
+      "primary": null,
+      "sort-name": "Johnann Sebastian Bach",
+      "type": "Search hint",
+      "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "el",
+      "name": "Γιόχαν Σεμπάστιαν Μπαχ",
+      "primary": true,
+      "sort-name": "Μπαχ, Γιόχαν Σεμπάστιαν",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ru",
+      "name": "Иоганн Себастьян Бах",
+      "primary": true,
+      "sort-name": "Бах, Иоганн Себастьян",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ru",
+      "name": "Иоганн Севастьян Бах",
+      "primary": false,
+      "sort-name": "Бах, Иоганн Севастьян",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "uk",
+      "name": "Йоганн Себастьян Бах",
+      "primary": true,
+      "sort-name": "Bach, Johann Sebastian",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Себастьян Бах",
+      "primary": null,
+      "sort-name": "Себастьян Бах",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ar",
+      "name": "يوهان سباستيان باخ",
+      "primary": true,
+      "sort-name": "يوهان سباستيان باخ",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ja",
+      "name": "ヨハン・ゼバスティアン・バッハ",
+      "primary": true,
+      "sort-name": "ヨハン・ゼバスティアン・バッハ",
+      "type": "Artist name",
+      "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "ko",
+      "name": "바흐",
+      "primary": false,
+      "sort-name": "바흐",
+      "type": null,
+      "type-id": null
+    }
+  ],
+  "area": {
+    "disambiguation": "",
+    "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+    "iso-3166-1-codes": [
+      "DE"
+    ],
+    "name": "Germany",
+    "sort-name": "Germany",
+    "type": null,
+    "type-id": null
+  },
+  "begin-area": {
+    "disambiguation": "",
+    "id": "8331b712-99b9-41ef-bf58-0f033f8d926a",
+    "name": "Eisenach",
+    "sort-name": "Eisenach",
+    "type": null,
+    "type-id": null
+  },
+  "country": "DE",
+  "disambiguation": "German Baroque period composer & musician",
+  "end-area": {
+    "disambiguation": "",
+    "id": "20619e36-fca8-4499-bcc8-be01a3ea3e41",
+    "name": "Leipzig",
+    "sort-name": "Leipzig",
+    "type": null,
+    "type-id": null
+  },
+  "gender": "Male",
+  "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+  "id": "24f1766e-9635-4d58-a4d4-9413f9f98a4c",
+  "ipis": [
+    "00001749311"
+  ],
+  "isnis": [
+    "0000000122764157"
+  ],
+  "life-span": {
+    "begin": "1685-03-21",
+    "end": "1750-07-28",
+    "ended": true
+  },
+  "name": "Johann Sebastian Bach",
+  "sort-name": "Bach, Johann Sebastian",
+  "type": "Person",
+  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+}

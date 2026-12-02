@@ -1,0 +1,117 @@
+{
+  "count": 63,
+  "created": "2026-12-02T07:22:51.043Z",
+  "offset": 0,
+  "urls": [
+    {
+      "id": "d0498330-0679-4174-a145-273dd974e09e",
+      "relation-list": [
+        {
+          "relations": [
+            {
+              "artist": {
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana"
+              },
+              "direction": "backward",
+              "type": "discography page",
+              "type-id": "4fb0eeec-a6eb-4ae3-ad52-b55765b94e8f"
+            }
+          ]
+        }
+      ],
+      "resource": "http://www.nirvanaarchive.com/",
+      "score": 100
+    },
+    {
+      "id": "74c7fc4f-cb3d-45ef-9c83-f7a1061f0272",
+      "relation-list": [
+        {
+          "relations": [
+            {
+              "artist": {
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana"
+              },
+              "direction": "backward",
+              "type": "fanpage",
+              "type-id": "f484f897-81cc-406e-96f9-cd799a04ee24"
+            }
+          ]
+        }
+      ],
+      "resource": "http://www.livenirvana.com/",
+      "score": 100
+    },
+    {
+      "id": "c29fa499-8e33-455a-aaa0-d93ea088c55f",
+      "relation-list": [
+        {
+          "relations": [
+            {
+              "artist": {
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana"
+              },
+              "direction": "backward",
+              "type": "free streaming",
+              "type-id": "769085a1-c2f7-4c24-a532-2375a77693bd"
+            }
+          ]
+        }
+      ],
+      "resource": "http://www.pandora.com/nirvana",
+      "score": 100
+    },
+    {
+      "id": "47616077-74cb-47c6-8bd4-cf34753a9af0",
+      "relation-list": [
+        {
+          "relations": [
+            {
+              "artist": {
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana"
+              },
+              "direction": "backward",
+              "type": "setlistfm",
+              "type-id": "bf5d0d5e-27a1-4e94-9df7-3cdc67b3b207"
+            }
+          ]
+        }
+      ],
+      "resource": "https://www.setlist.fm/setlists/nirvana-7bd69ee8.html",
+      "score": 100
+    },
+    {
+      "id": "740505c7-3a30-4482-8ca6-10183b37d308",
+      "relation-list": [
+        {
+          "relations": [
+            {
+              "artist": {
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana"
+              },
+              "direction": "backward",
+              "type": "lyrics",
+              "type-id": "e4d73442-3762-45a8-905c-401da65544ed"
+            }
+          ]
+        }
+      ],
+      "resource": "http://muzikum.eu/en/122-4216/nirvana/lyrics.html",
+      "score": 100
+    }
+  ]
+}

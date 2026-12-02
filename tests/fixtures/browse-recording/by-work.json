@@ -1,0 +1,45 @@
+{
+  "recording-count": 839,
+  "recording-offset": 0,
+  "recordings": [
+    {
+      "disambiguation": "live, 1992‐08‐30: Little John’s Farm, Reading, UK",
+      "first-release-date": "2009-10-30",
+      "id": "15dd8f53-7d12-4992-b737-5658bfc94a02",
+      "length": 353000,
+      "title": "[More Than a Feeling] / Smells Like Teen Spirit",
+      "video": true
+    },
+    {
+      "disambiguation": "",
+      "first-release-date": "2015-10-24",
+      "id": "8db35882-f885-4ba1-9552-6164b35c85ba",
+      "length": 254040,
+      "title": "'Smells Like Teen Spirit' Variations",
+      "video": false
+    },
+    {
+      "disambiguation": "",
+      "first-release-date": "2010",
+      "id": "909834fe-9d0f-483b-b58a-55e402217d73",
+      "length": 370800,
+      "title": "[untitled]",
+      "video": false
+    },
+    {
+      "disambiguation": "live, 2006-09-25: Air Canada Centre, Toronto, ON, Canada",
+      "id": "d2f4332f-5a21-49ab-8a08-ea304d9f2b13",
+      "length": null,
+      "title": "[drums] / Sunday Bloody Sunday (tease) / Smells Like Teen Spirit (tease)",
+      "video": false
+    },
+    {
+      "disambiguation": "",
+      "first-release-date": "2016-08-15",
+      "id": "d542af92-6374-4a50-a19a-dc66f85e795a",
+      "length": 270000,
+      "title": "Ai Vis Lo Lop / Smells Like Teen Spirit (Trad. / Nirvana) (Instrumental)",
+      "video": false
+    }
+  ]
+}

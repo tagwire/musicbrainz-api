@@ -6,7 +6,7 @@
 
 mod call;
 mod mb_policy;
-mod retry;
+pub(crate) mod retry;
 
 use std::sync::Arc;
 

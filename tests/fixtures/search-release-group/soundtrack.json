@@ -1,0 +1,253 @@
+{
+  "count": 98207,
+  "created": "2026-12-02T07:21:36.090Z",
+  "offset": 0,
+  "release-groups": [
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin-date": null,
+                "end-date": null,
+                "locale": null,
+                "name": "Funk Brothers",
+                "primary": null,
+                "sort-name": "Funk Brothers",
+                "type": null
+              }
+            ],
+            "id": "3f5f1f0c-fc01-4338-98af-9cca70261abd",
+            "name": "The Funk Brothers",
+            "sort-name": "Funk Brothers, The"
+          },
+          "name": "The Funk Brothers"
+        }
+      ],
+      "artist-credit-id": "0451dc51-d653-321a-a585-474215afdb7c",
+      "count": 2,
+      "first-release-date": "2002-09-24",
+      "id": "a9fc5e81-a31b-3431-90fe-c184d2593d0e",
+      "primary-type": "Album",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "releases": [
+        {
+          "id": "7980cab6-0fc7-4320-8c4a-43bf9bd66290",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Standing in the Shadows of Motown"
+        },
+        {
+          "id": "cd4d7d84-9936-4ee2-8af8-2f3343d6ea0c",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Standing in the Shadows of Motown"
+        }
+      ],
+      "score": 100,
+      "secondary-type-ids": [
+        "22a628ad-c082-3c4f-b1b6-d41665107b88"
+      ],
+      "secondary-types": [
+        "Soundtrack"
+      ],
+      "title": "Standing in the Shadows of Motown",
+      "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "Irish-American composer",
+            "id": "e21af3b6-6a8a-471c-b700-004245988193",
+            "name": "David McHugh",
+            "sort-name": "McHugh, David"
+          },
+          "name": "David McHugh"
+        }
+      ],
+      "artist-credit-id": "7d2cb0ee-4127-3d2c-afb2-457e3add0d4d",
+      "count": 3,
+      "first-release-date": "1989",
+      "id": "2d496dc9-c210-3cce-84b2-f965ef078b44",
+      "primary-type": "Album",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "releases": [
+        {
+          "id": "16604226-d3ae-42a3-9763-bef840f0626b",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Three Fugitives"
+        },
+        {
+          "id": "8a6dadd1-d7e6-4e66-a2c5-e35e2017921f",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Three Fugitives"
+        },
+        {
+          "id": "e1af1991-d859-39e6-89c3-26b9325e242f",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Three Fugitives"
+        }
+      ],
+      "score": 100,
+      "secondary-type-ids": [
+        "22a628ad-c082-3c4f-b1b6-d41665107b88"
+      ],
+      "secondary-types": [
+        "Soundtrack"
+      ],
+      "title": "Three Fugitives",
+      "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin-date": null,
+                "end-date": null,
+                "locale": null,
+                "name": "D-note",
+                "primary": null,
+                "sort-name": "D-note",
+                "type": null
+              },
+              {
+                "begin-date": null,
+                "end-date": null,
+                "locale": null,
+                "name": "D'Note",
+                "primary": null,
+                "sort-name": "D'Note",
+                "type": null
+              }
+            ],
+            "disambiguation": "UK experimental dance band",
+            "id": "38b36d28-8f67-47ef-9333-ef666357440c",
+            "name": "D*Note",
+            "sort-name": "D*Note"
+          },
+          "name": "D*Note"
+        }
+      ],
+      "artist-credit-id": "61700d4c-21f3-36c6-b0bc-bbd63a6a6a27",
+      "count": 1,
+      "first-release-date": "1997",
+      "id": "398a402d-9c03-3c30-8e5a-6151beeedb49",
+      "primary-type": "Album",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "releases": [
+        {
+          "id": "09d85427-8b5d-40ab-9080-39131b2a2ae7",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Coming Down: Soundtrack from the Film"
+        }
+      ],
+      "score": 100,
+      "secondary-type-ids": [
+        "22a628ad-c082-3c4f-b1b6-d41665107b88"
+      ],
+      "secondary-types": [
+        "Soundtrack"
+      ],
+      "title": "Coming Down: Soundtrack from the Film",
+      "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin-date": null,
+                "end-date": null,
+                "locale": null,
+                "name": "Ernst, Bobby en de rest",
+                "primary": null,
+                "sort-name": "Ernst, Bobby en de rest",
+                "type": null
+              },
+              {
+                "begin-date": null,
+                "end-date": null,
+                "locale": null,
+                "name": "Ernst Bobbie en de Rest",
+                "primary": null,
+                "sort-name": "Ernst Bobbie en de Rest",
+                "type": null
+              }
+            ],
+            "id": "b8a0b5c0-1ddf-4214-bbad-932aec06a56d",
+            "name": "Ernst, Bobbie en de rest",
+            "sort-name": "Ernst, Bobbie en de rest"
+          },
+          "name": "Ernst, Bobbie en de rest"
+        }
+      ],
+      "artist-credit-id": "4f79a164-e9c8-388b-b7c7-408d9446170e",
+      "count": 1,
+      "first-release-date": "1998",
+      "id": "aa3c8c41-496e-310a-b1e3-08483e96c385",
+      "primary-type": "Album",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "releases": [
+        {
+          "id": "d6556505-34c9-4576-9104-46c6cc954b0d",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Liedjes uit de dierentuin"
+        }
+      ],
+      "score": 100,
+      "secondary-type-ids": [
+        "22a628ad-c082-3c4f-b1b6-d41665107b88"
+      ],
+      "secondary-types": [
+        "Soundtrack"
+      ],
+      "title": "Liedjes uit de dierentuin",
+      "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "75ae6529-000a-45c8-a8be-098a0281e954",
+            "name": "Mike Figgis",
+            "sort-name": "Figgis, Mike"
+          },
+          "name": "Mike Figgis"
+        }
+      ],
+      "artist-credit-id": "1cd6a266-704c-3bb0-b5fb-5cfcfaeab450",
+      "count": 1,
+      "first-release-date": "2003",
+      "id": "3cd5a77c-8872-3490-856a-a35852245051",
+      "primary-type": "Album",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "releases": [
+        {
+          "id": "2c0db649-7a01-4786-bd65-8b6a3f04e2b7",
+          "status": "Official",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "Cold Creek Manor"
+        }
+      ],
+      "score": 100,
+      "secondary-type-ids": [
+        "22a628ad-c082-3c4f-b1b6-d41665107b88"
+      ],
+      "secondary-types": [
+        "Soundtrack"
+      ],
+      "title": "Cold Creek Manor",
+      "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+    }
+  ]
+}

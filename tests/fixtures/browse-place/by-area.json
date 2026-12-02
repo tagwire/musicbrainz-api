@@ -1,0 +1,55 @@
+{
+  "place-count": 2,
+  "place-offset": 0,
+  "places": [
+    {
+      "address": "107 S M St",
+      "aliases": [],
+      "area": {
+        "disambiguation": "",
+        "id": "a640b45c-c173-49b1-8030-973603e895b5",
+        "name": "Aberdeen",
+        "sort-name": "Aberdeen",
+        "type": null,
+        "type-id": null
+      },
+      "coordinates": {
+        "latitude": 46.972876,
+        "longitude": -123.822194
+      },
+      "disambiguation": "",
+      "id": "a26929d7-fdb2-4045-9f66-d2aa8f0cd3c7",
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": true
+      },
+      "name": "Maria's Hair Design",
+      "type": "Other",
+      "type-id": "a0df5ead-0bd6-33d8-8444-855a9f3e9970"
+    },
+    {
+      "address": "",
+      "aliases": [],
+      "area": {
+        "disambiguation": "",
+        "id": "a640b45c-c173-49b1-8030-973603e895b5",
+        "name": "Aberdeen",
+        "sort-name": "Aberdeen",
+        "type": null,
+        "type-id": null
+      },
+      "coordinates": null,
+      "disambiguation": "",
+      "id": "bcf8596a-6d3c-427e-85c8-f3cfbf3826f8",
+      "life-span": {
+        "begin": null,
+        "end": null,
+        "ended": false
+      },
+      "name": "Music Storage Studios",
+      "type": "Studio",
+      "type-id": "05fa6a09-ff92-3d34-bdbb-5141d3c24f38"
+    }
+  ]
+}

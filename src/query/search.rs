@@ -46,15 +46,24 @@ use crate::endpoint::{Endpoint, PathWriter, QueryWriter};
 use crate::error::{Error, excerpt, from_status};
 use crate::ids::Mbid;
 use crate::model::{
-    Artist, ArtistType, CountryCode, DataQuality, Gender, Label, LabelType, LanguageCode,
-    MediumFormat, Packaging, PartialDate, Recording, Release, ReleaseGroup,
+    Annotation, Area, AreaType, Artist, ArtistType, CdStub, CountryCode, DataQuality, Event,
+    EventType, Gender, Instrument, InstrumentType, Label, LabelType, LanguageCode, MediumFormat,
+    Packaging, PartialDate, Place, PlaceType, Recording, Release, ReleaseGroup,
     ReleaseGroupPrimaryType, ReleaseGroupSecondaryType, ReleaseGroupType, ReleaseStatus,
-    ScriptCode, Timestamp, Track, lenient_timestamp,
+    ScriptCode, Series, SeriesType, TagName, Timestamp, Track, Url, Work, WorkType,
+    lenient_timestamp,
 };
 use crate::transport::RawResponse;
 
-/// Entities that can be searched. Sealed (through [`Entity`]).
-pub trait Searchable: Entity {
+mod sealed {
+    pub trait Sealed {}
+}
+
+/// What can be searched: entities, and the search-only results (CD stubs,
+/// annotations, tags). Sealed.
+pub trait Searchable: sealed::Sealed + serde::de::DeserializeOwned + 'static {
+    /// Path segment, e.g. `"release-group"`.
+    const SEARCH_PATH: &'static str;
     /// Key of the result list, e.g. `"release-groups"`.
     const SEARCH_LIST_KEY: &'static str;
     /// Typed query builder.
@@ -222,6 +231,11 @@ impl FieldValue for &str {
         quote(self)
     }
 }
+impl FieldValue for crate::ids::AnyMbid {
+    fn render(&self) -> String {
+        quote(&self.to_string())
+    }
+}
 impl<K> FieldValue for Mbid<K> {
     fn render(&self) -> String {
         quote(&self.to_string())
@@ -257,6 +271,7 @@ macro_rules! field_value_as_str {
     )*};
 }
 field_value_as_str!(
+    crate::ids::DiscId,
     CountryCode,
     LanguageCode,
     ScriptCode,
@@ -269,7 +284,13 @@ field_value_as_str!(
     ReleaseStatus,
     MediumFormat,
     Packaging,
-    DataQuality
+    DataQuality,
+    AreaType,
+    EventType,
+    InstrumentType,
+    PlaceType,
+    SeriesType,
+    WorkType
 );
 
 /// Declares a typed query builder from a table of `method "field": Type`.
@@ -278,6 +299,31 @@ macro_rules! search_query {
         $(#[$meta:meta])*
         $name:ident for $entity:ty, list $list:literal {
             $( $(#[$fmeta:meta])* $method:ident $field:literal : $ty:ty ),+ $(,)?
+        }
+    ) => {
+        search_query! {
+            @impl $(#[$meta])* $name for $entity, list $list,
+            path [<$entity as Entity>::PATH] {
+                $( $(#[$fmeta])* $method $field : $ty ),+
+            }
+        }
+    };
+    (
+        $(#[$meta:meta])*
+        $name:ident for $entity:ty, list $list:literal, path $path:literal {
+            $( $(#[$fmeta:meta])* $method:ident $field:literal : $ty:ty ),+ $(,)?
+        }
+    ) => {
+        search_query! {
+            @impl $(#[$meta])* $name for $entity, list $list, path [$path] {
+                $( $(#[$fmeta])* $method $field : $ty ),+
+            }
+        }
+    };
+    (
+        @impl $(#[$meta:meta])*
+        $name:ident for $entity:ty, list $list:literal, path [$path:expr] {
+            $( $(#[$fmeta:meta])* $method:ident $field:literal : $ty:ty ),+
         }
     ) => {
         $(#[$meta])*
@@ -347,7 +393,10 @@ macro_rules! search_query {
             }
         }
 
+        impl sealed::Sealed for $entity {}
+
         impl Searchable for $entity {
+            const SEARCH_PATH: &'static str = $path;
             const SEARCH_LIST_KEY: &'static str = $list;
             type Query = $name;
         }
@@ -547,6 +596,149 @@ search_query! {
     }
 }
 
+search_query! {
+    /// Area search query.
+    AreaQuery for Area, list "areas" {
+        area_id "aid": Mbid<Area>,
+        alias "alias": &str,
+        /// Name.
+        area "area": &str,
+        /// Name, accents significant.
+        area_accent "areaaccent": &str,
+        begin "begin": PartialDate,
+        /// Disambiguation comment.
+        comment "comment": &str,
+        end "end": PartialDate,
+        ended "ended": bool,
+        /// ISO 3166-1, -2 or -3 code.
+        iso "iso": &str,
+        sort_name "sortname": &str,
+        tag "tag": &str,
+        kind "type": AreaType,
+    }
+}
+
+search_query! {
+    /// Event search query.
+    EventQuery for Event, list "events" {
+        alias "alias": &str,
+        /// Name of an area linked to the event.
+        area "area": &str,
+        artist_id "arid": Mbid<Artist>,
+        /// Name of an artist linked to the event.
+        artist "artist": &str,
+        begin "begin": PartialDate,
+        /// Disambiguation comment.
+        comment "comment": &str,
+        end "end": PartialDate,
+        ended "ended": bool,
+        event_id "eid": Mbid<Event>,
+        /// Name.
+        event "event": &str,
+        /// Name, accents significant.
+        event_accent "eventaccent": &str,
+        place_id "pid": Mbid<Place>,
+        /// Name of a place linked to the event.
+        place "place": &str,
+        tag "tag": &str,
+        kind "type": EventType,
+    }
+}
+
+search_query! {
+    /// Instrument search query.
+    InstrumentQuery for Instrument, list "instruments" {
+        alias "alias": &str,
+        /// Disambiguation comment.
+        comment "comment": &str,
+        description "description": &str,
+        instrument_id "iid": Mbid<Instrument>,
+        /// Name.
+        instrument "instrument": &str,
+        /// Name, accents significant.
+        instrument_accent "instrumentaccent": &str,
+        tag "tag": &str,
+        kind "type": InstrumentType,
+    }
+}
+
+search_query! {
+    /// Place search query. Coordinates (`lat`, `long`) need a raw query.
+    PlaceQuery for Place, list "places" {
+        address "address": &str,
+        alias "alias": &str,
+        /// Name of the place's area.
+        area "area": &str,
+        begin "begin": PartialDate,
+        /// Disambiguation comment.
+        comment "comment": &str,
+        end "end": PartialDate,
+        ended "ended": bool,
+        place_id "pid": Mbid<Place>,
+        /// Name.
+        place "place": &str,
+        /// Name, accents significant.
+        place_accent "placeaccent": &str,
+        kind "type": PlaceType,
+    }
+}
+
+search_query! {
+    /// Series search query.
+    SeriesQuery for Series, list "series" {
+        alias "alias": &str,
+        /// Disambiguation comment.
+        comment "comment": &str,
+        series_id "sid": Mbid<Series>,
+        /// Name.
+        series "series": &str,
+        /// Name, accents significant.
+        series_accent "seriesaccent": &str,
+        tag "tag": &str,
+        kind "type": SeriesType,
+    }
+}
+
+search_query! {
+    /// Work search query.
+    WorkQuery for Work, list "works" {
+        alias "alias": &str,
+        artist_id "arid": Mbid<Artist>,
+        /// Name of an artist linked to the work.
+        artist "artist": &str,
+        /// Disambiguation comment.
+        comment "comment": &str,
+        iswc "iswc": &str,
+        /// Lyrics language.
+        language "lang": LanguageCode,
+        /// Title of a recording of the work.
+        recording "recording": &str,
+        recording_id "rid": Mbid<Recording>,
+        tag "tag": &str,
+        kind "type": WorkType,
+        work_id "wid": Mbid<Work>,
+        /// Title.
+        work "work": &str,
+        /// Title, accents significant.
+        work_accent "workaccent": &str,
+    }
+}
+
+search_query! {
+    /// URL search query.
+    UrlQuery for Url, list "urls" {
+        /// Relationship type, e.g. `"wikidata"`.
+        relation_type "relationtype": &str,
+        /// MBID of an entity linked to the URL.
+        target_id "targetid": &str,
+        /// Type of an entity linked to the URL, e.g. `"artist"`.
+        target_type "targettype": &str,
+        url_id "uid": Mbid<Url>,
+        /// The URL, exactly.
+        url "url": &str,
+    }
+}
+
 /// Search request. A pure, immutable value.
 pub struct Search<E: Searchable> {
     query: SearchQuery<E>,
@@ -618,7 +810,7 @@ impl<E: Searchable> Clone for Search<E> {
 impl<E: Searchable> fmt::Debug for Search<E> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Search")
-            .field("entity", &E::PATH)
+            .field("entity", &E::SEARCH_PATH)
             .field("query", &self.query.text)
             .field("limit", &self.limit)
             .field("offset", &self.offset)
@@ -678,7 +870,7 @@ impl<E: Searchable> Endpoint for Search<E> {
     type Output = SearchPage<E>;
 
     fn path(&self, out: &mut PathWriter) {
-        out.segment(E::PATH);
+        out.segment(E::SEARCH_PATH);
     }
 
     fn query(&self, out: &mut QueryWriter) {
@@ -761,10 +953,47 @@ impl<C, E: Searchable> SearchBuilder<'_, C, E> {
     }
 }
 
+search_query! {
+    /// CD stub search query.
+    CdStubQuery for CdStub, list "cdstubs", path "cdstub" {
+        /// When the stub was added.
+        added "added": PartialDate,
+        artist "artist": &str,
+        barcode "barcode": &str,
+        comment "comment": &str,
+        disc_id "discid": crate::ids::DiscId,
+        title "title": &str,
+        /// Number of tracks.
+        tracks "tracks": u32,
+    }
+}
+
+search_query! {
+    /// Annotation search query.
+    AnnotationQuery for Annotation, list "annotations", path "annotation" {
+        /// MBID of the annotated entity.
+        entity "entity": crate::ids::AnyMbid,
+        /// Name of the annotated entity.
+        name "name": &str,
+        /// Text of the annotation.
+        text "text": &str,
+        /// Kind of the annotated entity, e.g. `"artist"`.
+        kind "type": &str,
+    }
+}
+
+search_query! {
+    /// Tag search query.
+    TagQuery for TagName, list "tags", path "tag" {
+        tag "tag": &str,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, clippy::indexing_slicing, reason = "tests")]
     use super::*;
+    use crate::endpoint::build_request;
     use crate::transport::Headers;
 
     #[test]
@@ -846,5 +1075,107 @@ mod tests {
                 .validate()
                 .is_err()
         );
+    }
+    /// Search-only results: CD stubs, annotations, tags.
+    #[test]
+    fn search_only_results() {
+        let id: crate::ids::DiscId = "K8GqlfopSW_Cdc4S8fVDoQj680E-".parse().unwrap();
+        assert_eq!(
+            CdStubQuery::new().disc_id(id).tracks(12).to_lucene(),
+            r#"discid:"K8GqlfopSW_Cdc4S8fVDoQj680E-" AND tracks:12"#
+        );
+        assert_eq!(
+            AnnotationQuery::new()
+                .kind("artist")
+                .text("grunge")
+                .to_lucene(),
+            r#"type:"artist" AND text:"grunge""#
+        );
+        assert_eq!(
+            TagQuery::new().tag("shoegaze").to_lucene(),
+            r#"tag:"shoegaze""#
+        );
+        let body = br#"{"created": "2026-12-02T08:00:00Z", "count": 1, "offset": 0,
+            "tags": [{"name": "shoegaze", "score": 100}]}"#;
+        let page = Search::<TagName>::new(TagQuery::new().tag("shoegaze"))
+            .parse(RawResponse::new(200, Headers::new(), body.to_vec()))
+            .unwrap();
+        assert_eq!(page.items[0].item.name, "shoegaze");
+        assert_eq!(
+            build_request(
+                &crate::config::Settings {
+                    user_agent: Some(
+                        crate::config::UserAgent::new(
+                            "T",
+                            "1",
+                            crate::config::Contact::email("t@e.org")
+                        )
+                        .unwrap()
+                    ),
+                    ..crate::config::Settings::default()
+                },
+                &Search::<CdStub>::new(CdStubQuery::new().title("nevermind"))
+            )
+            .unwrap()
+            .url,
+            "https://musicbrainz.org/ws/2/cdstub?query=title:%22nevermind%22&fmt=json"
+        );
+    }
+
+    /// Phase 2: the other searchable entities.
+    #[test]
+    fn phase_2_queries_and_pages() {
+        use crate::model::{EventType, LanguageCode, PlaceType};
+        let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse().unwrap();
+        assert_eq!(
+            WorkQuery::new()
+                .work("teen spirit")
+                .language("eng".parse::<LanguageCode>().unwrap())
+                .to_lucene(),
+            r#"work:"teen spirit" AND lang:"eng""#
+        );
+        assert_eq!(
+            EventQuery::new()
+                .artist_id(nirvana)
+                .kind(EventType::Concert)
+                .to_lucene(),
+            r#"arid:"5b11f4ce-a62d-471e-81fc-a69a8278c7da" AND type:"Concert""#
+        );
+        assert_eq!(
+            PlaceQuery::new()
+                .place("sound city")
+                .kind(PlaceType::Studio)
+                .ended(false)
+                .to_lucene(),
+            r#"place:"sound city" AND type:"Studio" AND ended:false"#
+        );
+        assert_eq!(
+            UrlQuery::new().url("https://www.nirvana.com/").to_lucene(),
+            r#"url:"https://www.nirvana.com/""#
+        );
+        assert_eq!(AreaQuery::new().iso("US-WA").to_lucene(), r#"iso:"US-WA""#);
+        assert_eq!(
+            SeriesQuery::new().series("peel").to_lucene(),
+            r#"series:"peel""#
+        );
+        assert_eq!(
+            InstrumentQuery::new().instrument("guitar").to_lucene(),
+            r#"instrument:"guitar""#
+        );
+        // The list key of series equals the entity name.
+        let body = br#"{"created": "2026-12-02T07:00:00Z", "count": 1, "offset": 0,
+            "series": [{"id": "08680475-5910-4454-bf74-c8a317366f9e", "name": "S",
+                        "disambiguation": "", "score": 100}]}"#;
+        let page = Search::<Series>::new(SeriesQuery::new().series("s"))
+            .parse(RawResponse::new(200, Headers::new(), body.to_vec()))
+            .unwrap();
+        assert_eq!((page.count, page.items[0].item.name.as_str()), (1, "S"));
+        let body = br#"{"count": 1, "offset": 0, "works": [{"id":
+            "9840e142-269d-3fa3-9805-041a9235c18a", "title": "Smells Like Teen Spirit",
+            "score": 98}]}"#;
+        let page = Search::<Work>::new(WorkQuery::new().work("x"))
+            .parse(RawResponse::new(200, Headers::new(), body.to_vec()))
+            .unwrap();
+        assert_eq!(page.items[0].score, 98);
     }
 }

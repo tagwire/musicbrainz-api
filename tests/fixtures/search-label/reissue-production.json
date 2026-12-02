@@ -1,0 +1,253 @@
+{
+  "count": 2059,
+  "created": "2026-12-02T07:21:49.315Z",
+  "labels": [
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "CBS Sony Legacy",
+          "primary": null,
+          "sort-name": "CBS Sony Legacy",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Sony Classical Legacy",
+          "primary": null,
+          "sort-name": "Sony Classical Legacy",
+          "type": "Search hint",
+          "type-id": "829662f2-a781-3ec8-8b46-fbcea6196f81"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Sony BMG Legacy",
+          "primary": null,
+          "sort-name": "Sony BMG Legacy",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Legacy Entertainment",
+          "primary": null,
+          "sort-name": "Legacy Entertainment",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Legacy Recordings",
+          "primary": null,
+          "sort-name": "Legacy Recordings",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Columbia - Legacy",
+          "primary": null,
+          "sort-name": "Columbia - Legacy",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Sony Legacy",
+          "primary": null,
+          "sort-name": "Sony Legacy",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "a36544c1-cb40-4f44-9e0e-7a5a69e403a8",
+        "life-span": {
+          "ended": null
+        },
+        "name": "New Jersey",
+        "sort-name": "New Jersey",
+        "type": "Subdivision",
+        "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa"
+      },
+      "disambiguation": "reissue division of Sony Music Entertainment",
+      "id": "45ffe1d8-92da-4750-9a4a-f42861f46e2c",
+      "label-code": 2361,
+      "life-span": {
+        "begin": "1990",
+        "ended": null
+      },
+      "name": "Legacy",
+      "score": 100,
+      "sort-name": "Legacy",
+      "type": "Reissue Production",
+      "type-id": "88ee6ae7-f413-3490-a1d2-54f6a9f0838c"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Time-Life Books BV",
+          "primary": null,
+          "sort-name": "Time-Life Books BV",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Time Music International Ltd",
+          "primary": null,
+          "sort-name": "Time Music International Ltd",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Time Life Music",
+          "primary": null,
+          "sort-name": "Time Life Music",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "US",
+      "id": "3a657e07-7f99-4baf-ab3b-53cdc941d73b",
+      "life-span": {
+        "begin": "1961",
+        "ended": null
+      },
+      "name": "Time–Life Music",
+      "score": 87,
+      "sort-name": "Time–Life Music",
+      "type": "Reissue Production",
+      "type-id": "88ee6ae7-f413-3490-a1d2-54f6a9f0838c"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "UMG Recordings, Inc. FP",
+          "primary": null,
+          "sort-name": "UMG Recordings, Inc. FP",
+          "type": "Label name",
+          "type-id": "3a1a0c48-d885-3b89-87b2-9e8a483c5675"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "UME - Global Clearing House",
+          "primary": null,
+          "sort-name": "UME - Global Clearing House",
+          "type": "Search hint",
+          "type-id": "829662f2-a781-3ec8-8b46-fbcea6196f81"
+        }
+      ],
+      "id": "9d7a0c54-e23b-4121-9a1d-5c411550ea05",
+      "life-span": {
+        "begin": "2017",
+        "end": "2025-07",
+        "ended": true
+      },
+      "name": "FP",
+      "score": 84,
+      "sort-name": "FP",
+      "type": "Reissue Production",
+      "type-id": "88ee6ae7-f413-3490-a1d2-54f6a9f0838c"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Collectables Records",
+          "primary": null,
+          "sort-name": "Collectables Records",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "97f4a5d8-c3f3-41d7-8dc9-c35cb9ca6ecf",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Narberth",
+        "sort-name": "Narberth",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "disambiguation": "US reissue label",
+      "id": "40193634-1615-4da6-b114-7fd796d86504",
+      "life-span": {
+        "begin": "1980",
+        "ended": null
+      },
+      "name": "Collectables",
+      "score": 83,
+      "sort-name": "Collectables",
+      "type": "Reissue Production",
+      "type-id": "88ee6ae7-f413-3490-a1d2-54f6a9f0838c"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Bear Family",
+          "primary": null,
+          "sort-name": "Bear Family",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Germany",
+        "sort-name": "Germany",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "DE",
+      "id": "bf19ea5d-45a8-4980-b050-1dd4f7194952",
+      "label-code": 5197,
+      "life-span": {
+        "begin": "1975",
+        "ended": null
+      },
+      "name": "Bear Family Records",
+      "score": 83,
+      "sort-name": "Bear Family Records",
+      "type": "Reissue Production",
+      "type-id": "88ee6ae7-f413-3490-a1d2-54f6a9f0838c"
+    }
+  ],
+  "offset": 0
+}

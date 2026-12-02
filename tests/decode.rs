@@ -16,8 +16,8 @@
 use std::path::{Path, PathBuf};
 
 use musicbrainz_api::model::{
-    Area, Artist, Event, Genre, Instrument, Label, Place, Recording, Release, ReleaseGroup, Series,
-    Url, Work,
+    Annotation, Area, Artist, CdStub, Collection, Event, Genre, Instrument, Label, Place,
+    Recording, Release, ReleaseGroup, Series, TagName, Url, Work,
 };
 use musicbrainz_api::query::Page;
 use serde::Serialize;
@@ -46,11 +46,14 @@ fn read(path: &Path) -> String {
     std::fs::read_to_string(path).unwrap()
 }
 
+/// The path relative to the crate, with `/` on every OS.
 fn name(path: &Path) -> String {
     path.strip_prefix(env!("CARGO_MANIFEST_DIR"))
         .unwrap_or(path)
-        .display()
-        .to_string()
+        .components()
+        .map(|c| c.as_os_str().to_string_lossy())
+        .collect::<Vec<_>>()
+        .join("/")
 }
 
 /// Decodes `text`, listing the fields the model ignored.
@@ -182,6 +185,20 @@ fn entity_fixtures() {
     check_entities::<ReleaseGroup>("release-group", &mut report);
     check_entities::<Recording>("recording", &mut report);
     check_entities::<Label>("label", &mut report);
+    // Phase 2.
+    check_entities::<Area>("area", &mut report);
+    // Local only (they name their owner).
+    check_entities::<Collection>("collection", &mut report);
+    check_entities::<Event>("event", &mut report);
+    check_entities::<Genre>("genre", &mut report);
+    check_entities::<Instrument>("instrument", &mut report);
+    check_entities::<Place>("place", &mut report);
+    check_entities::<Series>("series", &mut report);
+    check_entities::<Work>("work", &mut report);
+    check_entities::<Url>("url", &mut report);
+    check_lists::<Recording>("isrc", "recordings", &mut report);
+    check_lists::<Work>("iswc", "works", &mut report);
+    check_lists::<Url>("url-list", "urls", &mut report);
     assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 
@@ -193,11 +210,24 @@ fn browse_fixtures() {
     check_lists::<ReleaseGroup>("browse-release-group", "release-groups", &mut report);
     check_lists::<Recording>("browse-recording", "recordings", &mut report);
     check_lists::<Label>("browse-label", "labels", &mut report);
+    check_lists::<Event>("browse-event", "events", &mut report);
+    check_lists::<Place>("browse-place", "places", &mut report);
+    check_lists::<Work>("browse-work", "works", &mut report);
+    check_lists::<Genre>("genre-all", "genres", &mut report);
+    check_lists::<Collection>("browse-collection", "collections", &mut report);
     // The page envelope itself, where a `Browsable` entity exists.
     for path in fixtures("browse-artist") {
         let (_, ignored): (Page<Artist>, _) = decode_str(&read(&path), &name(&path));
         if !ignored.is_empty() {
             report.push(format!("{}: page ignored {ignored:?}", name(&path)));
+        }
+    }
+    let genre_pages = fixtures("genre-all");
+    assert!(!genre_pages.is_empty(), "no genre-all fixture");
+    for path in genre_pages {
+        let (page, ignored): (Page<Genre>, _) = decode_str(&read(&path), &name(&path));
+        if !ignored.is_empty() || page.items.is_empty() {
+            report.push(format!("{}: genre page {ignored:?}", name(&path)));
         }
     }
     assert!(report.is_empty(), "\n{}", report.join("\n"));
@@ -211,6 +241,16 @@ fn search_fixtures() {
     check_lists::<ReleaseGroup>("search-release-group", "release-groups", &mut report);
     check_lists::<Recording>("search-recording", "recordings", &mut report);
     check_lists::<Label>("search-label", "labels", &mut report);
+    check_lists::<Area>("search-area", "areas", &mut report);
+    check_lists::<Event>("search-event", "events", &mut report);
+    check_lists::<Instrument>("search-instrument", "instruments", &mut report);
+    check_lists::<Place>("search-place", "places", &mut report);
+    check_lists::<Series>("search-series", "series", &mut report);
+    check_lists::<Work>("search-work", "works", &mut report);
+    check_lists::<Url>("search-url", "urls", &mut report);
+    check_lists::<CdStub>("search-cdstub", "cdstubs", &mut report);
+    check_lists::<Annotation>("search-annotation", "annotations", &mut report);
+    check_lists::<TagName>("search-tag", "tags", &mut report);
     assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 
@@ -244,19 +284,52 @@ fn search_pages_through_the_endpoint() {
         + check::<Release>("search-release")
         + check::<ReleaseGroup>("search-release-group")
         + check::<Recording>("search-recording")
-        + check::<Label>("search-label");
-    if Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("tests/fixtures/search-artist")
-        .exists()
-    {
-        assert_eq!(n, 6);
+        + check::<Label>("search-label")
+        + check::<Area>("search-area")
+        + check::<Event>("search-event")
+        + check::<Instrument>("search-instrument")
+        + check::<Place>("search-place")
+        + check::<Series>("search-series")
+        + check::<Work>("search-work")
+        + check::<Url>("search-url")
+        + check::<CdStub>("search-cdstub")
+        + check::<Annotation>("search-annotation")
+        + check::<TagName>("search-tag");
+    // Every `search-*` directory (committed or local) is checked above:
+    // none forgotten.
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let mut dirs = std::collections::BTreeSet::new();
+    for base in ["tests/fixtures", "resources/fixtures"] {
+        if let Ok(entries) = std::fs::read_dir(root.join(base)) {
+            dirs.extend(
+                entries
+                    .filter_map(Result::ok)
+                    .map(|d| d.file_name().to_string_lossy().into_owned())
+                    .filter(|n| n.starts_with("search-")),
+            );
+        }
     }
+    let all: usize = dirs.iter().map(|d| fixtures(d).len()).sum();
+    assert_eq!(n, all);
 }
 
 #[test]
 fn relation_targets() {
     let mut report = vec![];
-    for dir in ["artist", "release", "release-group", "recording", "label"] {
+    for dir in [
+        "artist",
+        "release",
+        "release-group",
+        "recording",
+        "label",
+        "area",
+        "event",
+        "instrument",
+        "place",
+        "series",
+        "work",
+        "url",
+    ] {
         for path in fixtures(dir) {
             let value: serde_json::Value = serde_json::from_str(&read(&path)).unwrap();
             check_relation_targets(&path, &value, &mut report);
@@ -299,7 +372,13 @@ fn committed_fixtures_hold_no_supplementary_data() {
         for f in files {
             let f = f.unwrap().path();
             if f.extension().is_some_and(|e| e == "json") {
-                let v: serde_json::Value = serde_json::from_str(&read(&f)).unwrap();
+                let mut v: serde_json::Value = serde_json::from_str(&read(&f)).unwrap();
+                // The `genres` list of `genre/all` holds the genre entities
+                // themselves (core data); their content is still checked.
+                if name(&f).contains("/genre-all/") {
+                    let list = v.as_object_mut().and_then(|m| m.remove("genres"));
+                    walk(&list.unwrap_or_default(), &mut found, &name(&f));
+                }
                 walk(&v, &mut found, &name(&f));
             }
         }
@@ -350,5 +429,75 @@ fn error_fixtures() {
                 other => unreachable!("{name}: {other:?}"),
             }
         }
+    }
+}
+
+/// Disc ID answers through the real decoder: the kind follows the keys,
+/// and no field is ignored.
+#[test]
+fn disc_id_fixtures() {
+    use musicbrainz_api::endpoint::Endpoint;
+    use musicbrainz_api::model::{CdStub, Disc};
+    use musicbrainz_api::query::{DiscIdResult, DiscLookup};
+    use musicbrainz_api::transport::{Headers, RawResponse};
+
+    let endpoint = DiscLookup::by_disc_id("2y0jFMwYQP7gb9iSUKagmoT6DIw-".parse().unwrap());
+    let mut kinds = vec![];
+    let mut report = vec![];
+    for path in fixtures("discid") {
+        let body = read(&path);
+        let status = if body.contains("\"error\"") { 404 } else { 200 };
+        let result = endpoint
+            .parse(RawResponse::new(
+                status,
+                Headers::new(),
+                body.clone().into_bytes(),
+            ))
+            .unwrap_or_else(|e| panic!("{}: {e}", name(&path)));
+        let ignored = match &result {
+            DiscIdResult::Disc(_) => decode_str::<Disc>(&body, &name(&path)).1,
+            DiscIdResult::CdStub(_) => decode_str::<CdStub>(&body, &name(&path)).1,
+            _ => vec![],
+        };
+        if !ignored.is_empty() {
+            report.push(format!("{}: ignored {ignored:?}", name(&path)));
+        }
+        kinds.push((
+            name(&path),
+            std::mem::discriminant(&result),
+            result.releases().len(),
+        ));
+    }
+    assert!(report.is_empty(), "\n{}", report.join("\n"));
+    let kind_of = |file: &str| {
+        kinds
+            .iter()
+            .find(|(n, _, _)| n.ends_with(file))
+            .map(|(_, k, n)| (*k, *n))
+    };
+    if let Some((kind, n)) = kind_of("discid/nevermind.json") {
+        assert_eq!(
+            kind,
+            std::mem::discriminant(&DiscIdResult::Disc(
+                serde_json::from_str(
+                    r#"{"id": "2y0jFMwYQP7gb9iSUKagmoT6DIw-", "sectors": 1, "offset-count": 0}"#
+                )
+                .unwrap()
+            ))
+        );
+        assert!(n > 0);
+        assert_eq!(
+            kind_of("discid/fuzzy-toc.json").unwrap().0,
+            std::mem::discriminant(&DiscIdResult::Fuzzy(vec![]))
+        );
+        assert_eq!(
+            kind_of("discid/unknown-no-cdstubs.json").unwrap().0,
+            std::mem::discriminant(&DiscIdResult::NoMatch)
+        );
+    }
+    // Local only (CD stubs are not core data): checked when present.
+    if let Some((kind, n)) = kind_of("discid/cdstub-nevermind.json") {
+        assert_ne!(kind, std::mem::discriminant(&DiscIdResult::NoMatch));
+        assert_eq!(n, 0);
     }
 }

@@ -1,0 +1,38 @@
+{
+  "aliases": [],
+  "disambiguation": "",
+  "id": "a640b45c-c173-49b1-8030-973603e895b5",
+  "life-span": {
+    "begin": null,
+    "end": null,
+    "ended": false
+  },
+  "name": "Aberdeen",
+  "relations": [
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "4773f717-0f12-4d1e-b752-2301f2dc5a6e",
+        "name": "Grays Harbor County",
+        "sort-name": "Grays Harbor County",
+        "type": "County",
+        "type-id": "bcecec27-8bdb-3e00-8254-d948dda502fa"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "area",
+      "type": "part of",
+      "type-id": "de7cc874-8b1b-3a05-8272-f3834c968fb7"
+    }
+  ],
+  "sort-name": "Aberdeen",
+  "type": "City",
+  "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+}

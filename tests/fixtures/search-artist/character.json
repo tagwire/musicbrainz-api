@@ -1,0 +1,526 @@
+{
+  "artists": [
+    {
+      "area": {
+        "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Germany",
+        "sort-name": "Germany",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "DE",
+      "disambiguation": "fictitious artist",
+      "gender": "male",
+      "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+      "id": "6f4b441a-3197-47bd-b572-a53ae4ba3b00",
+      "life-span": {
+        "begin": "1977",
+        "ended": null
+      },
+      "name": "Benjamin Blümchen",
+      "score": 100,
+      "sort-name": "Blümchen, Benjamin",
+      "type": "Character",
+      "type-id": "5c1375b0-f18d-3db7-a164-a49d7a63773f"
+    },
+    {
+      "area": {
+        "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Germany",
+        "sort-name": "Germany",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "DE",
+      "disambiguation": "fictitious artist",
+      "gender": "female",
+      "gender-id": "93452b5a-a947-30c8-934f-6a4056b151c2",
+      "id": "2c89e930-7769-403f-8145-f215bb8fb5ba",
+      "isnis": [
+        "0000000372900270"
+      ],
+      "life-span": {
+        "begin": "1980",
+        "ended": null
+      },
+      "name": "Bibi Blocksberg",
+      "score": 98,
+      "sort-name": "Blocksberg, Bibi",
+      "type": "Character",
+      "type-id": "5c1375b0-f18d-3db7-a164-a49d7a63773f"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Geisterjäger John Sinclair",
+          "primary": null,
+          "sort-name": "Geisterjäger John Sinclair",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Germany",
+        "sort-name": "Germany",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "DE",
+      "disambiguation": "Geisterjäger John Sinclair",
+      "gender": "male",
+      "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+      "id": "e1a81f67-996b-418a-9784-ceddae596458",
+      "life-span": {
+        "begin": "1981",
+        "ended": null
+      },
+      "name": "John Sinclair",
+      "score": 94,
+      "sort-name": "Sinclair, John",
+      "type": "Character",
+      "type-id": "5c1375b0-f18d-3db7-a164-a49d7a63773f"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "HMV4X",
+          "primary": null,
+          "sort-name": "HMV4X",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "初音ミク V4X (Sweet)",
+          "primary": null,
+          "sort-name": "初音ミク V4X (Sweet)",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "初音ミク V4 (English)",
+          "primary": null,
+          "sort-name": "Hatsune Miku V4 (English)",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "初音ミクAppend",
+          "primary": null,
+          "sort-name": "初音ミクAppend",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "Miku Hatsune",
+          "primary": null,
+          "sort-name": "Hatsune Miku",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "Hatsune Miku",
+          "primary": true,
+          "sort-name": "Hatsune, Miku",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "CV01",
+          "primary": null,
+          "sort-name": "CV01",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "zh",
+          "name": "初音ミク",
+          "primary": true,
+          "sort-name": "初音ミク",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "zh",
+          "name": "初音未来",
+          "primary": null,
+          "sort-name": "初音未来",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "zh_Hans",
+          "name": "初音未来",
+          "primary": true,
+          "sort-name": "初音未来",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "初音ミク",
+          "primary": true,
+          "sort-name": "ハツネ ミク",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "zh_Hans_CN",
+          "name": "初音未来",
+          "primary": true,
+          "sort-name": "初音未来",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "th",
+          "name": "ฮะสึเนะ มิกุ",
+          "primary": true,
+          "sort-name": "ฮะสึเนะ มิกุ",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "he",
+          "name": "האטסונה מיקו",
+          "primary": true,
+          "sort-name": "האטסונה מיקו",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ru",
+          "name": "Мику Хацунэ",
+          "primary": true,
+          "sort-name": "Хацунэ, Мику",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "uk",
+          "name": "Міку, Хацуне",
+          "primary": true,
+          "sort-name": "Хацуне, Міку,",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ko",
+          "name": "하츠네 미쿠",
+          "primary": true,
+          "sort-name": "하츠네 미쿠",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        }
+      ],
+      "area": {
+        "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Japan",
+        "sort-name": "Japan",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "JP",
+      "disambiguation": "Vocaloid",
+      "gender": "female",
+      "gender-id": "93452b5a-a947-30c8-934f-6a4056b151c2",
+      "id": "130d679a-9a92-4373-8348-0800b6b93a30",
+      "isnis": [
+        "0000000402196107"
+      ],
+      "life-span": {
+        "begin": "2007-08-31",
+        "ended": null
+      },
+      "name": "初音ミク",
+      "score": 93,
+      "sort-name": "Hatsune, Miku",
+      "type": "Character",
+      "type-id": "5c1375b0-f18d-3db7-a164-a49d7a63773f"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Smurfehits",
+          "primary": null,
+          "sort-name": "Smurfehits",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Smurfenhitsen",
+          "primary": null,
+          "sort-name": "Smurfenhitsen",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Smurf",
+          "primary": null,
+          "sort-name": "Smurf",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Smurfe",
+          "primary": null,
+          "sort-name": "Smurfe",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Smurfer",
+          "primary": null,
+          "sort-name": "Smurfer",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Les Smurfs",
+          "primary": null,
+          "sort-name": "Smurfs, Les",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "it",
+          "name": "I Puffi",
+          "primary": true,
+          "sort-name": "Puffi, I",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "hu_HU",
+          "name": "Hupikék Törpikék",
+          "primary": true,
+          "sort-name": "Hupikék Törpikék",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "smurfaen",
+          "primary": null,
+          "sort-name": "smurfaen",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nn",
+          "name": "Smurfane",
+          "primary": true,
+          "sort-name": "Smurfane",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nb",
+          "name": "Smurfene",
+          "primary": true,
+          "sort-name": "Smurfene",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "pl",
+          "name": "Smerfy",
+          "primary": true,
+          "sort-name": "Smerfy",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fi",
+          "name": "Smurffit",
+          "primary": true,
+          "sort-name": "Smurffit",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "Les Schtroumpfs",
+          "primary": true,
+          "sort-name": "Schtroumpfs, Les",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "sv",
+          "name": "Smurfarna",
+          "primary": true,
+          "sort-name": "Smurfarna",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nl",
+          "name": "De Smurfen",
+          "primary": true,
+          "sort-name": "Smurfen, De",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "Los Pitufos",
+          "primary": true,
+          "sort-name": "Pitufos, Los",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "da",
+          "name": "Smølferne",
+          "primary": true,
+          "sort-name": "Smølferne",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "Die Schlümpfe",
+          "primary": true,
+          "sort-name": "Schlümpfe, Die",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "The Smurfs",
+          "primary": true,
+          "sort-name": "Smurfs, The",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        }
+      ],
+      "area": {
+        "id": "5b8a5ee5-0bb3-34cf-9a75-c27c44e341fc",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Belgium",
+        "sort-name": "Belgium",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "begin-area": {
+        "id": "5b8a5ee5-0bb3-34cf-9a75-c27c44e341fc",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Belgium",
+        "sort-name": "Belgium",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "BE",
+      "gender": "not applicable",
+      "gender-id": "8cf3c8c8-4af9-4b53-bad4-e43c0450ba04",
+      "id": "4b8a664e-aba0-496c-998e-f51948410345",
+      "life-span": {
+        "begin": "1958",
+        "ended": null
+      },
+      "name": "Les Schtroumpfs",
+      "score": 91,
+      "sort-name": "Schtroumpfs, Les",
+      "type": "Character",
+      "type-id": "5c1375b0-f18d-3db7-a164-a49d7a63773f"
+    }
+  ],
+  "count": 18517,
+  "created": "2026-12-02T07:21:44.886Z",
+  "offset": 0
+}

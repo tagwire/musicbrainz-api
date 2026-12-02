@@ -11,6 +11,7 @@
 //! git-ignored and never published (ADR-015, option B).
 
 mod project;
+mod schema;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -104,6 +105,26 @@ fn strip_supplementary(value: &mut serde_json::Value) -> usize {
     }
 }
 
+/// [`strip_supplementary`], except that the `genres` list of `genre/all`
+/// is the genre entities themselves (core data), not genres applied to an
+/// entity: it is kept, and only its items are stripped.
+fn strip_case(path: &[String], value: &mut serde_json::Value) -> usize {
+    let all_genres = path == ["genre", "all"];
+    let kept = if all_genres {
+        value.as_object_mut().and_then(|m| m.remove("genres"))
+    } else {
+        None
+    };
+    let mut removed = strip_supplementary(value);
+    if let Some(mut genres) = kept {
+        removed = removed.saturating_add(strip_supplementary(&mut genres));
+        if let Some(map) = value.as_object_mut() {
+            map.insert("genres".to_owned(), genres);
+        }
+    }
+    removed
+}
+
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
@@ -120,7 +141,9 @@ fn target_of(case: &Case, fixtures: &Path) -> PathBuf {
 }
 
 /// `only`: cases whose file contains it; `missing`: cases not recorded yet.
-fn record(only: Option<&str>, missing: bool) -> Result<(), String> {
+/// `committed_only`: skips the `local` cases (licensed or personal data),
+/// for runs whose output may be published.
+fn record(only: Option<&str>, missing: bool, committed_only: bool) -> Result<(), String> {
     let client = BlockingClient::builder()
         .user_agent(project::user_agent())
         // Unattended tool: ride out 503 bursts rather than give up.
@@ -141,6 +164,7 @@ fn record(only: Option<&str>, missing: bool) -> Result<(), String> {
         .iter()
         .filter(|c| only.is_none_or(|o| c.file.contains(o)))
         .filter(|c| !missing || !target_of(c, &fixtures).exists())
+        .filter(|c| !committed_only || !c.local)
     {
         let resp = match client.execute(&RawGet(case)) {
             Ok(resp) => resp,
@@ -166,7 +190,7 @@ fn record(only: Option<&str>, missing: bool) -> Result<(), String> {
         let removed = if case.local {
             0
         } else {
-            strip_supplementary(&mut value)
+            strip_case(&case.path, &mut value)
         };
         if removed > 0 {
             eprintln!("  {}: removed {removed} CC BY-NC-SA field(s)", case.file);
@@ -194,7 +218,7 @@ fn record(only: Option<&str>, missing: bool) -> Result<(), String> {
     Ok(())
 }
 
-const USAGE: &str = "usage: cargo xtask record [--only <substring>] [--missing]";
+const USAGE: &str = "usage: cargo xtask record [--only <substring>] [--missing] [--committed-only]\n       cargo xtask check-schema <musicbrainz_mmd-2.0.rng>";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -202,21 +226,30 @@ fn main() -> ExitCode {
         Some("record") => {
             let mut only = None;
             let mut missing = false;
+            let mut committed_only = false;
             let mut rest = args.iter().skip(1);
             let mut usage_error = false;
             while let Some(arg) = rest.next() {
                 match arg.as_str() {
                     "--only" => only = rest.next().map(String::as_str),
                     "--missing" => missing = true,
+                    "--committed-only" => committed_only = true,
                     _ => usage_error = true,
                 }
             }
             if usage_error {
                 Err(USAGE.to_owned())
             } else {
-                record(only, missing)
+                record(only, missing, committed_only)
             }
         }
+        Some("check-schema") => match args.get(1) {
+            Some(path) if args.len() == 2 => std::fs::read_to_string(path)
+                .map_err(|e| format!("{path}: {e}"))
+                .and_then(|rng| schema::check(&rng))
+                .map(|report| print!("{report}")),
+            _ => Err(USAGE.to_owned()),
+        },
         _ => Err(USAGE.to_owned()),
     };
     match result {
@@ -230,7 +263,7 @@ fn main() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
-    use super::strip_supplementary;
+    use super::{strip_case, strip_supplementary};
 
     #[test]
     fn strips_supplementary_data_at_any_depth() {
@@ -245,5 +278,24 @@ mod tests {
             v,
             serde_json::json!({"name": "X", "artists": [{"name": "Y"}]})
         );
+    }
+
+    #[test]
+    fn the_genre_list_of_genre_all_is_kept() {
+        let page = serde_json::json!({
+            "genre-count": 1,
+            "genres": [{"name": "rock", "tags": []}],
+        });
+        let path = |p: &[&str]| p.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
+        let mut kept = page.clone();
+        assert_eq!(strip_case(&path(&["genre", "all"]), &mut kept), 1);
+        assert_eq!(
+            kept,
+            serde_json::json!({"genre-count": 1, "genres": [{"name": "rock"}]})
+        );
+        // Anywhere else, `genres` is supplementary data.
+        let mut other = page;
+        assert_eq!(strip_case(&path(&["artist"]), &mut other), 1);
+        assert_eq!(other, serde_json::json!({"genre-count": 1}));
     }
 }

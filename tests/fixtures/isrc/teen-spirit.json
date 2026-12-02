@@ -1,0 +1,28 @@
+{
+  "isrc": "USGF19942501",
+  "recordings": [
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "country": "US",
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Nirvana"
+        }
+      ],
+      "disambiguation": "",
+      "first-release-date": "1991-09-10",
+      "id": "5fb524f1-8cc8-4c04-a921-e34c0a911ea7",
+      "length": 301133,
+      "title": "Smells Like Teen Spirit",
+      "video": false
+    }
+  ]
+}

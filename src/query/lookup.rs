@@ -173,4 +173,80 @@ mod tests {
             "https://musicbrainz.org/ws/2/release/a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d?inc=recordings+isrcs+work-rels+recording-level-rels&fmt=json"
         );
     }
+    /// Phase 2: the other entities, each with its own includes.
+    #[test]
+    fn other_entities() {
+        use crate::model::{Area, Event, Genre, Instrument, Place, Series, Url, Work};
+        use crate::query::{
+            AreaInc, EventInc, GenreInc, InstrumentInc, PlaceInc, SeriesInc, UrlInc, WorkInc,
+        };
+        const ID: &str = "00000000-0000-4000-8000-000000000001";
+        fn url<E: crate::query::Entity>(ep: &Lookup<E>) -> String {
+            build_request(&settings(), ep).unwrap().url
+        }
+        let base = "https://musicbrainz.org/ws/2";
+        let area: Mbid<Area> = ID.parse().unwrap();
+        assert_eq!(
+            url(&Lookup::new(area).with(AreaInc::Aliases).with(Rel::Area)),
+            format!("{base}/area/{ID}?inc=aliases+area-rels&fmt=json")
+        );
+        let event: Mbid<Event> = ID.parse().unwrap();
+        assert_eq!(
+            url(&Lookup::new(event).with(Rel::Place).with(Rel::Artist)),
+            format!("{base}/event/{ID}?inc=artist-rels+place-rels&fmt=json")
+        );
+        let genre: Mbid<Genre> = ID.parse().unwrap();
+        assert_eq!(
+            url(&Lookup::new(genre).with(GenreInc::Aliases)),
+            format!("{base}/genre/{ID}?inc=aliases&fmt=json")
+        );
+        let instrument: Mbid<Instrument> = ID.parse().unwrap();
+        assert_eq!(
+            url(&Lookup::new(instrument)),
+            format!("{base}/instrument/{ID}?fmt=json")
+        );
+        let place: Mbid<Place> = ID.parse().unwrap();
+        assert_eq!(
+            url(&Lookup::new(place).with(PlaceInc::Aliases)),
+            format!("{base}/place/{ID}?inc=aliases&fmt=json")
+        );
+        let series: Mbid<Series> = ID.parse().unwrap();
+        assert_eq!(
+            url(&Lookup::new(series).with(Rel::Release)),
+            format!("{base}/series/{ID}?inc=release-rels&fmt=json")
+        );
+        let work: Mbid<Work> = ID.parse().unwrap();
+        assert_eq!(
+            url(&Lookup::new(work)
+                .with(WorkInc::Aliases)
+                .with(Rel::Recording)),
+            format!("{base}/work/{ID}?inc=aliases+recording-rels&fmt=json")
+        );
+        let link: Mbid<Url> = ID.parse().unwrap();
+        assert_eq!(
+            url(&Lookup::new(link).with(UrlInc::from(Rel::Artist))),
+            format!("{base}/url/{ID}?inc=artist-rels&fmt=json")
+        );
+        // Every supplementary include builds a request.
+        let all = Lookup::new(work)
+            .with(WorkInc::Annotation)
+            .with(WorkInc::Tags)
+            .with(WorkInc::Ratings)
+            .with(WorkInc::Genres);
+        assert_eq!(
+            url(&all),
+            format!("{base}/work/{ID}?inc=annotation+tags+ratings+genres&fmt=json")
+        );
+        assert!(build_request(&settings(), &Lookup::new(event).with(EventInc::Ratings)).is_ok());
+        assert!(build_request(&settings(), &Lookup::new(genre).with(GenreInc::Annotation)).is_ok());
+        assert!(
+            build_request(
+                &settings(),
+                &Lookup::new(instrument).with(InstrumentInc::Genres)
+            )
+            .is_ok()
+        );
+        assert!(build_request(&settings(), &Lookup::new(series).with(SeriesInc::Tags)).is_ok());
+        assert!(build_request(&settings(), &Lookup::new(area).with(AreaInc::Annotation)).is_ok());
+    }
 }

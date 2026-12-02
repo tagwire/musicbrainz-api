@@ -1,26 +1,37 @@
 //! Typed requests.
 
 mod browse;
+mod by_code;
+mod by_disc;
+mod by_url;
 mod filter;
+mod genres;
 mod include;
 mod limit;
 mod lookup;
 mod paginate;
-mod search;
+pub(crate) mod search;
 
 pub use browse::{Browsable, Browse, BrowseBuilder, BrowseBy, BrowseStart, Page};
+pub use by_code::{ByCode, ByCodeBuilder, LookupCode};
+pub use by_disc::{DiscIdResult, DiscLookup, DiscLookupBuilder};
+pub use by_url::{ByUrlsBuilder, MAX_URLS_PER_REQUEST, UrlLookup};
+pub use genres::{AllGenres, GenreNames, GenreNamesBuilder, GenresBuilder};
 pub use include::{
-    ArtistBrowseInc, ArtistInc, Entity, Include, LabelBrowseInc, LabelInc, RecordingBrowseInc,
+    AreaBrowseInc, AreaInc, ArtistBrowseInc, ArtistInc, CollectionBrowseInc, CollectionInc, Entity,
+    EventBrowseInc, EventInc, GenreBrowseInc, GenreInc, Include, InstrumentBrowseInc,
+    InstrumentInc, LabelBrowseInc, LabelInc, PlaceBrowseInc, PlaceInc, RecordingBrowseInc,
     RecordingInc, Rel, RelLevel, ReleaseBrowseInc, ReleaseGroupBrowseInc, ReleaseGroupInc,
-    ReleaseInc, Rule,
+    ReleaseInc, Rule, SeriesBrowseInc, SeriesInc, UrlInc, WorkBrowseInc, WorkInc,
 };
 pub use limit::{InvalidLimit, Limit};
 pub use lookup::Lookup;
 pub use paginate::PagedEndpoint;
 pub(crate) use paginate::Paginator;
 pub use search::{
-    ArtistQuery, LabelQuery, RecordingQuery, ReleaseGroupQuery, ReleaseQuery, Scored, Search,
-    SearchBuilder, SearchPage, SearchQuery, Searchable,
+    AnnotationQuery, AreaQuery, ArtistQuery, CdStubQuery, EventQuery, InstrumentQuery, LabelQuery,
+    PlaceQuery, RecordingQuery, ReleaseGroupQuery, ReleaseQuery, Scored, Search, SearchBuilder,
+    SearchPage, SearchQuery, Searchable, SeriesQuery, TagQuery, UrlQuery, WorkQuery,
 };
 
 /// Builder returned by `client.lookup(id)`; `send()` executes it.

@@ -1,0 +1,197 @@
+{
+  "aliases": [],
+  "artist-credit": [
+    {
+      "artist": {
+        "aliases": [
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "RHCP",
+            "primary": null,
+            "sort-name": "RHCP",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Red Hot Chilli Peppers",
+            "primary": null,
+            "sort-name": "Red Hot Chilli Peppers",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Red Hot Chilly Peppers",
+            "primary": null,
+            "sort-name": "Red Hot Chilly Peppers",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "en",
+            "name": "The Red Hot Chili Peppers",
+            "primary": false,
+            "sort-name": "Red Hot Chili Peppers, The",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "The Red Hot Chilli Peppers",
+            "primary": null,
+            "sort-name": "The Red Hot Chilli Peppers",
+            "type": null,
+            "type-id": null
+          }
+        ],
+        "country": "US",
+        "disambiguation": "",
+        "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+        "name": "Red Hot Chili Peppers",
+        "sort-name": "Red Hot Chili Peppers",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "joinphrase": "",
+      "name": "Red Hot Chili Peppers"
+    }
+  ],
+  "disambiguation": "",
+  "first-release-date": "",
+  "id": "59af7c7e-fd87-33e1-8f5a-eece2b9e0425",
+  "primary-type": "Album",
+  "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+  "releases": [
+    {
+      "aliases": [],
+      "artist-credit": [
+        {
+          "artist": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "RHCP",
+                "primary": null,
+                "sort-name": "RHCP",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Red Hot Chilli Peppers",
+                "primary": null,
+                "sort-name": "Red Hot Chilli Peppers",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Red Hot Chilly Peppers",
+                "primary": null,
+                "sort-name": "Red Hot Chilly Peppers",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": "en",
+                "name": "The Red Hot Chili Peppers",
+                "primary": false,
+                "sort-name": "Red Hot Chili Peppers, The",
+                "type": "Artist name",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "The Red Hot Chilli Peppers",
+                "primary": null,
+                "sort-name": "The Red Hot Chilli Peppers",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "country": "US",
+            "disambiguation": "",
+            "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+            "name": "Red Hot Chili Peppers",
+            "sort-name": "Red Hot Chili Peppers",
+            "type": "Group",
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          },
+          "joinphrase": "",
+          "name": "Red Hot Chili Peppers"
+        }
+      ],
+      "barcode": "4011778959908",
+      "country": "XE",
+      "date": "",
+      "disambiguation": "",
+      "id": "63899143-ad33-468a-a3bc-50823465e621",
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+            "iso-3166-1-codes": [
+              "XE"
+            ],
+            "name": "Europe",
+            "sort-name": "Europe",
+            "type": null,
+            "type-id": null
+          },
+          "date": ""
+        }
+      ],
+      "status": "Bootleg",
+      "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    }
+  ],
+  "secondary-type-ids": [
+    "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+    "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+  ],
+  "secondary-types": [
+    "Compilation",
+    "Live"
+  ],
+  "title": "Nevermind"
+}

@@ -13,7 +13,9 @@
 //! through relationships (work, URL, place…) are partial until phase 2.
 
 mod artist;
+mod cdstub;
 mod codes;
+mod collection;
 mod common;
 mod credit;
 mod date;
@@ -22,11 +24,14 @@ mod linked;
 mod relation;
 mod release;
 mod release_group;
+mod searched;
 mod timestamp;
 mod vocabulary;
 
 pub use artist::{Area, Artist, Genre};
+pub use cdstub::{CdStub, CdStubTrack};
 pub use codes::{CountryCode, LanguageCode, ScriptCode};
+pub use collection::Collection;
 pub use common::{Alias, GenreTag, LifeSpan, Rating, Tag};
 pub use credit::{ArtistCredit, credit_string};
 pub use date::PartialDate;
@@ -36,10 +41,12 @@ pub use release::{
     CoverArtArchive, Disc, LabelInfo, Medium, Release, ReleaseEvent, TextRepresentation, Track,
 };
 pub use release_group::{Label, Recording, ReleaseGroup};
+pub use searched::{Annotation, TagName};
 pub(crate) use timestamp::lenient_timestamp;
 pub use timestamp::{InvalidTimestamp, Timestamp};
 pub use vocabulary::{
-    AliasType, AreaType, ArtistType, DataQuality, Direction, EventType, Gender, InstrumentType,
-    LabelType, MediumFormat, Packaging, PlaceType, ReleaseGroupPrimaryType,
-    ReleaseGroupSecondaryType, ReleaseGroupType, ReleaseStatus, SeriesType, WorkType,
+    AliasType, AreaType, ArtistType, CollectionEntityType, CollectionType, DataQuality, Direction,
+    EventType, Gender, InstrumentType, LabelType, MediumFormat, Packaging, PlaceType,
+    ReleaseGroupPrimaryType, ReleaseGroupSecondaryType, ReleaseGroupType, ReleaseStatus,
+    SeriesType, WorkType,
 };

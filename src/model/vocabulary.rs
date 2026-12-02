@@ -234,7 +234,8 @@ vocabulary! {
 }
 
 vocabulary! {
-    /// Format of a medium (common values; the full list is open).
+    /// Format of a medium (the list of the MusicBrainz server's test
+    /// database; the vocabulary stays open).
     pub enum MediumFormat {
         Cd = "CD",
         CdR = "CD-R",
@@ -253,6 +254,48 @@ vocabulary! {
         BluRay = "Blu-ray",
         Vhs = "VHS",
         MiniDisc = "MiniDisc",
+        DualDisc = "DualDisc",
+        LaserDisc = "LaserDisc",
+        Cartridge = "Cartridge",
+        ReelToReel = "Reel-to-reel",
+        Dat = "DAT",
+        WaxCylinder = "Wax Cylinder",
+        PianoRoll = "Piano Roll",
+        Dcc = "DCC",
+        HdDvd = "HD-DVD",
+        Vcd = "VCD",
+        Svcd = "SVCD",
+        Betamax = "Betamax",
+        UsbFlashDrive = "USB Flash Drive",
+        SlotMusic = "slotMusic",
+        Umd = "UMD",
+        Cd8cm = "8cm CD",
+        BluSpecCd = "Blu-spec CD",
+        ShmCd = "SHM-CD",
+        Hqcd = "HQCD",
+        HybridSacd = "Hybrid SACD",
+        CdG = "CD+G",
+        Cd8cmG = "8cm CD+G",
+        Cdv = "CDV",
+        DataCd = "Data CD",
+        DtsCd = "DTS CD",
+        Playbutton = "Playbutton",
+        MusicCard = "Music Card",
+        DvdPlus = "DVDplus",
+        VinylDisc = "VinylDisc",
+        Floppy35 = "3.5\" Floppy Disk",
+        EdisonDiamondDisc = "Edison Diamond Disc",
+        FlexiDisc = "Flexi-disc",
+        FlexiDisc7 = "7\" Flexi-disc",
+        Shellac = "Shellac",
+        Shellac10 = "10\" Shellac",
+        Shellac12 = "12\" Shellac",
+        Shellac7 = "7\" Shellac",
+        ShmSacd = "SHM-SACD",
+        PatheDisc = "Pathé disc",
+        Vhd = "VHD",
+        Ced = "CED",
+        CopyControlCd = "Copy Control CD",
         Other = "Other",
     }
 }
@@ -379,5 +422,45 @@ mod tests {
         let k: Gender = serde_json::from_str("\"Non-binary\"").unwrap();
         assert_eq!(k, Gender::NonBinary);
         assert_eq!(k.to_string(), "Non-binary");
+    }
+}
+
+vocabulary! {
+    /// Kind of entity a collection holds (`entity-type`).
+    pub enum CollectionEntityType {
+        Area = "area",
+        Artist = "artist",
+        Event = "event",
+        Genre = "genre",
+        Instrument = "instrument",
+        Label = "label",
+        Place = "place",
+        Recording = "recording",
+        Release = "release",
+        ReleaseGroup = "release_group",
+        Series = "series",
+        Work = "work",
+    }
+}
+
+vocabulary! {
+    /// Type of a collection (`type`).
+    pub enum CollectionType {
+        AreaCollection = "Area collection",
+        ArtistCollection = "Artist collection",
+        EventCollection = "Event collection",
+        Attending = "Attending",
+        MaybeAttending = "Maybe attending",
+        GenreCollection = "Genre collection",
+        InstrumentCollection = "Instrument collection",
+        LabelCollection = "Label collection",
+        PlaceCollection = "Place collection",
+        RecordingCollection = "Recording collection",
+        ReleaseCollection = "Release collection",
+        OwnedMusic = "Owned music",
+        Wishlist = "Wishlist",
+        ReleaseGroupCollection = "Release group collection",
+        SeriesCollection = "Series collection",
+        WorkCollection = "Work collection",
     }
 }

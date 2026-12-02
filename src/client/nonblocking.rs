@@ -16,8 +16,10 @@ use crate::error::Error;
 use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
 use crate::query::{
-    Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page, PagedEndpoint,
-    Paginator, Search, SearchBuilder, SearchPage, SearchQuery, Searchable,
+    Browsable, BrowseBuilder, BrowseStart, ByCode, ByCodeBuilder, ByUrlsBuilder, DiscIdResult,
+    DiscLookup, DiscLookupBuilder, Entity, GenreNamesBuilder, GenresBuilder, Lookup, LookupBuilder,
+    LookupCode, Page, PagedEndpoint, Paginator, Search, SearchBuilder, SearchPage, SearchQuery,
+    Searchable,
 };
 use crate::transport::AsyncTransport;
 
@@ -155,6 +157,84 @@ impl<T: AsyncTransport> Client<T> {
             client: self,
             endpoint: Lookup::new(id),
         }
+    }
+
+    /// Recordings holding an ISRC (empty if none). No pagination.
+    pub fn by_isrc(&self, isrc: crate::ids::Isrc) -> ByCodeBuilder<'_, Self, crate::ids::Isrc> {
+        ByCodeBuilder {
+            client: self,
+            endpoint: ByCode::new(isrc),
+        }
+    }
+
+    /// Works holding an ISWC (empty if none). No pagination.
+    pub fn by_iswc(&self, iswc: crate::ids::Iswc) -> ByCodeBuilder<'_, Self, crate::ids::Iswc> {
+        ByCodeBuilder {
+            client: self,
+            endpoint: ByCode::new(iswc),
+        }
+    }
+
+    /// URLs known to MusicBrainz among these (unknown ones are left out),
+    /// in requests of 100 URLs.
+    pub fn by_urls(
+        &self,
+        urls: impl IntoIterator<Item = impl AsRef<str>>,
+    ) -> ByUrlsBuilder<'_, Self> {
+        ByUrlsBuilder {
+            client: self,
+            resources: urls.into_iter().map(|u| u.as_ref().to_owned()).collect(),
+            inc: Vec::new(),
+        }
+    }
+
+    /// What MusicBrainz knows of a disc ID: the disc and its releases, a
+    /// CD stub, or (with `.toc(…)`) the releases with a matching layout.
+    pub fn by_disc_id(&self, id: crate::ids::DiscId) -> DiscLookupBuilder<'_, Self> {
+        DiscLookupBuilder {
+            client: self,
+            endpoint: DiscLookup::by_disc_id(id),
+        }
+    }
+
+    /// Releases whose track layout matches a table of contents (fuzzy).
+    pub fn by_toc(&self, toc: crate::ids::Toc) -> DiscLookupBuilder<'_, Self> {
+        DiscLookupBuilder {
+            client: self,
+            endpoint: DiscLookup::by_toc(toc),
+        }
+    }
+
+    /// The description of a collection (name, owner, kind, size). Its
+    /// content is browsed: `client.browse::<Release>().by(id)`.
+    pub fn collection(
+        &self,
+        id: Mbid<crate::model::Collection>,
+    ) -> LookupBuilder<'_, Self, crate::model::Collection> {
+        self.lookup(id)
+    }
+
+    /// The public collections of an editor, page by page;
+    /// `.include_private()` adds the private ones (authentication required).
+    pub fn collections_of(
+        &self,
+        editor: &crate::ids::EditorName,
+    ) -> BrowseBuilder<'_, Self, crate::model::Collection> {
+        self.browse::<crate::model::Collection>().by_editor(editor)
+    }
+
+    /// Every genre, sorted by name: one page with `send()`, or all of them
+    /// with `pages()` / `items()`.
+    pub fn genres(&self) -> GenresBuilder<'_, Self> {
+        GenresBuilder {
+            client: self,
+            endpoint: crate::query::AllGenres::new(),
+        }
+    }
+
+    /// The names of every genre, in a single text request.
+    pub const fn genre_names(&self) -> GenreNamesBuilder<'_, Self> {
+        GenreNamesBuilder { client: self }
     }
 
     /// Browse: `client.browse::<Artist>().by(area_id)`. Exactly one `by`
@@ -360,5 +440,86 @@ impl<'c, T: AsyncTransport, E: Searchable> SearchBuilder<'c, Client<T>, E> {
             pages: self.pages(),
             buffer: VecDeque::new(),
         }
+    }
+}
+
+impl<T: AsyncTransport, K: LookupCode> ByCodeBuilder<'_, Client<T>, K>
+where
+    K::Item: Send,
+{
+    /// Executes the lookup.
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`]; an unknown code gives an empty list, not an error.
+    pub async fn send(self) -> Result<Vec<K::Item>, Error> {
+        self.client.execute(&self.endpoint).await
+    }
+}
+
+impl<T: AsyncTransport> ByUrlsBuilder<'_, Client<T>> {
+    /// Executes the lookup, one request per 100 URLs.
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`] of one of the requests; unknown URLs are not errors.
+    pub async fn send(self) -> Result<Vec<crate::model::Url>, Error> {
+        let mut urls = Vec::new();
+        for endpoint in self.endpoints() {
+            urls.extend(self.client.execute(&endpoint).await?);
+        }
+        Ok(urls)
+    }
+}
+
+impl<T: AsyncTransport> DiscLookupBuilder<'_, Client<T>> {
+    /// Executes the lookup.
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`]; nothing found is [`DiscIdResult::NoMatch`], not an error.
+    pub async fn send(self) -> Result<DiscIdResult, Error> {
+        self.client.execute(&self.endpoint).await
+    }
+}
+
+impl<'c, T: AsyncTransport> GenresBuilder<'c, Client<T>> {
+    /// Fetches one page (API default size, 25, unless `limit` is set).
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`].
+    pub async fn send(self) -> Result<Page<crate::model::Genre>, Error> {
+        self.client.execute(&self.endpoint).await
+    }
+
+    /// All the pages as a [`Stream`](futures_core::Stream) (100 genres per
+    /// page unless `limit` is set). Ends after the first error.
+    pub fn pages(self) -> PageStream<'c, T, crate::query::AllGenres> {
+        PageStream {
+            client: self.client,
+            paginator: Paginator::new(self.endpoint.for_iteration()),
+            in_flight: None,
+        }
+    }
+
+    /// All the genres as a stream, page after page. Ends after the first
+    /// error.
+    pub fn items(self) -> ItemStream<'c, T, crate::query::AllGenres> {
+        ItemStream {
+            pages: self.pages(),
+            buffer: VecDeque::new(),
+        }
+    }
+}
+
+impl<T: AsyncTransport> GenreNamesBuilder<'_, Client<T>> {
+    /// Executes the request.
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`].
+    pub async fn send(self) -> Result<Vec<String>, Error> {
+        self.client.execute(&crate::query::GenreNames).await
     }
 }

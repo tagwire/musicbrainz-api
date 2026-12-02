@@ -1,0 +1,31 @@
+{
+  "genre-count": 2228,
+  "genre-offset": 0,
+  "genres": [
+    {
+      "disambiguation": "",
+      "id": "18797864-41b0-4602-8241-adbee761774c",
+      "name": "2 tone"
+    },
+    {
+      "disambiguation": "",
+      "id": "db325bd7-ae64-40bd-966a-a3af3cef8bb9",
+      "name": "2-step"
+    },
+    {
+      "disambiguation": "",
+      "id": "99032cf7-a4e3-40ac-b943-293b44b9a65b",
+      "name": "3-step"
+    },
+    {
+      "disambiguation": "",
+      "id": "bdc421e1-0164-4c14-9927-4217bfb25667",
+      "name": "aak"
+    },
+    {
+      "disambiguation": "",
+      "id": "6e319459-3520-4079-8755-d8c9f35ce78e",
+      "name": "abhang"
+    }
+  ]
+}

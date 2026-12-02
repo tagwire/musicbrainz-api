@@ -34,11 +34,6 @@ macro_rules! mbid_kind {
 }
 pub(crate) use mbid_kind;
 
-/// Marker for the MBID of a user collection.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Collection {}
-mbid_kind!(Collection, "collection");
-
 /// MusicBrainz identifier of an object of kind `E` (e.g. `Mbid<Artist>`).
 ///
 /// The kind exists only at compile time: an `Mbid<Artist>` cannot be passed
@@ -273,6 +268,7 @@ fn deserialize_uuid<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Uuid, 
 mod tests {
     #![allow(clippy::unwrap_used, reason = "tests")]
     use super::*;
+    use crate::model::Collection;
 
     const NIRVANA: &str = "5b11f4ce-a62d-471e-81fc-a69a8278c7da";
 

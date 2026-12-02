@@ -1,0 +1,322 @@
+{
+  "count": 239559,
+  "created": "2026-12-02T07:21:27.331Z",
+  "offset": 0,
+  "releases": [
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "Japanese girlpop group",
+            "id": "e0bd0b26-9e80-4813-8e5c-a55ac4552f77",
+            "name": "W",
+            "sort-name": "W"
+          },
+          "name": "W"
+        }
+      ],
+      "artist-credit-id": "1c5aefe8-750b-3521-b5ef-cdf195e09194",
+      "asin": "B00020INBQ",
+      "barcode": "4942463528829",
+      "count": 1,
+      "country": "JP",
+      "date": "2004-05-19",
+      "id": "d49e0fc3-ef0f-463f-9df5-4cf5314f02be",
+      "label-info": [
+        {
+          "catalog-number": "EPCE-5288",
+          "label": {
+            "id": "6bb73458-6c5f-4c26-8367-66fcef562955",
+            "name": "zetima"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 1,
+          "format": "CD",
+          "id": "c78a2931-3b64-33ad-8352-0a1e9f424b23",
+          "track-count": 4
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+            "iso-3166-1-codes": [
+              "JP"
+            ],
+            "name": "Japan",
+            "sort-name": "Japan"
+          },
+          "date": "2004-05-19"
+        }
+      ],
+      "release-group": {
+        "id": "bcade634-f43b-355b-9a8a-3403057ada22",
+        "primary-type": "Single",
+        "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+        "title": "恋のバカンス",
+        "type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "jpn",
+        "script": "Jpan"
+      },
+      "title": "恋のバカンス",
+      "track-count": 4
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "bd21b7a2-c6b5-45d6-bdb7-18e5de8bfa75",
+            "name": "Hound Dog",
+            "sort-name": "Hound Dog"
+          },
+          "name": "Hound Dog"
+        }
+      ],
+      "artist-credit-id": "d34b3327-8dcc-4242-a636-9f380f2448bd",
+      "count": 2,
+      "country": "JP",
+      "date": "2000",
+      "id": "c90d42c7-a19b-4908-9f8f-ac27e1d62929",
+      "media": [
+        {
+          "disc-count": 0,
+          "id": "53e5338a-a833-3415-9b58-b84b7fa5cdfd",
+          "track-count": 15
+        },
+        {
+          "disc-count": 0,
+          "id": "142bf9d5-53d2-32aa-9738-d155910cda44",
+          "track-count": 16
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+            "iso-3166-1-codes": [
+              "JP"
+            ],
+            "name": "Japan",
+            "sort-name": "Japan"
+          },
+          "date": "2000"
+        }
+      ],
+      "release-group": {
+        "id": "cf13eade-82a9-34e7-b945-f9abb2ab2996",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+        ],
+        "secondary-types": [
+          "Live"
+        ],
+        "title": "LUCKY and HAPPY Live Best Hit",
+        "type-id": "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "jpn",
+        "script": "Jpan"
+      },
+      "title": "LUCKY and HAPPY Live Best Hit",
+      "track-count": 31
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "1aa8d394-60a2-4a90-85ad-a3ede54a7413",
+            "name": "中澤裕子",
+            "sort-name": "Nakazawa, Yuko"
+          },
+          "name": "中澤裕子"
+        }
+      ],
+      "artist-credit-id": "c7a53838-6a6a-3bc0-9e6a-7ea1967299cf",
+      "asin": "B0002CXDR8",
+      "barcode": "4942463530525",
+      "count": 1,
+      "country": "JP",
+      "date": "2004-07-22",
+      "id": "742aed1f-9bb1-4118-891c-7c7eb4a90d69",
+      "label-info": [
+        {
+          "catalog-number": "EPCE-5305",
+          "label": {
+            "id": "6bb73458-6c5f-4c26-8367-66fcef562955",
+            "name": "zetima"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 0,
+          "format": "CD",
+          "id": "e840a990-5b56-3996-a9df-4404816cd081",
+          "track-count": 12
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+            "iso-3166-1-codes": [
+              "JP"
+            ],
+            "name": "Japan",
+            "sort-name": "Japan"
+          },
+          "date": "2004-07-22"
+        }
+      ],
+      "release-group": {
+        "id": "63e8c142-b3f4-36cd-9f47-af5f20dd6eb5",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "title": "第二章 〜強がり〜",
+        "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "jpn",
+        "script": "Jpan"
+      },
+      "title": "第二章 〜強がり〜",
+      "track-count": 12
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "1aa8d394-60a2-4a90-85ad-a3ede54a7413",
+            "name": "中澤裕子",
+            "sort-name": "Nakazawa, Yuko"
+          },
+          "name": "中澤ゆうこ"
+        }
+      ],
+      "artist-credit-id": "8d55f221-e530-380b-86fc-1133c44a4c0d",
+      "asin": "B00005G3QQ",
+      "barcode": "4942463103125",
+      "count": 1,
+      "country": "JP",
+      "date": "1999-06-09",
+      "id": "9fd4d985-ef52-4ec3-b8f2-3e11db6152b7",
+      "label-info": [
+        {
+          "catalog-number": "EPDE-1031",
+          "label": {
+            "id": "6bb73458-6c5f-4c26-8367-66fcef562955",
+            "name": "zetima"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 0,
+          "format": "8cm CD",
+          "id": "e188e9ad-38e3-3946-8d93-5af0e843392f",
+          "track-count": 4
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+            "iso-3166-1-codes": [
+              "JP"
+            ],
+            "name": "Japan",
+            "sort-name": "Japan"
+          },
+          "date": "1999-06-09"
+        }
+      ],
+      "release-group": {
+        "id": "4a888648-533b-36af-a1c1-3ee06d2677c0",
+        "primary-type": "Single",
+        "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+        "title": "純情行進曲",
+        "type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "jpn",
+        "script": "Jpan"
+      },
+      "title": "純情行進曲",
+      "track-count": 4
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "Japanese band",
+            "id": "2c72c593-e4a7-4d61-b012-9be6132b4e38",
+            "name": "THC!!",
+            "sort-name": "THC!!"
+          },
+          "name": "THC!!"
+        }
+      ],
+      "artist-credit-id": "47a726a8-be8b-3a25-83ad-d772bc7f6f89",
+      "asin": "B00028XCUK",
+      "count": 1,
+      "country": "JP",
+      "date": "2004-07-28",
+      "id": "f28673d8-2ea9-4251-9278-f0c913653cf8",
+      "media": [
+        {
+          "disc-count": 0,
+          "id": "ac4f1a36-738b-3102-a006-12f7d9d74031",
+          "track-count": 10
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+            "iso-3166-1-codes": [
+              "JP"
+            ],
+            "name": "Japan",
+            "sort-name": "Japan"
+          },
+          "date": "2004-07-28"
+        }
+      ],
+      "release-group": {
+        "id": "8ac46264-9919-32a2-9eb2-6453a553f650",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "title": "Tribal Hearts Calling!!",
+        "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "jpn",
+        "script": "Jpan"
+      },
+      "title": "Tribal Hearts Calling!!",
+      "track-count": 10
+    }
+  ]
+}

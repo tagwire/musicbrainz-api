@@ -1,0 +1,1250 @@
+{
+  "aliases": [],
+  "disambiguation": "2016-04-06",
+  "id": "08680475-5910-4454-bf74-c8a317366f9e",
+  "name": "Rolling Stone: 40 Greatest Punk Albums of All Time",
+  "relations": [
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "28"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 28,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1979-10",
+        "id": "1f66bd0f-4bbe-3eeb-8271-3a43972473ff",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "(GI)"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "35"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 35,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1989-09",
+        "id": "e65e574d-6129-3798-84d9-5952876ad210",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "13 Songs"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "26"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 26,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1982",
+        "id": "56d8783d-06ac-3d03-a8f2-8164f07b5e1a",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Album: Generic Flipper"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "24"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 24,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1978-11-03",
+        "id": "68a97464-1449-331a-b32c-89e0b4658aa9",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "All Mod Cons"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "19"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 19,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1982",
+        "id": "458f4bdf-ffbe-3643-977a-73e80d3d7b08",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Bad Brains"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "21"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 21,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1977-09",
+        "id": "d0a52f62-e66d-34a0-9ff1-c4fce47f517f",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Blank Generation"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "27"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 27,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1989",
+        "id": "800ca06b-3cbe-3807-ad00-6034788773a1",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Complete Discography"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "33"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 33,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1979-09",
+        "id": "116b94a2-4361-3ec2-af92-270d97dc10f9",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Cut"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "8"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 8,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1981-11-16",
+        "id": "2cf40300-0f67-3136-9b84-57104f1f7a50",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Damaged"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "38"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 38,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2014-06-14",
+        "id": "bf0ee1df-59ba-4099-881f-67ecdb356f60",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Deep Fantasy"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "14"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 14,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1997-04-08",
+        "id": "209b45b7-8b2f-3e07-b194-efff9cde80dd",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Dig Me Out"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "18"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 18,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1994-01-28",
+        "id": "314cffd4-daa5-3337-85e5-e54165a96113",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Dookie"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "7"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 7,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1984-07",
+        "id": "0bcb9f3e-e341-3ed5-ac5b-8ed5e17f9a7e",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Double Nickels on the Dime"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "37"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 37,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1999-06-01",
+        "id": "cd367c59-eb86-384b-bbc7-62f6d2d677b9",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Enema of the State"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "5"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 5,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1979-09-25",
+        "id": "d0493944-992b-3534-9174-8320c1879837",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Entertainment!"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "30"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 30,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1986-05",
+        "id": "77641c44-b2d6-3cfb-a82c-37bbec30abfd",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "EVOL"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "31"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 31,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "2003-04-28",
+        "id": "e8e2d824-dd32-3b24-9c7c-24619fbe86a9",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Fever to Tell"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "40"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 40,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1980-09",
+        "id": "3495fca0-ce60-3342-93f2-23fd525d8069",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Fresh Fruit for Rotting Vegetables"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "4"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 4,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1970-07-07",
+        "id": "edd57263-df77-3f1a-8803-8beb5d5b1a64",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Fun House"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "20"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 20,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1978-11-10",
+        "id": "02c1c972-b5a1-3b8f-be3f-83dfb9373def",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Germfree Adolescents"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "12"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 12,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1975-11",
+        "id": "ff8f533c-3cb3-3877-9209-11f433edaad2",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Horses"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "9"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 9,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1980-04",
+        "id": "700da083-bd95-3301-91f1-af571a001414",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Los Angeles"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "17"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 17,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1977-02-08",
+        "id": "2b9f99d8-becf-3fc3-86a6-2bdd4cef93fe",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Marquee Moon"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "16"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 16,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1982-11-15",
+        "id": "6f180553-2c6a-3529-a380-636f1232313d",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Milo Goes to College"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "3"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 3,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1977-10-28",
+        "id": "e959a4b3-6306-3c45-9df6-e7241dae9ea3",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Never Mind the Bollocks Here’s the Sex Pistols"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "10"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 10,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1991-09-24",
+        "id": "1b022e01-4da6-387b-8658-8678046e4cef",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "15"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 15,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1973-07-27",
+        "id": "4cdd4c59-e38f-382b-b01c-e69829faa69c",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "New York Dolls"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "36"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 36,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1981",
+        "id": "727947d2-a713-30c0-bde7-12b7c7e1c541",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Penis Envy"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "6"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 6,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1977-11",
+        "id": "9facb8b5-4b02-3f28-9f4a-61cb9b8fd7aa",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Pink Flag"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "39"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 39,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1978-07",
+        "id": "60a754f9-50e1-346a-97db-925a1e2ad7e0",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Q: Are We Not Men? A: We Are Devo!"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "1"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 1,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1976-04-23",
+        "id": "7de1e321-4a53-3feb-b83e-f1dab88bf952",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Ramones"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "11"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 11,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1979-09-17",
+        "id": "6a537b72-0bd3-38c5-8aa1-0527e6e9a2f3",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Singles Going Steady"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "29"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 29,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1981-08-25",
+        "id": "9321601e-8c4c-3ec4-a55b-6d6bc9b4f826",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Sorry Ma, Forgot to Take Out the Trash"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "23"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 23,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1985-12-19",
+        "id": "a5156c82-d213-343a-a920-0db3ad5ec392",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Terminal Tower"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "2"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 2,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1977-04-08",
+        "id": "ca91cb5a-7ecc-3c46-84a0-0d4951889374",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "The Clash"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "22"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 22,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1998-06-23",
+        "id": "a6ba2726-8da1-344e-9616-be72e8ec6322",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "The Singles"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "34"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 34,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1979-06-15",
+        "id": "42352def-1aab-3000-b548-895ebd869cb6",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Unknown Pleasures"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "25"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 25,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1982",
+        "id": "d1877fe7-725e-3115-9dcf-f4865fd0b74e",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Vs."
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "32"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 32,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1982-03",
+        "id": "f0a28cfc-0f99-3513-8720-005643bfd95e",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Walk Among Us"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "13"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 13,
+      "release_group": {
+        "disambiguation": "",
+        "first-release-date": "1984-07",
+        "id": "ce6f4b2d-a51a-35ac-992f-3657e7c531d5",
+        "primary-type": null,
+        "primary-type-id": null,
+        "secondary-type-ids": [],
+        "secondary-types": [],
+        "title": "Zen Arcade"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release_group",
+      "type": "part of",
+      "type-id": "01018437-91d8-36b9-bf89-3f885d53b5bd"
+    }
+  ],
+  "type": "Release group award",
+  "type-id": "133524ac-b9e4-4c6f-becb-774ab963de2f"
+}

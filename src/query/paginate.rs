@@ -7,6 +7,7 @@
 //! (guard against an endless loop if the server misbehaves).
 
 use super::browse::{Browsable, Browse, Page};
+use super::genres::AllGenres;
 use super::search::{Scored, Search, Searchable};
 use crate::endpoint::Endpoint;
 
@@ -38,6 +39,18 @@ impl<E: Searchable> PagedEndpoint for Search<E> {
 
     fn current_offset(&self) -> u32 {
         Search::current_offset(self)
+    }
+
+    fn at_offset(&self, offset: u32) -> Self {
+        self.clone().offset(offset)
+    }
+}
+
+impl PagedEndpoint for AllGenres {
+    type Item = crate::model::Genre;
+
+    fn current_offset(&self) -> u32 {
+        AllGenres::current_offset(self)
     }
 
     fn at_offset(&self, offset: u32) -> Self {

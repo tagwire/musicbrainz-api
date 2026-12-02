@@ -1,0 +1,524 @@
+{
+  "release-count": 43,
+  "release-offset": 0,
+  "releases": [
+    {
+      "asin": null,
+      "barcode": null,
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 7,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1992-12-15",
+      "disambiguation": "",
+      "id": "0b509b9b-7c6f-4305-a54c-33e3f4ab5a4f",
+      "media": [
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "f0003f3b-d2f4-327c-a09a-6ba5cfa6fb47",
+          "position": 1,
+          "title": "",
+          "track-count": 15
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1992-12-15"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Incesticide"
+    },
+    {
+      "asin": null,
+      "barcode": null,
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 2,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1993",
+      "disambiguation": "",
+      "id": "11929dbe-82c6-4930-b851-f4fc139b25e6",
+      "media": [
+        {
+          "format": "12\" Vinyl",
+          "format-id": "3e9080b0-5e6c-34ab-bd15-f526b6306a64",
+          "id": "c6992fad-5103-34ca-a51e-6406016c508c",
+          "position": 1,
+          "title": "",
+          "track-count": 12
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-codes": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1993"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "In Utero"
+    },
+    {
+      "asin": null,
+      "barcode": "",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": false,
+        "back": false,
+        "count": 0,
+        "darkened": false,
+        "front": false
+      },
+      "date": "1990",
+      "disambiguation": "",
+      "id": "4e3c24c8-f0ae-45c5-a7f1-54715b0e315e",
+      "media": [
+        {
+          "format": "Cassette",
+          "format-id": "f5e6e254-8f39-331c-936b-9c69d686dc47",
+          "id": "c1a4abdd-9735-3771-a79a-3896c104f0da",
+          "position": 1,
+          "title": "",
+          "track-count": 10
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1990"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Demo"
+    },
+    {
+      "asin": null,
+      "barcode": null,
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": false,
+        "count": 4,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1992-03-16",
+      "disambiguation": "",
+      "id": "52dca3fd-7eeb-4ee3-b083-ad9495598b5a",
+      "media": [
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "781c2f44-a004-3e4c-9622-969a9eed4421",
+          "position": 1,
+          "title": "",
+          "track-count": 6
+        },
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "c65b6f58-8b5d-317b-822d-cc0a5710e94e",
+          "position": 2,
+          "title": "12/28/91 Del Mar Fairgrounds",
+          "track-count": 11
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1992-03-16"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Westwood One In Concert"
+    },
+    {
+      "asin": null,
+      "barcode": null,
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": false,
+        "count": 1,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1993-08-30",
+      "disambiguation": "",
+      "id": "5a55864a-50f1-4e29-b1af-62ae62024bf1",
+      "media": [
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "508038ae-40dd-3424-918e-e616ccb6fa60",
+          "position": 1,
+          "title": "",
+          "track-count": 1
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-codes": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1993-08-30"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Polly"
+    },
+    {
+      "asin": null,
+      "barcode": "",
+      "country": "BR",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": false,
+        "count": 1,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1992",
+      "disambiguation": "",
+      "id": "95fc7089-9a06-4e08-b091-13b46ff24ee2",
+      "media": [
+        {
+          "format": "12\" Vinyl",
+          "format-id": "3e9080b0-5e6c-34ab-bd15-f526b6306a64",
+          "id": "f3080b91-47c2-38bc-b930-3fbfe66dc5ac",
+          "position": 1,
+          "title": "",
+          "track-count": 2
+        }
+      ],
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "f45b47f8-5796-386e-b172-6c31b009a5d8",
+            "iso-3166-1-codes": [
+              "BR"
+            ],
+            "name": "Brazil",
+            "sort-name": "Brazil",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1992"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Molly’s Lips"
+    },
+    {
+      "asin": "B0043YMTW6",
+      "barcode": null,
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 7,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1992",
+      "disambiguation": "",
+      "id": "990679f1-0055-42cb-9e98-4c9dd6ccf90b",
+      "media": [
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "a29af7e7-a735-38f6-ad2d-89eb2a0b621e",
+          "position": 1,
+          "title": "",
+          "track-count": 3
+        }
+      ],
+      "packaging": "Digipak",
+      "packaging-id": "8f931351-d2e2-310f-afc6-37b89ddba246",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1992"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind, It's An Interview"
+    },
+    {
+      "asin": null,
+      "barcode": null,
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": false,
+        "count": 4,
+        "darkened": false,
+        "front": false
+      },
+      "date": "1991",
+      "disambiguation": "",
+      "id": "dd335f70-bc4a-4299-b153-20b61acb2b27",
+      "media": [
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "dcfded25-5ead-38ec-b665-5502501b45f5",
+          "position": 1,
+          "title": "",
+          "track-count": 1
+        }
+      ],
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "On a Plain"
+    },
+    {
+      "asin": null,
+      "barcode": null,
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": false,
+        "count": 5,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1992-01",
+      "disambiguation": "",
+      "id": "f30c5a64-7023-484f-ab9f-4de2ce008ce7",
+      "media": [
+        {
+          "format": "12\" Vinyl",
+          "format-id": "3e9080b0-5e6c-34ab-bd15-f526b6306a64",
+          "id": "311ba8a0-6420-3774-8cae-9c5846551eab",
+          "position": 1,
+          "title": "",
+          "track-count": 2
+        }
+      ],
+      "packaging": null,
+      "packaging-id": null,
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1992-01"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Come as You Are"
+    },
+    {
+      "asin": null,
+      "barcode": "720642442517",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": false,
+        "back": false,
+        "count": 0,
+        "darkened": false,
+        "front": false
+      },
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "f922ec87-4758-421d-a839-3193455345ff",
+      "media": [
+        {
+          "format": "12\" Vinyl",
+          "format-id": "3e9080b0-5e6c-34ab-bd15-f526b6306a64",
+          "id": "804a4f4c-711b-38d5-b4ff-9dd110b19736",
+          "position": 1,
+          "title": "",
+          "track-count": 12
+        }
+      ],
+      "packaging": "Cardboard/Paper Sleeve",
+      "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    }
+  ]
+}

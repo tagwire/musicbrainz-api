@@ -1,0 +1,340 @@
+{
+  "aliases": [],
+  "artist-credit": [
+    {
+      "artist": {
+        "aliases": [],
+        "country": null,
+        "disambiguation": "",
+        "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+        "name": "Echo Lightwave Unspeakable",
+        "sort-name": "Echo Lightwave Unspeakable",
+        "type": null,
+        "type-id": null
+      },
+      "joinphrase": "",
+      "name": "Echo Lightwave Unspeakable"
+    }
+  ],
+  "asin": null,
+  "barcode": "",
+  "country": "US",
+  "cover-art-archive": {
+    "artwork": true,
+    "back": false,
+    "count": 1,
+    "darkened": false,
+    "front": true
+  },
+  "date": "2017-04-04",
+  "disambiguation": "",
+  "id": "1eaf5726-74ef-46ea-afb7-abe602a2c606",
+  "label-info": [],
+  "media": [
+    {
+      "discs": [],
+      "format": "Digital Media",
+      "format-id": "907a28d9-b3b2-3ef6-89a8-7b18d91d4794",
+      "id": "caa921a2-5a30-3bd8-8c64-acaa38a44b0a",
+      "position": 1,
+      "title": "",
+      "track-count": 5,
+      "track-offset": 0,
+      "tracks": [
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [],
+                "country": null,
+                "disambiguation": "",
+                "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+                "name": "Echo Lightwave Unspeakable",
+                "sort-name": "Echo Lightwave Unspeakable",
+                "type": null,
+                "type-id": null
+              },
+              "joinphrase": "",
+              "name": "Echo Lightwave Unspeakable"
+            }
+          ],
+          "id": "74775cad-ae34-4df0-943d-7058cfccdf0b",
+          "length": 381000,
+          "number": "1",
+          "position": 1,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": null,
+                  "disambiguation": "",
+                  "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+                  "name": "Echo Lightwave Unspeakable",
+                  "sort-name": "Echo Lightwave Unspeakable",
+                  "type": null,
+                  "type-id": null
+                },
+                "joinphrase": "",
+                "name": "Echo Lightwave Unspeakable"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "2017-04-04",
+            "id": "4f179600-9347-4b7b-ae94-7ca9b6162047",
+            "isrcs": [],
+            "length": 381000,
+            "title": "RthouFeelingItNowMrLOGAN555",
+            "video": false
+          },
+          "title": "RthouFeelingItNowMrLOGAN555"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [],
+                "country": null,
+                "disambiguation": "",
+                "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+                "name": "Echo Lightwave Unspeakable",
+                "sort-name": "Echo Lightwave Unspeakable",
+                "type": null,
+                "type-id": null
+              },
+              "joinphrase": "",
+              "name": "Echo Lightwave Unspeakable"
+            }
+          ],
+          "id": "ed3158d7-a9ae-4610-80a4-5a2f71f0e32a",
+          "length": 431000,
+          "number": "2",
+          "position": 2,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": null,
+                  "disambiguation": "",
+                  "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+                  "name": "Echo Lightwave Unspeakable",
+                  "sort-name": "Echo Lightwave Unspeakable",
+                  "type": null,
+                  "type-id": null
+                },
+                "joinphrase": "",
+                "name": "Echo Lightwave Unspeakable"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "2017-04-04",
+            "id": "61ed854c-12a3-43ce-b7a3-7dd7ea3c1e08",
+            "isrcs": [],
+            "length": 431000,
+            "title": "Dooms Day Drums",
+            "video": false
+          },
+          "title": "Dooms Day Drums"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [],
+                "country": null,
+                "disambiguation": "",
+                "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+                "name": "Echo Lightwave Unspeakable",
+                "sort-name": "Echo Lightwave Unspeakable",
+                "type": null,
+                "type-id": null
+              },
+              "joinphrase": "",
+              "name": "Echo Lightwave Unspeakable"
+            }
+          ],
+          "id": "cad72c0e-235a-47bb-9dd9-e2af453781b8",
+          "length": 1059000,
+          "number": "3",
+          "position": 3,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": null,
+                  "disambiguation": "",
+                  "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+                  "name": "Echo Lightwave Unspeakable",
+                  "sort-name": "Echo Lightwave Unspeakable",
+                  "type": null,
+                  "type-id": null
+                },
+                "joinphrase": "",
+                "name": "Echo Lightwave Unspeakable"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "2017-04-04",
+            "id": "8784844e-9149-428c-adae-2ff387a28b9d",
+            "isrcs": [],
+            "length": 1059000,
+            "title": "Nuclear Meltdown",
+            "video": false
+          },
+          "title": "Nuclear Meltdown"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [],
+                "country": null,
+                "disambiguation": "",
+                "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+                "name": "Echo Lightwave Unspeakable",
+                "sort-name": "Echo Lightwave Unspeakable",
+                "type": null,
+                "type-id": null
+              },
+              "joinphrase": "",
+              "name": "Echo Lightwave Unspeakable"
+            }
+          ],
+          "id": "569d1293-e65e-42a4-99f8-48d063b48459",
+          "length": 718000,
+          "number": "4",
+          "position": 4,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": null,
+                  "disambiguation": "",
+                  "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+                  "name": "Echo Lightwave Unspeakable",
+                  "sort-name": "Echo Lightwave Unspeakable",
+                  "type": null,
+                  "type-id": null
+                },
+                "joinphrase": "",
+                "name": "Echo Lightwave Unspeakable"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "2017-04-04",
+            "id": "1a64bcdc-5077-4eb8-8641-067f8ed4a635",
+            "isrcs": [],
+            "length": 718000,
+            "title": "Aftermath/Malfunction",
+            "video": false
+          },
+          "title": "Aftermath/Malfunction"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [],
+                "country": null,
+                "disambiguation": "",
+                "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+                "name": "Echo Lightwave Unspeakable",
+                "sort-name": "Echo Lightwave Unspeakable",
+                "type": null,
+                "type-id": null
+              },
+              "joinphrase": "",
+              "name": "Echo Lightwave Unspeakable"
+            }
+          ],
+          "id": "fdd4bba4-ad42-467e-badc-cb74130f122f",
+          "length": 1721000,
+          "number": "5",
+          "position": 5,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": null,
+                  "disambiguation": "",
+                  "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+                  "name": "Echo Lightwave Unspeakable",
+                  "sort-name": "Echo Lightwave Unspeakable",
+                  "type": null,
+                  "type-id": null
+                },
+                "joinphrase": "",
+                "name": "Echo Lightwave Unspeakable"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "2017-04-04",
+            "id": "5ba02d8c-5193-4e9a-9bfe-74bb85c45f53",
+            "isrcs": [],
+            "length": 1721000,
+            "title": "Roach Party",
+            "video": false
+          },
+          "title": "Roach Party"
+        }
+      ]
+    }
+  ],
+  "packaging": null,
+  "packaging-id": null,
+  "quality": "normal",
+  "release-events": [
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "date": "2017-04-04"
+    }
+  ],
+  "release-group": {
+    "aliases": [],
+    "artist-credit": [
+      {
+        "artist": {
+          "aliases": [],
+          "country": null,
+          "disambiguation": "",
+          "id": "1651b8fe-6019-4aeb-b3e0-e67ee3d79749",
+          "name": "Echo Lightwave Unspeakable",
+          "sort-name": "Echo Lightwave Unspeakable",
+          "type": null,
+          "type-id": null
+        },
+        "joinphrase": "",
+        "name": "Echo Lightwave Unspeakable"
+      }
+    ],
+    "disambiguation": "",
+    "first-release-date": "2017-04-04",
+    "id": "dfdeaa0a-89d3-49f7-91e6-a886fccaccd8",
+    "primary-type": "Album",
+    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+    "secondary-type-ids": [],
+    "secondary-types": [],
+    "title": "________________"
+  },
+  "status": "Official",
+  "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+  "text-representation": {
+    "language": "eng",
+    "script": "Latn"
+  },
+  "title": "________________"
+}

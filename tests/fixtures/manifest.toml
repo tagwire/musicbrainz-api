@@ -597,3 +597,285 @@ file = "errors/search-empty-query.json"
 path = ["artist"]
 query = [["query", ""]]
 status = 400
+
+
+# --- Phase 2: the other entities, CC0 only ---------------------------------------
+# Genre and instrument cases come once an MBID is found by search.
+
+[[case]]
+file = "area/united-states.json"
+path = ["area", "489ce91b-6658-3307-9877-795b68554c98"]
+inc = ["aliases"]
+
+[[case]]
+file = "area/aberdeen-rels.json"
+path = ["area", "a640b45c-c173-49b1-8030-973603e895b5"]
+inc = ["aliases", "area-rels"]
+
+[[case]]
+file = "event/fireaid.json"
+path = ["event", "15b886b9-251a-4497-b341-a0fd67cbccf2"]
+inc = ["aliases", "artist-rels", "place-rels"]
+
+[[case]]
+file = "event/pat-obrien-pavilion.json"
+path = ["event", "3ec8e3a5-2b1e-41fc-bd4b-b1c22a336ad2"]
+inc = ["artist-rels", "place-rels", "series-rels"]
+
+[[case]]
+file = "place/sound-city.json"
+path = ["place", "cf9bbd28-5023-430d-9ddd-dff6b739506c"]
+inc = ["aliases", "area-rels", "url-rels"]
+
+[[case]]
+file = "series/rolling-stone-punk.json"
+path = ["series", "08680475-5910-4454-bf74-c8a317366f9e"]
+inc = ["aliases", "release-group-rels"]
+
+[[case]]
+file = "series/grammy-nominees.json"
+path = ["series", "16a89a2d-1d9e-4a29-a59b-a5e88304a75d"]
+inc = ["url-rels"]
+
+[[case]]
+file = "work/teen-spirit.json"
+path = ["work", "9840e142-269d-3fa3-9805-041a9235c18a"]
+inc = ["aliases", "artist-rels", "url-rels"]
+
+[[case]]
+file = "work/teen-spirit-cyrillic.json"
+path = ["work", "0779a68a-e96e-49f9-a55d-30dc6e3f5b3f"]
+inc = ["aliases", "work-rels"]
+
+[[case]]
+file = "work/smells-like-freeland.json"
+path = ["work", "031efb4d-5987-4f9c-89a2-feb7b05407d1"]
+inc = ["recording-rels"]
+
+[[case]]
+file = "url/wikidata.json"
+path = ["url", "025041b1-3284-4c93-a758-a86a23e00308"]
+inc = ["artist-rels"]
+
+[[case]]
+file = "url/youtube.json"
+path = ["url", "0301e242-baea-4ab9-be3f-d2d03158e945"]
+inc = ["recording-rels", "release-rels"]
+
+[[case]]
+file = "browse-event/by-artist.json"
+path = ["event"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]
+
+[[case]]
+file = "browse-event/by-place.json"
+path = ["event"]
+query = [["place", "cf9bbd28-5023-430d-9ddd-dff6b739506c"], ["limit", "5"]]
+
+[[case]]
+file = "browse-place/by-area.json"
+path = ["place"]
+query = [["area", "a640b45c-c173-49b1-8030-973603e895b5"], ["inc", "aliases"], ["limit", "5"]]
+
+[[case]]
+file = "browse-work/by-artist.json"
+path = ["work"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]
+
+# Phase 2 searches. The instrument searches also give MBIDs for instrument lookups.
+
+[[case]]
+file = "search-area/washington.json"
+path = ["area"]
+query = [["query", "area:washington AND type:subdivision"], ["limit", "5"]]
+
+[[case]]
+file = "search-event/nirvana-concerts.json"
+path = ["event"]
+query = [["query", "arid:5b11f4ce-a62d-471e-81fc-a69a8278c7da AND type:concert"], ["limit", "5"]]
+
+[[case]]
+file = "search-instrument/guitar.json"
+path = ["instrument"]
+query = [["query", "instrument:guitar"], ["limit", "5"]]
+
+[[case]]
+file = "search-instrument/genre-seed.json"
+path = ["instrument"]
+query = [["query", "type:\"string instrument\""], ["limit", "5"]]
+
+[[case]]
+file = "search-place/studios-seattle.json"
+path = ["place"]
+query = [["query", "type:studio AND area:seattle"], ["limit", "5"]]
+
+[[case]]
+file = "search-series/peel.json"
+path = ["series"]
+query = [["query", "series:peel"], ["limit", "5"]]
+
+[[case]]
+file = "search-work/teen-spirit.json"
+path = ["work"]
+query = [["query", "work:\"smells like teen spirit\""], ["limit", "5"]]
+
+[[case]]
+file = "search-url/wikidata-nirvana.json"
+path = ["url"]
+query = [["query", "targetid:5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]
+
+# Lookups by code. The ISWC case is added once the work fixture gives one.
+
+[[case]]
+file = "isrc/teen-spirit.json"
+path = ["isrc", "USGF19942501"]
+inc = ["artist-credits", "releases"]
+
+[[case]]
+file = "errors/isrc-unknown.json"
+path = ["isrc", "ZZZZZ0000000"]
+status = 404
+
+[[case]]
+file = "instrument/guitar.json"
+path = ["instrument", "63021302-86cd-4aee-80df-2270d54f4978"]
+inc = ["aliases", "instrument-rels", "url-rels"]
+
+[[case]]
+file = "iswc/teen-spirit.json"
+path = ["iswc", "T-070.243.691-6"]
+inc = ["aliases"]
+
+# Lookups by URL text (repeated `resource`).
+
+[[case]]
+file = "url/by-resource-wikidata.json"
+path = ["url"]
+query = [["resource", "https://www.wikidata.org/wiki/Q3518840"], ["inc", "artist-rels"]]
+
+[[case]]
+file = "url-list/two-known-one-unknown.json"
+path = ["url"]
+query = [["resource", "https://www.wikidata.org/wiki/Q3518840"], ["resource", "https://www.youtube.com/watch?v=pkcJEvMcnEg"], ["resource", "https://unknown.example/nothing"]]
+
+[[case]]
+file = "errors/url-unknown-not-found.json"
+path = ["url"]
+query = [["resource", "https://unknown.example/nothing"]]
+status = 404
+
+# Disc IDs (phase 2).
+
+[[case]]
+file = "discid/nevermind.json"
+path = ["discid", "2y0jFMwYQP7gb9iSUKagmoT6DIw-"]
+inc = ["artist-credits"]
+
+[[case]]
+file = "discid/nevermind-toc-spaces.json"
+path = ["discid", "2y0jFMwYQP7gb9iSUKagmoT6DIw-"]
+query = [["toc", "1 12 267225 150 22767 41887 58317 72102 91375 104652 115380 132165 143932 159870 174597"], ["media-format", "all"]]
+
+[[case]]
+file = "discid/nevermind-toc-plus.json"
+path = ["discid", "2y0jFMwYQP7gb9iSUKagmoT6DIw-"]
+query = [["toc", "1+12+267225+150+22767+41887+58317+72102+91375+104652+115380+132165+143932+159870+174597"]]
+
+[[case]]
+file = "discid/fuzzy-toc.json"
+path = ["discid", "-"]
+query = [["toc", "1 12 267225 150 22767 41887 58317 72102 91375 104652 115380 132165 143932 159870 174597"]]
+
+[[case]]
+file = "discid/unknown-no-cdstubs.json"
+path = ["discid", "aaaaaaaaaaaaaaaaaaaaaaaaaaa-"]
+query = [["cdstubs", "no"]]
+status = 404
+
+[[case]]
+file = "search-cdstub/nevermind.json"
+path = ["cdstub"]
+query = [["query", "title:nevermind"], ["limit", "5"]]
+local = true
+
+[[case]]
+file = "discid/cdstub-nevermind.json"
+path = ["discid", "K8GqlfopSW_Cdc4S8fVDoQj680E-"]
+local = true
+
+# Search-only results. Annotations and tags are CC BY-NC-SA: local only.
+
+[[case]]
+file = "search-annotation/nirvana.json"
+path = ["annotation"]
+query = [["query", "name:nirvana AND type:artist"], ["limit", "3"]]
+local = true
+
+[[case]]
+file = "search-tag/shoegaze.json"
+path = ["tag"]
+query = [["query", "tag:shoegaze"], ["limit", "5"]]
+local = true
+
+# --- Phase 2: genres. The genre entities (name, MBID, relationships) are core
+# data; only genres *applied* to other entities are CC BY-NC-SA. ---------------
+[[case]]
+file = "genre/aboio.json"
+path = ["genre", "62d54c07-87f0-428c-9d4a-62129ef6fc14"]
+
+# The server accepts these includes on a genre but returns none of them
+# (checked 2026-12-02): this case notices the day it starts to.
+[[case]]
+file = "genre/rock-includes.json"
+path = ["genre", "0e3fc579-2d24-4f20-9dae-736e1ec78798"]
+inc = ["aliases", "genre-rels", "url-rels"]
+
+[[case]]
+file = "genre-all/first-page.json"
+path = ["genre", "all"]
+query = [["limit", "5"]]
+
+[[case]]
+file = "genre-all/offset.json"
+path = ["genre", "all"]
+query = [["limit", "5"], ["offset", "2200"]]
+
+# --- Phase 2: collections. They name their owner (an editor account, data
+# about a third party): local only, like the CD stubs. -----------------------
+[[case]]
+file = "collection/release-collection.json"
+path = ["collection", "e253b99a-80cc-4700-86f1-c064e1ff530a"]
+local = true
+
+[[case]]
+file = "collection/release-group-collection.json"
+path = ["collection", "da152e12-419d-47f4-8fde-08e8b6c309c3"]
+local = true
+
+[[case]]
+file = "collection/event-collection.json"
+path = ["collection", "48eca2af-cb72-38ff-a3c9-aaa98d176b84"]
+local = true
+
+[[case]]
+file = "browse-collection/by-release.json"
+path = ["collection"]
+query = [["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"], ["limit", "10"]]
+local = true
+
+[[case]]
+file = "browse-collection/by-artist.json"
+path = ["collection"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "10"]]
+local = true
+
+[[case]]
+file = "browse-release/by-collection.json"
+path = ["release"]
+query = [["collection", "e253b99a-80cc-4700-86f1-c064e1ff530a"], ["limit", "5"]]
+local = true
+
+[[case]]
+file = "errors/collection-not-found.json"
+path = ["collection", "00000000-0000-4000-8000-000000000000"]
+status = 404

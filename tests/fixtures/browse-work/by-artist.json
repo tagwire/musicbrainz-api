@@ -1,0 +1,748 @@
+{
+  "work-count": 161,
+  "work-offset": 0,
+  "works": [
+    {
+      "attributes": [
+        {
+          "type": "SUISA ID",
+          "type-id": "034f35ae-d250-3749-95e7-854e606d5960",
+          "value": "000094 197 83"
+        },
+        {
+          "type": "SPA ID",
+          "type-id": "f15e9a05-231e-415b-8b7d-8ec44c736bde",
+          "value": "1422403"
+        },
+        {
+          "type": "SOCAN ID",
+          "type-id": "00370bc6-7388-34a1-aa5b-b0e081ccb53d",
+          "value": "21649707"
+        },
+        {
+          "type": "SOCAN ID",
+          "type-id": "00370bc6-7388-34a1-aa5b-b0e081ccb53d",
+          "value": "12553073"
+        },
+        {
+          "type": "SGAE ID",
+          "type-id": "6a200b13-ca08-3b32-87a9-7aaa46368d75",
+          "value": "6.607.719"
+        },
+        {
+          "type": "SGAE ID",
+          "type-id": "6a200b13-ca08-3b32-87a9-7aaa46368d75",
+          "value": "178.629"
+        },
+        {
+          "type": "SGAE ID",
+          "type-id": "6a200b13-ca08-3b32-87a9-7aaa46368d75",
+          "value": "12.826.013"
+        },
+        {
+          "type": "SAYCO ID",
+          "type-id": "4439b1a5-47da-4774-9caa-8b8589129297",
+          "value": "3329388"
+        },
+        {
+          "type": "SAYCE ID",
+          "type-id": "4bcbb212-a973-46ee-8160-e9f0f89ca6ef",
+          "value": "3329388"
+        },
+        {
+          "type": "SADAIC ID",
+          "type-id": "d8aa6512-314a-478d-bd30-e8d7411509cb",
+          "value": "750657"
+        },
+        {
+          "type": "SACVEN ID",
+          "type-id": "91064561-0c00-4574-ad18-247c7216675f",
+          "value": "2054166"
+        },
+        {
+          "type": "SACVEN ID",
+          "type-id": "91064561-0c00-4574-ad18-247c7216675f",
+          "value": "2920382"
+        },
+        {
+          "type": "SACM ID",
+          "type-id": "519f3860-0b48-4532-8752-25984f662360",
+          "value": "076984420"
+        },
+        {
+          "type": "SACM ID",
+          "type-id": "519f3860-0b48-4532-8752-25984f662360",
+          "value": "118046889"
+        },
+        {
+          "type": "SACEM ID",
+          "type-id": "d08147e2-d167-3c2b-bbe4-af6643a194f9",
+          "value": "82 346 336 11"
+        },
+        {
+          "type": "SABAM ID",
+          "type-id": "b2e4067b-a9e4-44fb-bfcd-3c1fc41dc06d",
+          "value": "062281150"
+        },
+        {
+          "type": "SABAM ID",
+          "type-id": "b2e4067b-a9e4-44fb-bfcd-3c1fc41dc06d",
+          "value": "075059300"
+        },
+        {
+          "type": "SABAM ID",
+          "type-id": "b2e4067b-a9e4-44fb-bfcd-3c1fc41dc06d",
+          "value": "546043000"
+        },
+        {
+          "type": "PRS tune code",
+          "type-id": "cd76035f-b94e-4e47-850d-aa2cd825d1a6",
+          "value": "1945882T"
+        },
+        {
+          "type": "PRS tune code",
+          "type-id": "cd76035f-b94e-4e47-850d-aa2cd825d1a6",
+          "value": "7926976V"
+        },
+        {
+          "type": "GEMA ID",
+          "type-id": "01eeee67-f514-3801-bdce-279e04872f91",
+          "value": "21059358-001"
+        },
+        {
+          "type": "GEMA ID",
+          "type-id": "01eeee67-f514-3801-bdce-279e04872f91",
+          "value": "1528033-001"
+        },
+        {
+          "type": "ECAD ID",
+          "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+          "value": "160288"
+        },
+        {
+          "type": "ECAD ID",
+          "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+          "value": "10318034"
+        },
+        {
+          "type": "ECAD ID",
+          "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+          "value": "6194276"
+        },
+        {
+          "type": "ECAD ID",
+          "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+          "value": "2281785"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "51051"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "3234202"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "248414"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "3551435"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "13329917"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "13491525"
+        },
+        {
+          "type": "CASH ID",
+          "type-id": "9e0765a1-1505-3ca9-9147-8dcbb0aa9cec",
+          "value": "C-1008310033"
+        },
+        {
+          "type": "BUMA/STEMRA ID",
+          "type-id": "a6492434-b847-4f1b-9869-9184ade990ed",
+          "value": "W-000285052"
+        },
+        {
+          "type": "BMI ID",
+          "type-id": "c8ac7e55-fd45-3002-9f89-e8b43911a479",
+          "value": "1751888"
+        },
+        {
+          "type": "ASCAP ID",
+          "type-id": "d833318c-6c6a-370e-8b16-9cb15873ba76",
+          "value": "350090789"
+        },
+        {
+          "type": "APRA ID",
+          "type-id": "bdf50af8-0881-322a-8ab7-f031a4935d04",
+          "value": "GW51172666"
+        },
+        {
+          "type": "APRA ID",
+          "type-id": "bdf50af8-0881-322a-8ab7-f031a4935d04",
+          "value": "GW02958974"
+        },
+        {
+          "type": "APDAYC ID",
+          "type-id": "b66d6f47-2a58-4bc1-ac75-b44c47a198f8",
+          "value": "2209284"
+        },
+        {
+          "type": "APDAYC ID",
+          "type-id": "b66d6f47-2a58-4bc1-ac75-b44c47a198f8",
+          "value": "2412632"
+        },
+        {
+          "type": "APA ID",
+          "type-id": "84afca1d-80dc-4d44-8d7a-e1e84e70aa65",
+          "value": "5491782"
+        },
+        {
+          "type": "AKM ID",
+          "type-id": "eee68598-7f51-44a7-bd5a-fc728f1854d2",
+          "value": "83386601"
+        },
+        {
+          "type": "ACDAM ID",
+          "type-id": "f3516c3c-28d6-4a11-bfe7-64debfff342e",
+          "value": "293241"
+        },
+        {
+          "type": "ACAM ID",
+          "type-id": "955305a2-58ec-4c64-94f7-7fb9b209416c",
+          "value": "3927113"
+        }
+      ],
+      "disambiguation": "",
+      "id": "7b77ce3b-1c90-3764-87c8-ca4006081028",
+      "iswcs": [
+        "T-070.248.394-0",
+        "T-904.286.334-3"
+      ],
+      "language": "eng",
+      "languages": [
+        "eng"
+      ],
+      "title": "867‒5309/Jenny",
+      "type": "Song",
+      "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+    },
+    {
+      "attributes": [],
+      "disambiguation": "chest",
+      "id": "8381b8c5-c2e7-4659-9fb2-9fda94f74943",
+      "iswcs": [],
+      "language": "eng",
+      "languages": [
+        "eng"
+      ],
+      "title": "[unknown]",
+      "type": "Song",
+      "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+    },
+    {
+      "attributes": [
+        {
+          "type": "SUISA ID",
+          "type-id": "034f35ae-d250-3749-95e7-854e606d5960",
+          "value": "000105 034 52"
+        },
+        {
+          "type": "SPAC ID",
+          "type-id": "fd46ccc3-b3bb-4c5a-b40d-23b81899ef46",
+          "value": "5030859"
+        },
+        {
+          "type": "SPA ID",
+          "type-id": "f15e9a05-231e-415b-8b7d-8ec44c736bde",
+          "value": "100036"
+        },
+        {
+          "type": "SOCAN ID",
+          "type-id": "00370bc6-7388-34a1-aa5b-b0e081ccb53d",
+          "value": "10610983"
+        },
+        {
+          "type": "SOBODAYCOM ID",
+          "type-id": "3667d8d9-9fe4-4df0-873b-4dc00a886d80",
+          "value": "5030859"
+        },
+        {
+          "type": "SIAE ID",
+          "type-id": "2e4f9e12-d094-4bd0-b4dd-a560cc5c4977",
+          "value": "79102607100"
+        },
+        {
+          "type": "SGAE ID",
+          "type-id": "6a200b13-ca08-3b32-87a9-7aaa46368d75",
+          "value": "138.309"
+        },
+        {
+          "type": "SGACEDOM ID",
+          "type-id": "33fe1f90-d812-48ef-839f-bc151afecaca",
+          "value": "5030859"
+        },
+        {
+          "type": "SAYCO ID",
+          "type-id": "4439b1a5-47da-4774-9caa-8b8589129297",
+          "value": "3235391"
+        },
+        {
+          "type": "SAYCE ID",
+          "type-id": "4bcbb212-a973-46ee-8160-e9f0f89ca6ef",
+          "value": "3235391"
+        },
+        {
+          "type": "SADAIC ID",
+          "type-id": "d8aa6512-314a-478d-bd30-e8d7411509cb",
+          "value": "260130"
+        },
+        {
+          "type": "SADAIC ID",
+          "type-id": "d8aa6512-314a-478d-bd30-e8d7411509cb",
+          "value": "2148065"
+        },
+        {
+          "type": "SACVEN ID",
+          "type-id": "91064561-0c00-4574-ad18-247c7216675f",
+          "value": "2251795"
+        },
+        {
+          "type": "SACM ID",
+          "type-id": "519f3860-0b48-4532-8752-25984f662360",
+          "value": "062434003"
+        },
+        {
+          "type": "SACM ID",
+          "type-id": "519f3860-0b48-4532-8752-25984f662360",
+          "value": "093825352"
+        },
+        {
+          "type": "SACIM ID",
+          "type-id": "43b74305-291f-4ae3-9e59-0dca457c00fe",
+          "value": "5030859"
+        },
+        {
+          "type": "SACEM ID",
+          "type-id": "d08147e2-d167-3c2b-bbe4-af6643a194f9",
+          "value": "76 077 920 11"
+        },
+        {
+          "type": "SABAM ID",
+          "type-id": "b2e4067b-a9e4-44fb-bfcd-3c1fc41dc06d",
+          "value": "025569200"
+        },
+        {
+          "type": "PRS tune code",
+          "type-id": "cd76035f-b94e-4e47-850d-aa2cd825d1a6",
+          "value": "10171FQ"
+        },
+        {
+          "type": "NICAUTOR ID",
+          "type-id": "5ab3cd1a-b9ad-4244-8b32-b3a958d4ede6",
+          "value": "5030859"
+        },
+        {
+          "type": "MACP ID",
+          "type-id": "8da393f8-33c5-4ddf-afda-a035f0d46026",
+          "value": "1000521114"
+        },
+        {
+          "type": "GEMA ID",
+          "type-id": "01eeee67-f514-3801-bdce-279e04872f91",
+          "value": "917002-001"
+        },
+        {
+          "type": "ECAD ID",
+          "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+          "value": "3101716"
+        },
+        {
+          "type": "ECAD ID",
+          "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+          "value": "51307"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "7815393"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "11296153"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "9959254"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "1356095"
+        },
+        {
+          "type": "BUMA/STEMRA ID",
+          "type-id": "a6492434-b847-4f1b-9869-9184ade990ed",
+          "value": "W-000294441"
+        },
+        {
+          "type": "ASCAP ID",
+          "type-id": "d833318c-6c6a-370e-8b16-9cb15873ba76",
+          "value": "480117871"
+        },
+        {
+          "type": "APRA ID",
+          "type-id": "bdf50af8-0881-322a-8ab7-f031a4935d04",
+          "value": "GW29689821"
+        },
+        {
+          "type": "APRA ID",
+          "type-id": "bdf50af8-0881-322a-8ab7-f031a4935d04",
+          "value": "GW00381375"
+        },
+        {
+          "type": "APDAYC ID",
+          "type-id": "b66d6f47-2a58-4bc1-ac75-b44c47a198f8",
+          "value": "4115332"
+        },
+        {
+          "type": "APA ID",
+          "type-id": "84afca1d-80dc-4d44-8d7a-e1e84e70aa65",
+          "value": "5443415"
+        },
+        {
+          "type": "AKM ID",
+          "type-id": "eee68598-7f51-44a7-bd5a-fc728f1854d2",
+          "value": "40161601"
+        },
+        {
+          "type": "AGADU ID",
+          "type-id": "27ea7f59-9f9c-4aee-b31a-61109ac03819",
+          "value": "4585827"
+        },
+        {
+          "type": "AEI ID",
+          "type-id": "d12e548d-4579-4ddd-abb6-9ffa4fee6826",
+          "value": "5030859"
+        },
+        {
+          "type": "ACAM ID",
+          "type-id": "955305a2-58ec-4c64-94f7-7fb9b209416c",
+          "value": "4883125"
+        },
+        {
+          "type": "ACAM ID",
+          "type-id": "955305a2-58ec-4c64-94f7-7fb9b209416c",
+          "value": "5030859"
+        },
+        {
+          "type": "AACIMH ID",
+          "type-id": "a9551cb7-ee2c-4b05-87b6-18ef0e549865",
+          "value": "5030859"
+        },
+        {
+          "type": "JASRAC ID",
+          "type-id": "31048fcc-3dbb-3979-8f85-805afb933e0c",
+          "value": "0D0-7179-4"
+        }
+      ],
+      "disambiguation": "",
+      "id": "89c7ce29-9ffb-368c-8821-d5ad85b967bd",
+      "iswcs": [
+        "T-071.069.487-3"
+      ],
+      "language": "eng",
+      "languages": [
+        "eng"
+      ],
+      "title": "(Don’t Fear) The Reaper",
+      "type": "Song",
+      "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+    },
+    {
+      "attributes": [
+        {
+          "type": "ACDAM ID",
+          "type-id": "f3516c3c-28d6-4a11-bfe7-64debfff342e",
+          "value": "301221"
+        },
+        {
+          "type": "APA ID",
+          "type-id": "84afca1d-80dc-4d44-8d7a-e1e84e70aa65",
+          "value": "5279033"
+        },
+        {
+          "type": "APA ID",
+          "type-id": "84afca1d-80dc-4d44-8d7a-e1e84e70aa65",
+          "value": "1339705"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "9159434"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "2936711"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "240504"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "1977151"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "18919745"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "10200602"
+        },
+        {
+          "type": "COMPASS ID",
+          "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+          "value": "10075230"
+        },
+        {
+          "type": "ACAM ID",
+          "type-id": "955305a2-58ec-4c64-94f7-7fb9b209416c",
+          "value": "4032639"
+        },
+        {
+          "type": "AGADU ID",
+          "type-id": "27ea7f59-9f9c-4aee-b31a-61109ac03819",
+          "value": "5443948"
+        },
+        {
+          "type": "AGADU ID",
+          "type-id": "27ea7f59-9f9c-4aee-b31a-61109ac03819",
+          "value": "4770084"
+        },
+        {
+          "type": "AGADU ID",
+          "type-id": "27ea7f59-9f9c-4aee-b31a-61109ac03819",
+          "value": "4765609"
+        },
+        {
+          "type": "SACVEN ID",
+          "type-id": "91064561-0c00-4574-ad18-247c7216675f",
+          "value": "2315663"
+        },
+        {
+          "type": "APDAYC ID",
+          "type-id": "b66d6f47-2a58-4bc1-ac75-b44c47a198f8",
+          "value": "1041869"
+        },
+        {
+          "type": "APDAYC ID",
+          "type-id": "b66d6f47-2a58-4bc1-ac75-b44c47a198f8",
+          "value": "1036395"
+        },
+        {
+          "type": "SAYCE ID",
+          "type-id": "4bcbb212-a973-46ee-8160-e9f0f89ca6ef",
+          "value": "3262707"
+        },
+        {
+          "type": "SAYCO ID",
+          "type-id": "4439b1a5-47da-4774-9caa-8b8589129297",
+          "value": "3262707"
+        },
+        {
+          "type": "ECAD ID",
+          "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+          "value": "6440248"
+        },
+        {
+          "type": "ECAD ID",
+          "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+          "value": "44419"
+        },
+        {
+          "type": "ECAD ID",
+          "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+          "value": "3879804"
+        },
+        {
+          "type": "SIAE ID",
+          "type-id": "2e4f9e12-d094-4bd0-b4dd-a560cc5c4977",
+          "value": "67100574201"
+        },
+        {
+          "type": "SIAE ID",
+          "type-id": "2e4f9e12-d094-4bd0-b4dd-a560cc5c4977",
+          "value": "67100574200"
+        },
+        {
+          "type": "SPA ID",
+          "type-id": "f15e9a05-231e-415b-8b7d-8ec44c736bde",
+          "value": "10274"
+        },
+        {
+          "type": "PRS tune code",
+          "type-id": "cd76035f-b94e-4e47-850d-aa2cd825d1a6",
+          "value": "21716AP"
+        },
+        {
+          "type": "SABAM ID",
+          "type-id": "b2e4067b-a9e4-44fb-bfcd-3c1fc41dc06d",
+          "value": "288280250"
+        },
+        {
+          "type": "SABAM ID",
+          "type-id": "b2e4067b-a9e4-44fb-bfcd-3c1fc41dc06d",
+          "value": "000155800"
+        },
+        {
+          "type": "SACM ID",
+          "type-id": "519f3860-0b48-4532-8752-25984f662360",
+          "value": "194208465"
+        },
+        {
+          "type": "SACM ID",
+          "type-id": "519f3860-0b48-4532-8752-25984f662360",
+          "value": "013560419"
+        },
+        {
+          "type": "BUMA/STEMRA ID",
+          "type-id": "a6492434-b847-4f1b-9869-9184ade990ed",
+          "value": "W-005970478"
+        },
+        {
+          "type": "BUMA/STEMRA ID",
+          "type-id": "a6492434-b847-4f1b-9869-9184ade990ed",
+          "value": "W-000098560"
+        },
+        {
+          "type": "SADAIC ID",
+          "type-id": "d8aa6512-314a-478d-bd30-e8d7411509cb",
+          "value": "915701"
+        },
+        {
+          "type": "SADAIC ID",
+          "type-id": "d8aa6512-314a-478d-bd30-e8d7411509cb",
+          "value": "217016"
+        },
+        {
+          "type": "AKM ID",
+          "type-id": "eee68598-7f51-44a7-bd5a-fc728f1854d2",
+          "value": "4706801"
+        },
+        {
+          "type": "SACEM ID",
+          "type-id": "d08147e2-d167-3c2b-bbe4-af6643a194f9",
+          "value": "68 115 490 11"
+        },
+        {
+          "type": "SGAE ID",
+          "type-id": "6a200b13-ca08-3b32-87a9-7aaa46368d75",
+          "value": "14.364.856"
+        },
+        {
+          "type": "SGAE ID",
+          "type-id": "6a200b13-ca08-3b32-87a9-7aaa46368d75",
+          "value": "14.359.295"
+        },
+        {
+          "type": "SUISA ID",
+          "type-id": "034f35ae-d250-3749-95e7-854e606d5960",
+          "value": "000026 086 23"
+        },
+        {
+          "type": "APRA ID",
+          "type-id": "bdf50af8-0881-322a-8ab7-f031a4935d04",
+          "value": "GW02060828"
+        },
+        {
+          "type": "SOCAN ID",
+          "type-id": "00370bc6-7388-34a1-aa5b-b0e081ccb53d",
+          "value": "73546736"
+        },
+        {
+          "type": "SOCAN ID",
+          "type-id": "00370bc6-7388-34a1-aa5b-b0e081ccb53d",
+          "value": "12199561"
+        },
+        {
+          "type": "GEMA ID",
+          "type-id": "01eeee67-f514-3801-bdce-279e04872f91",
+          "value": "13283314-001"
+        },
+        {
+          "type": "BMI ID",
+          "type-id": "c8ac7e55-fd45-3002-9f89-e8b43911a479",
+          "value": "608621"
+        },
+        {
+          "type": "BMI ID",
+          "type-id": "c8ac7e55-fd45-3002-9f89-e8b43911a479",
+          "value": "13742285"
+        },
+        {
+          "type": "ASCAP ID",
+          "type-id": "d833318c-6c6a-370e-8b16-9cb15873ba76",
+          "value": "906877924"
+        },
+        {
+          "type": "ASCAP ID",
+          "type-id": "d833318c-6c6a-370e-8b16-9cb15873ba76",
+          "value": "885744863"
+        },
+        {
+          "type": "ASCAP ID",
+          "type-id": "d833318c-6c6a-370e-8b16-9cb15873ba76",
+          "value": "490228938"
+        }
+      ],
+      "disambiguation": "",
+      "id": "b8aeb29b-6c42-38da-a179-12e1fdb97ad3",
+      "iswcs": [
+        "T-010.072.181-0",
+        "T-070.240.484-9",
+        "T-913.881.116-2"
+      ],
+      "language": "eng",
+      "languages": [
+        "eng"
+      ],
+      "title": "(I Can’t Get No) Satisfaction",
+      "type": "Song",
+      "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+    },
+    {
+      "attributes": [],
+      "disambiguation": "",
+      "id": "ee3e2a70-2efa-3b84-9aa4-7160e484abd8",
+      "iswcs": [],
+      "language": "eng",
+      "languages": [
+        "eng"
+      ],
+      "title": "(New Wave) Polly",
+      "type": "Song",
+      "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+    }
+  ]
+}

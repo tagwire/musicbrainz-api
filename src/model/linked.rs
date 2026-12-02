@@ -1,10 +1,9 @@
-//! Entities reached through relationships, as far as phase 1 needs them:
-//! work, URL, place, event, series, instrument. Their complete models,
-//! lookups and browses arrive in phase 2.
+//! Work, URL, place, event, series, instrument: reached through
+//! relationships, and looked up directly since phase 2.
 
 use serde::{Deserialize, Serialize};
 
-use super::common::{Alias, LifeSpan};
+use super::common::{Alias, GenreTag, LifeSpan, Rating, Tag};
 use super::de::{empty_as_none, lenient_number};
 use super::{
     Area, EventType, InstrumentType, LanguageCode, PlaceType, Relation, SeriesType, WorkType,
@@ -55,6 +54,22 @@ pub struct Work {
     /// Relationships.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub relations: Option<Vec<Relation>>,
+    /// Annotation (`inc=annotation`).
+    #[serde(
+        default,
+        deserialize_with = "empty_as_none",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation: Option<String>,
+    /// Tags (`inc=tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    /// Genres (`inc=genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub genres: Option<Vec<GenreTag>>,
+    /// Average rating (`inc=ratings`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rating: Option<Rating>,
 }
 mbid_kind!(Work, "work");
 
@@ -77,13 +92,21 @@ pub struct WorkAttribute {
 }
 
 /// A URL known to MusicBrainz.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct Url {
     /// MBID.
     pub id: Mbid<Url>,
     /// The URL itself.
     pub resource: String,
+    /// Relationships (`inc=*-rels`; `relation-list` in search results).
+    #[serde(
+        default,
+        alias = "relation-list",
+        deserialize_with = "super::relation::relations_or_groups",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub relations: Option<Vec<Relation>>,
 }
 mbid_kind!(Url, "url");
 
@@ -137,6 +160,25 @@ pub struct Place {
     /// Begin and end dates.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub life_span: Option<LifeSpan>,
+    /// Aliases (`inc=aliases`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aliases: Option<Vec<Alias>>,
+    /// Annotation (`inc=annotation`).
+    #[serde(
+        default,
+        deserialize_with = "empty_as_none",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation: Option<String>,
+    /// Tags (`inc=tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    /// Genres (`inc=genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub genres: Option<Vec<GenreTag>>,
+    /// Relationships (`inc=*-rels`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relations: Option<Vec<Relation>>,
 }
 mbid_kind!(Place, "place");
 
@@ -182,11 +224,33 @@ pub struct Event {
         skip_serializing_if = "Option::is_none"
     )]
     pub setlist: Option<String>,
+    /// Aliases (`inc=aliases`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aliases: Option<Vec<Alias>>,
+    /// Annotation (`inc=annotation`).
+    #[serde(
+        default,
+        deserialize_with = "empty_as_none",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation: Option<String>,
+    /// Tags (`inc=tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    /// Genres (`inc=genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub genres: Option<Vec<GenreTag>>,
+    /// Relationships (`inc=*-rels`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relations: Option<Vec<Relation>>,
+    /// Average rating (`inc=ratings`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rating: Option<Rating>,
 }
 mbid_kind!(Event, "event");
 
 /// A series: catalogue, tour, festival editions…
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub struct Series {
@@ -207,11 +271,30 @@ pub struct Series {
     /// MBID of the series type.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<AnyMbid>,
+    /// Aliases (`inc=aliases`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aliases: Option<Vec<Alias>>,
+    /// Annotation (`inc=annotation`).
+    #[serde(
+        default,
+        deserialize_with = "empty_as_none",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation: Option<String>,
+    /// Tags (`inc=tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    /// Genres (`inc=genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub genres: Option<Vec<GenreTag>>,
+    /// Relationships (`inc=*-rels`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relations: Option<Vec<Relation>>,
 }
 mbid_kind!(Series, "series");
 
 /// A musical instrument.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub struct Instrument {
@@ -239,5 +322,153 @@ pub struct Instrument {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
+    /// Aliases (`inc=aliases`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aliases: Option<Vec<Alias>>,
+    /// Annotation (`inc=annotation`).
+    #[serde(
+        default,
+        deserialize_with = "empty_as_none",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation: Option<String>,
+    /// Tags (`inc=tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    /// Genres (`inc=genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub genres: Option<Vec<GenreTag>>,
+    /// Relationships (`inc=*-rels`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relations: Option<Vec<Relation>>,
+    /// Average rating (`inc=ratings`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rating: Option<Rating>,
 }
 mbid_kind!(Instrument, "instrument");
+
+#[cfg(test)]
+mod tests {
+    //! Lookup responses of the phase 2 entities, hand-written: supplementary
+    //! fields are CC BY-NC-SA data and never come from committed fixtures
+    //! (ADR-015, option B).
+    #![allow(clippy::unwrap_used, clippy::indexing_slicing, reason = "tests")]
+    use super::super::{Area, Genre};
+    use super::*;
+
+    /// Decodes with no ignored field, and survives a round trip.
+    fn decode<T>(json: &str) -> T
+    where
+        T: serde::de::DeserializeOwned + Serialize + PartialEq + std::fmt::Debug,
+    {
+        let mut ignored = vec![];
+        let value: T =
+            serde_ignored::deserialize(&mut serde_json::Deserializer::from_str(json), |path| {
+                ignored.push(path.to_string());
+            })
+            .unwrap();
+        assert!(ignored.is_empty(), "{ignored:?}");
+        let again: T = serde_json::from_str(&serde_json::to_string(&value).unwrap()).unwrap();
+        assert_eq!(again, value);
+        value
+    }
+
+    const SUPPLEMENTARY: &str = r#"
+        "aliases": [{"name": "Alias", "sort-name": "Alias", "locale": null, "primary": null,
+                     "type": null, "type-id": null, "begin": null, "end": null, "ended": false}],
+        "annotation": "Note.",
+        "tags": [{"name": "live", "count": 1}],
+        "genres": [{"id": "00000000-0000-4000-8000-0000000000aa", "name": "rock",
+                    "disambiguation": "", "count": 1}],
+        "relations": []"#;
+
+    #[test]
+    fn work_lookup() {
+        let w: Work = decode(&format!(
+            r#"{{"id": "9840e142-269d-3fa3-9805-041a9235c18a", "title": "Smells Like Teen Spirit",
+               "disambiguation": "", "type": "Song",
+               "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6",
+               "language": "eng", "languages": ["eng"], "iswcs": ["T-010.475.727-8"],
+               "attributes": [{{"type": "Key", "type-id": "7526c19d-3be4-3420-b6cc-9fb6e49fa1a9",
+                               "value": "F minor", "value-id": "ee1b4d0d-ba6c-3a43-8e5c-f34ed9e0d03f"}}],
+               "rating": {{"value": 4.5, "votes-count": 2}}, {SUPPLEMENTARY}}}"#
+        ));
+        assert_eq!(w.kind, Some(WorkType::Song));
+        assert_eq!(w.attributes.as_ref().unwrap()[0].value, "F minor");
+        assert_eq!(w.rating.unwrap().value, Some(4.5));
+        assert_eq!(w.annotation.as_deref(), Some("Note."));
+        assert_eq!(w.relations, Some(vec![]));
+    }
+
+    #[test]
+    fn event_place_area_lookups() {
+        let e: Event = decode(&format!(
+            r#"{{"id": "00000000-0000-4000-8000-000000000002", "name": "Reading 1992",
+               "disambiguation": "", "type": "Festival",
+               "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678", "cancelled": false,
+               "life-span": {{"begin": "1992-08-28", "end": "1992-08-30", "ended": true}},
+               "time": "", "setlist": "",
+               "rating": {{"value": null, "votes-count": 0}}, {SUPPLEMENTARY}}}"#
+        ));
+        assert_eq!(e.kind, Some(EventType::Festival));
+        assert_eq!((e.time, e.setlist), (None, None));
+        let p: Place = decode(&format!(
+            r#"{{"id": "00000000-0000-4000-8000-000000000003", "name": "Studio X",
+               "disambiguation": "", "type": "Studio",
+               "type-id": "05fa6a09-ec6f-3d1e-b4e8-34ecf3d7a6d6", "address": "1 Main St",
+               "area": {{"id": "00000000-0000-4000-8000-000000000004", "name": "Seattle",
+                         "sort-name": "Seattle", "disambiguation": "", "type": null,
+                         "type-id": null}},
+               "coordinates": {{"latitude": "47.6", "longitude": -122.3}},
+               "life-span": {{"begin": null, "end": null, "ended": false}}, {SUPPLEMENTARY}}}"#
+        ));
+        assert_eq!(p.coordinates.unwrap().latitude, Some(47.6));
+        assert_eq!(p.area.as_ref().unwrap().name, "Seattle");
+        let a: Area = decode(&format!(
+            r#"{{"id": "00000000-0000-4000-8000-000000000004", "name": "Washington",
+               "sort-name": "Washington", "disambiguation": "", "type": "Subdivision",
+               "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa",
+               "iso-3166-2-codes": ["US-WA"],
+               "life-span": {{"begin": null, "end": null, "ended": false}}, {SUPPLEMENTARY}}}"#
+        ));
+        assert_eq!(a.iso_3166_2_codes, Some(vec!["US-WA".to_owned()]));
+        assert_eq!(a.tags.as_ref().unwrap()[0].name, "live");
+    }
+
+    #[test]
+    fn series_instrument_genre_url_lookups() {
+        let s: Series = decode(&format!(
+            r#"{{"id": "00000000-0000-4000-8000-000000000005", "name": "Peel Sessions",
+               "disambiguation": "", "type": "Release series",
+               "type-id": "52b90f1e-ff62-3bd0-b254-5d91ced5d757", {SUPPLEMENTARY}}}"#
+        ));
+        assert_eq!(s.kind, Some(SeriesType::ReleaseSeries));
+        let i: Instrument = decode(&format!(
+            r#"{{"id": "00000000-0000-4000-8000-000000000006", "name": "guitar",
+               "disambiguation": "", "type": "String instrument",
+               "type-id": "cc00f97f-cf3d-3ae2-9110-a35ed7aa75c5",
+               "description": "Plucked string instrument.",
+               "rating": {{"value": 5, "votes-count": 1}}, {SUPPLEMENTARY}}}"#
+        ));
+        assert_eq!(i.kind, Some(InstrumentType::String));
+        assert_eq!(i.rating.unwrap().value, Some(5.0));
+        let g: Genre = decode(
+            r#"{"id": "00000000-0000-4000-8000-000000000007", "name": "grunge",
+               "disambiguation": "", "annotation": "",
+               "aliases": [{"name": "Grunge", "sort-name": "Grunge", "locale": null,
+                            "primary": null, "type": null, "type-id": null, "begin": null,
+                            "end": null, "ended": false}]}"#,
+        );
+        assert_eq!((g.annotation, g.aliases.unwrap().len()), (None, 1));
+        let u: Url = decode(
+            r#"{"id": "00000000-0000-4000-8000-000000000008",
+               "resource": "https://www.nirvana.com/", "relations": []}"#,
+        );
+        assert_eq!(u.relations, Some(vec![]));
+        // Not requested: absent, not empty (M2).
+        let bare: Url = decode(
+            r#"{"id": "00000000-0000-4000-8000-000000000008", "resource": "https://x.org/"}"#,
+        );
+        assert_eq!(bare.relations, None);
+    }
+}

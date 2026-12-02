@@ -276,8 +276,16 @@ impl<'de> Deserialize<'de> for Relation {
                         }
                     }
                 }
-                let target_type =
-                    target_type.ok_or_else(|| de::Error::missing_field("target-type"))?;
+                // Search results omit `target-type`: the key of the one
+                // known target object names it.
+                let target_type = match target_type {
+                    Some(t) => t,
+                    None => candidates
+                        .iter()
+                        .find(|(k, _)| TARGET_TYPES.contains(&k.as_str()))
+                        .map(|(k, _)| k.clone())
+                        .ok_or_else(|| de::Error::missing_field("target-type"))?,
+                };
                 let raw = candidates
                     .into_iter()
                     .find(|(k, _)| *k == target_type)
@@ -307,6 +315,29 @@ impl<'de> Deserialize<'de> for Relation {
         }
         d.deserialize_map(RelationVisitor)
     }
+}
+
+/// `relations`, or the `relation-list` of search results (a list of
+/// `{"relations": [...]}` groups), flattened into one list.
+pub(crate) fn relations_or_groups<'de, D: Deserializer<'de>>(
+    d: D,
+) -> Result<Option<Vec<Relation>>, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Item {
+        Group { relations: Vec<Relation> },
+        One(Box<Relation>),
+    }
+    let items: Option<Vec<Item>> = Option::deserialize(d)?;
+    Ok(items.map(|items| {
+        items
+            .into_iter()
+            .flat_map(|item| match item {
+                Item::Group { relations } => relations,
+                Item::One(r) => vec![*r],
+            })
+            .collect()
+    }))
 }
 
 impl Serialize for Relation {
@@ -365,6 +396,24 @@ mod tests {
                 serde_json::from_str(&serde_json::to_string(&r).unwrap()).unwrap();
             assert_eq!(again, r);
         }
+    }
+
+    /// Search results: no `target-type`, the target's key names it.
+    #[test]
+    fn target_type_is_inferred_from_the_key() {
+        let r: Relation = serde_json::from_str(
+            r#"{"artist": {"id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da", "name": "Nirvana",
+                           "sort-name": "Nirvana"},
+                "direction": "backward", "type": "main performer",
+                "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"}"#,
+        )
+        .unwrap();
+        assert_eq!(r.target.target_type(), "artist");
+        assert!(matches!(r.target, RelationTarget::Artist(_)));
+        // Without any known key, still an error.
+        assert!(
+            serde_json::from_str::<Relation>(r#"{"direction": "forward", "type": "x"}"#).is_err()
+        );
     }
 
     #[test]

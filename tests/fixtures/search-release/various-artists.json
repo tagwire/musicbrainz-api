@@ -1,0 +1,346 @@
+{
+  "count": 339720,
+  "created": "2026-12-02T07:21:33.893Z",
+  "offset": 0,
+  "releases": [
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "add compilations to this artist",
+            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+            "name": "Various Artists",
+            "sort-name": "Various Artists"
+          },
+          "name": "Various Artists"
+        }
+      ],
+      "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+      "barcode": "724359258621",
+      "count": 1,
+      "country": "DK",
+      "date": "2003-08-29",
+      "id": "430d5a99-1d61-4167-af17-3d4260b17db0",
+      "label-info": [
+        {
+          "catalog-number": "NOW 5925862",
+          "label": {
+            "id": "b3161dec-96d9-4824-b940-03fe62af668b",
+            "name": "NOW Music"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 2,
+          "format": "CD",
+          "id": "947345aa-d160-3e06-8228-753f688222c7",
+          "track-count": 19
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "4757b525-2a60-324a-b060-578765d2c993",
+            "iso-3166-1-codes": [
+              "DK"
+            ],
+            "name": "Denmark",
+            "sort-name": "Denmark"
+          },
+          "date": "2003-08-29"
+        }
+      ],
+      "release-group": {
+        "disambiguation": "Denmark",
+        "id": "a9d76370-ea98-3f00-99ed-fcb26d243339",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "secondary-types": [
+          "Compilation"
+        ],
+        "title": "Now That’s What I Call Music! 5",
+        "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Now That’s What I Call Music! 5",
+      "track-count": 19
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "add compilations to this artist",
+            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+            "name": "Various Artists",
+            "sort-name": "Various Artists"
+          },
+          "name": "Various Artists"
+        }
+      ],
+      "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+      "count": 1,
+      "country": "US",
+      "date": "1997-03",
+      "id": "e7b634a4-c390-43b8-9f98-c88de3d758c8",
+      "label-info": [
+        {
+          "catalog-number": "CMJ-NMM043",
+          "label": {
+            "id": "49bc1483-a676-472e-a658-9d91decf5b8b",
+            "name": "College Music Journal"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 1,
+          "format": "CD",
+          "id": "d42cc3bd-1088-3769-a560-279bafec0987",
+          "track-count": 20
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "1997-03"
+        }
+      ],
+      "release-group": {
+        "id": "a1dcf437-ac2e-3a4b-b92f-bd7ee7280f30",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "secondary-types": [
+          "Compilation"
+        ],
+        "title": "CMJ New Music Monthly, Volume 43: March 1997",
+        "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+      },
+      "score": 100,
+      "status": "Promotion",
+      "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "CMJ New Music Monthly, Volume 43: March 1997",
+      "track-count": 20
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "add compilations to this artist",
+            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+            "name": "Various Artists",
+            "sort-name": "Various Artists"
+          },
+          "name": "Various Artists"
+        }
+      ],
+      "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+      "asin": "B000051TTC",
+      "barcode": "5027731785131",
+      "count": 1,
+      "country": "GB",
+      "date": "2000-11-20",
+      "id": "09066b28-aa60-43bd-a271-96405ee5ac20",
+      "label-info": [
+        {
+          "catalog-number": "JPRCD013",
+          "label": {
+            "id": "d8ddfba4-7f0e-4313-8543-048cc2f72f8f",
+            "name": "Jeepster Recordings"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 1,
+          "format": "CD",
+          "id": "df0bff97-95d4-3784-9c2f-aac115f0b20f",
+          "track-count": 21
+        }
+      ],
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "release-events": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-codes": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2000-11-20"
+        }
+      ],
+      "release-group": {
+        "id": "38311ad3-24e1-3fbb-9f88-fa43918516cc",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "secondary-types": [
+          "Compilation"
+        ],
+        "title": "It’s a Cool, Cool Christmas",
+        "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "It’s a Cool, Cool Christmas",
+      "track-count": 21
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "add compilations to this artist",
+            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+            "name": "Various Artists",
+            "sort-name": "Various Artists"
+          },
+          "name": "Various Artists"
+        }
+      ],
+      "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+      "count": 1,
+      "country": "US",
+      "date": "1999",
+      "id": "e35f1d17-0011-469c-aa9d-c7c12b86176c",
+      "media": [
+        {
+          "disc-count": 0,
+          "id": "93b486e9-e189-351b-8d3b-f6451485a78c",
+          "track-count": 14
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "1999"
+        }
+      ],
+      "release-group": {
+        "id": "c7fea67a-7758-344a-ac22-014db2c81ba9",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "secondary-types": [
+          "Compilation"
+        ],
+        "title": "Celtic Woman",
+        "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Celtic Woman",
+      "track-count": 14
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "add compilations to this artist",
+            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+            "name": "Various Artists",
+            "sort-name": "Various Artists"
+          },
+          "name": "Various Artists"
+        }
+      ],
+      "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+      "count": 1,
+      "country": "US",
+      "date": "1998",
+      "id": "b1a566b7-5faf-4b0c-a8f6-ac873631bd4d",
+      "media": [
+        {
+          "disc-count": 2,
+          "format": "CD",
+          "id": "badff16e-c4f1-3b43-92a1-e15b43b22d36",
+          "track-count": 14
+        }
+      ],
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "release-events": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "1998"
+        }
+      ],
+      "release-group": {
+        "id": "3866c038-e2b8-3022-a8d4-98b8a7d9c571",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "secondary-types": [
+          "Compilation"
+        ],
+        "title": "God With Us: A Celebration of Christmas Carols & Classics",
+        "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "God With Us: A Celebration of Christmas Carols & Classics",
+      "track-count": 14
+    }
+  ]
+}
