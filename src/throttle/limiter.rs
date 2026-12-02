@@ -17,6 +17,9 @@ pub(crate) struct LimiterConfig {
     pub(crate) max_interval: Duration,
     /// Consecutive successes needed to halve the interval.
     pub(crate) recover_after: u32,
+    /// A success this long after the last rate-limit response or the last
+    /// step also halves the interval, whichever comes first (ADR-024).
+    pub(crate) recover_quiet: Duration,
     /// Consecutive rate-limit responses received at `max_interval` that mean
     /// the saturation comes from elsewhere (ADR-025).
     pub(crate) saturation_threshold: u32,
@@ -32,6 +35,7 @@ impl Default for LimiterConfig {
             base_interval: Duration::from_millis(1100),
             max_interval: Duration::from_secs(8),
             recover_after: 10,
+            recover_quiet: Duration::from_secs(15),
             saturation_threshold: 3,
             probe_interval: Duration::from_secs(30),
             max_probe_interval: Duration::from_secs(300),
@@ -115,6 +119,9 @@ struct State {
     /// Earliest instant of the next slot; `None` before the first reservation.
     next_slot: Option<Instant>,
     success_streak: u32,
+    /// Last rate-limit response or interval step: the start of the quiet
+    /// period that also allows a recovery step.
+    last_change_at: Option<Instant>,
     /// Consecutive rate-limit responses received at `max_interval`.
     at_cap_streak: u32,
     /// `Some(spacing)` while saturated.
@@ -165,6 +172,7 @@ impl Limiter {
                 interval: config.base_interval,
                 next_slot: None,
                 success_streak: 0,
+                last_change_at: None,
                 at_cap_streak: 0,
                 probe: None,
                 probe_changed_at: None,
@@ -200,6 +208,7 @@ impl Limiter {
             .max(config.max_interval)
             .max(st.config.base_interval);
         st.config.recover_after = st.config.recover_after.max(config.recover_after);
+        st.config.recover_quiet = st.config.recover_quiet.max(config.recover_quiet);
         st.config.probe_interval = st.config.probe_interval.max(config.probe_interval);
         st.config.max_probe_interval = st
             .config
@@ -254,6 +263,7 @@ impl Limiter {
             Adjust::SlowDown { min_wait } => {
                 st.rate_limited_total = st.rate_limited_total.saturating_add(1);
                 st.success_streak = 0;
+                st.last_change_at = Some(now);
                 let was_at_cap = st.interval >= st.config.max_interval;
                 st.interval = st
                     .interval
@@ -309,6 +319,7 @@ impl Limiter {
                 st.probe_changed_at = None;
                 st.at_cap_streak = 0;
                 st.success_streak = 0;
+                st.last_change_at = Some(now);
                 Transition::Desaturated
             }
             Adjust::Success => {
@@ -318,10 +329,14 @@ impl Limiter {
                     return Transition::Unchanged;
                 }
                 st.success_streak = st.success_streak.saturating_add(1);
-                if st.success_streak < st.config.recover_after {
+                let quiet = st
+                    .last_change_at
+                    .is_some_and(|at| now.saturating_duration_since(at) >= st.config.recover_quiet);
+                if st.success_streak < st.config.recover_after && !quiet {
                     return Transition::Unchanged;
                 }
                 st.success_streak = 0;
+                st.last_change_at = Some(now);
                 st.interval = st
                     .interval
                     .checked_div(2)
@@ -541,9 +556,10 @@ mod tests {
         );
     }
 
-    /// ADR-024: from 8 s back to nominal by halving every 10 successes, in ≤ 3 min.
+    /// ADR-024: from 8 s back to nominal in ≤ 1 min, each step taken after
+    /// 15 s without a rate-limit response.
     #[test]
-    fn recovery_halves_every_ten_successes_within_three_minutes() {
+    fn recovery_from_the_cap_takes_under_a_minute() {
         let l = Limiter::new(LimiterConfig::default());
         let mut now = Instant::now();
         for _ in 0..4 {
@@ -564,7 +580,7 @@ mod tests {
             }
         }
         assert_eq!(steps, vec![ms(4000), ms(2000), BASE]);
-        assert!(now - start <= Duration::from_secs(180), "{:?}", now - start);
+        assert!(now - start <= Duration::from_secs(60), "{:?}", now - start);
     }
 
     #[test]
@@ -585,6 +601,78 @@ mod tests {
             l.record(Adjust::Success, t0),
             Transition::Recovered {
                 new_interval: ms(2200)
+            }
+        );
+    }
+
+    /// ADR-024: a success 15 s after the last rate-limit response or the
+    /// last step halves the interval, even with fewer than 10 successes.
+    #[test]
+    fn a_quiet_period_halves_the_interval() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        for _ in 0..4 {
+            l.record(Adjust::SlowDown { min_wait: None }, t0);
+        }
+        let quiet = LimiterConfig::default().recover_quiet;
+        let almost = quiet.checked_sub(ms(1)).unwrap();
+        assert_eq!(
+            l.record(Adjust::Success, t0 + almost),
+            Transition::Unchanged
+        );
+        assert_eq!(
+            l.record(Adjust::Success, t0 + quiet),
+            Transition::Recovered {
+                new_interval: ms(4000)
+            }
+        );
+        // The step restarts the quiet period.
+        let t1 = t0 + quiet;
+        assert_eq!(
+            l.record(Adjust::Success, t1 + almost),
+            Transition::Unchanged
+        );
+        assert_eq!(
+            l.record(Adjust::Success, t1 + quiet),
+            Transition::Recovered {
+                new_interval: ms(2000)
+            }
+        );
+        // So does a rate-limit response.
+        let t2 = t1 + quiet + ms(1);
+        l.record(Adjust::SlowDown { min_wait: None }, t2);
+        assert_eq!(
+            l.record(Adjust::Success, t2 + almost),
+            Transition::Unchanged
+        );
+        assert_eq!(
+            l.record(Adjust::Success, t2 + quiet),
+            Transition::Recovered {
+                new_interval: ms(2000)
+            }
+        );
+    }
+
+    /// Leaving saturation restarts the quiet period: no immediate step.
+    #[test]
+    fn desaturation_restarts_the_quiet_period() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        while l.stats().mode != ThrottleMode::Saturated {
+            slow_down(&l, t0);
+        }
+        let quiet = LimiterConfig::default().recover_quiet;
+        let almost = quiet.checked_sub(ms(1)).unwrap();
+        let t1 = t0 + quiet * 4;
+        assert_eq!(l.record(Adjust::Success, t1), Transition::Desaturated);
+        assert_eq!(
+            l.record(Adjust::Success, t1 + almost),
+            Transition::Unchanged
+        );
+        assert_eq!(
+            l.record(Adjust::Success, t1 + quiet),
+            Transition::Recovered {
+                new_interval: ms(4000)
             }
         );
     }
@@ -638,8 +726,20 @@ mod tests {
             base_interval: Duration::from_secs(2),
             ..LimiterConfig::default()
         });
+        l.tighten(LimiterConfig {
+            recover_after: 1_000,
+            recover_quiet: Duration::from_secs(1_000),
+            ..LimiterConfig::default()
+        });
         l.tighten(LimiterConfig::default());
         assert_eq!(l.stats().interval, Duration::from_secs(2));
+        // The slowest recovery is kept: neither 10 successes nor 15 s suffice.
+        let t0 = Instant::now();
+        l.record(Adjust::SlowDown { min_wait: None }, t0);
+        for i in 1..=16 {
+            let at = t0 + Duration::from_secs(60 * i);
+            assert_eq!(l.record(Adjust::Success, at), Transition::Unchanged);
+        }
     }
 
     proptest::proptest! {

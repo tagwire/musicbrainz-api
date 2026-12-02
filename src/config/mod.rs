@@ -141,8 +141,10 @@ pub(crate) enum ThrottleScope {
 /// # Behaviour
 ///
 /// - One request every 1.1 s, no burst; retries go through the limiter.
-/// - Each `503` doubles the interval, up to 8 s; 10 consecutive successes
-///   halve it back towards 1.1 s.
+/// - Each `503` doubles the interval, up to 8 s. It is halved back towards
+///   1.1 s after 10 consecutive successes, or by a success 15 s after the
+///   last `503` or the last step, whichever comes first: about 45 s from
+///   8 s back to 1.1 s.
 /// - **Saturation** (ADR-025): 3 consecutive `503` at 8 s mean the refusals
 ///   do not come from this process. The limiter then lets only one *probe*
 ///   request through every 30 s (then 60 s, 120 s… up to 5 min) until one
