@@ -10,9 +10,9 @@ use crate::error::Error;
 use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
 use crate::query::{
-    Browsable, BrowseBuilder, BrowseStart, ByCode, ByCodeBuilder, ByUrlsBuilder, Entity, Lookup,
-    LookupBuilder, LookupCode, Page, PagedEndpoint, Paginator, Search, SearchBuilder, SearchPage,
-    SearchQuery, Searchable,
+    Browsable, BrowseBuilder, BrowseStart, ByCode, ByCodeBuilder, ByUrlsBuilder, DiscIdResult,
+    DiscLookup, DiscLookupBuilder, Entity, Lookup, LookupBuilder, LookupCode, Page, PagedEndpoint,
+    Paginator, Search, SearchBuilder, SearchPage, SearchQuery, Searchable,
 };
 use crate::transport::BlockingTransport;
 
@@ -175,6 +175,23 @@ impl<T: BlockingTransport> BlockingClient<T> {
             client: self,
             resources: urls.into_iter().map(|u| u.as_ref().to_owned()).collect(),
             inc: Vec::new(),
+        }
+    }
+
+    /// What MusicBrainz knows of a disc ID: the disc and its releases, a
+    /// CD stub, or (with `.toc(…)`) the releases with a matching layout.
+    pub fn by_disc_id(&self, id: crate::ids::DiscId) -> DiscLookupBuilder<'_, Self> {
+        DiscLookupBuilder {
+            client: self,
+            endpoint: DiscLookup::by_disc_id(id),
+        }
+    }
+
+    /// Releases whose track layout matches a table of contents (fuzzy).
+    pub fn by_toc(&self, toc: crate::ids::Toc) -> DiscLookupBuilder<'_, Self> {
+        DiscLookupBuilder {
+            client: self,
+            endpoint: DiscLookup::by_toc(toc),
         }
     }
 
@@ -363,5 +380,16 @@ impl<T: BlockingTransport> ByUrlsBuilder<'_, BlockingClient<T>> {
             urls.extend(self.client.execute(&endpoint)?);
         }
         Ok(urls)
+    }
+}
+
+impl<T: BlockingTransport> DiscLookupBuilder<'_, BlockingClient<T>> {
+    /// Executes the lookup.
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`]; nothing found is [`DiscIdResult::NoMatch`], not an error.
+    pub fn send(self) -> Result<DiscIdResult, Error> {
+        self.client.execute(&self.endpoint)
     }
 }

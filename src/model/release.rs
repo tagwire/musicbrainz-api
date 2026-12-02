@@ -279,7 +279,7 @@ pub struct Track {
 mbid_kind!(Track, "track");
 
 /// A disc ID attached to a medium.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub struct Disc {
@@ -292,4 +292,7 @@ pub struct Disc {
     /// Track offsets, in sectors.
     #[serde(default)]
     pub offsets: Vec<u32>,
+    /// Releases holding this disc (disc ID lookup only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub releases: Option<Vec<Release>>,
 }

@@ -15,6 +15,11 @@ adheres to [Semantic Versioning](https://semver.org/).
   instruments and series (by collection), with their browse includes.
 - Lookups by code: `by_isrc` (recordings) and `by_iswc` (works), with the
   validated `Isrc` and `Iswc` types; an unknown code gives an empty list.
+- `by_disc_id` and `by_toc`, with the validated `DiscId` and `Toc` types:
+  the result tells a known disc (with its releases), a CD stub, releases
+  matching the table of contents, or no match.
+- Search of CD stubs, annotations and tags (`CdStubQuery`,
+  `AnnotationQuery`, `TagQuery`).
 - `by_urls`: the URLs known to MusicBrainz among any number of URLs, in
   requests of 100; unknown URLs are left out, never an error.
 - Typed search queries for areas, events, instruments, places, series,
@@ -31,8 +36,10 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- `Area`, `Url`, `Series`, `Instrument` and `ReleaseEvent` no longer
-  implement `Eq`: they now hold relationships or ratings.
+- `Area`, `Url`, `Series`, `Instrument`, `ReleaseEvent` and `Disc` no
+  longer implement `Eq`: they now hold relationships, ratings or releases.
+- `Searchable` no longer requires `Entity`: search-only results have no
+  MBID lookup.
 
 ## [0.1.0] - Unreleased
 

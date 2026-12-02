@@ -16,8 +16,8 @@
 use std::path::{Path, PathBuf};
 
 use musicbrainz_api::model::{
-    Area, Artist, Event, Genre, Instrument, Label, Place, Recording, Release, ReleaseGroup, Series,
-    Url, Work,
+    Annotation, Area, Artist, CdStub, Event, Genre, Instrument, Label, Place, Recording, Release,
+    ReleaseGroup, Series, TagName, Url, Work,
 };
 use musicbrainz_api::query::Page;
 use serde::Serialize;
@@ -233,6 +233,9 @@ fn search_fixtures() {
     check_lists::<Series>("search-series", "series", &mut report);
     check_lists::<Work>("search-work", "works", &mut report);
     check_lists::<Url>("search-url", "urls", &mut report);
+    check_lists::<CdStub>("search-cdstub", "cdstubs", &mut report);
+    check_lists::<Annotation>("search-annotation", "annotations", &mut report);
+    check_lists::<TagName>("search-tag", "tags", &mut report);
     assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 
@@ -273,15 +276,25 @@ fn search_pages_through_the_endpoint() {
         + check::<Place>("search-place")
         + check::<Series>("search-series")
         + check::<Work>("search-work")
-        + check::<Url>("search-url");
-    // Every `search-*` directory is checked above: none forgotten.
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
-    let all: usize = std::fs::read_dir(&root).map_or(0, |dirs| {
-        dirs.filter_map(Result::ok)
-            .filter(|d| d.file_name().to_string_lossy().starts_with("search-"))
-            .map(|d| fixtures(&d.file_name().to_string_lossy()).len())
-            .sum()
-    });
+        + check::<Url>("search-url")
+        + check::<CdStub>("search-cdstub")
+        + check::<Annotation>("search-annotation")
+        + check::<TagName>("search-tag");
+    // Every `search-*` directory (committed or local) is checked above:
+    // none forgotten.
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let mut dirs = std::collections::BTreeSet::new();
+    for base in ["tests/fixtures", "resources/fixtures"] {
+        if let Ok(entries) = std::fs::read_dir(root.join(base)) {
+            dirs.extend(
+                entries
+                    .filter_map(Result::ok)
+                    .map(|d| d.file_name().to_string_lossy().into_owned())
+                    .filter(|n| n.starts_with("search-")),
+            );
+        }
+    }
+    let all: usize = dirs.iter().map(|d| fixtures(d).len()).sum();
     assert_eq!(n, all);
 }
 
@@ -395,5 +408,75 @@ fn error_fixtures() {
                 other => unreachable!("{name}: {other:?}"),
             }
         }
+    }
+}
+
+/// Disc ID answers through the real decoder: the kind follows the keys,
+/// and no field is ignored.
+#[test]
+fn disc_id_fixtures() {
+    use musicbrainz_api::endpoint::Endpoint;
+    use musicbrainz_api::model::{CdStub, Disc};
+    use musicbrainz_api::query::{DiscIdResult, DiscLookup};
+    use musicbrainz_api::transport::{Headers, RawResponse};
+
+    let endpoint = DiscLookup::by_disc_id("2y0jFMwYQP7gb9iSUKagmoT6DIw-".parse().unwrap());
+    let mut kinds = vec![];
+    let mut report = vec![];
+    for path in fixtures("discid") {
+        let body = read(&path);
+        let status = if body.contains("\"error\"") { 404 } else { 200 };
+        let result = endpoint
+            .parse(RawResponse::new(
+                status,
+                Headers::new(),
+                body.clone().into_bytes(),
+            ))
+            .unwrap_or_else(|e| panic!("{}: {e}", name(&path)));
+        let ignored = match &result {
+            DiscIdResult::Disc(_) => decode_str::<Disc>(&body, &name(&path)).1,
+            DiscIdResult::CdStub(_) => decode_str::<CdStub>(&body, &name(&path)).1,
+            _ => vec![],
+        };
+        if !ignored.is_empty() {
+            report.push(format!("{}: ignored {ignored:?}", name(&path)));
+        }
+        kinds.push((
+            name(&path),
+            std::mem::discriminant(&result),
+            result.releases().len(),
+        ));
+    }
+    assert!(report.is_empty(), "\n{}", report.join("\n"));
+    let kind_of = |file: &str| {
+        kinds
+            .iter()
+            .find(|(n, _, _)| n.ends_with(file))
+            .map(|(_, k, n)| (*k, *n))
+    };
+    if let Some((kind, n)) = kind_of("discid/nevermind.json") {
+        assert_eq!(
+            kind,
+            std::mem::discriminant(&DiscIdResult::Disc(
+                serde_json::from_str(
+                    r#"{"id": "2y0jFMwYQP7gb9iSUKagmoT6DIw-", "sectors": 1, "offset-count": 0}"#
+                )
+                .unwrap()
+            ))
+        );
+        assert!(n > 0);
+        assert_eq!(
+            kind_of("discid/fuzzy-toc.json").unwrap().0,
+            std::mem::discriminant(&DiscIdResult::Fuzzy(vec![]))
+        );
+        assert_eq!(
+            kind_of("discid/unknown-no-cdstubs.json").unwrap().0,
+            std::mem::discriminant(&DiscIdResult::NoMatch)
+        );
+    }
+    // Local only (CD stubs are not core data): checked when present.
+    if let Some((kind, n)) = kind_of("discid/cdstub-nevermind.json") {
+        assert_ne!(kind, std::mem::discriminant(&DiscIdResult::NoMatch));
+        assert_eq!(n, 0);
     }
 }

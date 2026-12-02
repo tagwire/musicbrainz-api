@@ -46,16 +46,24 @@ use crate::endpoint::{Endpoint, PathWriter, QueryWriter};
 use crate::error::{Error, excerpt, from_status};
 use crate::ids::Mbid;
 use crate::model::{
-    Area, AreaType, Artist, ArtistType, CountryCode, DataQuality, Event, EventType, Gender,
-    Instrument, InstrumentType, Label, LabelType, LanguageCode, MediumFormat, Packaging,
-    PartialDate, Place, PlaceType, Recording, Release, ReleaseGroup, ReleaseGroupPrimaryType,
-    ReleaseGroupSecondaryType, ReleaseGroupType, ReleaseStatus, ScriptCode, Series, SeriesType,
-    Timestamp, Track, Url, Work, WorkType, lenient_timestamp,
+    Annotation, Area, AreaType, Artist, ArtistType, CdStub, CountryCode, DataQuality, Event,
+    EventType, Gender, Instrument, InstrumentType, Label, LabelType, LanguageCode, MediumFormat,
+    Packaging, PartialDate, Place, PlaceType, Recording, Release, ReleaseGroup,
+    ReleaseGroupPrimaryType, ReleaseGroupSecondaryType, ReleaseGroupType, ReleaseStatus,
+    ScriptCode, Series, SeriesType, TagName, Timestamp, Track, Url, Work, WorkType,
+    lenient_timestamp,
 };
 use crate::transport::RawResponse;
 
-/// Entities that can be searched. Sealed (through [`Entity`]).
-pub trait Searchable: Entity {
+mod sealed {
+    pub trait Sealed {}
+}
+
+/// What can be searched: entities, and the search-only results (CD stubs,
+/// annotations, tags). Sealed.
+pub trait Searchable: sealed::Sealed + serde::de::DeserializeOwned + 'static {
+    /// Path segment, e.g. `"release-group"`.
+    const SEARCH_PATH: &'static str;
     /// Key of the result list, e.g. `"release-groups"`.
     const SEARCH_LIST_KEY: &'static str;
     /// Typed query builder.
@@ -223,6 +231,11 @@ impl FieldValue for &str {
         quote(self)
     }
 }
+impl FieldValue for crate::ids::AnyMbid {
+    fn render(&self) -> String {
+        quote(&self.to_string())
+    }
+}
 impl<K> FieldValue for Mbid<K> {
     fn render(&self) -> String {
         quote(&self.to_string())
@@ -258,6 +271,7 @@ macro_rules! field_value_as_str {
     )*};
 }
 field_value_as_str!(
+    crate::ids::DiscId,
     CountryCode,
     LanguageCode,
     ScriptCode,
@@ -285,6 +299,31 @@ macro_rules! search_query {
         $(#[$meta:meta])*
         $name:ident for $entity:ty, list $list:literal {
             $( $(#[$fmeta:meta])* $method:ident $field:literal : $ty:ty ),+ $(,)?
+        }
+    ) => {
+        search_query! {
+            @impl $(#[$meta])* $name for $entity, list $list,
+            path [<$entity as Entity>::PATH] {
+                $( $(#[$fmeta])* $method $field : $ty ),+
+            }
+        }
+    };
+    (
+        $(#[$meta:meta])*
+        $name:ident for $entity:ty, list $list:literal, path $path:literal {
+            $( $(#[$fmeta:meta])* $method:ident $field:literal : $ty:ty ),+ $(,)?
+        }
+    ) => {
+        search_query! {
+            @impl $(#[$meta])* $name for $entity, list $list, path [$path] {
+                $( $(#[$fmeta])* $method $field : $ty ),+
+            }
+        }
+    };
+    (
+        @impl $(#[$meta:meta])*
+        $name:ident for $entity:ty, list $list:literal, path [$path:expr] {
+            $( $(#[$fmeta:meta])* $method:ident $field:literal : $ty:ty ),+
         }
     ) => {
         $(#[$meta])*
@@ -354,7 +393,10 @@ macro_rules! search_query {
             }
         }
 
+        impl sealed::Sealed for $entity {}
+
         impl Searchable for $entity {
+            const SEARCH_PATH: &'static str = $path;
             const SEARCH_LIST_KEY: &'static str = $list;
             type Query = $name;
         }
@@ -768,7 +810,7 @@ impl<E: Searchable> Clone for Search<E> {
 impl<E: Searchable> fmt::Debug for Search<E> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Search")
-            .field("entity", &E::PATH)
+            .field("entity", &E::SEARCH_PATH)
             .field("query", &self.query.text)
             .field("limit", &self.limit)
             .field("offset", &self.offset)
@@ -828,7 +870,7 @@ impl<E: Searchable> Endpoint for Search<E> {
     type Output = SearchPage<E>;
 
     fn path(&self, out: &mut PathWriter) {
-        out.segment(E::PATH);
+        out.segment(E::SEARCH_PATH);
     }
 
     fn query(&self, out: &mut QueryWriter) {
@@ -911,10 +953,47 @@ impl<C, E: Searchable> SearchBuilder<'_, C, E> {
     }
 }
 
+search_query! {
+    /// CD stub search query.
+    CdStubQuery for CdStub, list "cdstubs", path "cdstub" {
+        /// When the stub was added.
+        added "added": PartialDate,
+        artist "artist": &str,
+        barcode "barcode": &str,
+        comment "comment": &str,
+        disc_id "discid": crate::ids::DiscId,
+        title "title": &str,
+        /// Number of tracks.
+        tracks "tracks": u32,
+    }
+}
+
+search_query! {
+    /// Annotation search query.
+    AnnotationQuery for Annotation, list "annotations", path "annotation" {
+        /// MBID of the annotated entity.
+        entity "entity": crate::ids::AnyMbid,
+        /// Name of the annotated entity.
+        name "name": &str,
+        /// Text of the annotation.
+        text "text": &str,
+        /// Kind of the annotated entity, e.g. `"artist"`.
+        kind "type": &str,
+    }
+}
+
+search_query! {
+    /// Tag search query.
+    TagQuery for TagName, list "tags", path "tag" {
+        tag "tag": &str,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, clippy::indexing_slicing, reason = "tests")]
     use super::*;
+    use crate::endpoint::build_request;
     use crate::transport::Headers;
 
     #[test]
@@ -997,6 +1076,52 @@ mod tests {
                 .is_err()
         );
     }
+    /// Search-only results: CD stubs, annotations, tags.
+    #[test]
+    fn search_only_results() {
+        let id: crate::ids::DiscId = "K8GqlfopSW_Cdc4S8fVDoQj680E-".parse().unwrap();
+        assert_eq!(
+            CdStubQuery::new().disc_id(id).tracks(12).to_lucene(),
+            r#"discid:"K8GqlfopSW_Cdc4S8fVDoQj680E-" AND tracks:12"#
+        );
+        assert_eq!(
+            AnnotationQuery::new()
+                .kind("artist")
+                .text("grunge")
+                .to_lucene(),
+            r#"type:"artist" AND text:"grunge""#
+        );
+        assert_eq!(
+            TagQuery::new().tag("shoegaze").to_lucene(),
+            r#"tag:"shoegaze""#
+        );
+        let body = br#"{"created": "2026-12-02T08:00:00Z", "count": 1, "offset": 0,
+            "tags": [{"name": "shoegaze", "score": 100}]}"#;
+        let page = Search::<TagName>::new(TagQuery::new().tag("shoegaze"))
+            .parse(RawResponse::new(200, Headers::new(), body.to_vec()))
+            .unwrap();
+        assert_eq!(page.items[0].item.name, "shoegaze");
+        assert_eq!(
+            build_request(
+                &crate::config::Settings {
+                    user_agent: Some(
+                        crate::config::UserAgent::new(
+                            "T",
+                            "1",
+                            crate::config::Contact::email("t@e.org")
+                        )
+                        .unwrap()
+                    ),
+                    ..crate::config::Settings::default()
+                },
+                &Search::<CdStub>::new(CdStubQuery::new().title("nevermind"))
+            )
+            .unwrap()
+            .url,
+            "https://musicbrainz.org/ws/2/cdstub?query=title:%22nevermind%22&fmt=json"
+        );
+    }
+
     /// Phase 2: the other searchable entities.
     #[test]
     fn phase_2_queries_and_pages() {

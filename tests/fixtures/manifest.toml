@@ -763,3 +763,56 @@ file = "errors/url-unknown-not-found.json"
 path = ["url"]
 query = [["resource", "https://unknown.example/nothing"]]
 status = 404
+
+# Disc IDs (phase 2).
+
+[[case]]
+file = "discid/nevermind.json"
+path = ["discid", "2y0jFMwYQP7gb9iSUKagmoT6DIw-"]
+inc = ["artist-credits"]
+
+[[case]]
+file = "discid/nevermind-toc-spaces.json"
+path = ["discid", "2y0jFMwYQP7gb9iSUKagmoT6DIw-"]
+query = [["toc", "1 12 267225 150 22767 41887 58317 72102 91375 104652 115380 132165 143932 159870 174597"], ["media-format", "all"]]
+
+[[case]]
+file = "discid/nevermind-toc-plus.json"
+path = ["discid", "2y0jFMwYQP7gb9iSUKagmoT6DIw-"]
+query = [["toc", "1+12+267225+150+22767+41887+58317+72102+91375+104652+115380+132165+143932+159870+174597"]]
+
+[[case]]
+file = "discid/fuzzy-toc.json"
+path = ["discid", "-"]
+query = [["toc", "1 12 267225 150 22767 41887 58317 72102 91375 104652 115380 132165 143932 159870 174597"]]
+
+[[case]]
+file = "discid/unknown-no-cdstubs.json"
+path = ["discid", "aaaaaaaaaaaaaaaaaaaaaaaaaaa-"]
+query = [["cdstubs", "no"]]
+status = 404
+
+[[case]]
+file = "search-cdstub/nevermind.json"
+path = ["cdstub"]
+query = [["query", "title:nevermind"], ["limit", "5"]]
+local = true
+
+[[case]]
+file = "discid/cdstub-nevermind.json"
+path = ["discid", "K8GqlfopSW_Cdc4S8fVDoQj680E-"]
+local = true
+
+# Search-only results. Annotations and tags are CC BY-NC-SA: local only.
+
+[[case]]
+file = "search-annotation/nirvana.json"
+path = ["annotation"]
+query = [["query", "name:nirvana AND type:artist"], ["limit", "3"]]
+local = true
+
+[[case]]
+file = "search-tag/shoegaze.json"
+path = ["tag"]
+query = [["query", "tag:shoegaze"], ["limit", "5"]]
+local = true

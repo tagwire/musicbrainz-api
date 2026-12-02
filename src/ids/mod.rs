@@ -2,9 +2,11 @@
 //! value can never be inserted into a request URL.
 
 mod codes;
+mod disc;
 pub(crate) mod mbid;
 
 pub use codes::{Isrc, Iswc};
+pub use disc::{DiscId, Toc};
 pub use mbid::{AnyMbid, Collection, Mbid, MbidKind};
 
 /// An identifier could not be parsed.

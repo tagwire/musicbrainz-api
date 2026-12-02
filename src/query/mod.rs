@@ -2,6 +2,7 @@
 
 mod browse;
 mod by_code;
+mod by_disc;
 mod by_url;
 mod filter;
 mod include;
@@ -12,6 +13,7 @@ mod search;
 
 pub use browse::{Browsable, Browse, BrowseBuilder, BrowseBy, BrowseStart, Page};
 pub use by_code::{ByCode, ByCodeBuilder, LookupCode};
+pub use by_disc::{DiscIdResult, DiscLookup, DiscLookupBuilder};
 pub use by_url::{ByUrlsBuilder, MAX_URLS_PER_REQUEST, UrlLookup};
 pub use include::{
     AreaBrowseInc, AreaInc, ArtistBrowseInc, ArtistInc, Entity, EventBrowseInc, EventInc,
@@ -25,9 +27,9 @@ pub use lookup::Lookup;
 pub use paginate::PagedEndpoint;
 pub(crate) use paginate::Paginator;
 pub use search::{
-    AreaQuery, ArtistQuery, EventQuery, InstrumentQuery, LabelQuery, PlaceQuery, RecordingQuery,
-    ReleaseGroupQuery, ReleaseQuery, Scored, Search, SearchBuilder, SearchPage, SearchQuery,
-    Searchable, SeriesQuery, UrlQuery, WorkQuery,
+    AnnotationQuery, AreaQuery, ArtistQuery, CdStubQuery, EventQuery, InstrumentQuery, LabelQuery,
+    PlaceQuery, RecordingQuery, ReleaseGroupQuery, ReleaseQuery, Scored, Search, SearchBuilder,
+    SearchPage, SearchQuery, Searchable, SeriesQuery, TagQuery, UrlQuery, WorkQuery,
 };
 
 /// Builder returned by `client.lookup(id)`; `send()` executes it.
