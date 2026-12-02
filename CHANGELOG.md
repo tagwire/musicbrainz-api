@@ -24,6 +24,11 @@ adheres to [Semantic Versioning](https://semver.org/).
   requests of 100; unknown URLs are left out, never an error.
 - `genres()`: every genre, page by page (`send`, `pages`, `items`), and
   `genre_names()`: every genre name in one plain-text request.
+- Collections, read only: `collection(id)` (the `Collection` model: name,
+  owner, entity type, size), `collections_of(&editor)` with
+  `include_private()` (authentication required), browse of collections by
+  area, artist, event, label, place, recording, release, release group and
+  work, and the validated `EditorName` type.
 - Typed search queries for areas, events, instruments, places, series,
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
@@ -38,6 +43,11 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- `ids::Collection` is now the collection model (re-exported from
+  `model::Collection`) instead of an empty marker type; `Mbid<Collection>`
+  is unchanged.
+- A browse that requests a `user-*` include now requires a token, like a
+  lookup.
 - `Area`, `Url`, `Series`, `Instrument`, `ReleaseEvent` and `Disc` no
   longer implement `Eq`: they now hold relationships, ratings or releases.
 - `Searchable` no longer requires `Entity`: search-only results have no

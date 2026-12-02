@@ -14,13 +14,13 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use super::Limit;
 use super::filter::Filters;
 use super::include::{
-    AreaBrowseInc, ArtistBrowseInc, Entity, EventBrowseInc, GenreBrowseInc, IncSet, Include,
-    InstrumentBrowseInc, LabelBrowseInc, PlaceBrowseInc, RecordingBrowseInc, ReleaseBrowseInc,
-    ReleaseGroupBrowseInc, Rule, SeriesBrowseInc, WorkBrowseInc, rule,
+    AreaBrowseInc, ArtistBrowseInc, CollectionBrowseInc, Entity, EventBrowseInc, GenreBrowseInc,
+    IncSet, Include, InstrumentBrowseInc, LabelBrowseInc, PlaceBrowseInc, RecordingBrowseInc,
+    ReleaseBrowseInc, ReleaseGroupBrowseInc, Rule, SeriesBrowseInc, WorkBrowseInc, rule,
 };
-use crate::endpoint::{Endpoint, PathWriter, QueryWriter, parse_json};
+use crate::endpoint::{AuthRequirement, Endpoint, PathWriter, QueryWriter, parse_json};
 use crate::error::Error;
-use crate::ids::{AnyMbid, Collection, Mbid};
+use crate::ids::{Collection, EditorName, Mbid};
 use crate::model::{
     Area, Artist, Event, Genre, Instrument, Label, Place, Recording, Release, ReleaseGroup,
     ReleaseGroupType, ReleaseStatus, Series, Track, Work,
@@ -113,6 +113,18 @@ browsable!(Event, "events", EventBrowseInc, [], {
     Event => "event",
     Place => "place",
 });
+browsable!(Collection, "collections", CollectionBrowseInc, [], {
+    Area => "area",
+    Artist => "artist",
+    Event => "event",
+    Label => "label",
+    Place => "place",
+    Recording => "recording",
+    Release => "release",
+    ReleaseGroup => "release-group",
+    Work => "work",
+});
+
 browsable!(Genre, "genres", GenreBrowseInc, [], {
     Collection => "collection",
 });
@@ -210,7 +222,8 @@ impl<E: Browsable + Serialize> Serialize for Page<E> {
 /// Browse request. A pure, immutable value.
 pub struct Browse<E: Browsable> {
     param: &'static str,
-    id: AnyMbid,
+    /// Value of `param`: an MBID, or an editor name.
+    value: String,
     inc: IncSet,
     filters: Filters,
     limit: Option<Limit>,
@@ -225,13 +238,13 @@ impl<E: Browsable> Browse<E> {
     where
         E: BrowseBy<L>,
     {
-        Self::with_param(<E as BrowseBy<L>>::PARAM, id.erase())
+        Self::with_param(<E as BrowseBy<L>>::PARAM, id.to_string())
     }
 
-    fn with_param(param: &'static str, id: AnyMbid) -> Self {
+    fn with_param(param: &'static str, value: String) -> Self {
         Self {
             param,
-            id,
+            value,
             inc: IncSet::default(),
             filters: Filters::default(),
             limit: None,
@@ -281,7 +294,7 @@ impl Browse<Release> {
     /// release's artist credit (`track_artist=`).
     #[must_use]
     pub fn by_track_artist(id: Mbid<Artist>) -> Self {
-        Self::with_param("track_artist", id.erase())
+        Self::with_param("track_artist", id.to_string())
     }
 
     /// Keeps only releases whose release group has this type (`type=`).
@@ -299,6 +312,21 @@ impl Browse<Release> {
     }
 }
 
+impl Browse<Collection> {
+    /// The public collections of an editor (`editor=`).
+    #[must_use]
+    pub fn by_editor(editor: &EditorName) -> Self {
+        Self::with_param("editor", editor.as_str().to_owned())
+    }
+
+    /// Adds the editor's private collections (`inc=user-collections`):
+    /// the request then requires authentication.
+    #[must_use]
+    pub fn include_private(self) -> Self {
+        self.with(CollectionBrowseInc::UserCollections)
+    }
+}
+
 impl Browse<ReleaseGroup> {
     /// Keeps only release groups of this type (`type=`).
     #[must_use]
@@ -312,7 +340,7 @@ impl<E: Browsable> Clone for Browse<E> {
     fn clone(&self) -> Self {
         Self {
             param: self.param,
-            id: self.id,
+            value: self.value.clone(),
             inc: self.inc,
             filters: self.filters.clone(),
             limit: self.limit,
@@ -327,7 +355,7 @@ impl<E: Browsable> fmt::Debug for Browse<E> {
         f.debug_struct("Browse")
             .field("entity", &E::PATH)
             .field("param", &self.param)
-            .field("id", &self.id)
+            .field("value", &self.value)
             .field("inc", &self.inc.names().collect::<Vec<_>>())
             .field("filters", &self.filters)
             .field("limit", &self.limit)
@@ -344,7 +372,7 @@ impl<E: Browsable> Endpoint for Browse<E> {
     }
 
     fn query(&self, out: &mut QueryWriter) {
-        out.pair(self.param, &self.id.to_string());
+        out.pair(self.param, &self.value);
         if !self.inc.is_empty() {
             out.pair_joined("inc", '+', self.inc.names());
         }
@@ -359,6 +387,14 @@ impl<E: Browsable> Endpoint for Browse<E> {
 
     fn validate(&self) -> Result<(), Error> {
         self.inc.check(E::BROWSE_RULES)
+    }
+
+    fn auth(&self) -> AuthRequirement {
+        if self.inc.requires_auth() {
+            AuthRequirement::Required
+        } else {
+            AuthRequirement::None
+        }
     }
 
     fn parse(&self, resp: RawResponse) -> Result<Page<E>, Error> {
@@ -383,6 +419,16 @@ impl<'c, C, E: Browsable> BrowseStart<'c, C, E> {
         BrowseBuilder {
             client: self.client,
             endpoint: Browse::by(id),
+        }
+    }
+}
+
+impl<'c, C> BrowseStart<'c, C, Collection> {
+    /// The public collections of an editor. See [`Browse::by_editor`].
+    pub fn by_editor(self, editor: &EditorName) -> BrowseBuilder<'c, C, Collection> {
+        BrowseBuilder {
+            client: self.client,
+            endpoint: Browse::by_editor(editor),
         }
     }
 }
@@ -442,6 +488,15 @@ impl<C> BrowseBuilder<'_, C, Release> {
     /// Keeps only releases with this status.
     pub fn release_status(mut self, s: ReleaseStatus) -> Self {
         self.endpoint = self.endpoint.release_status(s);
+        self
+    }
+}
+
+impl<C> BrowseBuilder<'_, C, Collection> {
+    /// Adds the editor's private collections; requires authentication.
+    /// See [`Browse::include_private`].
+    pub fn include_private(mut self) -> Self {
+        self.endpoint = self.endpoint.include_private();
         self
     }
 }
@@ -552,6 +607,44 @@ mod tests {
         ] {
             assert_eq!(got, format!("{base}/{path}?collection={ID}&fmt=json"));
         }
+    }
+
+    #[test]
+    fn collections_by_entity_and_by_editor() {
+        const ID: &str = "00000000-0000-4000-8000-000000000001";
+        let mut settings = crate::config::Settings {
+            user_agent: Some(
+                crate::config::UserAgent::new("T", "1", crate::config::Contact::email("t@e.org"))
+                    .unwrap(),
+            ),
+            ..crate::config::Settings::default()
+        };
+        let base = "https://musicbrainz.org/ws/2";
+        let rg: Mbid<ReleaseGroup> = ID.parse().unwrap();
+        assert_eq!(
+            build_request(&settings, &Browse::<Collection>::by(rg))
+                .unwrap()
+                .url,
+            format!("{base}/collection?release-group={ID}&fmt=json")
+        );
+        let editor: EditorName = "Some Editor/2".parse().unwrap();
+        let public = Browse::<Collection>::by_editor(&editor);
+        let request = build_request(&settings, &public).unwrap();
+        assert_eq!(
+            request.url,
+            format!("{base}/collection?editor=Some%20Editor%2F2&fmt=json")
+        );
+        assert!(!request.headers.iter().any(|(k, _)| *k == "authorization"));
+        // Private collections need a token, checked before sending.
+        let private = public.include_private();
+        assert!(build_request(&settings, &private).is_err());
+        settings.token = Some(crate::config::SecretString::new("t"));
+        let request = build_request(&settings, &private).unwrap();
+        assert_eq!(
+            request.url,
+            format!("{base}/collection?editor=Some%20Editor%2F2&inc=user-collections&fmt=json")
+        );
+        assert!(request.headers.iter().any(|(k, _)| *k == "authorization"));
     }
 
     #[test]

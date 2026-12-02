@@ -16,8 +16,8 @@
 use std::path::{Path, PathBuf};
 
 use musicbrainz_api::model::{
-    Annotation, Area, Artist, CdStub, Event, Genre, Instrument, Label, Place, Recording, Release,
-    ReleaseGroup, Series, TagName, Url, Work,
+    Annotation, Area, Artist, CdStub, Collection, Event, Genre, Instrument, Label, Place,
+    Recording, Release, ReleaseGroup, Series, TagName, Url, Work,
 };
 use musicbrainz_api::query::Page;
 use serde::Serialize;
@@ -184,6 +184,8 @@ fn entity_fixtures() {
     check_entities::<Label>("label", &mut report);
     // Phase 2.
     check_entities::<Area>("area", &mut report);
+    // Local only (they name their owner).
+    check_entities::<Collection>("collection", &mut report);
     check_entities::<Event>("event", &mut report);
     check_entities::<Genre>("genre", &mut report);
     check_entities::<Instrument>("instrument", &mut report);
@@ -209,6 +211,7 @@ fn browse_fixtures() {
     check_lists::<Place>("browse-place", "places", &mut report);
     check_lists::<Work>("browse-work", "works", &mut report);
     check_lists::<Genre>("genre-all", "genres", &mut report);
+    check_lists::<Collection>("browse-collection", "collections", &mut report);
     // The page envelope itself, where a `Browsable` entity exists.
     for path in fixtures("browse-artist") {
         let (_, ignored): (Page<Artist>, _) = decode_str(&read(&path), &name(&path));

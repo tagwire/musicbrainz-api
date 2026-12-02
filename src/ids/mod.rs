@@ -3,11 +3,15 @@
 
 mod codes;
 mod disc;
+mod editor;
 pub(crate) mod mbid;
 
+/// The collection model, also the kind of `Mbid<Collection>`.
+pub use crate::model::Collection;
 pub use codes::{Isrc, Iswc};
 pub use disc::{DiscId, Toc};
-pub use mbid::{AnyMbid, Collection, Mbid, MbidKind};
+pub use editor::EditorName;
+pub use mbid::{AnyMbid, Mbid, MbidKind};
 
 /// An identifier could not be parsed.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

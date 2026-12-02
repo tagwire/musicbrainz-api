@@ -18,11 +18,11 @@ pub use by_disc::{DiscIdResult, DiscLookup, DiscLookupBuilder};
 pub use by_url::{ByUrlsBuilder, MAX_URLS_PER_REQUEST, UrlLookup};
 pub use genres::{AllGenres, GenreNames, GenreNamesBuilder, GenresBuilder};
 pub use include::{
-    AreaBrowseInc, AreaInc, ArtistBrowseInc, ArtistInc, Entity, EventBrowseInc, EventInc,
-    GenreBrowseInc, GenreInc, Include, InstrumentBrowseInc, InstrumentInc, LabelBrowseInc,
-    LabelInc, PlaceBrowseInc, PlaceInc, RecordingBrowseInc, RecordingInc, Rel, RelLevel,
-    ReleaseBrowseInc, ReleaseGroupBrowseInc, ReleaseGroupInc, ReleaseInc, Rule, SeriesBrowseInc,
-    SeriesInc, UrlInc, WorkBrowseInc, WorkInc,
+    AreaBrowseInc, AreaInc, ArtistBrowseInc, ArtistInc, CollectionBrowseInc, CollectionInc, Entity,
+    EventBrowseInc, EventInc, GenreBrowseInc, GenreInc, Include, InstrumentBrowseInc,
+    InstrumentInc, LabelBrowseInc, LabelInc, PlaceBrowseInc, PlaceInc, RecordingBrowseInc,
+    RecordingInc, Rel, RelLevel, ReleaseBrowseInc, ReleaseGroupBrowseInc, ReleaseGroupInc,
+    ReleaseInc, Rule, SeriesBrowseInc, SeriesInc, UrlInc, WorkBrowseInc, WorkInc,
 };
 pub use limit::{InvalidLimit, Limit};
 pub use lookup::Lookup;

@@ -44,6 +44,7 @@ musicbrainz-api = { git = "https://github.com/tagwire/musicbrainz-api" }
 | Event, place, work | ✅ | ✅ | ✅ |
 | Area, instrument, series | ✅ | by collection | ✅ |
 | Genre | ✅ | by collection | |
+| Collection | ✅ | by editor, area, artist, event, label, place, recording, release, release group, work | |
 | URL | ✅ | | ✅ |
 
 Recordings and works are also found by code: `client.by_isrc(isrc)`,
@@ -52,8 +53,10 @@ number, sent 100 per request); discs by disc ID or table of contents:
 `client.by_disc_id(id)`, `client.by_toc(toc)`. CD stubs, annotations and
 tags can be searched. Every genre is listed by `client.genres()` (pages,
 like a browse) or `client.genre_names()` (names only, in one request).
-Collections and submissions come in later
-versions.
+Collections can be read: `client.collection(id)` describes one,
+`client.collections_of(&editor)` lists an editor's collections, and their
+content is browsed like any linked entity (`browse::<Release>().by(id)`).
+Submissions come in a later version.
 
 ## Examples
 

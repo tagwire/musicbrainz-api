@@ -12,8 +12,8 @@
 
 use crate::error::Error;
 use crate::model::{
-    Area, Artist, Event, Genre, Instrument, Label, Place, Recording, Release, ReleaseGroup, Series,
-    Url, Work,
+    Area, Artist, Collection, Event, Genre, Instrument, Label, Place, Recording, Release,
+    ReleaseGroup, Series, Url, Work,
 };
 
 /// Every include name, in rendering order.
@@ -477,6 +477,19 @@ include_enum! {
 }
 
 include_enum! {
+    /// Includes of a collection lookup: none.
+    CollectionInc {}
+}
+
+include_enum! {
+    /// Includes of a collection browse.
+    CollectionBrowseInc {
+        /// The editor's private collections too; requires authentication.
+        UserCollections = "user-collections",
+    }
+}
+
+include_enum! {
     /// Includes of a genre browse.
     GenreBrowseInc {
         Annotation = "annotation",
@@ -585,6 +598,12 @@ impl Entity for Area {
 impl Entity for Event {
     const PATH: &'static str = "event";
     type LookupInc = EventInc;
+    const LOOKUP_RULES: &'static [Rule] = &[];
+}
+
+impl Entity for Collection {
+    const PATH: &'static str = "collection";
+    type LookupInc = CollectionInc;
     const LOOKUP_RULES: &'static [Rule] = &[];
 }
 

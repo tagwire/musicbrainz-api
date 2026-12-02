@@ -839,3 +839,43 @@ query = [["limit", "5"]]
 file = "genre-all/offset.json"
 path = ["genre", "all"]
 query = [["limit", "5"], ["offset", "2200"]]
+
+# --- Phase 2: collections. They name their owner (an editor account, data
+# about a third party): local only, like the CD stubs. -----------------------
+[[case]]
+file = "collection/release-collection.json"
+path = ["collection", "e253b99a-80cc-4700-86f1-c064e1ff530a"]
+local = true
+
+[[case]]
+file = "collection/release-group-collection.json"
+path = ["collection", "da152e12-419d-47f4-8fde-08e8b6c309c3"]
+local = true
+
+[[case]]
+file = "collection/event-collection.json"
+path = ["collection", "48eca2af-cb72-38ff-a3c9-aaa98d176b84"]
+local = true
+
+[[case]]
+file = "browse-collection/by-release.json"
+path = ["collection"]
+query = [["release", "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d"], ["limit", "10"]]
+local = true
+
+[[case]]
+file = "browse-collection/by-artist.json"
+path = ["collection"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "10"]]
+local = true
+
+[[case]]
+file = "browse-release/by-collection.json"
+path = ["release"]
+query = [["collection", "e253b99a-80cc-4700-86f1-c064e1ff530a"], ["limit", "5"]]
+local = true
+
+[[case]]
+file = "errors/collection-not-found.json"
+path = ["collection", "00000000-0000-4000-8000-000000000000"]
+status = 404

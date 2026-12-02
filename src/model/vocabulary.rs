@@ -424,3 +424,43 @@ mod tests {
         assert_eq!(k.to_string(), "Non-binary");
     }
 }
+
+vocabulary! {
+    /// Kind of entity a collection holds (`entity-type`).
+    pub enum CollectionEntityType {
+        Area = "area",
+        Artist = "artist",
+        Event = "event",
+        Genre = "genre",
+        Instrument = "instrument",
+        Label = "label",
+        Place = "place",
+        Recording = "recording",
+        Release = "release",
+        ReleaseGroup = "release_group",
+        Series = "series",
+        Work = "work",
+    }
+}
+
+vocabulary! {
+    /// Type of a collection (`type`).
+    pub enum CollectionType {
+        AreaCollection = "Area collection",
+        ArtistCollection = "Artist collection",
+        EventCollection = "Event collection",
+        Attending = "Attending",
+        MaybeAttending = "Maybe attending",
+        GenreCollection = "Genre collection",
+        InstrumentCollection = "Instrument collection",
+        LabelCollection = "Label collection",
+        PlaceCollection = "Place collection",
+        RecordingCollection = "Recording collection",
+        ReleaseCollection = "Release collection",
+        OwnedMusic = "Owned music",
+        Wishlist = "Wishlist",
+        ReleaseGroupCollection = "Release group collection",
+        SeriesCollection = "Series collection",
+        WorkCollection = "Work collection",
+    }
+}

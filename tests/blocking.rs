@@ -384,3 +384,48 @@ fn genres_page_through_and_names_come_as_text() {
     );
     assert_eq!(received[2].target, "/ws/2/genre/all?fmt=txt");
 }
+
+/// A collection's description, then an editor's collections page by page.
+#[test]
+fn collections_are_looked_up_and_listed_by_editor() {
+    let collection = |n: u32, kind: &str, count: &str| {
+        format!(
+            r#"{{"id": "00000000-0000-4000-8000-{n:012}", "name": "C{n}",
+                "editor": "Some Editor", "entity-type": "{kind}", "{count}": {n}}}"#
+        )
+    };
+    let server = Server::start(vec![
+        Reply::json(200, &collection(7, "release", "release-count")),
+        Reply::json(
+            200,
+            &format!(
+                r#"{{"collection-count": 2, "collection-offset": 0, "collections": [{}, {}]}}"#,
+                collection(1, "event", "event-count"),
+                collection(2, "work", "work-count")
+            ),
+        ),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let id = "00000000-0000-4000-8000-000000000007".parse().unwrap();
+    let found = c.collection(id).send().unwrap();
+    assert_eq!((found.name.as_str(), found.item_count), ("C7", 7));
+    let editor: musicbrainz_api::ids::EditorName = "Some Editor".parse().unwrap();
+    let all: Vec<_> = c
+        .collections_of(&editor)
+        .items()
+        .map(|r| r.unwrap().item_count)
+        .collect();
+    assert_eq!(all, [1, 2]);
+    let received = server.received();
+    assert_eq!(
+        received[0].target,
+        "/ws/2/collection/00000000-0000-4000-8000-000000000007?fmt=json"
+    );
+    assert_eq!(
+        received[1].target,
+        "/ws/2/collection?editor=Some%20Editor&limit=100&fmt=json"
+    );
+    // Private collections without a token: refused before sending.
+    assert!(c.collections_of(&editor).include_private().send().is_err());
+    assert_eq!(server.received().len(), 2);
+}

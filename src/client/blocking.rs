@@ -196,6 +196,24 @@ impl<T: BlockingTransport> BlockingClient<T> {
         }
     }
 
+    /// The description of a collection (name, owner, kind, size). Its
+    /// content is browsed: `client.browse::<Release>().by(id)`.
+    pub fn collection(
+        &self,
+        id: Mbid<crate::model::Collection>,
+    ) -> LookupBuilder<'_, Self, crate::model::Collection> {
+        self.lookup(id)
+    }
+
+    /// The public collections of an editor, page by page;
+    /// `.include_private()` adds the private ones (authentication required).
+    pub fn collections_of(
+        &self,
+        editor: &crate::ids::EditorName,
+    ) -> BrowseBuilder<'_, Self, crate::model::Collection> {
+        self.browse::<crate::model::Collection>().by_editor(editor)
+    }
+
     /// Every genre, sorted by name: one page with `send()`, or all of them
     /// with `pages()` / `items()`.
     pub fn genres(&self) -> GenresBuilder<'_, Self> {
