@@ -180,6 +180,56 @@ async fn main() -> Result<(), musicbrainz_api::Error> {
 `pages()` and `items()` return a `futures_core::Stream`. Blocking and async
 clients of the same process share one rate limiter.
 
+### Your own async transport
+
+With the `async` feature alone (no `reqwest`), bring your own HTTP client
+and runtime by implementing `AsyncTransport`, then build the client with
+`ClientBuilder::new_async()`:
+
+```rust,no_run
+use std::future::Future;
+use std::time::Duration;
+
+use musicbrainz_api::ClientBuilder;
+use musicbrainz_api::config::Timeouts;
+use musicbrainz_api::prelude::*;
+use musicbrainz_api::transport::{AsyncTransport, HttpRequest, RawResponse, TransportError};
+
+struct MyTransport;
+
+impl AsyncTransport for MyTransport {
+    fn send(
+        &self,
+        req: HttpRequest,
+        timeouts: &Timeouts,
+        max_body: usize,
+    ) -> impl Future<Output = Result<RawResponse, TransportError>> + Send {
+        let _ = (req, timeouts, max_body);
+        // Send the request without following redirects, within the
+        // timeouts, reading at most `max_body` bytes; return every status
+        // as `Ok(RawResponse)`.
+        async { todo!() }
+    }
+
+    fn sleep(&self, d: Duration) -> impl Future<Output = ()> + Send {
+        tokio::time::sleep(d) // your runtime's timer
+    }
+}
+
+fn main() -> Result<(), musicbrainz_api::Error> {
+    let _client = ClientBuilder::new_async()
+        .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+        .transport(MyTransport)
+        .build()?;
+    Ok(())
+}
+```
+
+If `sleep` waits on a runtime clock that can differ from the system clock,
+such as tokio's paused time in tests, also implement `now()` on that
+clock (`tokio::time::Instant::now().into_std()`), so that the limiter sees
+the time the sleeps let pass.
+
 ### Errors
 
 ```rust,no_run
@@ -203,8 +253,21 @@ fn main() -> Result<(), musicbrainz_api::Error> {
 }
 ```
 
-Rate-limit responses (`503`), timeouts and `502`/`504` are retried
-automatically, within a deadline (120 s by default).
+Rate-limit responses (`503`, or `429` from a mirror or a proxy), timeouts
+and `502`/`504` are retried automatically, within a deadline (120 s by
+default). `Error::RateLimited { cause, .. }` tells whether the server
+refused the request (`RateLimitCause::Refused`) or whether the next request
+slot came after the deadline (`RateLimitCause::NoSlotBeforeDeadline`). In
+both cases the limiter has already slowed down: no back-off of your own is
+needed.
+
+### Rate settings
+
+`Throttle::shared().interval(…)` sets a longer interval than 1.1 s. Clients
+of a host share the strictest interval among those still alive: to change
+it while running, build a new client and drop the old one. To honour a
+server delay stored before a restart, call `client.defer_until(time)`: no
+request goes out through the client's limiter before that moment.
 
 ### Several processes on one machine
 
@@ -246,6 +309,15 @@ reports `Error::RateLimited { saturated: true, .. }`.
 | `tracing` | | Rate-limiter events; never tokens nor bodies |
 | `cross-process` | | Rate shared between the processes of a machine (locked file) |
 | `jiff_1` | | Conversion from `Timestamp` to `jiff::Timestamp` |
+
+Features are enabled in `Cargo.toml`; see [Installation](#installation) for
+the async client. Listed features are added to the default ones, for
+example to keep the blocking client and enable `tracing`:
+
+```toml
+[dependencies]
+musicbrainz-api = { version = "0.1", features = ["tracing"] }
+```
 
 ## Minimum Supported Rust Version
 

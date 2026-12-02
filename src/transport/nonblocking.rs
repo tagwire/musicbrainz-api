@@ -12,6 +12,9 @@ use crate::config::Timeouts;
 /// runtime, and `now` so that the core reads the clock that `sleep` waits
 /// on. See the [module documentation](crate::transport) for the contract.
 ///
+/// A client is built on it with
+/// [`ClientBuilder::new_async()`](crate::ClientBuilder::new_async)`.transport(…)`.
+///
 /// # Other runtimes
 ///
 /// [`ReqwestTransport`](crate::transport::ReqwestTransport) requires tokio.
