@@ -17,6 +17,10 @@ adheres to [Semantic Versioning](https://semver.org/).
 - `defer_until(SystemTime)` on both clients: holds back every request of
   the client's limiter until a given moment, for instance to honour a
   server delay stored before a restart.
+- Documentation of the async client on a custom transport
+  (`ClientBuilder::new_async().transport(…)`) in the README and the
+  rustdoc, of `RateLimitCause` and of the rate settings; how to enable
+  features in `Cargo.toml`.
 
 ### Changed
 

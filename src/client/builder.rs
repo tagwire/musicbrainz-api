@@ -43,7 +43,28 @@ impl ClientBuilder<Blocking> {
 }
 
 impl ClientBuilder<Async> {
-    /// Builder of an async client.
+    /// Builder of an async client, for any transport.
+    ///
+    /// With the `reqwest` feature, `Client::builder()` is the same builder
+    /// with `reqwest` as the default transport. With
+    /// only the `async` feature, this is the entry point: give your
+    /// [`AsyncTransport`](crate::transport::AsyncTransport) with
+    /// [`transport`](Self::transport).
+    ///
+    /// ```no_run
+    /// # use musicbrainz_api::transport::AsyncTransport;
+    /// # use musicbrainz_api::Client;
+    /// # fn demo<T: AsyncTransport>(my_transport: T) -> Result<Client<T>, musicbrainz_api::Error> {
+    /// use musicbrainz_api::ClientBuilder;
+    /// use musicbrainz_api::prelude::*;
+    ///
+    /// let client = ClientBuilder::new_async()
+    ///     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+    ///     .transport(my_transport)
+    ///     .build()?;
+    /// # Ok(client)
+    /// # }
+    /// ```
     pub fn new_async() -> Self {
         Self::empty()
     }
