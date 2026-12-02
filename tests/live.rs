@@ -313,8 +313,8 @@ fn calibration_session() {
                 st.period_not_global = true;
             }
             log(format!(
-                "503 {:?} retry-after={:?} -> interval {:?} saturated={}",
-                i.scope, i.retry_after, i.new_interval, i.saturated
+                "503 {:?} zone={:?} retry-after={:?} -> interval {:?} saturated={}",
+                i.scope, i.zone, i.retry_after, i.new_interval, i.saturated
             ));
         }
     };

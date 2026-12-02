@@ -72,8 +72,10 @@ pub(crate) struct Call {
     state: State,
     attempts: u32,
     redirects: u32,
-    /// Limit named by the last `503` of this call (ADR-026).
+    /// Limit named by the last `503` of this call (ADR-026), and the raw
+    /// zone header it came from.
     scope: RateLimitScope,
+    zone: Option<String>,
     deadline: Instant,
     rng: u64,
 }
@@ -89,6 +91,7 @@ impl Call {
             attempts: 0,
             redirects: 0,
             scope: RateLimitScope::Unknown,
+            zone: None,
             deadline,
             rng,
         }
@@ -170,6 +173,14 @@ impl Call {
         let capped = retry_after.map(|d| d.min(retry.max_retry_after));
         if resp.status == 503 {
             self.scope = RateLimitScope::from_headers(&resp.headers);
+            self.zone = RateLimitScope::raw_zone(&resp.headers).map(str::to_owned);
+            #[cfg(feature = "tracing")]
+            tracing::debug!(
+                target: "musicbrainz_api::throttle",
+                scope = ?self.scope,
+                zone = self.zone.as_deref().unwrap_or(""),
+                "throttle.refused"
+            );
         }
         self.report(
             Outcome {
@@ -331,6 +342,7 @@ impl Call {
                     new_interval,
                     saturated,
                     scope: self.scope,
+                    zone: self.zone.clone(),
                 });
             }
         }
@@ -824,7 +836,7 @@ mod tests {
         let s = Settings {
             deadline: Duration::from_secs(5),
             on_rate_limited: Some(Arc::new(move |i: &RateLimitInfo| {
-                seen2.lock().unwrap().push(i.scope);
+                seen2.lock().unwrap().push((i.scope, i.zone.clone()));
             })),
             ..settings()
         };
@@ -843,7 +855,10 @@ mod tests {
         ));
         assert_eq!(
             *seen.lock().unwrap(),
-            vec![RateLimitScope::Ip, RateLimitScope::Global]
+            vec![
+                (RateLimitScope::Ip, Some("ip".to_owned())),
+                (RateLimitScope::Global, Some("global".to_owned()))
+            ]
         );
         // No refusal at all: unknown.
         let s = Settings {

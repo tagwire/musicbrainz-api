@@ -239,12 +239,16 @@ pub enum RateLimitScope {
 }
 
 impl RateLimitScope {
+    /// Raw zone header: `X-RateLimit-Zone`, else `X-RateLimit-Who`.
+    pub(crate) fn raw_zone(headers: &crate::transport::Headers) -> Option<&str> {
+        headers
+            .get("x-ratelimit-zone")
+            .or_else(|| headers.get("x-ratelimit-who"))
+    }
+
     /// From the `X-RateLimit-Zone` header, else `X-RateLimit-Who`.
     pub(crate) fn from_headers(headers: &crate::transport::Headers) -> Self {
-        let value = headers
-            .get("x-ratelimit-zone")
-            .or_else(|| headers.get("x-ratelimit-who"));
-        let Some(value) = value else {
+        let Some(value) = Self::raw_zone(headers) else {
             return Self::Unknown;
         };
         let value = value.trim().to_ascii_lowercase();
@@ -275,6 +279,9 @@ pub struct RateLimitInfo {
     pub saturated: bool,
     /// Which limit refused the request (ADR-026).
     pub scope: RateLimitScope,
+    /// Raw `X-RateLimit-Zone` value (else `X-RateLimit-Who`), for
+    /// diagnostics: it explains an [`RateLimitScope::Unknown`] scope.
+    pub zone: Option<String>,
 }
 
 pub(crate) type RateLimitCallback = Arc<dyn Fn(&RateLimitInfo) + Send + Sync>;
