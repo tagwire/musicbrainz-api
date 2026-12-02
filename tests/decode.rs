@@ -182,6 +182,15 @@ fn entity_fixtures() {
     check_entities::<ReleaseGroup>("release-group", &mut report);
     check_entities::<Recording>("recording", &mut report);
     check_entities::<Label>("label", &mut report);
+    // Phase 2.
+    check_entities::<Area>("area", &mut report);
+    check_entities::<Event>("event", &mut report);
+    check_entities::<Genre>("genre", &mut report);
+    check_entities::<Instrument>("instrument", &mut report);
+    check_entities::<Place>("place", &mut report);
+    check_entities::<Series>("series", &mut report);
+    check_entities::<Work>("work", &mut report);
+    check_entities::<Url>("url", &mut report);
     assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 
@@ -256,7 +265,20 @@ fn search_pages_through_the_endpoint() {
 #[test]
 fn relation_targets() {
     let mut report = vec![];
-    for dir in ["artist", "release", "release-group", "recording", "label"] {
+    for dir in [
+        "artist",
+        "release",
+        "release-group",
+        "recording",
+        "label",
+        "area",
+        "event",
+        "instrument",
+        "place",
+        "series",
+        "work",
+        "url",
+    ] {
         for path in fixtures(dir) {
             let value: serde_json::Value = serde_json::from_str(&read(&path)).unwrap();
             check_relation_targets(&path, &value, &mut report);

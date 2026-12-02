@@ -10,9 +10,10 @@ mod search;
 
 pub use browse::{Browsable, Browse, BrowseBuilder, BrowseBy, BrowseStart, Page};
 pub use include::{
-    ArtistBrowseInc, ArtistInc, Entity, Include, LabelBrowseInc, LabelInc, RecordingBrowseInc,
-    RecordingInc, Rel, RelLevel, ReleaseBrowseInc, ReleaseGroupBrowseInc, ReleaseGroupInc,
-    ReleaseInc, Rule,
+    AreaInc, ArtistBrowseInc, ArtistInc, Entity, EventInc, GenreInc, Include, InstrumentInc,
+    LabelBrowseInc, LabelInc, PlaceInc, RecordingBrowseInc, RecordingInc, Rel, RelLevel,
+    ReleaseBrowseInc, ReleaseGroupBrowseInc, ReleaseGroupInc, ReleaseInc, Rule, SeriesInc, UrlInc,
+    WorkInc,
 };
 pub use limit::{InvalidLimit, Limit};
 pub use lookup::Lookup;

@@ -597,3 +597,67 @@ file = "errors/search-empty-query.json"
 path = ["artist"]
 query = [["query", ""]]
 status = 400
+
+
+# --- Phase 2: the other entities, CC0 only ---------------------------------------
+# Genre and instrument cases come once an MBID is found by search.
+
+[[case]]
+file = "area/united-states.json"
+path = ["area", "489ce91b-6658-3307-9877-795b68554c98"]
+inc = ["aliases"]
+
+[[case]]
+file = "area/aberdeen-rels.json"
+path = ["area", "a640b45c-c173-49b1-8030-973603e895b5"]
+inc = ["aliases", "area-rels"]
+
+[[case]]
+file = "event/fireaid.json"
+path = ["event", "15b886b9-251a-4497-b341-a0fd67cbccf2"]
+inc = ["aliases", "artist-rels", "place-rels"]
+
+[[case]]
+file = "event/pat-obrien-pavilion.json"
+path = ["event", "3ec8e3a5-2b1e-41fc-bd4b-b1c22a336ad2"]
+inc = ["artist-rels", "place-rels", "series-rels"]
+
+[[case]]
+file = "place/sound-city.json"
+path = ["place", "cf9bbd28-5023-430d-9ddd-dff6b739506c"]
+inc = ["aliases", "area-rels", "url-rels"]
+
+[[case]]
+file = "series/rolling-stone-punk.json"
+path = ["series", "08680475-5910-4454-bf74-c8a317366f9e"]
+inc = ["aliases", "release-group-rels"]
+
+[[case]]
+file = "series/grammy-nominees.json"
+path = ["series", "16a89a2d-1d9e-4a29-a59b-a5e88304a75d"]
+inc = ["url-rels"]
+
+[[case]]
+file = "work/teen-spirit.json"
+path = ["work", "9840e142-269d-3fa3-9805-041a9235c18a"]
+inc = ["aliases", "artist-rels", "url-rels"]
+
+[[case]]
+file = "work/teen-spirit-cyrillic.json"
+path = ["work", "0779a68a-e96e-49f9-a55d-30dc6e3f5b3f"]
+inc = ["aliases", "work-rels"]
+
+[[case]]
+file = "work/smells-like-freeland.json"
+path = ["work", "031efb4d-5987-4f9c-89a2-feb7b05407d1"]
+inc = ["recording-rels"]
+
+[[case]]
+file = "url/wikidata.json"
+path = ["url", "025041b1-3284-4c93-a758-a86a23e00308"]
+inc = ["artist-rels"]
+
+[[case]]
+file = "url/youtube.json"
+path = ["url", "0301e242-baea-4ab9-be3f-d2d03158e945"]
+inc = ["recording-rels", "release-rels"]

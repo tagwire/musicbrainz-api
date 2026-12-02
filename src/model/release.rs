@@ -142,7 +142,7 @@ pub struct TextRepresentation {
 }
 
 /// A date and an area where a release was issued.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct ReleaseEvent {
     /// Date.

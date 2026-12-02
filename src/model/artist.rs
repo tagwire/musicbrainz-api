@@ -1,4 +1,4 @@
-//! Artist, and the partial models it embeds in phase 0 (Area, Genre).
+//! Artist, area and genre.
 
 use serde::{Deserialize, Serialize};
 
@@ -105,7 +105,7 @@ pub struct Artist {
 mbid_kind!(Artist, "artist");
 
 /// An area: country, subdivision, city…
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub struct Area {
@@ -157,6 +157,25 @@ pub struct Area {
     /// Begin and end dates.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub life_span: Option<LifeSpan>,
+    /// Aliases (`inc=aliases`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aliases: Option<Vec<Alias>>,
+    /// Annotation (`inc=annotation`).
+    #[serde(
+        default,
+        deserialize_with = "empty_as_none",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation: Option<String>,
+    /// Tags (`inc=tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    /// Genres (`inc=genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub genres: Option<Vec<GenreTag>>,
+    /// Relationships (`inc=*-rels`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relations: Option<Vec<Relation>>,
 }
 mbid_kind!(Area, "area");
 
@@ -175,6 +194,16 @@ pub struct Genre {
         skip_serializing_if = "Option::is_none"
     )]
     pub disambiguation: Option<String>,
+    /// Aliases (`inc=aliases`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aliases: Option<Vec<Alias>>,
+    /// Annotation (`inc=annotation`).
+    #[serde(
+        default,
+        deserialize_with = "empty_as_none",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation: Option<String>,
 }
 mbid_kind!(Genre, "genre");
 

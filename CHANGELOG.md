@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Lookup of areas, events, genres, instruments, places, series, works and
+  URLs, with their own typed includes (`AreaInc`, `EventInc`…).
+
+### Changed
+
+- `Area`, `Url`, `Series`, `Instrument` and `ReleaseEvent` no longer
+  implement `Eq`: they now hold relationships or ratings.
+
 ## [0.1.0] - Unreleased
 
 First version. Not published on crates.io.

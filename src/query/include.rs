@@ -11,7 +11,10 @@
 //! The `user-*` includes arrive with authentication (phase 3).
 
 use crate::error::Error;
-use crate::model::{Artist, Label, Recording, Release, ReleaseGroup};
+use crate::model::{
+    Area, Artist, Event, Genre, Instrument, Label, Place, Recording, Release, ReleaseGroup, Series,
+    Url, Work,
+};
 
 /// Every include name, in rendering order.
 const NAMES: [&str; 36] = [
@@ -373,6 +376,82 @@ include_enum! {
     } + rels
 }
 
+include_enum! {
+    /// Includes of an area lookup.
+    AreaInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of an event lookup.
+    EventInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a genre lookup.
+    GenreInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+    }
+}
+
+include_enum! {
+    /// Includes of an instrument lookup.
+    InstrumentInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a place lookup.
+    PlaceInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a series lookup.
+    SeriesInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a work lookup.
+    WorkInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a URL lookup: relationships only.
+    UrlInc {} + rels
+}
+
 /// Entities that can be looked up by MBID.
 ///
 /// Sealed (through [`MbidKind`](crate::ids::MbidKind)).
@@ -422,6 +501,54 @@ impl Entity for Label {
     const PATH: &'static str = "label";
     type LookupInc = LabelInc;
     const LOOKUP_RULES: &'static [Rule] = &[rule("media", &["releases"])];
+}
+
+impl Entity for Area {
+    const PATH: &'static str = "area";
+    type LookupInc = AreaInc;
+    const LOOKUP_RULES: &'static [Rule] = &[];
+}
+
+impl Entity for Event {
+    const PATH: &'static str = "event";
+    type LookupInc = EventInc;
+    const LOOKUP_RULES: &'static [Rule] = &[];
+}
+
+impl Entity for Genre {
+    const PATH: &'static str = "genre";
+    type LookupInc = GenreInc;
+    const LOOKUP_RULES: &'static [Rule] = &[];
+}
+
+impl Entity for Instrument {
+    const PATH: &'static str = "instrument";
+    type LookupInc = InstrumentInc;
+    const LOOKUP_RULES: &'static [Rule] = &[];
+}
+
+impl Entity for Place {
+    const PATH: &'static str = "place";
+    type LookupInc = PlaceInc;
+    const LOOKUP_RULES: &'static [Rule] = &[];
+}
+
+impl Entity for Series {
+    const PATH: &'static str = "series";
+    type LookupInc = SeriesInc;
+    const LOOKUP_RULES: &'static [Rule] = &[];
+}
+
+impl Entity for Work {
+    const PATH: &'static str = "work";
+    type LookupInc = WorkInc;
+    const LOOKUP_RULES: &'static [Rule] = &[];
+}
+
+impl Entity for Url {
+    const PATH: &'static str = "url";
+    type LookupInc = UrlInc;
+    const LOOKUP_RULES: &'static [Rule] = &[];
 }
 
 #[cfg(test)]

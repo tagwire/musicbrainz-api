@@ -41,10 +41,10 @@ musicbrainz-api = { git = "https://github.com/tagwire/musicbrainz-api" }
 | Release group | ✅ | ✅ | ✅ |
 | Recording | ✅ | ✅ | ✅ |
 | Label | ✅ | ✅ | ✅ |
+| Area, event, genre, instrument, place, series, work, URL | ✅ | | |
 
-Other entities (area, event, work…), non-MBID lookups (disc ID, ISRC…),
-collections and submissions come in later versions. Works, places, events
-and the other linked entities are already decoded inside relationships.
+Browse and search of the other entities, non-MBID lookups (disc ID,
+ISRC…), collections and submissions come in later versions.
 
 ## Examples
 
