@@ -30,13 +30,20 @@ pub enum Error {
     /// Still rate-limited (503) after the allowed attempts, or the wait
     /// would exceed the request deadline.
     ///
+    /// `cause` tells the two apart: [`RateLimitCause::Refused`] when the
+    /// server refused the request, [`RateLimitCause::NoSlotBeforeDeadline`]
+    /// when the limiter's next slot came after the deadline. Both are worth
+    /// retrying later ([`is_retryable`](Self::is_retryable)). The limiter
+    /// has already slowed down for every refusal: callers do not need a
+    /// back-off of their own on top of it.
+    ///
     /// When `saturated` is `true`, the server kept refusing requests even at
     /// the slowest rate: the cause is external (ADR-025). `scope` tells
     /// which limit refused (ADR-026): [`RateLimitScope::Global`] means
     /// MusicBrainz is busy for everybody; [`RateLimitScope::Ip`] points at
     /// other clients on the same IP address (other software on the network,
     /// an IPv4 address shared by the Internet provider).
-    #[error("{}", rate_limited_message(*saturated, *scope))]
+    #[error("{}", rate_limited_message(*cause, *saturated, *scope))]
     #[non_exhaustive]
     RateLimited {
         /// Delay requested by the server, if any.
@@ -45,6 +52,8 @@ pub enum Error {
         saturated: bool,
         /// Which limit refused the request, from the last `503` received.
         scope: RateLimitScope,
+        /// What ended the request: a refusal or the deadline.
+        cause: RateLimitCause,
     },
     /// 404: the object does not exist.
     #[error("not found")]
@@ -95,6 +104,22 @@ pub enum Error {
     },
 }
 
+/// What ended a rate-limited request ([`Error::RateLimited`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum RateLimitCause {
+    /// The server refused the request: its last response was a rate-limit
+    /// refusal (`503`), and no retry was possible (attempts used up, a
+    /// `Retry-After` beyond the retry policy, or a retry that would end
+    /// after the deadline).
+    Refused,
+    /// No refusal ended the request: the next slot of the limiter came
+    /// after the request deadline, so the request (or its next attempt)
+    /// was not sent. `scope` and `saturated` still describe the refusals
+    /// that slowed the limiter down, if any.
+    NoSlotBeforeDeadline,
+}
+
 impl Error {
     /// Whether retrying later may succeed.
     #[must_use]
@@ -132,8 +157,15 @@ impl From<TransportError> for Error {
     }
 }
 
-fn rate_limited_message(saturated: bool, scope: RateLimitScope) -> &'static str {
+fn rate_limited_message(
+    cause: RateLimitCause,
+    saturated: bool,
+    scope: RateLimitScope,
+) -> &'static str {
     match (saturated, scope) {
+        (false, _) if cause == RateLimitCause::NoSlotBeforeDeadline => {
+            "rate limited: the next request slot comes after the deadline"
+        }
         (_, RateLimitScope::Global) => {
             "rate limited: the MusicBrainz server is busy for every client; try again later"
         }
@@ -189,6 +221,7 @@ pub(crate) fn from_status(resp: &RawResponse) -> Error {
             retry_after,
             saturated: false,
             scope: RateLimitScope::from_headers(&resp.headers),
+            cause: RateLimitCause::Refused,
         },
         status @ 500..=599 => Error::Server { status, message },
         status => Error::UnexpectedStatus {
@@ -224,17 +257,20 @@ mod tests {
                 retry_after: Some(d),
                 saturated: false,
                 scope: RateLimitScope::Global,
+                cause: RateLimitCause::Refused,
                 ..
             } if d == Duration::from_secs(1)
         ));
-        let message = |saturated, scope| {
+        let message_for = |cause, saturated, scope| {
             Error::RateLimited {
                 retry_after: None,
                 saturated,
                 scope,
+                cause,
             }
             .to_string()
         };
+        let message = |saturated, scope| message_for(RateLimitCause::Refused, saturated, scope);
         assert!(err.to_string().contains("busy for every client"));
         assert!(message(true, RateLimitScope::Global).contains("busy for every client"));
         assert!(message(false, RateLimitScope::Search).contains("search server is busy"));
@@ -249,6 +285,20 @@ mod tests {
             message(false, RateLimitScope::Unknown),
             "rate limited by the server"
         );
+        // MBA-2: a deadline without a refusal never blames the server.
+        let deadline = RateLimitCause::NoSlotBeforeDeadline;
+        for scope in [
+            RateLimitScope::Unknown,
+            RateLimitScope::Ip,
+            RateLimitScope::Global,
+        ] {
+            assert_eq!(
+                message_for(deadline, false, scope),
+                "rate limited: the next request slot comes after the deadline"
+            );
+        }
+        // When saturated, the refusals are the reason: the message says so.
+        assert!(message_for(deadline, true, RateLimitScope::Ip).contains("this IP address"));
     }
 
     #[test]
