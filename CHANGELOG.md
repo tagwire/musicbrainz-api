@@ -34,6 +34,9 @@ adheres to [Semantic Versioning](https://semver.org/).
 - A request that fails on its deadline without any refusal no longer says
   "rate limited by the server": the message now says that the next request
   slot comes after the deadline.
+- `endpoint::parse_json` and the endpoints' `parse` read an HTTP-date
+  `Retry-After` in a `503`, as the client's retry loop already did; they
+  only read whole seconds before.
 
 ## [0.1.0] - 2026-12-02
 

@@ -1,9 +1,10 @@
 //! The crate's error type.
 
-use std::time::Duration;
+use std::time::{Duration, SystemTime};
 
 use crate::config::{ConfigError, RateLimitScope};
 use crate::ids::InvalidId;
+use crate::pipeline::retry::parse_retry_after;
 use crate::transport::{RawResponse, TransportError, TransportErrorKind};
 
 /// Maximum size of a body excerpt carried by an error.
@@ -206,11 +207,11 @@ struct ErrorBody {
 
 /// Maps a non-success response to an error, from the status first, then the body.
 pub(crate) fn from_status(resp: &RawResponse) -> Error {
+    // Same reading as the retry loop: seconds or an HTTP date.
     let retry_after = resp
         .headers
         .get("retry-after")
-        .and_then(|v| v.trim().parse::<u64>().ok())
-        .map(Duration::from_secs);
+        .and_then(|v| parse_retry_after(v, SystemTime::now()));
     let body: Option<ErrorBody> = serde_json::from_slice(&resp.body).ok();
     let (message, help) = body.map_or((None, None), |b| (b.error, b.help));
     match resp.status {
@@ -299,6 +300,35 @@ mod tests {
         }
         // When saturated, the refusals are the reason: the message says so.
         assert!(message_for(deadline, true, RateLimitScope::Ip).contains("this IP address"));
+    }
+
+    /// MBA-5: an HTTP-date `Retry-After` is read as in the retry loop.
+    #[test]
+    fn retry_after_dates_are_read() {
+        let refused = |value: &str| {
+            let resp = RawResponse::new(
+                503,
+                [("retry-after".to_owned(), value.to_owned())]
+                    .into_iter()
+                    .collect(),
+                Vec::new(),
+            );
+            match from_status(&resp) {
+                Error::RateLimited { retry_after, .. } => retry_after,
+                other => unreachable!("{other:?}"),
+            }
+        };
+        let future = refused("Wed, 01 Jan 2200 00:00:00 GMT");
+        assert!(
+            future.is_some_and(|d| d > Duration::from_secs(100 * 365 * 86_400)),
+            "{future:?}"
+        );
+        assert_eq!(
+            refused("Sun, 06 Nov 1994 08:49:37 GMT"),
+            Some(Duration::ZERO)
+        );
+        assert_eq!(refused("120"), Some(Duration::from_secs(120)));
+        assert_eq!(refused("soon"), None);
     }
 
     #[test]
