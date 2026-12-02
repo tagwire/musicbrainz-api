@@ -458,3 +458,32 @@ fn the_shared_interval_follows_the_live_clients() {
     drop(replacement);
     assert_eq!(interval(&relaxed), Duration::from_secs(1));
 }
+
+/// MBA-4: a stored server delay holds requests back after a restart;
+/// those whose deadline comes first fail at once, without being sent.
+#[test]
+fn a_deferral_holds_requests_back() {
+    let server = Server::start(vec![Reply::json(200, ARTIST_JSON)]);
+    let c = BlockingClient::builder()
+        .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::isolated())
+        .deadline(Duration::from_secs(5))
+        .build()
+        .unwrap();
+    c.defer_until(std::time::SystemTime::now() + Duration::from_secs(60));
+    let start = Instant::now();
+    let err = c.lookup(nirvana()).send().unwrap_err();
+    assert!(start.elapsed() < Duration::from_secs(1));
+    assert!(matches!(
+        err,
+        Error::RateLimited {
+            cause: RateLimitCause::NoSlotBeforeDeadline,
+            ..
+        }
+    ));
+    assert!(server.received().is_empty());
+    // The deferral is not a rate-limit response.
+    assert_eq!(c.throttle_stats().unwrap().rate_limited_total, 0);
+}

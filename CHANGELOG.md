@@ -14,6 +14,9 @@ adheres to [Semantic Versioning](https://semver.org/).
 - `RateLimitCause` and a `cause` field in `Error::RateLimited`: `Refused`
   when the server refused the request, `NoSlotBeforeDeadline` when the
   limiter's next slot came after the deadline.
+- `defer_until(SystemTime)` on both clients: holds back every request of
+  the client's limiter until a given moment, for instance to honour a
+  server delay stored before a restart.
 
 ### Changed
 
