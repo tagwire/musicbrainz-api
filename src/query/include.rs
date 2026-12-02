@@ -399,6 +399,9 @@ include_enum! {
 
 include_enum! {
     /// Includes of a genre lookup.
+    ///
+    /// The server accepts them but, as of December 2026, returns neither
+    /// aliases nor annotation for a genre.
     GenreInc {
         Aliases = "aliases",
         Annotation = "annotation",

@@ -816,3 +816,26 @@ file = "search-tag/shoegaze.json"
 path = ["tag"]
 query = [["query", "tag:shoegaze"], ["limit", "5"]]
 local = true
+
+# --- Phase 2: genres. The genre entities (name, MBID, relationships) are core
+# data; only genres *applied* to other entities are CC BY-NC-SA. ---------------
+[[case]]
+file = "genre/aboio.json"
+path = ["genre", "62d54c07-87f0-428c-9d4a-62129ef6fc14"]
+
+# The server accepts these includes on a genre but returns none of them
+# (checked 2026-12-02): this case notices the day it starts to.
+[[case]]
+file = "genre/rock-includes.json"
+path = ["genre", "0e3fc579-2d24-4f20-9dae-736e1ec78798"]
+inc = ["aliases", "genre-rels", "url-rels"]
+
+[[case]]
+file = "genre-all/first-page.json"
+path = ["genre", "all"]
+query = [["limit", "5"]]
+
+[[case]]
+file = "genre-all/offset.json"
+path = ["genre", "all"]
+query = [["limit", "5"], ["offset", "2200"]]

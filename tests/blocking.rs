@@ -344,3 +344,43 @@ fn by_urls_splits_and_joins() {
     assert_eq!(c.by_urls(Vec::<String>::new()).send().unwrap().len(), 0);
     assert_eq!(server.received().len(), 3);
 }
+
+/// `genre/all`: pages of 100 until `count`, and the text list in one
+/// request with `fmt=txt` and `Accept: text/plain`.
+#[test]
+fn genres_page_through_and_names_come_as_text() {
+    let genre = |n: u32| {
+        format!(
+            r#"{{"id": "00000000-0000-4000-8000-{n:012}", "name": "g{n}", "disambiguation": ""}}"#
+        )
+    };
+    let page = |offset: u32, items: std::ops::Range<u32>| {
+        let genres: Vec<_> = items.map(genre).collect();
+        format!(
+            r#"{{"genre-count": 102, "genre-offset": {offset}, "genres": [{}]}}"#,
+            genres.join(",")
+        )
+    };
+    let server = Server::start(vec![
+        Reply::json(200, &page(0, 0..100)),
+        Reply::json(200, &page(100, 100..102)),
+        Reply::new(200)
+            .header("Content-Type", "text/plain; charset=utf-8")
+            .body(b"2 tone\n2-step\nzydeco".to_vec()),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let names: Vec<String> = c.genres().items().map(|g| g.unwrap().name).collect();
+    assert_eq!(names.len(), 102);
+    assert_eq!(names[101], "g101");
+    assert_eq!(
+        c.genre_names().send().unwrap(),
+        ["2 tone", "2-step", "zydeco"]
+    );
+    let received = server.received();
+    assert_eq!(received[0].target, "/ws/2/genre/all?limit=100&fmt=json");
+    assert_eq!(
+        received[1].target,
+        "/ws/2/genre/all?limit=100&offset=100&fmt=json"
+    );
+    assert_eq!(received[2].target, "/ws/2/genre/all?fmt=txt");
+}

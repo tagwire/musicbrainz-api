@@ -11,8 +11,9 @@ use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
 use crate::query::{
     Browsable, BrowseBuilder, BrowseStart, ByCode, ByCodeBuilder, ByUrlsBuilder, DiscIdResult,
-    DiscLookup, DiscLookupBuilder, Entity, Lookup, LookupBuilder, LookupCode, Page, PagedEndpoint,
-    Paginator, Search, SearchBuilder, SearchPage, SearchQuery, Searchable,
+    DiscLookup, DiscLookupBuilder, Entity, GenreNamesBuilder, GenresBuilder, Lookup, LookupBuilder,
+    LookupCode, Page, PagedEndpoint, Paginator, Search, SearchBuilder, SearchPage, SearchQuery,
+    Searchable,
 };
 use crate::transport::BlockingTransport;
 
@@ -193,6 +194,20 @@ impl<T: BlockingTransport> BlockingClient<T> {
             client: self,
             endpoint: DiscLookup::by_toc(toc),
         }
+    }
+
+    /// Every genre, sorted by name: one page with `send()`, or all of them
+    /// with `pages()` / `items()`.
+    pub fn genres(&self) -> GenresBuilder<'_, Self> {
+        GenresBuilder {
+            client: self,
+            endpoint: crate::query::AllGenres::new(),
+        }
+    }
+
+    /// The names of every genre, in a single text request.
+    pub const fn genre_names(&self) -> GenreNamesBuilder<'_, Self> {
+        GenreNamesBuilder { client: self }
     }
 
     /// Browse: `client.browse::<Artist>().by(area_id)`. Exactly one `by`
@@ -391,5 +406,44 @@ impl<T: BlockingTransport> DiscLookupBuilder<'_, BlockingClient<T>> {
     /// Any [`Error`]; nothing found is [`DiscIdResult::NoMatch`], not an error.
     pub fn send(self) -> Result<DiscIdResult, Error> {
         self.client.execute(&self.endpoint)
+    }
+}
+
+impl<'c, T: BlockingTransport> GenresBuilder<'c, BlockingClient<T>> {
+    /// Fetches one page (API default size, 25, unless `limit` is set).
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`].
+    pub fn send(self) -> Result<Page<crate::model::Genre>, Error> {
+        self.client.execute(&self.endpoint)
+    }
+
+    /// All the pages (100 genres per page unless `limit` is set). Stops
+    /// after the first error.
+    pub fn pages(self) -> Pages<'c, T, crate::query::AllGenres> {
+        Pages {
+            client: self.client,
+            paginator: Paginator::new(self.endpoint.for_iteration()),
+        }
+    }
+
+    /// All the genres, page after page. Stops after the first error.
+    pub fn items(self) -> Items<'c, T, crate::query::AllGenres> {
+        Items {
+            pages: self.pages(),
+            buffer: std::collections::VecDeque::new(),
+        }
+    }
+}
+
+impl<T: BlockingTransport> GenreNamesBuilder<'_, BlockingClient<T>> {
+    /// Executes the request.
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`].
+    pub fn send(self) -> Result<Vec<String>, Error> {
+        self.client.execute(&crate::query::GenreNames)
     }
 }

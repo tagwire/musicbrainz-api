@@ -22,6 +22,8 @@ adheres to [Semantic Versioning](https://semver.org/).
   `AnnotationQuery`, `TagQuery`).
 - `by_urls`: the URLs known to MusicBrainz among any number of URLs, in
   requests of 100; unknown URLs are left out, never an error.
+- `genres()`: every genre, page by page (`send`, `pages`, `items`), and
+  `genre_names()`: every genre name in one plain-text request.
 - Typed search queries for areas, events, instruments, places, series,
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.

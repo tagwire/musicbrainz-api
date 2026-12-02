@@ -17,8 +17,9 @@ use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
 use crate::query::{
     Browsable, BrowseBuilder, BrowseStart, ByCode, ByCodeBuilder, ByUrlsBuilder, DiscIdResult,
-    DiscLookup, DiscLookupBuilder, Entity, Lookup, LookupBuilder, LookupCode, Page, PagedEndpoint,
-    Paginator, Search, SearchBuilder, SearchPage, SearchQuery, Searchable,
+    DiscLookup, DiscLookupBuilder, Entity, GenreNamesBuilder, GenresBuilder, Lookup, LookupBuilder,
+    LookupCode, Page, PagedEndpoint, Paginator, Search, SearchBuilder, SearchPage, SearchQuery,
+    Searchable,
 };
 use crate::transport::AsyncTransport;
 
@@ -202,6 +203,20 @@ impl<T: AsyncTransport> Client<T> {
             client: self,
             endpoint: DiscLookup::by_toc(toc),
         }
+    }
+
+    /// Every genre, sorted by name: one page with `send()`, or all of them
+    /// with `pages()` / `items()`.
+    pub fn genres(&self) -> GenresBuilder<'_, Self> {
+        GenresBuilder {
+            client: self,
+            endpoint: crate::query::AllGenres::new(),
+        }
+    }
+
+    /// The names of every genre, in a single text request.
+    pub const fn genre_names(&self) -> GenreNamesBuilder<'_, Self> {
+        GenreNamesBuilder { client: self }
     }
 
     /// Browse: `client.browse::<Artist>().by(area_id)`. Exactly one `by`
@@ -447,5 +462,46 @@ impl<T: AsyncTransport> DiscLookupBuilder<'_, Client<T>> {
     /// Any [`Error`]; nothing found is [`DiscIdResult::NoMatch`], not an error.
     pub async fn send(self) -> Result<DiscIdResult, Error> {
         self.client.execute(&self.endpoint).await
+    }
+}
+
+impl<'c, T: AsyncTransport> GenresBuilder<'c, Client<T>> {
+    /// Fetches one page (API default size, 25, unless `limit` is set).
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`].
+    pub async fn send(self) -> Result<Page<crate::model::Genre>, Error> {
+        self.client.execute(&self.endpoint).await
+    }
+
+    /// All the pages as a [`Stream`](futures_core::Stream) (100 genres per
+    /// page unless `limit` is set). Ends after the first error.
+    pub fn pages(self) -> PageStream<'c, T, crate::query::AllGenres> {
+        PageStream {
+            client: self.client,
+            paginator: Paginator::new(self.endpoint.for_iteration()),
+            in_flight: None,
+        }
+    }
+
+    /// All the genres as a stream, page after page. Ends after the first
+    /// error.
+    pub fn items(self) -> ItemStream<'c, T, crate::query::AllGenres> {
+        ItemStream {
+            pages: self.pages(),
+            buffer: VecDeque::new(),
+        }
+    }
+}
+
+impl<T: AsyncTransport> GenreNamesBuilder<'_, Client<T>> {
+    /// Executes the request.
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`].
+    pub async fn send(self) -> Result<Vec<String>, Error> {
+        self.client.execute(&crate::query::GenreNames).await
     }
 }

@@ -104,6 +104,26 @@ fn strip_supplementary(value: &mut serde_json::Value) -> usize {
     }
 }
 
+/// [`strip_supplementary`], except that the `genres` list of `genre/all`
+/// is the genre entities themselves (core data), not genres applied to an
+/// entity: it is kept, and only its items are stripped.
+fn strip_case(path: &[String], value: &mut serde_json::Value) -> usize {
+    let all_genres = path == ["genre", "all"];
+    let kept = if all_genres {
+        value.as_object_mut().and_then(|m| m.remove("genres"))
+    } else {
+        None
+    };
+    let mut removed = strip_supplementary(value);
+    if let Some(mut genres) = kept {
+        removed = removed.saturating_add(strip_supplementary(&mut genres));
+        if let Some(map) = value.as_object_mut() {
+            map.insert("genres".to_owned(), genres);
+        }
+    }
+    removed
+}
+
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
@@ -166,7 +186,7 @@ fn record(only: Option<&str>, missing: bool) -> Result<(), String> {
         let removed = if case.local {
             0
         } else {
-            strip_supplementary(&mut value)
+            strip_case(&case.path, &mut value)
         };
         if removed > 0 {
             eprintln!("  {}: removed {removed} CC BY-NC-SA field(s)", case.file);
@@ -230,7 +250,7 @@ fn main() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
-    use super::strip_supplementary;
+    use super::{strip_case, strip_supplementary};
 
     #[test]
     fn strips_supplementary_data_at_any_depth() {
@@ -245,5 +265,24 @@ mod tests {
             v,
             serde_json::json!({"name": "X", "artists": [{"name": "Y"}]})
         );
+    }
+
+    #[test]
+    fn the_genre_list_of_genre_all_is_kept() {
+        let page = serde_json::json!({
+            "genre-count": 1,
+            "genres": [{"name": "rock", "tags": []}],
+        });
+        let path = |p: &[&str]| p.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
+        let mut kept = page.clone();
+        assert_eq!(strip_case(&path(&["genre", "all"]), &mut kept), 1);
+        assert_eq!(
+            kept,
+            serde_json::json!({"genre-count": 1, "genres": [{"name": "rock"}]})
+        );
+        // Anywhere else, `genres` is supplementary data.
+        let mut other = page;
+        assert_eq!(strip_case(&path(&["artist"]), &mut other), 1);
+        assert_eq!(other, serde_json::json!({"genre-count": 1}));
     }
 }

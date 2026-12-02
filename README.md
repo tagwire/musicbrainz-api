@@ -50,7 +50,9 @@ Recordings and works are also found by code: `client.by_isrc(isrc)`,
 `client.by_iswc(iswc)`; URLs by their text: `client.by_urls(urls)` (any
 number, sent 100 per request); discs by disc ID or table of contents:
 `client.by_disc_id(id)`, `client.by_toc(toc)`. CD stubs, annotations and
-tags can be searched. Collections and submissions come in later
+tags can be searched. Every genre is listed by `client.genres()` (pages,
+like a browse) or `client.genre_names()` (names only, in one request).
+Collections and submissions come in later
 versions.
 
 ## Examples

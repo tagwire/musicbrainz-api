@@ -5,6 +5,7 @@ mod by_code;
 mod by_disc;
 mod by_url;
 mod filter;
+mod genres;
 mod include;
 mod limit;
 mod lookup;
@@ -15,6 +16,7 @@ pub use browse::{Browsable, Browse, BrowseBuilder, BrowseBy, BrowseStart, Page};
 pub use by_code::{ByCode, ByCodeBuilder, LookupCode};
 pub use by_disc::{DiscIdResult, DiscLookup, DiscLookupBuilder};
 pub use by_url::{ByUrlsBuilder, MAX_URLS_PER_REQUEST, UrlLookup};
+pub use genres::{AllGenres, GenreNames, GenreNamesBuilder, GenresBuilder};
 pub use include::{
     AreaBrowseInc, AreaInc, ArtistBrowseInc, ArtistInc, Entity, EventBrowseInc, EventInc,
     GenreBrowseInc, GenreInc, Include, InstrumentBrowseInc, InstrumentInc, LabelBrowseInc,

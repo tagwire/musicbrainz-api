@@ -208,11 +208,20 @@ fn browse_fixtures() {
     check_lists::<Event>("browse-event", "events", &mut report);
     check_lists::<Place>("browse-place", "places", &mut report);
     check_lists::<Work>("browse-work", "works", &mut report);
+    check_lists::<Genre>("genre-all", "genres", &mut report);
     // The page envelope itself, where a `Browsable` entity exists.
     for path in fixtures("browse-artist") {
         let (_, ignored): (Page<Artist>, _) = decode_str(&read(&path), &name(&path));
         if !ignored.is_empty() {
             report.push(format!("{}: page ignored {ignored:?}", name(&path)));
+        }
+    }
+    let genre_pages = fixtures("genre-all");
+    assert!(!genre_pages.is_empty(), "no genre-all fixture");
+    for path in genre_pages {
+        let (page, ignored): (Page<Genre>, _) = decode_str(&read(&path), &name(&path));
+        if !ignored.is_empty() || page.items.is_empty() {
+            report.push(format!("{}: genre page {ignored:?}", name(&path)));
         }
     }
     assert!(report.is_empty(), "\n{}", report.join("\n"));
@@ -357,7 +366,13 @@ fn committed_fixtures_hold_no_supplementary_data() {
         for f in files {
             let f = f.unwrap().path();
             if f.extension().is_some_and(|e| e == "json") {
-                let v: serde_json::Value = serde_json::from_str(&read(&f)).unwrap();
+                let mut v: serde_json::Value = serde_json::from_str(&read(&f)).unwrap();
+                // The `genres` list of `genre/all` holds the genre entities
+                // themselves (core data); their content is still checked.
+                if name(&f).contains("/genre-all/") {
+                    let list = v.as_object_mut().and_then(|m| m.remove("genres"));
+                    walk(&list.unwrap_or_default(), &mut found, &name(&f));
+                }
                 walk(&v, &mut found, &name(&f));
             }
         }
