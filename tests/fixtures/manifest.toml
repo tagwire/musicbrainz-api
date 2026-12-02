@@ -681,3 +681,45 @@ query = [["area", "a640b45c-c173-49b1-8030-973603e895b5"], ["inc", "aliases"], [
 file = "browse-work/by-artist.json"
 path = ["work"]
 query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]
+
+# Phase 2 searches. The instrument searches also give MBIDs for instrument lookups.
+
+[[case]]
+file = "search-area/washington.json"
+path = ["area"]
+query = [["query", "area:washington AND type:subdivision"], ["limit", "5"]]
+
+[[case]]
+file = "search-event/nirvana-concerts.json"
+path = ["event"]
+query = [["query", "arid:5b11f4ce-a62d-471e-81fc-a69a8278c7da AND type:concert"], ["limit", "5"]]
+
+[[case]]
+file = "search-instrument/guitar.json"
+path = ["instrument"]
+query = [["query", "instrument:guitar"], ["limit", "5"]]
+
+[[case]]
+file = "search-instrument/genre-seed.json"
+path = ["instrument"]
+query = [["query", "type:\"string instrument\""], ["limit", "5"]]
+
+[[case]]
+file = "search-place/studios-seattle.json"
+path = ["place"]
+query = [["query", "type:studio AND area:seattle"], ["limit", "5"]]
+
+[[case]]
+file = "search-series/peel.json"
+path = ["series"]
+query = [["query", "series:peel"], ["limit", "5"]]
+
+[[case]]
+file = "search-work/teen-spirit.json"
+path = ["work"]
+query = [["query", "work:\"smells like teen spirit\""], ["limit", "5"]]
+
+[[case]]
+file = "search-url/wikidata-nirvana.json"
+path = ["url"]
+query = [["query", "targetid:5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]

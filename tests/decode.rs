@@ -223,6 +223,13 @@ fn search_fixtures() {
     check_lists::<ReleaseGroup>("search-release-group", "release-groups", &mut report);
     check_lists::<Recording>("search-recording", "recordings", &mut report);
     check_lists::<Label>("search-label", "labels", &mut report);
+    check_lists::<Area>("search-area", "areas", &mut report);
+    check_lists::<Event>("search-event", "events", &mut report);
+    check_lists::<Instrument>("search-instrument", "instruments", &mut report);
+    check_lists::<Place>("search-place", "places", &mut report);
+    check_lists::<Series>("search-series", "series", &mut report);
+    check_lists::<Work>("search-work", "works", &mut report);
+    check_lists::<Url>("search-url", "urls", &mut report);
     assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 

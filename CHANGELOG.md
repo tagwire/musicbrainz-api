@@ -13,6 +13,9 @@ adheres to [Semantic Versioning](https://semver.org/).
 - Browse of events (by area, artist, collection, event, place), places (by
   area, collection), works (by artist, collection), and areas, genres,
   instruments and series (by collection), with their browse includes.
+- Typed search queries for areas, events, instruments, places, series,
+  works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
+  schemas.
 
 ### Changed
 

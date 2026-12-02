@@ -21,8 +21,9 @@ pub use lookup::Lookup;
 pub use paginate::PagedEndpoint;
 pub(crate) use paginate::Paginator;
 pub use search::{
-    ArtistQuery, LabelQuery, RecordingQuery, ReleaseGroupQuery, ReleaseQuery, Scored, Search,
-    SearchBuilder, SearchPage, SearchQuery, Searchable,
+    AreaQuery, ArtistQuery, EventQuery, InstrumentQuery, LabelQuery, PlaceQuery, RecordingQuery,
+    ReleaseGroupQuery, ReleaseQuery, Scored, Search, SearchBuilder, SearchPage, SearchQuery,
+    Searchable, SeriesQuery, UrlQuery, WorkQuery,
 };
 
 /// Builder returned by `client.lookup(id)`; `send()` executes it.
