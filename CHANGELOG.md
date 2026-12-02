@@ -20,6 +20,11 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- An HTTP `429` (from a mirror or a proxy) is handled like a `503`: the
+  limiter slows down, the request is retried (writes included, as it was
+  not processed), and a final one becomes `Error::RateLimited`. It was an
+  `UnexpectedStatus` before.
+
 - A shared limiter applies the strictest settings among the clients of its
   host that are still alive, instead of the strictest ever requested in the
   process. Dropping a client (with its clones and in-flight requests)

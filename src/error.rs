@@ -28,8 +28,9 @@ pub enum Error {
     /// Network, TLS or timeout failure.
     #[error("transport error: {0}")]
     Transport(#[source] TransportError),
-    /// Still rate-limited (503) after the allowed attempts, or the wait
-    /// would exceed the request deadline.
+    /// Still rate-limited after the allowed attempts, or the wait would
+    /// exceed the request deadline. MusicBrainz refuses with `503`; a `429`
+    /// (from a mirror or a proxy) is handled the same way.
     ///
     /// `cause` tells the two apart: [`RateLimitCause::Refused`] when the
     /// server refused the request, [`RateLimitCause::NoSlotBeforeDeadline`]
@@ -218,7 +219,7 @@ pub(crate) fn from_status(resp: &RawResponse) -> Error {
         400 => Error::BadRequest { message, help },
         401 | 403 => Error::Unauthorized,
         404 => Error::NotFound,
-        503 => Error::RateLimited {
+        429 | 503 => Error::RateLimited {
             retry_after,
             saturated: false,
             scope: RateLimitScope::from_headers(&resp.headers),
@@ -345,6 +346,14 @@ mod tests {
             }
             other => unreachable!("{other:?}"),
         }
+        let too_many = RawResponse::new(429, Headers::new(), Vec::new());
+        assert!(matches!(
+            from_status(&too_many),
+            Error::RateLimited {
+                cause: RateLimitCause::Refused,
+                ..
+            }
+        ));
         let html = RawResponse::new(404, Headers::new(), b"<html>".to_vec());
         assert!(from_status(&html).is_not_found());
     }
