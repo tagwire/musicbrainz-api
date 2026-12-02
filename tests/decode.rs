@@ -202,6 +202,9 @@ fn browse_fixtures() {
     check_lists::<ReleaseGroup>("browse-release-group", "release-groups", &mut report);
     check_lists::<Recording>("browse-recording", "recordings", &mut report);
     check_lists::<Label>("browse-label", "labels", &mut report);
+    check_lists::<Event>("browse-event", "events", &mut report);
+    check_lists::<Place>("browse-place", "places", &mut report);
+    check_lists::<Work>("browse-work", "works", &mut report);
     // The page envelope itself, where a `Browsable` entity exists.
     for path in fixtures("browse-artist") {
         let (_, ignored): (Page<Artist>, _) = decode_str(&read(&path), &name(&path));

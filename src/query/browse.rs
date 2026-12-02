@@ -14,15 +14,16 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use super::Limit;
 use super::filter::Filters;
 use super::include::{
-    ArtistBrowseInc, Entity, IncSet, Include, LabelBrowseInc, RecordingBrowseInc, ReleaseBrowseInc,
-    ReleaseGroupBrowseInc, Rule, rule,
+    AreaBrowseInc, ArtistBrowseInc, Entity, EventBrowseInc, GenreBrowseInc, IncSet, Include,
+    InstrumentBrowseInc, LabelBrowseInc, PlaceBrowseInc, RecordingBrowseInc, ReleaseBrowseInc,
+    ReleaseGroupBrowseInc, Rule, SeriesBrowseInc, WorkBrowseInc, rule,
 };
 use crate::endpoint::{Endpoint, PathWriter, QueryWriter, parse_json};
 use crate::error::Error;
 use crate::ids::{AnyMbid, Collection, Mbid};
 use crate::model::{
-    Area, Artist, Label, Recording, Release, ReleaseGroup, ReleaseGroupType, ReleaseStatus, Track,
-    Work,
+    Area, Artist, Event, Genre, Instrument, Label, Place, Recording, Release, ReleaseGroup,
+    ReleaseGroupType, ReleaseStatus, Series, Track, Work,
 };
 use crate::transport::RawResponse;
 
@@ -50,7 +51,8 @@ pub trait BrowseBy<L>: Browsable {
     const PARAM: &'static str;
 }
 
-/// The table of 01-reference-api.md §5, for the entities of phase 1.
+/// The table of 01-reference-api.md §5 (browse by collection is listed
+/// but has no fixture yet).
 macro_rules! browsable {
     ($entity:ty, $list:literal, $inc:ty, [$($rules:expr),*], { $( $linked:ty => $param:literal ),+ $(,)? }) => {
         impl Browsable for $entity {
@@ -99,6 +101,34 @@ browsable!(ReleaseGroup, "release-groups", ReleaseGroupBrowseInc, [], {
     Artist => "artist",
     Collection => "collection",
     Release => "release",
+});
+// Phase 2.
+browsable!(Area, "areas", AreaBrowseInc, [], {
+    Collection => "collection",
+});
+browsable!(Event, "events", EventBrowseInc, [], {
+    Area => "area",
+    Artist => "artist",
+    Collection => "collection",
+    Event => "event",
+    Place => "place",
+});
+browsable!(Genre, "genres", GenreBrowseInc, [], {
+    Collection => "collection",
+});
+browsable!(Instrument, "instruments", InstrumentBrowseInc, [], {
+    Collection => "collection",
+});
+browsable!(Place, "places", PlaceBrowseInc, [], {
+    Area => "area",
+    Collection => "collection",
+});
+browsable!(Series, "series", SeriesBrowseInc, [], {
+    Collection => "collection",
+});
+browsable!(Work, "works", WorkBrowseInc, [], {
+    Artist => "artist",
+    Collection => "collection",
 });
 
 /// One page of results.
@@ -442,6 +472,86 @@ mod tests {
         let again: Page<Artist> =
             serde_json::from_str(&serde_json::to_string(&page).unwrap()).unwrap();
         assert_eq!(again, page);
+    }
+
+    /// Phase 2: the list key of series equals its path.
+    #[test]
+    fn series_and_work_pages() {
+        let page: Page<Series> = serde_json::from_str(
+            r#"{"series-count": 1, "series-offset": 0, "series": [
+                {"id": "08680475-5910-4454-bf74-c8a317366f9e", "name": "S", "disambiguation": ""}
+            ]}"#,
+        )
+        .unwrap();
+        assert_eq!((page.count, page.items.len()), (1, 1));
+        let page: Page<Work> =
+            serde_json::from_str(r#"{"work-count": 300, "work-offset": 25, "works": []}"#).unwrap();
+        assert_eq!((page.count, page.offset), (300, 25));
+    }
+
+    /// Phase 2 browses: parameter from the identifier's type, own includes.
+    #[test]
+    fn phase_2_browse_urls() {
+        const ID: &str = "00000000-0000-4000-8000-000000000001";
+        let settings = crate::config::Settings {
+            user_agent: Some(
+                crate::config::UserAgent::new("T", "1", crate::config::Contact::email("t@e.org"))
+                    .unwrap(),
+            ),
+            ..crate::config::Settings::default()
+        };
+        let url = |r: Result<crate::transport::HttpRequest, Error>| r.unwrap().url;
+        let base = "https://musicbrainz.org/ws/2";
+        let place: Mbid<Place> = ID.parse().unwrap();
+        let area: Mbid<Area> = ID.parse().unwrap();
+        let artist: Mbid<Artist> = ID.parse().unwrap();
+        let event: Mbid<Event> = ID.parse().unwrap();
+        let collection: Mbid<Collection> = ID.parse().unwrap();
+        assert_eq!(
+            url(build_request(
+                &settings,
+                &Browse::<Event>::by(place).with(EventBrowseInc::Aliases)
+            )),
+            format!("{base}/event?place={ID}&inc=aliases&fmt=json")
+        );
+        assert_eq!(
+            url(build_request(&settings, &Browse::<Event>::by(event))),
+            format!("{base}/event?event={ID}&fmt=json")
+        );
+        assert_eq!(
+            url(build_request(&settings, &Browse::<Place>::by(area))),
+            format!("{base}/place?area={ID}&fmt=json")
+        );
+        assert_eq!(
+            url(build_request(
+                &settings,
+                &Browse::<Work>::by(artist).with(WorkBrowseInc::from(super::super::Rel::Recording))
+            )),
+            format!("{base}/work?artist={ID}&inc=recording-rels&fmt=json")
+        );
+        for (got, path) in [
+            (
+                url(build_request(&settings, &Browse::<Area>::by(collection))),
+                "area",
+            ),
+            (
+                url(build_request(&settings, &Browse::<Genre>::by(collection))),
+                "genre",
+            ),
+            (
+                url(build_request(
+                    &settings,
+                    &Browse::<Instrument>::by(collection),
+                )),
+                "instrument",
+            ),
+            (
+                url(build_request(&settings, &Browse::<Series>::by(collection))),
+                "series",
+            ),
+        ] {
+            assert_eq!(got, format!("{base}/{path}?collection={ID}&fmt=json"));
+        }
     }
 
     #[test]

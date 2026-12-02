@@ -41,7 +41,9 @@ musicbrainz-api = { git = "https://github.com/tagwire/musicbrainz-api" }
 | Release group | ✅ | ✅ | ✅ |
 | Recording | ✅ | ✅ | ✅ |
 | Label | ✅ | ✅ | ✅ |
-| Area, event, genre, instrument, place, series, work, URL | ✅ | | |
+| Event, place, work | ✅ | ✅ | |
+| Area, genre, instrument, series | ✅ | by collection | |
+| URL | ✅ | | |
 
 Browse and search of the other entities, non-MBID lookups (disc ID,
 ISRC…), collections and submissions come in later versions.

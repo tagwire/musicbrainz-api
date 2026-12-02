@@ -452,6 +452,76 @@ include_enum! {
     UrlInc {} + rels
 }
 
+include_enum! {
+    /// Includes of an area browse.
+    AreaBrowseInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of an event browse.
+    EventBrowseInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a genre browse.
+    GenreBrowseInc {
+        Annotation = "annotation",
+    }
+}
+
+include_enum! {
+    /// Includes of an instrument browse.
+    InstrumentBrowseInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a place browse (no ratings).
+    PlaceBrowseInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a series browse (no ratings).
+    SeriesBrowseInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Genres = "genres",
+    } + rels
+}
+
+include_enum! {
+    /// Includes of a work browse.
+    WorkBrowseInc {
+        Aliases = "aliases",
+        Annotation = "annotation",
+        Tags = "tags",
+        Ratings = "ratings",
+        Genres = "genres",
+    } + rels
+}
+
 /// Entities that can be looked up by MBID.
 ///
 /// Sealed (through [`MbidKind`](crate::ids::MbidKind)).

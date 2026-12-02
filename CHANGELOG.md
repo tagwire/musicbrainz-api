@@ -10,6 +10,9 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 - Lookup of areas, events, genres, instruments, places, series, works and
   URLs, with their own typed includes (`AreaInc`, `EventInc`…).
+- Browse of events (by area, artist, collection, event, place), places (by
+  area, collection), works (by artist, collection), and areas, genres,
+  instruments and series (by collection), with their browse includes.
 
 ### Changed
 

@@ -661,3 +661,23 @@ inc = ["artist-rels"]
 file = "url/youtube.json"
 path = ["url", "0301e242-baea-4ab9-be3f-d2d03158e945"]
 inc = ["recording-rels", "release-rels"]
+
+[[case]]
+file = "browse-event/by-artist.json"
+path = ["event"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]
+
+[[case]]
+file = "browse-event/by-place.json"
+path = ["event"]
+query = [["place", "cf9bbd28-5023-430d-9ddd-dff6b739506c"], ["limit", "5"]]
+
+[[case]]
+file = "browse-place/by-area.json"
+path = ["place"]
+query = [["area", "a640b45c-c173-49b1-8030-973603e895b5"], ["inc", "aliases"], ["limit", "5"]]
+
+[[case]]
+file = "browse-work/by-artist.json"
+path = ["work"]
+query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]
