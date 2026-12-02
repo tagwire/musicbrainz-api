@@ -221,39 +221,64 @@ impl Limiter {
     /// Reserves the next free slot. The caller must wait `wait()` before sending.
     #[cfg(test)]
     pub(crate) fn reserve(self: &Arc<Self>, now: Instant) -> Reservation {
-        self.reserve_at(now, SystemTime::now())
+        self.reserve_within(now, SystemTime::now(), Duration::MAX)
+            .unwrap_or_else(|| unreachable!("no slot is beyond Duration::MAX"))
     }
 
-    /// Same as [`reserve`](Self::reserve), with the wall clock used by the
-    /// machine-wide coordination.
-    pub(crate) fn reserve_at(self: &Arc<Self>, now: Instant, wall: SystemTime) -> Reservation {
-        let (local, spacing) = {
+    /// Reserves the next free slot if the wait is shorter than `max_wait`;
+    /// otherwise takes nothing and returns `None`. A refused reservation
+    /// must not push the next slot back: requests failing at once on their
+    /// deadline would otherwise lock the limiter out for good. `wall` is the
+    /// clock of the machine-wide coordination.
+    pub(crate) fn reserve_within(
+        self: &Arc<Self>,
+        now: Instant,
+        wall: SystemTime,
+        max_wait: Duration,
+    ) -> Option<Reservation> {
+        let (local, spacing, taken) = {
             let mut st = self.lock();
-            let slot = st.next_slot.map_or(now, |next| next.max(now));
-            st.next_slot = Some(add(slot, st.spacing()));
-            (slot.saturating_duration_since(now), st.spacing())
+            let previous = st.next_slot;
+            let slot = previous.map_or(now, |next| next.max(now));
+            let local = slot.saturating_duration_since(now);
+            if local >= max_wait && !local.is_zero() {
+                return None;
+            }
+            let next = add(slot, st.spacing());
+            st.next_slot = Some(next);
+            (local, st.spacing(), (previous, next))
         };
         // The machine-wide slot is taken outside the lock (file I/O).
         #[cfg(feature = "cross-process")]
         let wait = self
             .machine
             .get()
-            .and_then(|m| m.reserve(wall, spacing))
+            .and_then(|m| m.reserve(wall, spacing, max_wait))
             .map_or(local, |machine| machine.max(local));
         #[cfg(not(feature = "cross-process"))]
         let wait = {
             let _ = (wall, spacing);
             local
         };
+        if wait >= max_wait && !wait.is_zero() {
+            // Refused by the machine-wide slot: give the local slot back,
+            // unless another reservation came after it.
+            let mut st = self.lock();
+            let (previous, next) = taken;
+            if st.next_slot == Some(next) {
+                st.next_slot = previous;
+            }
+            return None;
+        }
         {
             let mut st = self.lock();
             st.waited_total = st.waited_total.saturating_add(wait);
         }
         self.queued.fetch_add(1, Ordering::Relaxed);
-        Reservation {
+        Some(Reservation {
             limiter: Arc::clone(self),
             wait,
-        }
+        })
     }
 
     /// Applies a policy decision.
@@ -675,6 +700,57 @@ mod tests {
                 new_interval: ms(4000)
             }
         );
+    }
+
+    /// A reservation refused for being too late takes nothing.
+    #[test]
+    fn a_refused_reservation_takes_nothing() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        let wall = SystemTime::now();
+        drop(l.reserve(t0));
+        for _ in 0..100 {
+            assert!(l.reserve_within(t0, wall, ms(1_000)).is_none());
+            assert!(l.reserve_within(t0, wall, BASE).is_none());
+        }
+        assert_eq!(l.stats().queued, 0);
+        // Just long enough: the very next slot.
+        let r = l.reserve_within(t0, wall, BASE + ms(1)).unwrap();
+        assert_eq!(r.wait(), BASE);
+        // A free slot is never refused, even with no time left.
+        let later = t0 + ms(10_000);
+        assert_eq!(
+            l.reserve_within(later, wall, Duration::ZERO)
+                .unwrap()
+                .wait(),
+            Duration::ZERO
+        );
+    }
+
+    /// Refused by the machine-wide slot: the local slot is given back.
+    #[cfg(feature = "cross-process")]
+    #[test]
+    fn a_machine_refusal_gives_the_local_slot_back() {
+        let dir = std::env::temp_dir().join(format!(
+            "mb-limiter-refusal-{}-{:?}",
+            std::process::id(),
+            Instant::now()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        let wall = SystemTime::now();
+        // Another process holds the machine slot 10 s ahead.
+        let other = super::super::cross_process::slot_file(&dir, "h");
+        for _ in 0..10 {
+            other.reserve(wall, Duration::from_secs(1), Duration::MAX);
+        }
+        let l = Limiter::new(LimiterConfig::default());
+        l.coordinate(super::super::cross_process::slot_file(&dir, "h"));
+        let t0 = Instant::now();
+        assert!(l.reserve_within(t0, wall, ms(5_000)).is_none());
+        // The machine slot frees up: the local slot is still the first one.
+        std::fs::remove_dir_all(&dir).unwrap();
+        let r = l.reserve_within(t0, wall, Duration::MAX).unwrap();
+        assert_eq!(r.wait(), Duration::ZERO);
     }
 
     #[test]

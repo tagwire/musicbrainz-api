@@ -128,17 +128,17 @@ impl Call {
         let Some(limiter) = &self.shared.limiter else {
             return self.send(now);
         };
-        let reservation = limiter.reserve_at(now, clock.wall);
+        let remaining = self.deadline.saturating_duration_since(now);
+        let Some(reservation) = limiter.reserve_within(now, clock.wall, remaining) else {
+            // The slot would come after the deadline: fail now, clearly,
+            // without taking it.
+            let err = self.rate_limited(None);
+            return self.finish(Err(err));
+        };
         let wait = reservation.wait();
         if wait.is_zero() {
             drop(reservation);
             return self.send(now);
-        }
-        if now.checked_add(wait).is_none_or(|t| t >= self.deadline) {
-            // The slot would come after the deadline: fail now, clearly.
-            drop(reservation);
-            let err = self.rate_limited(None);
-            return self.finish(Err(err));
         }
         self.state = State::Waiting(reservation);
         Step::Wait(wait)
@@ -178,9 +178,13 @@ impl Call {
         let retryable_status = matches!(resp.status, 502..=504);
         // ADR-011: writes are only retried on 503 (rate limit, refused before processing).
         let allowed = self.request.method.is_idempotent() || is_503;
-        // ADR-025: while saturated, refusals do not use up attempts; the
-        // request waits for the probes until its deadline.
-        let attempts_left = self.attempts < retry.max_attempts || (is_503 && self.is_saturated());
+        // ADR-024 amendment: with a limiter, a rate-limit refusal gives its
+        // attempt back. The limiter already spaces the retries, so only the
+        // deadline bounds them. Without a limiter, refusals use up attempts.
+        if is_503 && self.shared.limiter.is_some() {
+            self.attempts = self.attempts.saturating_sub(1);
+        }
+        let attempts_left = self.attempts < retry.max_attempts;
         // A final 503 becomes a RateLimited error carrying the saturation state.
         let give_up = |call: &Self, resp: RawResponse| {
             if is_503 {
@@ -527,6 +531,19 @@ mod tests {
         let r = run(
             settings(),
             Method::Get,
+            vec![Resp(502, &[]), Resp(504, &[]), Resp(502, &[])],
+        );
+        assert_eq!(r.result.unwrap().status, 502);
+        assert_eq!(r.sent.len(), 3);
+        // Without a limiter, refusals use up attempts too.
+        let s = Settings {
+            throttle: Throttle::disabled(),
+            rate_limit_opt_in: true,
+            ..settings()
+        };
+        let r = run(
+            s,
+            Method::Get,
             vec![Resp(503, &[]), Resp(503, &[]), Resp(503, &[])],
         );
         assert!(matches!(
@@ -537,6 +554,36 @@ mod tests {
             })
         ));
         assert_eq!(r.sent.len(), 3);
+    }
+
+    /// ADR-024 amendment: with a limiter, refusals give their attempt back;
+    /// only the deadline bounds them. Other failures still count.
+    #[test]
+    fn refusals_do_not_use_up_attempts() {
+        let script = vec![
+            Resp(503, &[("retry-after", "1")]),
+            Resp(502, &[]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(502, &[]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(200, &[]),
+        ];
+        let r = run(settings(), Method::Get, script);
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(r.sent.len(), 8);
+        // The third 502 is the third counted attempt: given up.
+        let script = vec![
+            Resp(502, &[]),
+            Resp(503, &[("retry-after", "1")]),
+            Resp(502, &[]),
+            Resp(502, &[]),
+            Resp(200, &[]),
+        ];
+        let r = run(settings(), Method::Get, script);
+        assert_eq!(r.result.unwrap().status, 502);
+        assert_eq!(r.sent.len(), 4);
     }
 
     #[test]
@@ -591,6 +638,41 @@ mod tests {
             limiter.record(Adjust::SlowDown { min_wait: None }, now);
         }
         assert_eq!(limiter.stats().mode, ThrottleMode::Saturated);
+    }
+
+    /// Requests failing at once on their deadline do not take the probe
+    /// slot: once it is due, the next request is sent. (Live session of
+    /// 2026-12-02: millions of refused reservations had pushed the slot a
+    /// year ahead, and the process never sent a request again.)
+    #[test]
+    fn deadline_failures_do_not_push_the_next_slot_back() {
+        let s = Settings {
+            deadline: Duration::from_secs(10),
+            ..settings()
+        };
+        let shared = Arc::new(Shared::new(s));
+        let t0 = Instant::now();
+        saturate(&shared, t0);
+        for i in 0..10_000 {
+            let r = run_shared(&shared, Method::Get, vec![], t0 + Duration::from_millis(i));
+            assert!(matches!(
+                r.result,
+                Err(Error::RateLimited {
+                    saturated: true,
+                    ..
+                })
+            ));
+            assert!(r.sent.is_empty());
+        }
+        // The probe slot (30 s after saturation) is still there.
+        let r = run_shared(
+            &shared,
+            Method::Get,
+            vec![Resp(200, &[])],
+            t0 + Duration::from_secs(25),
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(r.sent[0].0, t0 + Duration::from_secs(30));
     }
 
     /// ADR-025: during a saturation burst, a request waits for the probes

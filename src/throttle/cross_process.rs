@@ -55,12 +55,18 @@ impl SlotFile {
     }
 
     /// Reserves the next machine-wide slot; returns the wait, or `None` when
-    /// coordination is unavailable (the caller keeps its own slot).
-    pub(crate) fn reserve(&self, wall: SystemTime, interval: Duration) -> Option<Duration> {
+    /// coordination is unavailable (the caller keeps its own slot). A wait
+    /// of `max_wait` or more is returned without taking the slot.
+    pub(crate) fn reserve(
+        &self,
+        wall: SystemTime,
+        interval: Duration,
+        max_wait: Duration,
+    ) -> Option<Duration> {
         if self.disabled.load(Ordering::Relaxed) {
             return None;
         }
-        match self.try_reserve(wall, interval) {
+        match self.try_reserve(wall, interval, max_wait) {
             Ok(wait) => Some(wait),
             Err(e) => {
                 if !self.disabled.swap(true, Ordering::Relaxed) {
@@ -79,7 +85,12 @@ impl SlotFile {
         }
     }
 
-    fn try_reserve(&self, wall: SystemTime, interval: Duration) -> std::io::Result<Duration> {
+    fn try_reserve(
+        &self,
+        wall: SystemTime,
+        interval: Duration,
+        max_wait: Duration,
+    ) -> std::io::Result<Duration> {
         if let Some(dir) = self.path.parent() {
             std::fs::create_dir_all(dir)?;
         }
@@ -101,11 +112,16 @@ impl SlotFile {
             };
             let now_ms = millis(wall.duration_since(UNIX_EPOCH).unwrap_or_default());
             let (slot, next) = next_slot(read, now_ms, millis(interval));
+            let wait = Duration::from_millis(slot.saturating_sub(now_ms));
+            if wait >= max_wait && !wait.is_zero() {
+                // Too late for the caller: the slot stays free.
+                return Ok(wait);
+            }
             file.seek(SeekFrom::Start(0))?;
             file.write_all(&next.to_le_bytes())?;
             file.set_len(8)?;
             file.flush()?;
-            Ok(Duration::from_millis(slot.saturating_sub(now_ms)))
+            Ok(wait)
         })();
         let unlocked = fs4::FileExt::unlock(&file);
         let wait = result?;
@@ -217,8 +233,35 @@ mod tests {
         assert!(f.path.ends_with("https___musicbrainz.org_443.slot"));
         let wall = SystemTime::now();
         let interval = Duration::from_millis(1_100);
-        let waits: Vec<_> = (0..3).map(|_| f.reserve(wall, interval).unwrap()).collect();
+        let waits: Vec<_> = (0..3)
+            .map(|_| f.reserve(wall, interval, Duration::MAX).unwrap())
+            .collect();
         assert_eq!(waits, [Duration::ZERO, interval, interval * 2]);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    /// A slot too far for the caller is reported but not taken.
+    #[test]
+    fn a_slot_beyond_max_wait_is_not_taken() {
+        let dir = temp_dir("max-wait");
+        let f = slot_file(&dir, "h");
+        let wall = SystemTime::now();
+        let interval = Duration::from_millis(1_100);
+        assert_eq!(
+            f.reserve(wall, interval, Duration::MAX),
+            Some(Duration::ZERO)
+        );
+        for _ in 0..5 {
+            assert_eq!(f.reserve(wall, interval, interval), Some(interval));
+        }
+        assert_eq!(f.reserve(wall, interval, Duration::MAX), Some(interval));
+        assert_eq!(f.reserve(wall, interval, Duration::MAX), Some(interval * 2));
+        // A free slot is taken even with no time left.
+        let later = wall + interval * 10;
+        assert_eq!(
+            f.reserve(later, interval, Duration::ZERO),
+            Some(Duration::ZERO)
+        );
         std::fs::remove_dir_all(dir).unwrap();
     }
 
@@ -230,14 +273,14 @@ mod tests {
         std::fs::write(&f.path, b"xyz").unwrap();
         let wall = SystemTime::now();
         assert_eq!(
-            f.reserve(wall, Duration::from_secs(1)),
+            f.reserve(wall, Duration::from_secs(1), Duration::MAX),
             Some(Duration::ZERO)
         );
         // A slot one hour ahead (another machine's clock): ignored.
         let ahead = millis(wall.duration_since(UNIX_EPOCH).unwrap()) + 3_600_000;
         std::fs::write(&f.path, ahead.to_le_bytes()).unwrap();
         assert_eq!(
-            f.reserve(wall, Duration::from_secs(1)),
+            f.reserve(wall, Duration::from_secs(1), Duration::MAX),
             Some(Duration::ZERO)
         );
         std::fs::remove_dir_all(dir).unwrap();
@@ -306,13 +349,13 @@ mod tests {
         let wall = SystemTime::now();
         // Root can write anywhere: only check when the directory is really read-only.
         if std::fs::write(dir.join("probe"), b"").is_err() {
-            assert_eq!(f.reserve(wall, Duration::from_secs(1)), None);
+            assert_eq!(f.reserve(wall, Duration::from_secs(1), Duration::MAX), None);
             assert!(f.disabled.load(Ordering::Relaxed));
         }
         std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o700)).unwrap();
         // Disabled for good, even once writable again.
         if f.disabled.load(Ordering::Relaxed) {
-            assert_eq!(f.reserve(wall, Duration::from_secs(1)), None);
+            assert_eq!(f.reserve(wall, Duration::from_secs(1), Duration::MAX), None);
         }
         std::fs::remove_dir_all(dir).unwrap();
     }
