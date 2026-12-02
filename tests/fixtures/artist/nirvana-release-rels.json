@@ -1,0 +1,888 @@
+{
+  "area": {
+    "disambiguation": "",
+    "id": "489ce91b-6658-3307-9877-795b68554c98",
+    "iso-3166-1-codes": [
+      "US"
+    ],
+    "name": "United States",
+    "sort-name": "United States",
+    "type": null,
+    "type-id": null
+  },
+  "begin-area": {
+    "disambiguation": "",
+    "id": "a640b45c-c173-49b1-8030-973603e895b5",
+    "name": "Aberdeen",
+    "sort-name": "Aberdeen",
+    "type": null,
+    "type-id": null
+  },
+  "country": "US",
+  "disambiguation": "1980s–1990s US grunge band",
+  "end-area": null,
+  "gender": null,
+  "gender-id": null,
+  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+  "ipis": [],
+  "isnis": [
+    "0000000123486830"
+  ],
+  "life-span": {
+    "begin": "1987",
+    "end": "1994-04-05",
+    "ended": true
+  },
+  "name": "Nirvana",
+  "relations": [
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "015775166622",
+        "country": "US",
+        "date": "1996-03-12",
+        "disambiguation": "",
+        "id": "9dce399d-3ec7-34a4-97d0-b4bac54e5f08",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1996-03-12"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "engineer",
+      "type-id": "87e922ba-872e-418a-9f41-0a63aa3c30cc"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "777497492006",
+        "country": "CA",
+        "date": "1991",
+        "disambiguation": "columbia house edition",
+        "id": "4cbf7629-4695-3885-9aca-a639e62ba4ab",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+              "iso-3166-1-codes": [
+                "CA"
+              ],
+              "name": "Canada",
+              "sort-name": "Canada",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1991"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "engineer",
+      "type-id": "87e922ba-872e-418a-9f41-0a63aa3c30cc"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "015775125810",
+        "country": "US",
+        "date": "1996-04",
+        "disambiguation": "200 gram, remastered",
+        "id": "7fcef9db-4772-4960-8bd3-cbad0d5432ca",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1996-04"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "engineer",
+      "type-id": "87e922ba-872e-418a-9f41-0a63aa3c30cc"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "720642442517",
+        "country": "XE",
+        "date": "2025",
+        "disambiguation": "MPO pressing",
+        "id": "a2b9938c-3f99-41dd-ba7b-80e2ef420aba",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "name": "Europe",
+              "sort-name": "Europe",
+              "type": null,
+              "type-id": null
+            },
+            "date": "2025"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "engineer",
+      "type-id": "87e922ba-872e-418a-9f41-0a63aa3c30cc"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "015775125810",
+        "country": "JP",
+        "date": "1996",
+        "disambiguation": "200 gram, remastered",
+        "id": "0436a889-bd7f-49ce-a899-6df9d61d3ca0",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+              "iso-3166-1-codes": [
+                "JP"
+              ],
+              "name": "Japan",
+              "sort-name": "Japan",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1996"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "engineer",
+      "type-id": "87e922ba-872e-418a-9f41-0a63aa3c30cc"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": "1988",
+      "direction": "forward",
+      "end": "1988",
+      "ended": true,
+      "release": {
+        "barcode": "720642450420",
+        "country": "XE",
+        "date": "1992-12-14",
+        "disambiguation": "Sonopress",
+        "id": "47c08833-b19b-4855-82c3-53e3b697cfc5",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "name": "Europe",
+              "sort-name": "Europe",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1992-12-14"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Incesticide"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "phonographic copyright",
+      "type-id": "01d3488d-8d2a-4cff-9226-5250404db4dc"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "720642472712",
+        "country": "US",
+        "date": "1994-11-01",
+        "disambiguation": "",
+        "id": "e5edb300-0df6-4089-87ae-ab4bfd20b66d",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1994-11-01"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "MTV Unplugged in New York"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "720642472743",
+        "country": "XE",
+        "date": "1994",
+        "disambiguation": "",
+        "id": "bc1dec8f-aa31-391c-bae7-5fcd5563a0f0",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "name": "Europe",
+              "sort-name": "Europe",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1994"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "MTV Unplugged in New York"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": null,
+        "country": "US",
+        "date": "1994-11-01",
+        "disambiguation": "",
+        "id": "924f3fc8-4f4c-337c-bd9b-7b30250cb11d",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1994-11-01"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "MTV Unplugged in New York"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "720642472729",
+        "country": "US",
+        "date": "1994-11-01",
+        "disambiguation": "",
+        "id": "856045e3-162f-39ef-80ab-0cb13d054b96",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1994-11-01"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "MTV Unplugged in New York"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "720642472729",
+        "country": "XE",
+        "date": "1994",
+        "disambiguation": "",
+        "id": "34749ba4-c4c7-3354-9619-1b0f88d8222b",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "name": "Europe",
+              "sort-name": "Europe",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1994"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "MTV Unplugged in New York"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "4988005560865",
+        "country": "JP",
+        "date": "2009-06-24",
+        "disambiguation": "",
+        "id": "38c769e9-570a-3282-843f-f4dc3d4d156f",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+              "iso-3166-1-codes": [
+                "JP"
+              ],
+              "name": "Japan",
+              "sort-name": "Japan",
+              "type": null,
+              "type-id": null
+            },
+            "date": "2009-06-24"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "MTV Unplugged in New York"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "892001002332",
+        "country": "US",
+        "date": "2009",
+        "disambiguation": "",
+        "id": "b527f0f7-7735-3c77-add1-09a9e4a20abb",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "2009"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "MTV Unplugged in New York"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "015775166622",
+        "country": "US",
+        "date": "1996-03-12",
+        "disambiguation": "",
+        "id": "9dce399d-3ec7-34a4-97d0-b4bac54e5f08",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1996-03-12"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "777497492006",
+        "country": "CA",
+        "date": "1991",
+        "disambiguation": "columbia house edition",
+        "id": "4cbf7629-4695-3885-9aca-a639e62ba4ab",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+              "iso-3166-1-codes": [
+                "CA"
+              ],
+              "name": "Canada",
+              "sort-name": "Canada",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1991"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "015775125810",
+        "country": "US",
+        "date": "1996-04",
+        "disambiguation": "200 gram, remastered",
+        "id": "7fcef9db-4772-4960-8bd3-cbad0d5432ca",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1996-04"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "720642442517",
+        "country": "XE",
+        "date": "2025",
+        "disambiguation": "MPO pressing",
+        "id": "a2b9938c-3f99-41dd-ba7b-80e2ef420aba",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "name": "Europe",
+              "sort-name": "Europe",
+              "type": null,
+              "type-id": null
+            },
+            "date": "2025"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "release": {
+        "barcode": "015775125810",
+        "country": "JP",
+        "date": "1996",
+        "disambiguation": "200 gram, remastered",
+        "id": "0436a889-bd7f-49ce-a899-6df9d61d3ca0",
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+              "iso-3166-1-codes": [
+                "JP"
+              ],
+              "name": "Japan",
+              "sort-name": "Japan",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1996"
+          }
+        ],
+        "status": null,
+        "status-id": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Nevermind"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "release",
+      "type": "producer",
+      "type-id": "8bf377ba-8d71-4ecc-97f2-7bb2d8a2a75f"
+    }
+  ],
+  "sort-name": "Nirvana",
+  "type": "Group",
+  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+}

@@ -1,0 +1,611 @@
+{
+  "aliases": [
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Down on the Street / Smells Like Teen Spirit",
+      "primary": null,
+      "sort-name": "Down on the Street / Smells Like Teen Spirit",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (1/93)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (1/93)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (Adam Freeland remix)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (Adam Freeland remix)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (Butch Vig mix)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (Butch Vig mix)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (Dirty Dub Hole mix)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (Dirty Dub Hole mix)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (Dirty Funker remix)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (Dirty Funker remix)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (Gothic version)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (Gothic version)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (LP version)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (LP version)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (Live on the World TV Show) (11/91)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (Live on the World TV Show) (11/91)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (Seattle, WA, Rock & Environmet Fest)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (Seattle, WA, Rock & Environmet Fest)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (Top of the Pops)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (Top of the Pops)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (boom box version)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (boom box version)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (edit)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (edit)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (incomplete)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (incomplete)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (live - 10 Jan 92, Mt)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (live - 10 Jan 92, Mt)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (rehearsal demo, 1991)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (rehearsal demo, 1991)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (soundcheck)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (soundcheck)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (tease)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (tease)",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit (untitled remix)",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit (untitled remix)",
+      "type": null,
+      "type-id": null
+    }
+  ],
+  "attributes": [
+    {
+      "type": "APA ID",
+      "type-id": "84afca1d-80dc-4d44-8d7a-e1e84e70aa65",
+      "value": "2167569"
+    },
+    {
+      "type": "COMPASS ID",
+      "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+      "value": "9920946"
+    },
+    {
+      "type": "COMPASS ID",
+      "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+      "value": "8764942"
+    },
+    {
+      "type": "COMPASS ID",
+      "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+      "value": "8444033"
+    },
+    {
+      "type": "COMPASS ID",
+      "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+      "value": "5944193"
+    },
+    {
+      "type": "COMPASS ID",
+      "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+      "value": "243711"
+    },
+    {
+      "type": "COMPASS ID",
+      "type-id": "5ea37343-be89-4cd0-8a37-f471738df641",
+      "value": "18992250"
+    },
+    {
+      "type": "AGADU ID",
+      "type-id": "27ea7f59-9f9c-4aee-b31a-61109ac03819",
+      "value": "5928415"
+    },
+    {
+      "type": "SACVEN ID",
+      "type-id": "91064561-0c00-4574-ad18-247c7216675f",
+      "value": "3250606"
+    },
+    {
+      "type": "APDAYC ID",
+      "type-id": "b66d6f47-2a58-4bc1-ac75-b44c47a198f8",
+      "value": "9939614"
+    },
+    {
+      "type": "APDAYC ID",
+      "type-id": "b66d6f47-2a58-4bc1-ac75-b44c47a198f8",
+      "value": "2404848"
+    },
+    {
+      "type": "SAYCE ID",
+      "type-id": "4bcbb212-a973-46ee-8160-e9f0f89ca6ef",
+      "value": "2819781"
+    },
+    {
+      "type": "SAYCO ID",
+      "type-id": "4439b1a5-47da-4774-9caa-8b8589129297",
+      "value": "2819781"
+    },
+    {
+      "type": "SAYCO ID",
+      "type-id": "4439b1a5-47da-4774-9caa-8b8589129297",
+      "value": "11423750"
+    },
+    {
+      "type": "AMRA ID",
+      "type-id": "46f95ee0-123f-4f8e-8ccc-54c7c652dda0",
+      "value": "AWK178666"
+    },
+    {
+      "type": "ECAD ID",
+      "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+      "value": "6448059"
+    },
+    {
+      "type": "ECAD ID",
+      "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+      "value": "6068442"
+    },
+    {
+      "type": "ECAD ID",
+      "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+      "value": "15485281"
+    },
+    {
+      "type": "ECAD ID",
+      "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+      "value": "14537094"
+    },
+    {
+      "type": "ECAD ID",
+      "type-id": "d37a8c27-8f83-47c7-954d-175d35759990",
+      "value": "11835443"
+    },
+    {
+      "type": "SIAE ID",
+      "type-id": "2e4f9e12-d094-4bd0-b4dd-a560cc5c4977",
+      "value": "91356086500"
+    },
+    {
+      "type": "SPA ID",
+      "type-id": "f15e9a05-231e-415b-8b7d-8ec44c736bde",
+      "value": "306976"
+    },
+    {
+      "type": "PRS tune code",
+      "type-id": "cd76035f-b94e-4e47-850d-aa2cd825d1a6",
+      "value": "6975035H"
+    },
+    {
+      "type": "SABAM ID",
+      "type-id": "b2e4067b-a9e4-44fb-bfcd-3c1fc41dc06d",
+      "value": "318429100"
+    },
+    {
+      "type": "BUMA/STEMRA ID",
+      "type-id": "a6492434-b847-4f1b-9869-9184ade990ed",
+      "value": "W-000934778"
+    },
+    {
+      "type": "SADAIC ID",
+      "type-id": "d8aa6512-314a-478d-bd30-e8d7411509cb",
+      "value": "730886"
+    },
+    {
+      "type": "AKM ID",
+      "type-id": "eee68598-7f51-44a7-bd5a-fc728f1854d2",
+      "value": "184100501"
+    },
+    {
+      "type": "SACEM ID",
+      "type-id": "d08147e2-d167-3c2b-bbe4-af6643a194f9",
+      "value": "91 317 340 11"
+    },
+    {
+      "type": "SACEM ID",
+      "type-id": "d08147e2-d167-3c2b-bbe4-af6643a194f9",
+      "value": "22 416 706 11"
+    },
+    {
+      "type": "SGAE ID",
+      "type-id": "6a200b13-ca08-3b32-87a9-7aaa46368d75",
+      "value": "2.351.038"
+    },
+    {
+      "type": "APRA ID",
+      "type-id": "bdf50af8-0881-322a-8ab7-f031a4935d04",
+      "value": "GW50116447"
+    },
+    {
+      "type": "APRA ID",
+      "type-id": "bdf50af8-0881-322a-8ab7-f031a4935d04",
+      "value": "GW33205221"
+    },
+    {
+      "type": "APRA ID",
+      "type-id": "bdf50af8-0881-322a-8ab7-f031a4935d04",
+      "value": "GW04198376"
+    },
+    {
+      "type": "SOCAN ID",
+      "type-id": "00370bc6-7388-34a1-aa5b-b0e081ccb53d",
+      "value": "12432447"
+    },
+    {
+      "type": "GEMA ID",
+      "type-id": "01eeee67-f514-3801-bdce-279e04872f91",
+      "value": "9152287-001"
+    },
+    {
+      "type": "GEMA ID",
+      "type-id": "01eeee67-f514-3801-bdce-279e04872f91",
+      "value": "2743524-001"
+    },
+    {
+      "type": "SESAC ID",
+      "type-id": "d05fce14-b3d7-370c-8655-e27ac2e4e290",
+      "value": "576034"
+    },
+    {
+      "type": "BMI ID",
+      "type-id": "c8ac7e55-fd45-3002-9f89-e8b43911a479",
+      "value": "1358504"
+    },
+    {
+      "type": "ASCAP ID",
+      "type-id": "d833318c-6c6a-370e-8b16-9cb15873ba76",
+      "value": "905650303"
+    },
+    {
+      "type": "JASRAC ID",
+      "type-id": "31048fcc-3dbb-3979-8f85-805afb933e0c",
+      "value": "0A5-7732-8"
+    }
+  ],
+  "disambiguation": "",
+  "id": "9840e142-269d-3fa3-9805-041a9235c18a",
+  "iswcs": [
+    "T-070.243.691-6"
+  ],
+  "language": "eng",
+  "languages": [
+    "eng"
+  ],
+  "relations": [
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "composer",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "4d5f891d-9bce-45ae-ad86-912dd27252fa",
+        "name": "Dave Grohl",
+        "sort-name": "Grohl, Dave",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "David Grohl",
+      "target-type": "artist",
+      "type": "composer",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "",
+        "id": "ac05e29f-0561-4445-bb26-5562d2389531",
+        "name": "Krist Novoselic",
+        "sort-name": "Novoselic, Krist",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "Chris Novoselic",
+      "target-type": "artist",
+      "type": "composer",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+    },
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "lead singer and guitarist for Nirvana",
+        "id": "3c9b356d-d1db-4f4e-a7a3-2d00c1d70255",
+        "name": "Kurt Cobain",
+        "sort-name": "Cobain, Kurt",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "lyricist",
+      "type-id": "3e48faba-ec01-47fd-8e89-30e81161661c"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "lyrics",
+      "type-id": "e38e65aa-75e0-42ba-ace0-072aeb91a538",
+      "url": {
+        "id": "18652bb4-69de-4fda-ae8c-17bf1d68ba36",
+        "resource": "https://genius.com/Nirvana-smells-like-teen-spirit-lyrics"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "secondhandsongs",
+      "type-id": "b80dff64-9560-445a-b824-c8b432d77a52",
+      "url": {
+        "id": "86b58d1e-08cc-4c73-abbf-8b2200c643f9",
+        "resource": "https://secondhandsongs.com/work/4468"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "songfacts",
+      "type-id": "80402bbc-1aec-41d1-a5be-b599b89bc3c3",
+      "url": {
+        "id": "6f79daab-ee4e-49a3-bb11-cc8c9233e78f",
+        "resource": "http://www.songfacts.com/detail.php?id=416"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "wikidata",
+      "type-id": "587fdd8f-080e-46a9-97af-6425ebbcb3a2",
+      "url": {
+        "id": "85f92133-560d-481c-aafe-6f83a4d1eb2b",
+        "resource": "https://www.wikidata.org/wiki/Q485907"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "work list entry",
+      "type-id": "9900c8c5-9844-4f10-8403-23aabafd913c",
+      "url": {
+        "id": "61908938-2796-4fe0-9ad7-365806359f9c",
+        "resource": "https://www.easysong.com/search/songs/song-copyright-holder-information.aspx?s=15483"
+      }
+    }
+  ],
+  "title": "Smells Like Teen Spirit",
+  "type": "Song",
+  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+}

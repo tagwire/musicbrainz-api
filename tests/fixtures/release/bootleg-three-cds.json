@@ -1,0 +1,4098 @@
+{
+  "aliases": [
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Jam Like Hell (Platinum Edition)",
+      "primary": null,
+      "sort-name": "Jam Like Hell (Platinum Edition)",
+      "type": null,
+      "type-id": null
+    }
+  ],
+  "artist-credit": [
+    {
+      "artist": {
+        "aliases": [
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Mookie Blaylock",
+            "primary": null,
+            "sort-name": "Mookie Blaylock",
+            "type": null,
+            "type-id": null
+          }
+        ],
+        "country": "US",
+        "disambiguation": "",
+        "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+        "name": "Pearl Jam",
+        "sort-name": "Pearl Jam",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "joinphrase": " \\ ",
+      "name": "Pearl Jam"
+    },
+    {
+      "artist": {
+        "aliases": [
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "en",
+            "name": "Nirvana",
+            "primary": true,
+            "sort-name": "Nirvana",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Nirvana US",
+            "primary": null,
+            "sort-name": "Nirvana US",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "ja",
+            "name": "ニルヴァーナ",
+            "primary": true,
+            "sort-name": "ニルヴァーナ",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          }
+        ],
+        "country": "US",
+        "disambiguation": "1980s–1990s US grunge band",
+        "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+        "name": "Nirvana",
+        "sort-name": "Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "joinphrase": " \\ ",
+      "name": "Nirvana"
+    },
+    {
+      "artist": {
+        "aliases": [
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "RHCP",
+            "primary": null,
+            "sort-name": "RHCP",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Red Hot Chilli Peppers",
+            "primary": null,
+            "sort-name": "Red Hot Chilli Peppers",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Red Hot Chilly Peppers",
+            "primary": null,
+            "sort-name": "Red Hot Chilly Peppers",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "en",
+            "name": "The Red Hot Chili Peppers",
+            "primary": false,
+            "sort-name": "Red Hot Chili Peppers, The",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "The Red Hot Chilli Peppers",
+            "primary": null,
+            "sort-name": "The Red Hot Chilli Peppers",
+            "type": null,
+            "type-id": null
+          }
+        ],
+        "country": "US",
+        "disambiguation": "",
+        "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+        "name": "Red Hot Chili Peppers",
+        "sort-name": "Red Hot Chili Peppers",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "joinphrase": "",
+      "name": "Red Hot Chili Peppers"
+    }
+  ],
+  "asin": null,
+  "barcode": null,
+  "country": null,
+  "cover-art-archive": {
+    "artwork": true,
+    "back": true,
+    "count": 8,
+    "darkened": false,
+    "front": true
+  },
+  "date": "1991-12-31",
+  "disambiguation": "platinum edition",
+  "id": "2bb62a23-3cbc-453c-b09f-2d75fa553622",
+  "label-info": [
+    {
+      "catalog-number": "SV059",
+      "label": {
+        "aliases": [],
+        "disambiguation": "",
+        "id": "b46b7edf-cc39-4202-a2ca-4454ee284a7c",
+        "label-code": null,
+        "name": "Spacedvest",
+        "sort-name": "Spacedvest",
+        "type": null,
+        "type-id": null
+      }
+    }
+  ],
+  "media": [
+    {
+      "discs": [],
+      "format": "CD",
+      "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+      "id": "873cdb07-f9d8-360d-b646-f4db680b3bfa",
+      "position": 1,
+      "title": "",
+      "track-count": 23,
+      "track-offset": 0,
+      "tracks": [
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Mookie Blaylock",
+                    "primary": null,
+                    "sort-name": "Mookie Blaylock",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                "name": "Pearl Jam",
+                "sort-name": "Pearl Jam",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Pearl Jam"
+            }
+          ],
+          "id": "dbdaf187-938e-3bc4-ae40-4f13519f87c7",
+          "length": 232000,
+          "number": "1",
+          "position": 1,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                  "name": "Pearl Jam",
+                  "sort-name": "Pearl Jam",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Pearl Jam"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "ee9a2c8f-404b-48ab-85d7-31e769ff6a3b",
+            "isrcs": [],
+            "length": 232000,
+            "title": "Once",
+            "video": false
+          },
+          "title": "Once"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Mookie Blaylock",
+                    "primary": null,
+                    "sort-name": "Mookie Blaylock",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                "name": "Pearl Jam",
+                "sort-name": "Pearl Jam",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Pearl Jam"
+            }
+          ],
+          "id": "f9a2ad66-a393-3a3a-b90e-086ecd370f8f",
+          "length": 312000,
+          "number": "2",
+          "position": 2,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "(Waiting Room)/Even Flow",
+                "primary": null,
+                "sort-name": "(Waiting Room)/Even Flow",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                  "name": "Pearl Jam",
+                  "sort-name": "Pearl Jam",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Pearl Jam"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "652d4ba5-ee68-468f-bbaa-0f651e56f6eb",
+            "isrcs": [],
+            "length": 312000,
+            "title": "Waiting Room/Even Flow",
+            "video": false
+          },
+          "title": "Waiting Room/Even Flow"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Mookie Blaylock",
+                    "primary": null,
+                    "sort-name": "Mookie Blaylock",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                "name": "Pearl Jam",
+                "sort-name": "Pearl Jam",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Pearl Jam"
+            }
+          ],
+          "id": "4077d5fa-82c2-311e-8f9a-c1f5be6046d3",
+          "length": 40000,
+          "number": "3",
+          "position": 3,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "(Suggestion)",
+                "primary": null,
+                "sort-name": "(Suggestion)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                  "name": "Pearl Jam",
+                  "sort-name": "Pearl Jam",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Pearl Jam"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "2670bc58-90e5-4709-b52b-200d60e0d35b",
+            "isrcs": [],
+            "length": 40000,
+            "title": "Suggestion",
+            "video": false
+          },
+          "title": "Suggestion"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Mookie Blaylock",
+                    "primary": null,
+                    "sort-name": "Mookie Blaylock",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                "name": "Pearl Jam",
+                "sort-name": "Pearl Jam",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Pearl Jam"
+            }
+          ],
+          "id": "24e6b27a-c280-3244-b6cd-1a9880e9a356",
+          "length": 211000,
+          "number": "4",
+          "position": 4,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                  "name": "Pearl Jam",
+                  "sort-name": "Pearl Jam",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Pearl Jam"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "e0e847dd-eb15-49d9-a221-e6be8897bb21",
+            "isrcs": [],
+            "length": 211000,
+            "title": "Why Go",
+            "video": false
+          },
+          "title": "Why Go"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Mookie Blaylock",
+                    "primary": null,
+                    "sort-name": "Mookie Blaylock",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                "name": "Pearl Jam",
+                "sort-name": "Pearl Jam",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Pearl Jam"
+            }
+          ],
+          "id": "c8eed82b-054a-321d-ac44-c8d93fa19886",
+          "length": 322000,
+          "number": "5",
+          "position": 5,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                  "name": "Pearl Jam",
+                  "sort-name": "Pearl Jam",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Pearl Jam"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "51ac8ac9-ae82-4621-b25b-932346bdf08d",
+            "isrcs": [],
+            "length": 322000,
+            "title": "Jeremy",
+            "video": false
+          },
+          "title": "Jeremy"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Mookie Blaylock",
+                    "primary": null,
+                    "sort-name": "Mookie Blaylock",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                "name": "Pearl Jam",
+                "sort-name": "Pearl Jam",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Pearl Jam"
+            }
+          ],
+          "id": "5336b0ca-329b-3111-9ab6-af045d9c721a",
+          "length": 404000,
+          "number": "6",
+          "position": 6,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                  "name": "Pearl Jam",
+                  "sort-name": "Pearl Jam",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Pearl Jam"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "6e38fbab-53aa-4a6b-8969-9682df26ebef",
+            "isrcs": [],
+            "length": 404000,
+            "title": "Alive",
+            "video": false
+          },
+          "title": "Alive"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Mookie Blaylock",
+                    "primary": null,
+                    "sort-name": "Mookie Blaylock",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                "name": "Pearl Jam",
+                "sort-name": "Pearl Jam",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Pearl Jam"
+            }
+          ],
+          "id": "611e88d4-5315-3dfc-bdf0-41167169bbba",
+          "length": 178000,
+          "number": "7",
+          "position": 7,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                  "name": "Pearl Jam",
+                  "sort-name": "Pearl Jam",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Pearl Jam"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "faa40092-dd74-47bb-9ed1-eb77799e8cee",
+            "isrcs": [],
+            "length": 178000,
+            "title": "Leash",
+            "video": false
+          },
+          "title": "Leash"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Mookie Blaylock",
+                    "primary": null,
+                    "sort-name": "Mookie Blaylock",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                "name": "Pearl Jam",
+                "sort-name": "Pearl Jam",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Pearl Jam"
+            }
+          ],
+          "id": "f6c8c876-67d7-3b08-a413-9b64b1511b3e",
+          "length": 45000,
+          "number": "8",
+          "position": 8,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "(Smells Like Teen Spirit)",
+                "primary": null,
+                "sort-name": "(Smells Like Teen Spirit)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                  "name": "Pearl Jam",
+                  "sort-name": "Pearl Jam",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Pearl Jam"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "64843042-4e83-4589-bdd3-45ca4e1bd54f",
+            "isrcs": [],
+            "length": 45000,
+            "title": "Smells Like Teen Spirit",
+            "video": false
+          },
+          "title": "Smells Like Teen Spirit"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Mookie Blaylock",
+                    "primary": null,
+                    "sort-name": "Mookie Blaylock",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                "name": "Pearl Jam",
+                "sort-name": "Pearl Jam",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Pearl Jam"
+            }
+          ],
+          "id": "92f3aeef-a9b5-3e97-bbf1-d2cdb34bd010",
+          "length": 327000,
+          "number": "9",
+          "position": 9,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+                  "name": "Pearl Jam",
+                  "sort-name": "Pearl Jam",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Pearl Jam"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "7a80d50b-a2bb-4c00-9949-bb213aabef09",
+            "isrcs": [],
+            "length": 327000,
+            "title": "Porch",
+            "video": false
+          },
+          "title": "Porch"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "ce40f800-8a4b-304c-8a0f-800ae550b50c",
+          "length": 37000,
+          "number": "10",
+          "position": 10,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "d1512705-0b5b-473e-be74-73f0e9b23e06",
+            "isrcs": [],
+            "length": 37000,
+            "title": "Intro",
+            "video": false
+          },
+          "title": "Intro"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "4fe3ac04-65a2-3c7b-bba9-2504ddd9e202",
+          "length": 215000,
+          "number": "11",
+          "position": 11,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "1f89ddf9-d034-41b1-84ed-43b9923320a6",
+            "isrcs": [],
+            "length": 215000,
+            "title": "Drain You",
+            "video": false
+          },
+          "title": "Drain You"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "8fbcc408-2614-30fa-942f-a0d5c690b28a",
+          "length": 266000,
+          "number": "12",
+          "position": 12,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "c06c4474-f37b-44fd-ac3d-ff45b85a8997",
+            "isrcs": [],
+            "length": 266000,
+            "title": "Aneurysm",
+            "video": false
+          },
+          "title": "Aneurysm"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "4999097d-61ee-3176-a1a5-8f4b5dc3ff1e",
+          "length": 155000,
+          "number": "13",
+          "position": 13,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "3a86b0cc-fd43-4ded-b028-e5e96545d4c3",
+            "isrcs": [],
+            "length": 155000,
+            "title": "School",
+            "video": false
+          },
+          "title": "School"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "bfd44c3c-aa65-3ee1-903b-1008d278c5c9",
+          "length": 149000,
+          "number": "14",
+          "position": 14,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "69d144fd-a923-474c-9339-4e4215af4f20",
+            "isrcs": [],
+            "length": 149000,
+            "title": "Floyd the Barber",
+            "video": false
+          },
+          "title": "Floyd the Barber"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "e5f1b228-d046-3ba5-8e1c-8caa0790c0ad",
+          "length": 297000,
+          "number": "15",
+          "position": 15,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "f6e52f00-f990-48c6-936c-e73b98606bf3",
+            "isrcs": [],
+            "length": 297000,
+            "title": "Smells Like Teen Spirit",
+            "video": false
+          },
+          "title": "Smells Like Teen Spirit"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "543742b9-71cd-3fb7-a2dd-f05de0464ce9",
+          "length": 167000,
+          "number": "16",
+          "position": 16,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "00cb4688-4197-47fa-9428-ae03cb78a600",
+            "isrcs": [],
+            "length": 167000,
+            "title": "About a Girl",
+            "video": false
+          },
+          "title": "About a Girl"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "5ec7c058-5f95-304d-8d2d-e56ee3a1e008",
+          "length": 134000,
+          "number": "17",
+          "position": 17,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "ad0511f8-b3ac-42af-bfc7-7fe25fc681bd",
+            "isrcs": [],
+            "length": 134000,
+            "title": "Sliver",
+            "video": false
+          },
+          "title": "Sliver"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "c8a9277c-7e96-3261-a765-3829035a6af5",
+          "length": 161000,
+          "number": "18",
+          "position": 18,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "d3cdf2b6-c523-45eb-9a86-aed82ba1e807",
+            "isrcs": [],
+            "length": 161000,
+            "title": "Polly",
+            "video": false
+          },
+          "title": "Polly"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "7b258a09-bbbc-3203-a5d4-57ca21cf9181",
+          "length": 179000,
+          "number": "19",
+          "position": 19,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "2cab62fd-6682-46c3-bbe4-9046f39e542a",
+            "isrcs": [],
+            "length": 179000,
+            "title": "Breed",
+            "video": false
+          },
+          "title": "Breed"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "9955c187-f6d7-3a59-866a-27a9bd697a6d",
+          "length": 213000,
+          "number": "20",
+          "position": 20,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Come as You Are",
+                "primary": null,
+                "sort-name": "Come as You Are",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "1c96985a-85de-4e2c-b403-54acc9929e77",
+            "isrcs": [],
+            "length": 213000,
+            "title": "Come as You Are",
+            "video": false
+          },
+          "title": "Come as You Are"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "bd0f1353-1587-3c81-9103-508038c1960a",
+          "length": 249000,
+          "number": "21",
+          "position": 21,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "a5245802-f371-44d9-ab50-9494cc940c6a",
+            "isrcs": [],
+            "length": 249000,
+            "title": "Lithium",
+            "video": false
+          },
+          "title": "Lithium"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "45f6287c-6ed7-3c73-9baa-789fe1dce656",
+          "length": 195000,
+          "number": "22",
+          "position": 22,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "dda53aa0-0f67-402d-9bdc-5c5b20a6f332",
+            "isrcs": [],
+            "length": 195000,
+            "title": "Dumb",
+            "video": false
+          },
+          "title": "Dumb"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "28294a20-2a83-3cf3-a40a-727da78010c4",
+          "length": 337000,
+          "number": "23",
+          "position": 23,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1991‐12‐31: Cow Palace, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "5826934a-648a-4629-a2ee-2a19817f44be",
+            "isrcs": [],
+            "length": 337000,
+            "title": "Territorial Pissings",
+            "video": false
+          },
+          "title": "Territorial Pissings"
+        }
+      ]
+    },
+    {
+      "discs": [],
+      "format": "CD",
+      "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+      "id": "b6dd1f86-d08e-39b2-a29b-0b1d4e37523c",
+      "position": 2,
+      "title": "",
+      "track-count": 10,
+      "track-offset": 0,
+      "tracks": [
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "88743dc6-d470-34d4-b0db-3f4124dd71e6",
+          "length": 281000,
+          "number": "1",
+          "position": 1,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "c1a6d94a-1810-4702-baf8-45701c131914",
+            "isrcs": [],
+            "length": 281000,
+            "title": "Love Trilogy",
+            "video": false
+          },
+          "title": "Love Trilogy"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "4f1e45f7-adfa-310a-9937-5e150e26dc7a",
+          "length": 257000,
+          "number": "2",
+          "position": 2,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "The Organic Anti-Beat Box Band",
+                "primary": null,
+                "sort-name": "The Organic Anti-Beat Box Band",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "8bcc37fd-f86a-4c06-9cdb-907cc3506100",
+            "isrcs": [],
+            "length": 257000,
+            "title": "Organic Anti‐Beat Box Band",
+            "video": false
+          },
+          "title": "The Organic Anti-Beat Box Band"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "3eb38f14-db16-3327-843b-55aaa2f4cd87",
+          "length": 76000,
+          "number": "3",
+          "position": 3,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "(No Head No Backstage Pass)",
+                "primary": null,
+                "sort-name": "(No Head No Backstage Pass)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "a89a197f-f67a-44aa-b597-de3e68ab2043",
+            "isrcs": [],
+            "length": 76000,
+            "title": "No Head No Backstage Pass",
+            "video": false
+          },
+          "title": "No Head No Backstage Pass"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "a9c21c13-ae28-32b3-b7f0-4bd574fd2a86",
+          "length": 257000,
+          "number": "4",
+          "position": 4,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "9a0bf940-842c-47a7-9ab6-44fa0bc6f4a4",
+            "isrcs": [],
+            "length": 257000,
+            "title": "Suck My Kiss",
+            "video": false
+          },
+          "title": "Suck My Kiss"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "af7c0bb8-5fd6-32e0-9a93-95bbc1854c71",
+          "length": 194000,
+          "number": "5",
+          "position": 5,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "8025f26e-4929-428c-951b-5c2825961991",
+            "isrcs": [],
+            "length": 194000,
+            "title": "Subterranean Homesick Blues",
+            "video": false
+          },
+          "title": "Subterranean Homesick Blues"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "e2920b72-e91d-3881-ba0c-d302f673d550",
+          "length": 184000,
+          "number": "6",
+          "position": 6,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "c5b11974-faf5-488d-abb1-5e7aba91989b",
+            "isrcs": [],
+            "length": 184000,
+            "title": "Funky Crime",
+            "video": false
+          },
+          "title": "Funky Crime"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "d143451e-9f43-3c4b-8815-bb773e711b9a",
+          "length": 369000,
+          "number": "7",
+          "position": 7,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "96c73211-172e-49e6-9a2d-0d74abb5b71b",
+            "isrcs": [],
+            "length": 369000,
+            "title": "Give It Away",
+            "video": false
+          },
+          "title": "Give It Away"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "ceb89a20-9739-3094-98a3-6b101a69fa89",
+          "length": 302000,
+          "number": "8",
+          "position": 8,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "cdfc81b5-66e5-45db-b261-b3d811b32fae",
+            "isrcs": [],
+            "length": 302000,
+            "title": "Nobody Weird Like Me",
+            "video": false
+          },
+          "title": "Nobody Weird Like Me"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "e7822419-bd7e-32ea-bd6e-4da0066cc56a",
+          "length": 313000,
+          "number": "9",
+          "position": 9,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "f414857b-8ad3-4e83-8aa7-740feef39625",
+            "isrcs": [],
+            "length": 313000,
+            "title": "If You Have to Ask",
+            "video": false
+          },
+          "title": "If You Have to Ask"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "843449a6-bf0f-3e5c-9b49-c9f49a265655",
+          "length": 215000,
+          "number": "10",
+          "position": 10,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "c8f9cf98-5cbc-4887-9d20-73145ceba733",
+            "isrcs": [],
+            "length": 215000,
+            "title": "Stone Cold Bush",
+            "video": false
+          },
+          "title": "Stone Cold Bush"
+        }
+      ]
+    },
+    {
+      "discs": [],
+      "format": "CD",
+      "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+      "id": "d76ea0e5-e7da-3065-a7d1-96fdeb096151",
+      "position": 3,
+      "title": "",
+      "track-count": 8,
+      "track-offset": 0,
+      "tracks": [
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "71d1017c-7f06-3f5c-9e80-f9cb0517e357",
+          "length": 511000,
+          "number": "1",
+          "position": 1,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "(Superstar)/Blood Sugar Sex Magic/(Magic Johnson)",
+                "primary": null,
+                "sort-name": "(Superstar)/Blood Sugar Sex Magic/(Magic Johnson)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "275befc8-bfe5-495e-8998-3e9b2cead6f1",
+            "isrcs": [],
+            "length": 511000,
+            "title": "Superstar/Blood Sugar Sex Magic/Magic Johnson",
+            "video": false
+          },
+          "title": "Superstar/Blood Sugar Sex Magic/Magic Johnson"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "3325eb49-de08-3819-9d5a-384f2ef1ab82",
+          "length": 274000,
+          "number": "2",
+          "position": 2,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "29ec5197-5c10-4aa8-b6e5-089ef275b9f4",
+            "isrcs": [],
+            "length": 274000,
+            "title": "I Could Have Lied",
+            "video": false
+          },
+          "title": "I Could Have Lied"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "ef4c1128-8779-3e37-b3a3-f4b82e988ebe",
+          "length": 290000,
+          "number": "3",
+          "position": 3,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "48ab7136-87a4-4828-84f2-8300ad4c7f2a",
+            "isrcs": [],
+            "length": 290000,
+            "title": "Subway to Venus",
+            "video": false
+          },
+          "title": "Subway to Venus"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "ae974852-dc20-3960-b49a-08d388bda5fa",
+          "length": 230000,
+          "number": "4",
+          "position": 4,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "(Sexy Mexican Maid)/(Fela's Cock) jam (^)",
+                "primary": null,
+                "sort-name": "(Sexy Mexican Maid)/(Fela's Cock) jam (^)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "6a6c4ac4-368f-44da-b3e7-fcd2db450c5d",
+            "isrcs": [],
+            "length": 230000,
+            "title": "Sexy Mexican Maid/Fela’s Cock Jam",
+            "video": false
+          },
+          "title": "Sexy Mexican Maid/Fela’s Cock Jam"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "80531958-24c1-3747-8c53-00c5830ed319",
+          "length": 570000,
+          "number": "5",
+          "position": 5,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "(Fopp)/Special Secret Song Inside (Party On Your Pussy)/(Red Hot Mama)/Me And My Friends",
+                "primary": null,
+                "sort-name": "(Fopp)/Special Secret Song Inside (Party On Your Pussy)/(Red Hot Mama)/Me And My Friends",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "381ef104-01f3-4575-be5d-d9db9f5d2ca5",
+            "isrcs": [],
+            "length": 570000,
+            "title": "Fopp/Special Secret Song Inside/Party On Your Pussy/Red Hot Mama/Me And My Friends",
+            "video": false
+          },
+          "title": "Fopp/Special Secret Song Inside/Party on Your Pussy/Red Hot Mama/Me and My Friends"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "cd3bcb3b-cea1-3cd4-9787-870016b02851",
+          "length": 854000,
+          "number": "6",
+          "position": 6,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Yertle the Turtle/Freaky Styley Medley/(Cosmic Slop)/(Atomic Dog) jam",
+                "primary": null,
+                "sort-name": "Yertle the Turtle/Freaky Styley Medley/(Cosmic Slop)/(Atomic Dog) jam",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "5802ea04-4330-4bd6-9db5-5b33ea89bff0",
+            "isrcs": [],
+            "length": 854000,
+            "title": "Yertle the Turtle / Freaky Styley Medley / Cosmic Slop / Atomic Dog Jam",
+            "video": false
+          },
+          "title": "Yertle the Turtle/Freaky Styley Medley/Cosmic Slop/Atomic Dog Jam"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "36fd17b8-7799-31cc-b9b4-365d3579a5cb",
+          "length": 44000,
+          "number": "7",
+          "position": 7,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "(After Hours)",
+                "primary": null,
+                "sort-name": "(After Hours)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "b54f83ac-8f87-46f4-aeb7-ac50226f74c6",
+            "isrcs": [],
+            "length": 44000,
+            "title": "After Hours",
+            "video": false
+          },
+          "title": "After Hours"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "RHCP",
+                    "primary": null,
+                    "sort-name": "RHCP",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Red Hot Chilly Peppers",
+                    "primary": null,
+                    "sort-name": "Red Hot Chilly Peppers",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "The Red Hot Chili Peppers",
+                    "primary": false,
+                    "sort-name": "Red Hot Chili Peppers, The",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "The Red Hot Chilli Peppers",
+                    "primary": null,
+                    "sort-name": "The Red Hot Chilli Peppers",
+                    "type": null,
+                    "type-id": null
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "",
+                "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                "name": "Red Hot Chili Peppers",
+                "sort-name": "Red Hot Chili Peppers",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Red Hot Chili Peppers"
+            }
+          ],
+          "id": "d10d1486-2878-3bbb-9400-f6f5cde50871",
+          "length": 269000,
+          "number": "8",
+          "position": 8,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "",
+                  "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+                  "name": "Red Hot Chili Peppers",
+                  "sort-name": "Red Hot Chili Peppers",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Red Hot Chili Peppers"
+              }
+            ],
+            "disambiguation": "live, 1991-12-31: Cow Palace, San Francisco, Daly City, CA, USA",
+            "first-release-date": "1991-12-31",
+            "id": "51bd49c6-f2f5-4b1e-9fd1-47bd53836028",
+            "isrcs": [],
+            "length": 269000,
+            "title": "Crosstown Traffic",
+            "video": false
+          },
+          "title": "Crosstown Traffic"
+        }
+      ]
+    }
+  ],
+  "packaging": null,
+  "packaging-id": null,
+  "quality": "normal",
+  "release-events": [
+    {
+      "area": null,
+      "date": "1991-12-31"
+    }
+  ],
+  "release-group": {
+    "aliases": [],
+    "artist-credit": [
+      {
+        "artist": {
+          "aliases": [
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": null,
+              "name": "Mookie Blaylock",
+              "primary": null,
+              "sort-name": "Mookie Blaylock",
+              "type": null,
+              "type-id": null
+            }
+          ],
+          "country": "US",
+          "disambiguation": "",
+          "id": "83b9cbe7-9857-49e2-ab8e-b57b01038103",
+          "name": "Pearl Jam",
+          "sort-name": "Pearl Jam",
+          "type": "Group",
+          "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+        },
+        "joinphrase": " \\ ",
+        "name": "Pearl Jam"
+      },
+      {
+        "artist": {
+          "aliases": [
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": "en",
+              "name": "Nirvana",
+              "primary": true,
+              "sort-name": "Nirvana",
+              "type": "Artist name",
+              "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": null,
+              "name": "Nirvana US",
+              "primary": null,
+              "sort-name": "Nirvana US",
+              "type": null,
+              "type-id": null
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": "ja",
+              "name": "ニルヴァーナ",
+              "primary": true,
+              "sort-name": "ニルヴァーナ",
+              "type": "Artist name",
+              "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+            }
+          ],
+          "country": "US",
+          "disambiguation": "1980s–1990s US grunge band",
+          "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+          "name": "Nirvana",
+          "sort-name": "Nirvana",
+          "type": "Group",
+          "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+        },
+        "joinphrase": " \\ ",
+        "name": "Nirvana"
+      },
+      {
+        "artist": {
+          "aliases": [
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": null,
+              "name": "RHCP",
+              "primary": null,
+              "sort-name": "RHCP",
+              "type": "Artist name",
+              "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": null,
+              "name": "Red Hot Chilli Peppers",
+              "primary": null,
+              "sort-name": "Red Hot Chilli Peppers",
+              "type": null,
+              "type-id": null
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": null,
+              "name": "Red Hot Chilly Peppers",
+              "primary": null,
+              "sort-name": "Red Hot Chilly Peppers",
+              "type": null,
+              "type-id": null
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": "en",
+              "name": "The Red Hot Chili Peppers",
+              "primary": false,
+              "sort-name": "Red Hot Chili Peppers, The",
+              "type": "Artist name",
+              "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": null,
+              "name": "The Red Hot Chilli Peppers",
+              "primary": null,
+              "sort-name": "The Red Hot Chilli Peppers",
+              "type": null,
+              "type-id": null
+            }
+          ],
+          "country": "US",
+          "disambiguation": "",
+          "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+          "name": "Red Hot Chili Peppers",
+          "sort-name": "Red Hot Chili Peppers",
+          "type": "Group",
+          "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+        },
+        "joinphrase": "",
+        "name": "Red Hot Chili Peppers"
+      }
+    ],
+    "disambiguation": "",
+    "first-release-date": "1991-12-31",
+    "id": "1ff835c0-dc17-40e7-8f47-eb5fcdbec283",
+    "primary-type": "Other",
+    "primary-type-id": "4fc3be2b-de1e-396b-a933-beb8f1607a22",
+    "secondary-type-ids": [
+      "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+      "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+    ],
+    "secondary-types": [
+      "Compilation",
+      "Live"
+    ],
+    "title": "Jam Like Hell"
+  },
+  "status": "Bootleg",
+  "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+  "text-representation": {
+    "language": "eng",
+    "script": "Latn"
+  },
+  "title": "Jam Like Hell"
+}

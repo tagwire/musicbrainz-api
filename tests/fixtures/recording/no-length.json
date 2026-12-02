@@ -1,0 +1,23 @@
+{
+  "artist-credit": [
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "1980s–1990s US grunge band",
+        "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+        "name": "Nirvana",
+        "sort-name": "Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "joinphrase": "",
+      "name": "Nirvana"
+    }
+  ],
+  "disambiguation": "live, 1991-12-04: The Academy, Manchester, UK",
+  "id": "1f53ffcb-3124-439e-bdc9-38add7dac7e9",
+  "isrcs": [],
+  "length": null,
+  "title": "(New Wave) Polly",
+  "video": false
+}

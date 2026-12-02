@@ -1,0 +1,3348 @@
+{
+  "aliases": [],
+  "artist-credit": [
+    {
+      "artist": {
+        "aliases": [
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "en",
+            "name": "Nirvana",
+            "primary": true,
+            "sort-name": "Nirvana",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": null,
+            "name": "Nirvana US",
+            "primary": null,
+            "sort-name": "Nirvana US",
+            "type": null,
+            "type-id": null
+          },
+          {
+            "begin": null,
+            "end": null,
+            "ended": false,
+            "locale": "ja",
+            "name": "ニルヴァーナ",
+            "primary": true,
+            "sort-name": "ニルヴァーナ",
+            "type": "Artist name",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+          }
+        ],
+        "country": "US",
+        "disambiguation": "1980s–1990s US grunge band",
+        "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+        "name": "Nirvana",
+        "sort-name": "Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "joinphrase": "",
+      "name": "Nirvana"
+    }
+  ],
+  "asin": null,
+  "barcode": "",
+  "country": "IT",
+  "cover-art-archive": {
+    "artwork": true,
+    "back": true,
+    "count": 2,
+    "darkened": false,
+    "front": true
+  },
+  "date": "1990-05-14",
+  "disambiguation": "",
+  "id": "1aadc9c4-bcf1-4ad4-9485-7cb0c094f0ad",
+  "label-info": [
+    {
+      "catalog-number": "bf005",
+      "label": {
+        "aliases": [],
+        "disambiguation": "",
+        "id": "a690ccb0-58d2-451e-ba72-3ad775e240ad",
+        "label-code": null,
+        "name": "Babyface",
+        "sort-name": "Babyface",
+        "type": "Production",
+        "type-id": "a2426aab-2dd4-339c-b47d-b4923a241678"
+      }
+    }
+  ],
+  "media": [
+    {
+      "discs": [
+        {
+          "id": "vZWdy0ytatUQp3bQOM1L2HT549E-",
+          "offset-count": 15,
+          "offsets": [
+            150,
+            13150,
+            24617,
+            41110,
+            60187,
+            79115,
+            93562,
+            109270,
+            124227,
+            139602,
+            159007,
+            170682,
+            188055,
+            198585,
+            209310
+          ],
+          "sectors": 224280
+        }
+      ],
+      "format": "CD-R",
+      "format-id": "18805d5b-ff3a-3bc0-9b1f-188cc06415c8",
+      "id": "1e5c66c7-e013-4c78-b95e-dbe52580191b",
+      "position": 1,
+      "title": "",
+      "track-count": 15,
+      "track-offset": 0,
+      "tracks": [
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "09078a37-49e5-4201-955f-8612ba62f0a4",
+          "length": 173333,
+          "number": "1",
+          "position": 1,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "6ba66e98-9d1b-4885-a87f-4b4142374a2a",
+            "isrcs": [],
+            "length": 173333,
+            "title": "School",
+            "video": false
+          },
+          "title": "School"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "178c1350-052a-412c-8455-e4bda0283088",
+          "length": 152893,
+          "number": "2",
+          "position": 2,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "febcf06c-dc3b-4477-bae8-c1df4e6c9a7c",
+            "isrcs": [],
+            "length": 152893,
+            "title": "Floyd the Barber",
+            "video": false
+          },
+          "title": "Floyd The Barber"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "3442c86c-105d-4e98-89d7-4d6024b6c951",
+          "length": 219906,
+          "number": "3",
+          "position": 3,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "e36f1326-544b-453e-acba-beef99703319",
+            "isrcs": [],
+            "length": 219906,
+            "title": "Spank Thru",
+            "video": false
+          },
+          "title": "Spank Thru"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "ecb62403-e836-4f5f-bc76-751a65c2b2d7",
+          "length": 254360,
+          "number": "4",
+          "position": 4,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "f46212b7-c51d-44ab-a161-edfe9ea3e284",
+            "isrcs": [],
+            "length": 254360,
+            "title": "Scoff",
+            "video": false
+          },
+          "title": "Scoff"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "26606f17-524e-46a2-a9e0-bfe68583f46e",
+          "length": 252373,
+          "number": "5",
+          "position": 5,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "fab18d32-fec4-4752-8fc2-4c3d8abeb710",
+            "isrcs": [],
+            "length": 252373,
+            "title": "Dive",
+            "video": false
+          },
+          "title": "Dive"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "d21cbeec-527f-4027-9425-336e5b70d12c",
+          "length": 192626,
+          "number": "6",
+          "position": 6,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "96127c06-ae74-4901-aa41-5cd986a167de",
+            "isrcs": [],
+            "length": 192626,
+            "title": "About a Girl",
+            "video": false
+          },
+          "title": "About a Girl"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "b99b8f4b-06d1-456a-8d0f-b37b6213ec0a",
+          "length": 209440,
+          "number": "7",
+          "position": 7,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "d5ba7425-8c21-401e-b524-54f3dcf567df",
+            "isrcs": [],
+            "length": 209440,
+            "title": "Breed",
+            "video": false
+          },
+          "title": "Breed"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "aa75cc4f-c692-40d2-ad1e-591cc5928c11",
+          "length": 199426,
+          "number": "8",
+          "position": 8,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "53d5e0c1-d56d-46ee-8fcd-7a5b6207afe2",
+            "isrcs": [],
+            "length": 199426,
+            "title": "Big Cheese",
+            "video": false
+          },
+          "title": "Big Cheese"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "570b1d63-de0d-4bb0-bdef-0d4d240ed098",
+          "length": 205000,
+          "number": "9",
+          "position": 9,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "2431c8b2-1c33-4e6e-bd83-baf18b8b3543",
+            "isrcs": [],
+            "length": 205000,
+            "title": "Love Buzz",
+            "video": false
+          },
+          "title": "Love Buzz"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "3348572a-dede-4f33-9abb-443e4b14a79d",
+          "length": 258733,
+          "number": "10",
+          "position": 10,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "98251838-c66f-4b5a-ba48-01f148abfe3a",
+            "isrcs": [],
+            "length": 258733,
+            "title": "Here She Comes Now",
+            "video": false
+          },
+          "title": "Here She Comes Now"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "a493960a-5491-4148-a224-6786a5fbfe59",
+          "length": 155666,
+          "number": "11",
+          "position": 11,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "634af889-e9f9-49dd-be81-ece53351fac6",
+            "isrcs": [],
+            "length": 155666,
+            "title": "Polly",
+            "video": false
+          },
+          "title": "Polly"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "3335d509-99f4-451c-b681-237383a66327",
+          "length": 231640,
+          "number": "12",
+          "position": 12,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "20b11e7d-18b7-4a08-adf3-2ad2f531a5d4",
+            "isrcs": [],
+            "length": 231640,
+            "title": "Stay Away",
+            "video": false
+          },
+          "title": "Stay Away"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "12de4cad-0680-4a44-b6be-bf3c618b92bb",
+          "length": 140400,
+          "number": "13",
+          "position": 13,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "9da86b98-d436-4ec6-862f-fc523c21603a",
+            "isrcs": [],
+            "length": 140400,
+            "title": "Been a Son",
+            "video": false
+          },
+          "title": "Been a Son"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "6f2570e2-099a-4e52-8226-6f338b4dbea5",
+          "length": 143000,
+          "number": "14",
+          "position": 14,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "8499abb2-6374-45a4-a69f-3f3a3e1a85e2",
+            "isrcs": [],
+            "length": 143000,
+            "title": "Stain",
+            "video": false
+          },
+          "title": "Stain"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "23d7e4da-49c2-4335-a3eb-fc966c26f1eb",
+          "length": 199600,
+          "number": "15",
+          "position": 15,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "9999b01e-7d85-4625-a8a6-361711fa3a6f",
+            "isrcs": [],
+            "length": 199600,
+            "title": "Negative Creep",
+            "video": false
+          },
+          "title": "Negative Creep"
+        }
+      ]
+    },
+    {
+      "discs": [],
+      "format": "CD",
+      "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+      "id": "922ad663-23cd-3795-b774-de8006dba151",
+      "position": 99,
+      "title": "[delete]",
+      "track-count": 22,
+      "track-offset": 0,
+      "tracks": [
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "c0552251-1920-3936-9a43-6e33564e0211",
+          "length": 173333,
+          "number": "1",
+          "position": 1,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "6ba66e98-9d1b-4885-a87f-4b4142374a2a",
+            "isrcs": [],
+            "length": 173333,
+            "title": "School",
+            "video": false
+          },
+          "title": "School"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "1353849c-c3d7-3178-80f1-4e8586364f33",
+          "length": 152893,
+          "number": "2",
+          "position": 2,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "febcf06c-dc3b-4477-bae8-c1df4e6c9a7c",
+            "isrcs": [],
+            "length": 152893,
+            "title": "Floyd the Barber",
+            "video": false
+          },
+          "title": "Floyd the Barber"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "02fe4816-83c2-32e8-88d0-0c79420dd135",
+          "length": 219906,
+          "number": "3",
+          "position": 3,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "e36f1326-544b-453e-acba-beef99703319",
+            "isrcs": [],
+            "length": 219906,
+            "title": "Spank Thru",
+            "video": false
+          },
+          "title": "Spank Thru"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "1c1c9a9c-1f8c-3257-9e6b-8ff4f8791315",
+          "length": 254360,
+          "number": "4",
+          "position": 4,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "f46212b7-c51d-44ab-a161-edfe9ea3e284",
+            "isrcs": [],
+            "length": 254360,
+            "title": "Scoff",
+            "video": false
+          },
+          "title": "Scoff"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "a29da509-72b9-3f21-a01a-28facfba5fc4",
+          "length": 252373,
+          "number": "5",
+          "position": 5,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "fab18d32-fec4-4752-8fc2-4c3d8abeb710",
+            "isrcs": [],
+            "length": 252373,
+            "title": "Dive",
+            "video": false
+          },
+          "title": "Dive"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "e75a0af5-350f-3543-a9d2-14d23f6b8dce",
+          "length": 192626,
+          "number": "6",
+          "position": 6,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "96127c06-ae74-4901-aa41-5cd986a167de",
+            "isrcs": [],
+            "length": 192626,
+            "title": "About a Girl",
+            "video": false
+          },
+          "title": "About a Girl"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "1a0988b6-199f-342b-b765-e37cbaf65747",
+          "length": 209440,
+          "number": "7",
+          "position": 7,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "d5ba7425-8c21-401e-b524-54f3dcf567df",
+            "isrcs": [],
+            "length": 209440,
+            "title": "Breed",
+            "video": false
+          },
+          "title": "Breed"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "0b8f8cb6-2b6c-3dd9-bf02-3d8395fffbcd",
+          "length": 199426,
+          "number": "8",
+          "position": 8,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "53d5e0c1-d56d-46ee-8fcd-7a5b6207afe2",
+            "isrcs": [],
+            "length": 199426,
+            "title": "Big Cheese",
+            "video": false
+          },
+          "title": "Big Cheese"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "56a18e8c-ef70-3fc4-a657-c05cca1f6160",
+          "length": 205000,
+          "number": "9",
+          "position": 9,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "2431c8b2-1c33-4e6e-bd83-baf18b8b3543",
+            "isrcs": [],
+            "length": 205000,
+            "title": "Love Buzz",
+            "video": false
+          },
+          "title": "Love Buzz"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "6aef6c02-8db2-3573-8ebe-f7fc7152c90f",
+          "length": 258733,
+          "number": "10",
+          "position": 10,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "98251838-c66f-4b5a-ba48-01f148abfe3a",
+            "isrcs": [],
+            "length": 258733,
+            "title": "Here She Comes Now",
+            "video": false
+          },
+          "title": "Here She Comes Now"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "7778fdc6-229e-3758-ab01-f3e8497c0e30",
+          "length": 155666,
+          "number": "11",
+          "position": 11,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "634af889-e9f9-49dd-be81-ece53351fac6",
+            "isrcs": [],
+            "length": 155666,
+            "title": "Polly",
+            "video": false
+          },
+          "title": "Polly"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "0912d441-965a-38e8-88bd-b2f18ae5c9b9",
+          "length": 231640,
+          "number": "12",
+          "position": 12,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "20b11e7d-18b7-4a08-adf3-2ad2f531a5d4",
+            "isrcs": [],
+            "length": 231640,
+            "title": "Stay Away",
+            "video": false
+          },
+          "title": "Stay Away"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "28434ad6-0a9d-3987-8a9c-074b17f2f33f",
+          "length": 140400,
+          "number": "13",
+          "position": 13,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "9da86b98-d436-4ec6-862f-fc523c21603a",
+            "isrcs": [],
+            "length": 140400,
+            "title": "Been a Son",
+            "video": false
+          },
+          "title": "Been a Son"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "56a44cad-9df0-3531-a54c-f33607b04767",
+          "length": 143000,
+          "number": "14",
+          "position": 14,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "8499abb2-6374-45a4-a69f-3f3a3e1a85e2",
+            "isrcs": [],
+            "length": 143000,
+            "title": "Stain",
+            "video": false
+          },
+          "title": "Stain"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "4838398d-c225-3c28-96c4-5980326cc54f",
+          "length": 199600,
+          "number": "15",
+          "position": 15,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990‐05‐13: Duffy's Tavern, Lincoln, NE, USA",
+            "first-release-date": "1990-05-14",
+            "id": "9999b01e-7d85-4625-a8a6-361711fa3a6f",
+            "isrcs": [],
+            "length": 199600,
+            "title": "Negative Creep",
+            "video": false
+          },
+          "title": "Negative Creep"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "ec5f3a42-6986-3b22-9378-6db6e20b1aa7",
+          "length": 246266,
+          "number": "16",
+          "position": 16,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1988‐01‐23: Community World Theater, Tacoma, WA, USA",
+            "first-release-date": "1990-05-14",
+            "id": "a219bea6-2d30-4e5a-a007-408050631523",
+            "isrcs": [],
+            "length": 246266,
+            "title": "Hairspray Queen",
+            "video": false
+          },
+          "title": "Hairspray Queen"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "8f437c85-05e9-3b5e-9502-ebbda7634671",
+          "length": 237693,
+          "number": "17",
+          "position": 17,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1990-05-14",
+            "id": "48cff631-d771-41a9-9fc9-77705c2389ad",
+            "isrcs": [],
+            "length": 237693,
+            "title": "Lithium",
+            "video": false
+          },
+          "title": "Lithium"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "5933f30b-b3d3-3c4e-8478-8912406061a7",
+          "length": 204773,
+          "number": "18",
+          "position": 18,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1990-05-14",
+            "id": "05030f6b-dd58-4206-9224-95d98855e477",
+            "isrcs": [],
+            "length": 204773,
+            "title": "Sappy",
+            "video": false
+          },
+          "title": "Sappy"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "1d77a9bf-a9a7-310a-b8c3-dfd74b4bb54f",
+          "length": 162200,
+          "number": "19",
+          "position": 19,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "1990-05-14",
+            "id": "3c5fe3e9-48f9-40e3-8ec5-83c9d05d2014",
+            "isrcs": [],
+            "length": 162200,
+            "title": "Polly",
+            "video": false
+          },
+          "title": "Polly"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "6dccdb82-2d52-3a0e-9154-0abf63f8876d",
+          "length": 167360,
+          "number": "20",
+          "position": 20,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "About a Girl",
+                "primary": null,
+                "sort-name": "About a Girl",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Son Of A Gun",
+                "primary": null,
+                "sort-name": "Son Of A Gun",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Son Of A Gun - BBC John Peel Session 1990",
+                "primary": null,
+                "sort-name": "Son Of A Gun - BBC John Peel Session 1990",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Son of a Gun (BBC John Peel session 1990)",
+                "primary": null,
+                "sort-name": "Son of a Gun (BBC John Peel session 1990)",
+                "type": null,
+                "type-id": null
+              },
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "Son of a Gun (Maida Vale Studios, London 1990)",
+                "primary": null,
+                "sort-name": "Son of a Gun (Maida Vale Studios, London 1990)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1990-10-21: John Peel Session, BBC Maida Vale Studio 3",
+            "first-release-date": "1990-05-14",
+            "id": "e941229a-1663-4bde-a266-5aa973a0504e",
+            "isrcs": [
+              "USGF19950407"
+            ],
+            "length": 168000,
+            "title": "Son of a Gun",
+            "video": false
+          },
+          "title": "Son of a Gun"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "86f747ab-bdbc-3ac6-af57-15b353a83cd0",
+          "length": 225133,
+          "number": "21",
+          "position": 21,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "live, 1989-11-01: Villa 65, Hilversum, Netherlands",
+            "first-release-date": "1990-05-14",
+            "id": "d13f3e3b-be43-48a0-9016-db9ba52bf844",
+            "isrcs": [],
+            "length": 225133,
+            "title": "Dive",
+            "video": false
+          },
+          "title": "Dive"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "en",
+                    "name": "Nirvana",
+                    "primary": true,
+                    "sort-name": "Nirvana",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": null,
+                    "name": "Nirvana US",
+                    "primary": null,
+                    "sort-name": "Nirvana US",
+                    "type": null,
+                    "type-id": null
+                  },
+                  {
+                    "begin": null,
+                    "end": null,
+                    "ended": false,
+                    "locale": "ja",
+                    "name": "ニルヴァーナ",
+                    "primary": true,
+                    "sort-name": "ニルヴァーナ",
+                    "type": "Artist name",
+                    "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+                  }
+                ],
+                "country": "US",
+                "disambiguation": "1980s–1990s US grunge band",
+                "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                "name": "Nirvana",
+                "sort-name": "Nirvana",
+                "type": "Group",
+                "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+              },
+              "joinphrase": "",
+              "name": "Nirvana"
+            }
+          ],
+          "id": "63e7508c-f640-33fa-8958-5508024a12b4",
+          "length": 155174,
+          "number": "22",
+          "position": 22,
+          "recording": {
+            "aliases": [
+              {
+                "begin": null,
+                "end": null,
+                "ended": false,
+                "locale": null,
+                "name": "About A Girl (Studio Outtake)",
+                "primary": null,
+                "sort-name": "About A Girl (Studio Outtake)",
+                "type": null,
+                "type-id": null
+              }
+            ],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "1980s–1990s US grunge band",
+                  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+                  "name": "Nirvana",
+                  "sort-name": "Nirvana",
+                  "type": "Group",
+                  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+                },
+                "joinphrase": "",
+                "name": "Nirvana"
+              }
+            ],
+            "disambiguation": "1989-11-01: VPRO session, Villa 65 in Hilversum, Netherlands for Nozems-a-Gogo",
+            "first-release-date": "1990-05-14",
+            "id": "da09e5b8-cc73-40bf-88a5-3fdbee80a99d",
+            "isrcs": [],
+            "length": 155174,
+            "title": "About a Girl",
+            "video": false
+          },
+          "title": "About a Girl"
+        }
+      ]
+    }
+  ],
+  "packaging": "Jewel Case",
+  "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+  "quality": "normal",
+  "release-events": [
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "c6500277-9a3d-349b-bf30-41afdbf42add",
+        "iso-3166-1-codes": [
+          "IT"
+        ],
+        "name": "Italy",
+        "sort-name": "Italy",
+        "type": null,
+        "type-id": null
+      },
+      "date": "1990-05-14"
+    }
+  ],
+  "release-group": {
+    "aliases": [
+      {
+        "begin": null,
+        "end": null,
+        "ended": false,
+        "locale": null,
+        "name": "1990-05-13: Live at Duffy's: Duffy's Tavern, Lincoln, NE, USA",
+        "primary": null,
+        "sort-name": "1990-05-13: Live at Duffy's: Duffy's Tavern, Lincoln, NE, USA",
+        "type": null,
+        "type-id": null
+      },
+      {
+        "begin": null,
+        "end": null,
+        "ended": false,
+        "locale": null,
+        "name": "Stiff Drinks",
+        "primary": null,
+        "sort-name": "Stiff Drinks",
+        "type": null,
+        "type-id": null
+      }
+    ],
+    "artist-credit": [
+      {
+        "artist": {
+          "aliases": [
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": "en",
+              "name": "Nirvana",
+              "primary": true,
+              "sort-name": "Nirvana",
+              "type": "Artist name",
+              "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": null,
+              "name": "Nirvana US",
+              "primary": null,
+              "sort-name": "Nirvana US",
+              "type": null,
+              "type-id": null
+            },
+            {
+              "begin": null,
+              "end": null,
+              "ended": false,
+              "locale": "ja",
+              "name": "ニルヴァーナ",
+              "primary": true,
+              "sort-name": "ニルヴァーナ",
+              "type": "Artist name",
+              "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+            }
+          ],
+          "country": "US",
+          "disambiguation": "1980s–1990s US grunge band",
+          "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+          "name": "Nirvana",
+          "sort-name": "Nirvana",
+          "type": "Group",
+          "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+        },
+        "joinphrase": "",
+        "name": "Nirvana"
+      }
+    ],
+    "disambiguation": "",
+    "first-release-date": "1990-05-14",
+    "id": "2ad9f91e-1c53-3fd9-9fe9-ce8c2643c2c4",
+    "primary-type": "Album",
+    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+    "secondary-type-ids": [
+      "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+    ],
+    "secondary-types": [
+      "Live"
+    ],
+    "title": "1990-05-13: Duffy's Tavern, Lincoln, NE, USA"
+  },
+  "status": "Bootleg",
+  "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+  "text-representation": {
+    "language": "eng",
+    "script": "Latn"
+  },
+  "title": "Stiff Drinks"
+}

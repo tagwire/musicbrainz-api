@@ -191,6 +191,8 @@ fn entity_fixtures() {
     check_entities::<Series>("series", &mut report);
     check_entities::<Work>("work", &mut report);
     check_entities::<Url>("url", &mut report);
+    check_lists::<Recording>("isrc", "recordings", &mut report);
+    check_lists::<Work>("iswc", "works", &mut report);
     assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 
@@ -263,13 +265,23 @@ fn search_pages_through_the_endpoint() {
         + check::<Release>("search-release")
         + check::<ReleaseGroup>("search-release-group")
         + check::<Recording>("search-recording")
-        + check::<Label>("search-label");
-    if Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("tests/fixtures/search-artist")
-        .exists()
-    {
-        assert_eq!(n, 6);
-    }
+        + check::<Label>("search-label")
+        + check::<Area>("search-area")
+        + check::<Event>("search-event")
+        + check::<Instrument>("search-instrument")
+        + check::<Place>("search-place")
+        + check::<Series>("search-series")
+        + check::<Work>("search-work")
+        + check::<Url>("search-url");
+    // Every `search-*` directory is checked above: none forgotten.
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
+    let all: usize = std::fs::read_dir(&root).map_or(0, |dirs| {
+        dirs.filter_map(Result::ok)
+            .filter(|d| d.file_name().to_string_lossy().starts_with("search-"))
+            .map(|d| fixtures(&d.file_name().to_string_lossy()).len())
+            .sum()
+    });
+    assert_eq!(n, all);
 }
 
 #[test]

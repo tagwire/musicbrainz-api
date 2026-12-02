@@ -1,0 +1,27 @@
+{
+  "disambiguation": "",
+  "id": "16a89a2d-1d9e-4a29-a59b-a5e88304a75d",
+  "name": "Grammy Award: Best Alternative Music Album nominees",
+  "relations": [
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "wikidata",
+      "type-id": "a1eecd98-f2f2-420b-ba8e-e5bc61697869",
+      "url": {
+        "id": "3a503ddd-4ebf-4801-8caa-b0aa0180a91e",
+        "resource": "https://www.wikidata.org/wiki/Q1542129"
+      }
+    }
+  ],
+  "type": "Release group award",
+  "type-id": "133524ac-b9e4-4c6f-becb-774ab963de2f"
+}

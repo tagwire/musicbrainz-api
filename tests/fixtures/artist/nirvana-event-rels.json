@@ -1,0 +1,216 @@
+{
+  "area": {
+    "disambiguation": "",
+    "id": "489ce91b-6658-3307-9877-795b68554c98",
+    "iso-3166-1-codes": [
+      "US"
+    ],
+    "name": "United States",
+    "sort-name": "United States",
+    "type": null,
+    "type-id": null
+  },
+  "begin-area": {
+    "disambiguation": "",
+    "id": "a640b45c-c173-49b1-8030-973603e895b5",
+    "name": "Aberdeen",
+    "sort-name": "Aberdeen",
+    "type": null,
+    "type-id": null
+  },
+  "country": "US",
+  "disambiguation": "1980s–1990s US grunge band",
+  "end-area": null,
+  "gender": null,
+  "gender-id": null,
+  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+  "ipis": [],
+  "isnis": [
+    "0000000123486830"
+  ],
+  "life-span": {
+    "begin": "1987",
+    "end": "1994-04-05",
+    "ended": true
+  },
+  "name": "Nirvana",
+  "relations": [
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "",
+        "id": "d0ed337e-f273-4846-9304-b1f75e36a2b2",
+        "life-span": {
+          "begin": "1992-09-09",
+          "end": "1992-09-09",
+          "ended": true
+        },
+        "name": "1992 MTV Video Music Awards",
+        "setlist": "# Eddie Murphy presenting Best Male Video\r\n\r\n@ The Black Crowes\r\n* Remedy\r\n\r\n@ Bobby Brown\r\n* Humpin' Around\r\n\r\n@ U2 and Dana Carvey\r\n* Even Better Than the Real Thing\r\n# live via satellite from Pontiac, Michigan\r\n\r\n# Ice-T, Lars Ulrich and Kirk Hammett presenting Best Rap Video\r\n\r\n@ Def Leppard\r\n* Let's Get Rocked\r\n\r\n@ Nirvana\r\n* Rape Me (intro)\r\n* Lithium\r\n\r\n# Halle Berry and Jean-Claude Van Damme presenting Best Video from a Film\r\n\r\n# Marky Mark and Vanessa Williams presenting Breakthrough Video\r\n\r\n@ Elton John\r\n* The One\r\n\r\n@ Pearl Jam\r\n* Jeremy\r\n\r\n@ Michael Jackson\r\n* Black or White\r\n# from his Dangerous Tour in London\r\n\r\n# Roger Taylor and Brian May presenting the Video Vanguard Award\r\n\r\n@ Bryan Adams\r\n* Do I Have to Say the Words?\r\n\r\n# Luke Perry and Howard Stern (as \"Fartman\") presenting Best Metal/Hard Rock Video\r\n\r\n@ En Vogue\r\n* Free Your Mind\r\n\r\n# Denis Leary and Cindy Crawford presenting Viewer's Choice\r\n\r\n@ Eric Clapton\r\n* Tears in Heaven\r\n\r\n# Kris Kross and Magic Johnson presenting Best Female Video\r\n\r\n# Boyz II Men and Wilson Phillips presenting Best New Artist in a Video\r\n\r\n# Peter Gabriel and Annie Lennox presenting Best Group Video\r\n\r\n# Mick Jagger presenting Video of the Year\r\n\r\n@ Guns N' Roses and Elton John\r\n* November Rain",
+        "time": "",
+        "type": "Award ceremony",
+        "type-id": "d23e6bdf-1007-443a-ad2a-82f4a728b5e9"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "",
+        "id": "15b886b9-251a-4497-b341-a0fd67cbccf2",
+        "life-span": {
+          "begin": "2025-01-30",
+          "end": "2025-01-30",
+          "ended": true
+        },
+        "name": "FireAid: Kia Forum",
+        "setlist": "",
+        "time": "18:00",
+        "type": "Concert",
+        "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "",
+        "id": "3ec8e3a5-2b1e-41fc-bd4b-b1c22a336ad2",
+        "life-span": {
+          "begin": "1991-12-28",
+          "end": "1991-12-28",
+          "ended": true
+        },
+        "name": "Nirvana at Pat O'Brien Pavilion, CA, USA",
+        "setlist": "",
+        "time": "",
+        "type": "Concert",
+        "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "",
+        "id": "bf4a5622-c997-4693-a2d9-b48ab79f2401",
+        "life-span": {
+          "begin": "1991-08-25",
+          "end": "1991-08-25",
+          "ended": true
+        },
+        "name": "Pukkelpop 1991",
+        "setlist": "",
+        "time": "",
+        "type": "Festival",
+        "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "1992",
+        "id": "cfc00c5b-b805-4f12-a704-4f28eb081532",
+        "life-span": {
+          "begin": "1992-08-28",
+          "end": "1992-08-30",
+          "ended": true
+        },
+        "name": "Reading Festival",
+        "setlist": "",
+        "time": "",
+        "type": "Festival",
+        "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "event": {
+        "cancelled": false,
+        "disambiguation": "",
+        "id": "404448b2-16a2-4f14-9f35-c42395861264",
+        "life-span": {
+          "begin": "1989-02-11",
+          "end": "1989-02-11",
+          "ended": true
+        },
+        "name": "Tad at VERA",
+        "setlist": "@ Nirvana\r\n* [2390c8d3-8e18-3f99-b725-3634e8cee8e6|School]\r\n* [12ad3b7d-42e4-35fe-819e-dfdbe1f4b26e|Scoff]\r\n* [4298ff98-0cc8-3813-8864-a6af7ecea014|Love Buzz (Shocking Blue cover)]\r\n* [dcfb9266-2bd7-312e-ac66-4278052151d9|Floyd the Barber]\r\n* [02406b85-e5f4-3e77-8232-7e7c76d66aab|Dive]\r\n* [f548fa27-1655-3a56-8985-6070b69b2f03|Polly]\r\n* [7496035f-2127-35b7-93e8-d65077089dc7|Big Cheese]\r\n* [372a11e6-09df-304e-b3fb-74bf67bcecb7|Spank Thru]\r\n* [f4e29ec5-4806-3c2b-bc84-c802552e8f35|About a Girl]\r\n* [14841c4a-e5ab-35c9-908a-7bf2642c56a2|Mr. Moustache]\r\n* [8600462a-9a49-3a0b-98e5-4cf8084943c3|Breed]\r\n* [e1b4e3ba-85bb-4a13-a843-e53c30a5014f|Jam]\r\n* [7279ea2f-62b1-3cfb-9855-2dfb5bfe4e9d|Stain]\r\n* [cc2bb445-dd6c-32f1-9d39-05d1f32f6329|Been a Son]\r\n* [50069492-438a-33e7-9a37-a0ddc4486c67|Negative Creep]\r\n* [0b1efcd7-a3ed-3fb9-8a52-5d3678c516ed|Blew] \r\n\r\n@ Tad\r\n* Helot\r\n* Pork Chop\r\n* Hibernation\r\n* [8c4d5510-a57f-3aa1-8cb5-d4d9695f2151|Behemoth]\r\n* High on the Hog\r\n* Ritual Device\r\n* Nuts 'N' Bolts\r\n* Wood Goblins\r\n* Cooking With Gas\r\n* [19deb080-555f-4320-bbc3-1e341137b827|Sex God Missy]\r\n* Daisy\r\n* Satan's Chainsaw\r\n* Nipple Belt\r\n* Loser\r\n* Potlatch",
+        "time": "22:45",
+        "type": "Concert",
+        "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "event",
+      "type": "support act",
+      "type-id": "492a850e-97eb-306a-a85e-4b6d98527796"
+    }
+  ],
+  "sort-name": "Nirvana",
+  "type": "Group",
+  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+}

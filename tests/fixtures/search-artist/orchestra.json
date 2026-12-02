@@ -1,0 +1,929 @@
+{
+  "artists": [
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Ellington Orchestra",
+          "primary": null,
+          "sort-name": "Duke Ellington Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Ellington's Famous Orchestra",
+          "primary": null,
+          "sort-name": "Duke Ellington's Famous Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Ellington & Orchestra",
+          "primary": null,
+          "sort-name": "Duke Ellington & Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Ellington and His World Famous Orchestra",
+          "primary": null,
+          "sort-name": "Duke Ellington and His World Famous Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Ellington & His Famous Orchestra",
+          "primary": null,
+          "sort-name": "Duke Ellington & His Famous Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Ellington and His Famous Orchestra",
+          "primary": null,
+          "sort-name": "Ellington, Duke and His Famous Orchestra",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Ellington and His Kentucky Club Orchestra",
+          "primary": null,
+          "sort-name": "Ellington, Duke, and His Kentucky Club Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Elington and His Orchestra",
+          "primary": null,
+          "sort-name": "Duke Elington and His Orchestra",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Ellington and His Orchestra",
+          "primary": null,
+          "sort-name": "Duke Ellington and His Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Ellington and Orchestra",
+          "primary": null,
+          "sort-name": "Duke Ellington and Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke's Big 4",
+          "primary": null,
+          "sort-name": "Duke's Big 4",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Duke Ellington and His Cotton Club Orchestra",
+          "primary": null,
+          "sort-name": "Ellington, Duke, and His Cotton Club Orchestra",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        }
+      ],
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "begin-area": {
+        "id": "7e037c94-d999-4611-a8fd-56e8770f2e3c",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Harlem",
+        "sort-name": "Harlem",
+        "type": "District",
+        "type-id": "84039871-5e47-38ca-a66a-45e512c8290f"
+      },
+      "country": "US",
+      "id": "c01557ad-d41e-4316-a285-605769e2ab3b",
+      "isnis": [
+        "0000000108160904"
+      ],
+      "life-span": {
+        "begin": "1927",
+        "ended": true
+      },
+      "name": "Duke Ellington and His Orchestra",
+      "score": 100,
+      "sort-name": "Ellington, Duke and His Orchestra",
+      "type": "Orchestra",
+      "type-id": "a0b36c92-3eb1-3839-a4f9-4799823f54a5"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ru",
+          "name": "Лондонский Королевский Филармонический Оркестр",
+          "primary": null,
+          "sort-name": "Лондонский Королевский Филармонический Оркестр",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "Le Royal Philharmonic Orchestra",
+          "primary": null,
+          "sort-name": "Royal Philharmonic Orchestra, Le",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ko",
+          "name": "로열 필하모닉 오케스트라",
+          "primary": true,
+          "sort-name": "로열 필하모닉 오케스트라",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "ロイヤル・フィルハーモニー管弦楽団",
+          "primary": true,
+          "sort-name": "ロイヤル・フィルハーモニーかんげんがくだん",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The RPO",
+          "primary": null,
+          "sort-name": "RPO, The",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Britain’s National Orchestra",
+          "primary": null,
+          "sort-name": "Britain’s National Orchestra",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "RPO",
+          "primary": null,
+          "sort-name": "RPO",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Royal Philharmonic Orchestra, The",
+          "primary": null,
+          "sort-name": "Royal Philharmonic Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Royal Philharmonic",
+          "primary": null,
+          "sort-name": "Royal Philharmonic",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Royal Philharmonic Orchestra, London",
+          "primary": null,
+          "sort-name": "Royal Philharmonic Orchestra, London",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Royal Phiharmonic Orchestra",
+          "primary": null,
+          "sort-name": "Royal Phiharmonic Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Royal Philharmonic Concert Orchestra",
+          "primary": null,
+          "sort-name": "Royal Philharmonic Concert Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Royal Phil. Orch.",
+          "primary": null,
+          "sort-name": "Royal Phil. Orch.",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Royal Philarmonic Orchestra",
+          "primary": null,
+          "sort-name": "Royal Philarmonic Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The Royal Philarmonic Orchestra",
+          "primary": null,
+          "sort-name": "The Royal Philarmonic Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Royal Philharmonic Orchestra L",
+          "primary": null,
+          "sort-name": "Royal Philharmonic Orchestra L",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The Royal Philharmonic Orchestra",
+          "primary": null,
+          "sort-name": "The Royal Philharmonic Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The Royal Philharmonic Concert Orchestra",
+          "primary": null,
+          "sort-name": "The Royal Philharmonic Concert Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "Royal Philharmonic Orchestra",
+          "primary": true,
+          "sort-name": "Royal Philharmonic Orchestra",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "cs",
+          "name": "Královský filharmonický orchestr",
+          "primary": true,
+          "sort-name": "Královský filharmonický orchestr",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        }
+      ],
+      "area": {
+        "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United Kingdom",
+        "sort-name": "United Kingdom",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "begin-area": {
+        "id": "f03d09b3-39dc-4083-afd6-159e3f0d462f",
+        "life-span": {
+          "ended": null
+        },
+        "name": "London",
+        "sort-name": "London",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "country": "GB",
+      "id": "299597ae-3a20-4bf1-973e-03704af69f6b",
+      "isnis": [
+        "0000000119550553"
+      ],
+      "life-span": {
+        "begin": "1946",
+        "ended": null
+      },
+      "name": "Royal Philharmonic Orchestra",
+      "score": 94,
+      "sort-name": "Royal Philharmonic Orchestra",
+      "type": "Orchestra",
+      "type-id": "a0b36c92-3eb1-3839-a4f9-4799823f54a5"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fi",
+          "name": "Lontoon sinfoniaorkesteri",
+          "primary": true,
+          "sort-name": "Lontoon sinfoniaorkesteri",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "Orchestre symphonique de Londres",
+          "primary": null,
+          "sort-name": "Orchestre symphonique de Londres",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The London Symphony Orchestra",
+          "primary": null,
+          "sort-name": "London Symphony Orchestra, The",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "London Symphony Orchestra, Roy",
+          "primary": null,
+          "sort-name": "London Symphony Orchestra, Roy",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "London S O",
+          "primary": null,
+          "sort-name": "London S O",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "London Symphany Orchestra",
+          "primary": null,
+          "sort-name": "London Symphany Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "LSO",
+          "primary": null,
+          "sort-name": "LSO",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "London Symphony Orchestra (LSO)",
+          "primary": null,
+          "sort-name": "London Symphony Orchestra (LSO)",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "ロンドン交響楽団",
+          "primary": true,
+          "sort-name": "ロンドンこうきょうがくだん",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ru",
+          "name": "Лондонский симфонический оркестр",
+          "primary": null,
+          "sort-name": "Лондонский симфонический оркестр",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "London Symphony Orchestra, The",
+          "primary": null,
+          "sort-name": "London Symphony Orchestra, The",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "London Symphonic Orchestra",
+          "primary": null,
+          "sort-name": "London Symphonic Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "London Symphony Orchestra and Chorus",
+          "primary": null,
+          "sort-name": "London Symphony Orchestra and Chorus",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "L.S.O.",
+          "primary": null,
+          "sort-name": "L.S.O.",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The London Symfony Orchestra",
+          "primary": null,
+          "sort-name": "The London Symfony Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "London Symphony Orchestr",
+          "primary": null,
+          "sort-name": "London Symphony Orchestr",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The London Symphonic Orchestra",
+          "primary": null,
+          "sort-name": "The London Symphonic Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "London Symphony",
+          "primary": null,
+          "sort-name": "London Symphony",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "London Symphony Orchestra",
+          "primary": true,
+          "sort-name": "London Symphony Orchestra",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        }
+      ],
+      "area": {
+        "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United Kingdom",
+        "sort-name": "United Kingdom",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "begin-area": {
+        "id": "f03d09b3-39dc-4083-afd6-159e3f0d462f",
+        "life-span": {
+          "ended": null
+        },
+        "name": "London",
+        "sort-name": "London",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "country": "GB",
+      "id": "38712b4c-0fd4-4c65-8c7a-45676fecc973",
+      "isnis": [
+        "0000000121695196"
+      ],
+      "life-span": {
+        "begin": "1904",
+        "ended": null
+      },
+      "name": "London Symphony Orchestra",
+      "score": 93,
+      "sort-name": "London Symphony Orchestra",
+      "type": "Orchestra",
+      "type-id": "a0b36c92-3eb1-3839-a4f9-4799823f54a5"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "Berlin Philharmonic",
+          "primary": null,
+          "sort-name": "Berlin Philharmonic",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "BPO",
+          "primary": null,
+          "sort-name": "BPO",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "Berliner Philharmonisches Orchester",
+          "primary": null,
+          "sort-name": "Berliner Philharmonisches Orchester",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "ベルリン・フィルハーモニー・ブラスオルケスター",
+          "primary": null,
+          "sort-name": "ベルリン・フィルハーモニー・ブラスオルケスター",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "The Berlin Philharmonic Orchestra",
+          "primary": null,
+          "sort-name": "Berlin Philharmonic Orchestra, The",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "et",
+          "name": "Berliini Filharmoonia Orkester",
+          "primary": true,
+          "sort-name": "Berliini Filharmoonia Orkester",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "ベルリン・フィルハーモニー管弦楽団",
+          "primary": true,
+          "sort-name": "ベルリン・フィルハーモニーかんげんがくだん",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "Orquesta filarmónica de Berlín",
+          "primary": true,
+          "sort-name": "Orquesta filarmónica de Berlín",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "Orchestre philharmonique de Berlin",
+          "primary": true,
+          "sort-name": "Orchestre philharmonique de Berlin",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "Berlin Philharmonic Orchestra",
+          "primary": true,
+          "sort-name": "Berlin Philharmonic Orchestra",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Berlin Philharmoniker",
+          "primary": null,
+          "sort-name": "Berlin Philharmoniker",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "Berliner Philharmoniker",
+          "primary": true,
+          "sort-name": "Berliner Philharmoniker",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "c9ac1239-e832-41bc-9930-e252a1fd1105",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Berlin",
+        "sort-name": "Berlin",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "begin-area": {
+        "id": "c9ac1239-e832-41bc-9930-e252a1fd1105",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Berlin",
+        "sort-name": "Berlin",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "id": "dea28aa9-1086-4ffa-8739-0ccc759de1ce",
+      "isnis": [
+        "0000000120191498",
+        "0000000121144247"
+      ],
+      "life-span": {
+        "begin": "1882",
+        "ended": null
+      },
+      "name": "Berliner Philharmoniker",
+      "score": 92,
+      "sort-name": "Berliner Philharmoniker",
+      "type": "Orchestra",
+      "type-id": "a0b36c92-3eb1-3839-a4f9-4799823f54a5"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "VPO",
+          "primary": null,
+          "sort-name": "VPO",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "Orchestre philharmonique de Vienne",
+          "primary": true,
+          "sort-name": "Orchestre philharmonique de Vienne",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Orchestre Philarmonique de Vienne",
+          "primary": null,
+          "sort-name": "Orchestre Philarmonique de Vienne",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Orchestre philarmonique de Vienne",
+          "primary": null,
+          "sort-name": "Orchestre philarmonique de Vienne",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Weiner Philharmoniker",
+          "primary": null,
+          "sort-name": "Weiner Philharmoniker",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Wiener Philarmoniker",
+          "primary": null,
+          "sort-name": "Wiener Philarmoniker",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Vienna Philarmonica",
+          "primary": null,
+          "sort-name": "Vienna Philarmonica",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Vienna Philharmonic Orchestra",
+          "primary": null,
+          "sort-name": "Vienna Philharmonic Orchestra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Wiener Philharmonic",
+          "primary": null,
+          "sort-name": "Wiener Philharmonic",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "The Vienna Philharmonic Orchestra",
+          "primary": null,
+          "sort-name": "Vienna Philharmonic Orchestra, The",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Wiener Hofoper Orchestra",
+          "primary": null,
+          "sort-name": "Wiener Hofoper Orchestra",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "Orquesta Filarmónica de Viena",
+          "primary": true,
+          "sort-name": "Orquesta Filarmónica de Viena",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "Vienna Philharmonic",
+          "primary": true,
+          "sort-name": "Vienna Philharmonic",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "ウィーン・フィルハーモニー管弦楽団",
+          "primary": true,
+          "sort-name": "ウィーン・フィルハーモニーかんげんがくだん",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "Wiener Philharmoniker",
+          "primary": true,
+          "sort-name": "Wiener Philharmoniker",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "caac77d1-a5c8-3e6e-8e27-90b44dcc1446",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Austria",
+        "sort-name": "Austria",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "begin-area": {
+        "id": "afff1a94-a98b-4322-8874-3148139ab6da",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Wien",
+        "sort-name": "Wien",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "country": "AT",
+      "id": "d770374d-05e9-4ed3-a068-3fbd4e6e4dd6",
+      "isnis": [
+        "0000000120978012"
+      ],
+      "life-span": {
+        "begin": "1842",
+        "ended": null
+      },
+      "name": "Wiener Philharmoniker",
+      "score": 91,
+      "sort-name": "Wiener Philharmoniker",
+      "type": "Orchestra",
+      "type-id": "a0b36c92-3eb1-3839-a4f9-4799823f54a5"
+    }
+  ],
+  "count": 12140,
+  "created": "2026-12-02T07:21:40.511Z",
+  "offset": 0
+}

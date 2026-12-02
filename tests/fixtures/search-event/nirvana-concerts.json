@@ -1,0 +1,387 @@
+{
+  "count": 3,
+  "created": "2026-12-02T07:22:36.669Z",
+  "events": [
+    {
+      "id": "3ec8e3a5-2b1e-41fc-bd4b-b1c22a336ad2",
+      "life-span": {
+        "begin": "1991-12-28",
+        "end": "1991-12-28"
+      },
+      "name": "Nirvana at Pat O'Brien Pavilion, CA, USA",
+      "relations": [
+        {
+          "artist": {
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "direction": "backward",
+          "place": {
+            "id": "c06c9972-a37e-4cb6-b157-c104938e5e35",
+            "name": "Pat O’Brien Pavilion"
+          },
+          "type": "held at",
+          "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+        }
+      ],
+      "score": 100,
+      "type": "Concert"
+    },
+    {
+      "id": "404448b2-16a2-4f14-9f35-c42395861264",
+      "life-span": {
+        "begin": "1989-02-11",
+        "end": "1989-02-11"
+      },
+      "name": "Tad at VERA",
+      "relations": [
+        {
+          "artist": {
+            "disambiguation": "American grunge band",
+            "id": "867d3fb7-9cd1-47a4-a8f0-de29cdca2004",
+            "name": "Tad",
+            "sort-name": "Tad"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana"
+          },
+          "direction": "backward",
+          "type": "support act",
+          "type-id": "492a850e-97eb-306a-a85e-4b6d98527796"
+        },
+        {
+          "direction": "backward",
+          "place": {
+            "id": "01db433f-6900-4d8c-93fe-ecabeb8a4205",
+            "name": "VERA: Mainstage"
+          },
+          "type": "held at",
+          "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+        }
+      ],
+      "score": 100,
+      "time": "22:45:00",
+      "type": "Concert"
+    },
+    {
+      "id": "15b886b9-251a-4497-b341-a0fd67cbccf2",
+      "life-span": {
+        "begin": "2025-01-30",
+        "end": "2025-01-30"
+      },
+      "name": "FireAid: Kia Forum",
+      "relations": [
+        {
+          "artist": {
+            "disambiguation": "American rapper and producer",
+            "id": "d02dd67e-f655-4600-bc47-f789f59e7367",
+            "name": "Anderson .Paak",
+            "sort-name": "Anderson Paak"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "id": "5642774a-72c0-4099-8da4-7c1ab36378a8",
+            "name": "Stephen Stills",
+            "sort-name": "Stills, Stephen"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "disambiguation": "Guns N’ Roses guitarist",
+            "id": "5e7a7026-dfc5-4aba-8496-95140716f3db",
+            "name": "Slash",
+            "sort-name": "Slash"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "id": "e6e4b25d-37d7-4fc1-9022-2b83a298fad8",
+            "name": "Sheila E.",
+            "sort-name": "E., Sheila"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "disambiguation": "US guitarist, singer and songwriter Annie Clark",
+            "id": "5334edc0-5faf-4ca5-b1df-000de3e1f752",
+            "name": "St. Vincent",
+            "sort-name": "Saint Vincent"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "id": "2ed8ecda-5bb9-4d9f-8c99-0bf9b85b3624",
+            "name": "Graham Nash",
+            "sort-name": "Nash, Graham"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "disambiguation": "of Dave Matthews Band",
+            "id": "2fa95b32-3c11-42d7-b495-12fc6be0a024",
+            "name": "Dave Matthews",
+            "sort-name": "Matthews, Dave"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "id": "f376828a-b438-4fda-bb2e-dcd5fbe81f83",
+            "name": "Joan Jett",
+            "sort-name": "Jett, Joan"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "id": "c17f32b5-66fc-4d73-99c9-2085201ff9a6",
+            "name": "Violet Grohl",
+            "sort-name": "Grohl, Violet"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "id": "19301485-ac9c-4dad-885b-cd8e8c8b4184",
+            "name": "Kim Gordon",
+            "sort-name": "Gordon, Kim"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "id": "a536dd07-131b-48ef-ab47-141b752ba082",
+            "name": "Free Nationals",
+            "sort-name": "Free Nationals"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "id": "e0ebed55-0ffa-44f4-a963-e12217ceff40",
+            "name": "Shane Fogerty",
+            "sort-name": "Fogerty, Shane"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "id": "c3649208-0ebe-449b-b1d7-4bd6c560f109",
+            "name": "John Fogerty",
+            "sort-name": "Fogerty, John"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "id": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+            "name": "Billie Eilish",
+            "sort-name": "Eilish, Billie"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "disambiguation": "Andre Young, rap producer",
+            "id": "5f6ab597-f57a-40da-be9e-adad48708203",
+            "name": "Dr. Dre",
+            "sort-name": "Dre, Dr."
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "disambiguation": "Tom Petty and the Heartbreakers guitarist",
+            "id": "37ed89f2-c1e4-4836-8f68-190014a48034",
+            "name": "Mike Campbell",
+            "sort-name": "Campbell, Mike"
+          },
+          "direction": "backward",
+          "type": "guest performer",
+          "type-id": "292df906-98a6-307e-86e8-df01a579a321"
+        },
+        {
+          "artist": {
+            "id": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+            "name": "Red Hot Chili Peppers",
+            "sort-name": "Red Hot Chili Peppers"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "disambiguation": "American singer/songwriter",
+            "id": "f4d5cc07-3bc9-4836-9b15-88a08359bc63",
+            "name": "P!nk",
+            "sort-name": "Pink"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "disambiguation": "American rock band",
+            "id": "fbd2a255-1d57-4d31-ac11-65b671c19958",
+            "name": "No Doubt",
+            "sort-name": "No Doubt"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "disambiguation": "1980s–1990s US grunge band",
+            "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+            "name": "Nirvana",
+            "sort-name": "Nirvana"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "id": "b7f2cca2-72c6-41fb-ae33-53370fc62fe7",
+            "name": "Stevie Nicks",
+            "sort-name": "Nicks, Stevie"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "disambiguation": "CA | pop-rock",
+            "id": "4bdcee62-4902-4773-8cd1-e252e2e31225",
+            "name": "Alanis Morissette",
+            "sort-name": "Morissette, Alanis"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "id": "a6de8ef9-b1a1-4756-97aa-481bbb8a4069",
+            "name": "Joni Mitchell",
+            "sort-name": "Mitchell, Joni"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "disambiguation": "US singer‐songwriter",
+            "id": "144ef525-85e9-40c3-8335-02c32d0861f3",
+            "name": "John Mayer",
+            "sort-name": "Mayer, John"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "id": "084308bd-1654-436f-ba03-df6697104e19",
+            "name": "Green Day",
+            "sort-name": "Green Day"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "disambiguation": "US band",
+            "id": "59bc9caa-5700-4c77-9ab7-f089aa7a357f",
+            "name": "Dawes",
+            "sort-name": "Dawes"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "artist": {
+            "id": "02ceff75-7363-493e-a78d-912dc86c7460",
+            "name": "The Black Crowes",
+            "sort-name": "Black Crowes, The"
+          },
+          "direction": "backward",
+          "type": "main performer",
+          "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+        },
+        {
+          "direction": "backward",
+          "place": {
+            "id": "53b8e98b-9761-4d2a-acf4-708030da9c6c",
+            "name": "Kia Forum"
+          },
+          "type": "held at",
+          "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+        }
+      ],
+      "score": 100,
+      "time": "18:00:00",
+      "type": "Concert"
+    }
+  ],
+  "offset": 0
+}

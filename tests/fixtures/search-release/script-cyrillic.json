@@ -1,0 +1,322 @@
+{
+  "count": 56168,
+  "created": "2026-12-02T07:21:28.351Z",
+  "offset": 0,
+  "releases": [
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "Russian alt-rock band",
+            "id": "5ca35ace-4006-4d4a-af04-5cd91dafab14",
+            "name": "Би-2",
+            "sort-name": "Bi-2"
+          },
+          "name": "Би-2"
+        }
+      ],
+      "artist-credit-id": "6e7100a8-d0cf-3678-9f6b-bb01a2527084",
+      "count": 1,
+      "country": "RU",
+      "date": "2001-10-11",
+      "id": "1c6c4b2f-1a14-4352-b637-a8999f00efee",
+      "label-info": [
+        {
+          "catalog-number": "EPC 672093 2",
+          "label": {
+            "id": "8f638ddb-131a-4cc3-b3d4-7ebdac201b55",
+            "name": "Epic"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 1,
+          "format": "CD",
+          "id": "22223d1c-a135-3ac1-9dde-d5bed44fb173",
+          "track-count": 4
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+            "iso-3166-1-codes": [
+              "RU"
+            ],
+            "name": "Russia",
+            "sort-name": "Russia"
+          },
+          "date": "2001-10-11"
+        }
+      ],
+      "release-group": {
+        "id": "adf2c788-f5f6-3412-a55f-9a18d09c9107",
+        "primary-type": "Single",
+        "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+        "title": "Моя любовь",
+        "type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "rus",
+        "script": "Cyrl"
+      },
+      "title": "Моя любовь",
+      "track-count": 4
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "Russian metal band",
+            "id": "1f36a3a2-9687-4819-ac55-54d7ff0b8b88",
+            "name": "Ария",
+            "sort-name": "Aria"
+          },
+          "name": "Ария"
+        }
+      ],
+      "artist-credit-id": "e5adb2e7-7bd8-3ac9-a588-c7548cf460a6",
+      "barcode": "",
+      "count": 1,
+      "country": "SU",
+      "date": "1985-10-31",
+      "id": "d2d2aaf9-fc05-42d5-82cf-6eec2bc9e1c9",
+      "label-info": [
+        {
+          "label": {
+            "id": "157afde4-4bf5-4039-8ad2-5a15acc85176",
+            "name": "[no label]"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 0,
+          "format": "Reel-to-reel",
+          "id": "5f6fdf9c-6cd0-326d-8d18-b0f683fc5c9a",
+          "track-count": 8
+        }
+      ],
+      "packaging": "Box",
+      "packaging-id": "c1668fc7-8944-4a00-bc3e-46e8d861d211",
+      "release-events": [
+        {
+          "area": {
+            "id": "32f90933-b4b4-3248-b98c-e573d5329f57",
+            "iso-3166-1-codes": [
+              "SU"
+            ],
+            "name": "Soviet Union",
+            "sort-name": "Soviet Union"
+          },
+          "date": "1985-10-31"
+        }
+      ],
+      "release-group": {
+        "id": "49abc508-7c84-34fc-8b48-07c1012c6a0c",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "title": "Мания величия",
+        "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "rus",
+        "script": "Cyrl"
+      },
+      "title": "Мания величия",
+      "track-count": 8
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "f91b9b28-25b7-4064-81d1-f43163085770",
+            "name": "Мумий Тролль",
+            "sort-name": "Mumiy Troll'"
+          },
+          "name": "Мумий Тролль"
+        }
+      ],
+      "artist-credit-id": "6c0c4fa4-5a36-3ea4-8292-224bbc720c14",
+      "barcode": "4607014147620",
+      "count": 1,
+      "country": "RU",
+      "date": "2004-11-24",
+      "id": "4874a827-b470-45f8-afe0-4077cdac697c",
+      "label-info": [
+        {
+          "catalog-number": "MZ 222-2",
+          "label": {
+            "id": "9709239b-9368-4aae-800d-aedadd44e26f",
+            "name": "Мистерия звука"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 1,
+          "format": "CD",
+          "id": "e5c42963-34b5-3c99-88c7-3bef005633e9",
+          "track-count": 8
+        }
+      ],
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "release-events": [
+        {
+          "area": {
+            "id": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+            "iso-3166-1-codes": [
+              "RU"
+            ],
+            "name": "Russia",
+            "sort-name": "Russia"
+          },
+          "date": "2004-11-24"
+        }
+      ],
+      "release-group": {
+        "id": "54823830-44dc-3f08-9e65-dc2a3f7a9fe7",
+        "primary-type": "Single",
+        "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+        "title": "Иди, я буду",
+        "type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "rus",
+        "script": "Cyrl"
+      },
+      "title": "Иди, я буду",
+      "track-count": 8
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "7278b6a9-8929-48ee-ba0c-234255c06ffa",
+            "name": "Deadушки",
+            "sort-name": "Deadushki"
+          },
+          "name": "Deadушки"
+        }
+      ],
+      "artist-credit-id": "436d021c-8215-3f8b-9a21-f92b1b250a05",
+      "barcode": "190394924270",
+      "count": 1,
+      "country": "RU",
+      "date": "1998-03-01",
+      "id": "7c523fab-3b59-484a-8e26-c437fa0c5f67",
+      "label-info": [
+        {
+          "catalog-number": "UTK 3148-1",
+          "label": {
+            "id": "a4b04b28-e265-4f5a-9d45-7803dba3b102",
+            "name": "Утекай звукозапись"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 0,
+          "format": "CD",
+          "id": "be0b9deb-5581-38bc-8ca7-ce83343dfefd",
+          "track-count": 11
+        }
+      ],
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "release-events": [
+        {
+          "area": {
+            "id": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+            "iso-3166-1-codes": [
+              "RU"
+            ],
+            "name": "Russia",
+            "sort-name": "Russia"
+          },
+          "date": "1998-03-01"
+        }
+      ],
+      "release-group": {
+        "id": "7acbc26f-9e01-3a22-af22-e94151b44e90",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "title": "Искусство каменных статуй",
+        "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "rus",
+        "script": "Cyrl"
+      },
+      "title": "Искусство каменных статуй",
+      "track-count": 11
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "ceb11525-9e4b-4dd4-be6d-c4d2dc664847",
+            "name": "Трилистник",
+            "sort-name": "Trilistnik"
+          },
+          "name": "Трилистник"
+        }
+      ],
+      "artist-credit-id": "4d896f59-d53a-31f2-853e-c9129ffaa3b5",
+      "count": 1,
+      "country": "RU",
+      "date": "1996",
+      "id": "feec6b87-52c1-43d1-bd6e-35d5d5fed472",
+      "media": [
+        {
+          "disc-count": 0,
+          "id": "b20dccb0-ef47-3d3a-b52a-99a652e40758",
+          "track-count": 13
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+            "iso-3166-1-codes": [
+              "RU"
+            ],
+            "name": "Russia",
+            "sort-name": "Russia"
+          },
+          "date": "1996"
+        }
+      ],
+      "release-group": {
+        "id": "9683ff42-623b-324c-9f0c-01c50309e77c",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "title": "Акустические Маневры",
+        "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "rus",
+        "script": "Cyrl"
+      },
+      "title": "Акустические Маневры",
+      "track-count": 13
+    }
+  ]
+}

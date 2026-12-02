@@ -1,0 +1,32 @@
+{
+  "aliases": [],
+  "area": {
+    "disambiguation": "",
+    "id": "489ce91b-6658-3307-9877-795b68554c98",
+    "iso-3166-1-codes": [
+      "US"
+    ],
+    "name": "United States",
+    "sort-name": "United States",
+    "type": null,
+    "type-id": null
+  },
+  "begin-area": null,
+  "country": "US",
+  "disambiguation": "",
+  "end-area": null,
+  "gender": null,
+  "gender-id": null,
+  "id": "4c0f0923-f1da-4a36-b4d5-59dd04660334",
+  "ipis": [],
+  "isnis": [],
+  "life-span": {
+    "begin": null,
+    "end": null,
+    "ended": false
+  },
+  "name": "_ and The Secret Formula",
+  "sort-name": "_ and Secret Formula, The",
+  "type": null,
+  "type-id": null
+}

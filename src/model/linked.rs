@@ -99,8 +99,13 @@ pub struct Url {
     pub id: Mbid<Url>,
     /// The URL itself.
     pub resource: String,
-    /// Relationships (`inc=*-rels`).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Relationships (`inc=*-rels`; `relation-list` in search results).
+    #[serde(
+        default,
+        alias = "relation-list",
+        deserialize_with = "super::relation::relations_or_groups",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub relations: Option<Vec<Relation>>,
 }
 mbid_kind!(Url, "url");

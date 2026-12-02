@@ -1,0 +1,115 @@
+{
+  "count": 176,
+  "created": "2026-12-02T07:22:44.397Z",
+  "offset": 0,
+  "places": [
+    {
+      "area": {
+        "id": "10adc6b5-63bf-4b4e-993e-ed83b05c22fc",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Seattle",
+        "sort-name": "Seattle",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "id": "ba8023ec-dd5e-48fa-ad49-80e6ed55147d",
+      "life-span": {
+        "ended": null
+      },
+      "name": "Johnny Cab Studios",
+      "score": 100,
+      "type": "Studio",
+      "type-id": "05fa6a09-ff92-3d34-bdbb-5141d3c24f38"
+    },
+    {
+      "area": {
+        "id": "10adc6b5-63bf-4b4e-993e-ed83b05c22fc",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Seattle",
+        "sort-name": "Seattle",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "id": "0563a8e7-0997-4d6c-bd5b-f044df95a8b8",
+      "life-span": {
+        "ended": null
+      },
+      "name": "Bogroll",
+      "score": 100,
+      "type": "Studio",
+      "type-id": "05fa6a09-ff92-3d34-bdbb-5141d3c24f38"
+    },
+    {
+      "address": "2212 4th Avenue, Seattle, WA 98121",
+      "area": {
+        "id": "10adc6b5-63bf-4b4e-993e-ed83b05c22fc",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Seattle",
+        "sort-name": "Seattle",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "coordinates": {
+        "latitude": "47.615113",
+        "longitude": "-122.345161"
+      },
+      "id": "de3a9063-6934-408c-b67b-b2d27c3185e6",
+      "life-span": {
+        "begin": "1973",
+        "ended": null
+      },
+      "name": "Kaye–Smith Studios",
+      "score": 100,
+      "type": "Studio",
+      "type-id": "05fa6a09-ff92-3d34-bdbb-5141d3c24f38"
+    },
+    {
+      "address": "2764 1st Ave S, Seattle WA 98134",
+      "area": {
+        "id": "10adc6b5-63bf-4b4e-993e-ed83b05c22fc",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Seattle",
+        "sort-name": "Seattle",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "disambiguation": "Seattle",
+      "id": "54152ad7-4b13-4e86-a301-22cc5812d9cf",
+      "life-span": {
+        "ended": null
+      },
+      "name": "The Vault studio",
+      "score": 100,
+      "type": "Studio",
+      "type-id": "05fa6a09-ff92-3d34-bdbb-5141d3c24f38"
+    },
+    {
+      "area": {
+        "id": "10adc6b5-63bf-4b4e-993e-ed83b05c22fc",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Seattle",
+        "sort-name": "Seattle",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "id": "830640f8-2c52-4283-aa4b-eb552ac4d0f4",
+      "life-span": {
+        "ended": null
+      },
+      "name": "Recovery Room",
+      "score": 100,
+      "type": "Studio",
+      "type-id": "05fa6a09-ff92-3d34-bdbb-5141d3c24f38"
+    }
+  ]
+}

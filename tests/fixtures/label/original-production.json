@@ -1,0 +1,26 @@
+{
+  "aliases": [],
+  "area": {
+    "disambiguation": "",
+    "id": "0eeb01c2-6e31-46ad-96b8-319749f731d2",
+    "name": "Philadelphia",
+    "sort-name": "Philadelphia",
+    "type": null,
+    "type-id": null
+  },
+  "country": null,
+  "disambiguation": "",
+  "id": "23013e4c-a78f-4e16-95e6-ec7cf01a9362",
+  "ipis": [],
+  "isnis": [],
+  "label-code": null,
+  "life-span": {
+    "begin": null,
+    "end": null,
+    "ended": false
+  },
+  "name": "_bruxist",
+  "sort-name": "_bruxist",
+  "type": "Original Production",
+  "type-id": "7aaa37fe-2def-3476-b359-80245850062d"
+}

@@ -1,0 +1,126 @@
+{
+  "area": {
+    "disambiguation": "",
+    "id": "489ce91b-6658-3307-9877-795b68554c98",
+    "iso-3166-1-codes": [
+      "US"
+    ],
+    "name": "United States",
+    "sort-name": "United States",
+    "type": null,
+    "type-id": null
+  },
+  "begin-area": {
+    "disambiguation": "",
+    "id": "a640b45c-c173-49b1-8030-973603e895b5",
+    "name": "Aberdeen",
+    "sort-name": "Aberdeen",
+    "type": null,
+    "type-id": null
+  },
+  "country": "US",
+  "disambiguation": "1980s–1990s US grunge band",
+  "end-area": null,
+  "gender": null,
+  "gender-id": null,
+  "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+  "ipis": [],
+  "isnis": [
+    "0000000123486830"
+  ],
+  "life-span": {
+    "begin": "1987",
+    "end": "1994-04-05",
+    "ended": true
+  },
+  "name": "Nirvana",
+  "relations": [
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "2014"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 197,
+      "series": {
+        "disambiguation": "",
+        "id": "1f49c45f-aa53-445b-9cc3-be483dd93e22",
+        "name": "Rock ’n’ Roll Hall of Fame: Performers",
+        "type": "Artist award",
+        "type-id": "dca73eca-a855-3408-9094-f7d5d073cef0"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "d1a845d1-8c03-3191-9454-e4e8d37fa5e0"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "30"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 30,
+      "series": {
+        "disambiguation": "December 3, 2010",
+        "id": "9e631972-1173-4528-b20b-c20d174568d7",
+        "name": "Rolling Stone: 100 Greatest Artists",
+        "type": "Artist series",
+        "type-id": "c5358f01-618a-396d-8c78-9e76e6a52d7d"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "d1a845d1-8c03-3191-9454-e4e8d37fa5e0"
+    },
+    {
+      "attribute-ids": {
+        "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+      },
+      "attribute-values": {
+        "number": "5"
+      },
+      "attributes": [
+        "number"
+      ],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "ordering-key": 5,
+      "series": {
+        "disambiguation": "SPIN magazine, 2002",
+        "id": "615f1c99-724d-4073-ab3e-61b32bac79ad",
+        "name": "The 50 Greatest Bands of All Time",
+        "type": "Artist award",
+        "type-id": "dca73eca-a855-3408-9094-f7d5d073cef0"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "series",
+      "type": "part of",
+      "type-id": "d1a845d1-8c03-3191-9454-e4e8d37fa5e0"
+    }
+  ],
+  "sort-name": "Nirvana",
+  "type": "Group",
+  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+}

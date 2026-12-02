@@ -1,0 +1,851 @@
+{
+  "count": 30,
+  "created": "2026-12-02T07:22:39.997Z",
+  "instruments": [
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "gtr",
+          "primary": null,
+          "sort-name": "gtr",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "gt",
+          "primary": null,
+          "sort-name": "gt",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "🎸",
+          "primary": null,
+          "sort-name": "🎸",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "gitarlar",
+          "primary": null,
+          "sort-name": "gitarlar",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "kitarrid",
+          "primary": null,
+          "sort-name": "kitarrid",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "guitarras",
+          "primary": null,
+          "sort-name": "guitarras",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "κιθάρες",
+          "primary": null,
+          "sort-name": "κιθάρες",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "gitaren",
+          "primary": null,
+          "sort-name": "gitaren",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "kitarat",
+          "primary": null,
+          "sort-name": "kitarat",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "guitarras",
+          "primary": null,
+          "sort-name": "guitarras",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Gitarren",
+          "primary": null,
+          "sort-name": "Gitarren",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "guitares",
+          "primary": null,
+          "sort-name": "guitares",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Gitaroj",
+          "primary": null,
+          "sort-name": "Gitaroj",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "gitary",
+          "primary": null,
+          "sort-name": "gitary",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "guitars",
+          "primary": null,
+          "sort-name": "guitars",
+          "type": "Search hint",
+          "type-id": "7d5ef40f-4856-3000-8667-aa13b9db547d"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nl",
+          "name": "gitaar",
+          "primary": true,
+          "sort-name": "gitaar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "Gitarre",
+          "primary": true,
+          "sort-name": "Gitarre",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "ギター",
+          "primary": true,
+          "sort-name": "ギター",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "et",
+          "name": "kitarr",
+          "primary": true,
+          "sort-name": "kitarr",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "guitare",
+          "primary": true,
+          "sort-name": "guitare",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "guitar",
+          "primary": true,
+          "sort-name": "guitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "guitarra",
+          "primary": true,
+          "sort-name": "guitarra",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "el",
+          "name": "κιθάρα",
+          "primary": true,
+          "sort-name": "κιθάρα",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "eo",
+          "name": "Gitaro",
+          "primary": true,
+          "sort-name": "Gitaro",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fi",
+          "name": "kitara",
+          "primary": true,
+          "sort-name": "kitara",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "pl",
+          "name": "gitara",
+          "primary": true,
+          "sort-name": "gitara",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "tr",
+          "name": "gitar",
+          "primary": true,
+          "sort-name": "gitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        }
+      ],
+      "id": "63021302-86cd-4aee-80df-2270d54f4978",
+      "name": "guitar",
+      "score": 100,
+      "type": "String instrument",
+      "type-id": "cc00f97f-cf3d-3ae2-9163-041cb1a0d726"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "ハワイのギター",
+          "primary": true,
+          "sort-name": "ハワイのギター",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "hawaiianische Gitarre",
+          "primary": true,
+          "sort-name": "hawaiianische Gitarre",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "slack string guitar",
+          "primary": null,
+          "sort-name": "slack string guitar",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "Guitare hawaïenne",
+          "primary": true,
+          "sort-name": "Guitare hawaïenne",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "Hawaiian guitar",
+          "primary": true,
+          "sort-name": "Hawaiian guitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "el",
+          "name": "Χαβανέζικη κιθάρα",
+          "primary": true,
+          "sort-name": "Χαβανέζικη κιθάρα",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "eo",
+          "name": "Havaja gitaro",
+          "primary": true,
+          "sort-name": "Havaja gitaro",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nl",
+          "name": "Hawaïaanse gitaar",
+          "primary": true,
+          "sort-name": "Hawaïaanse gitaar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "et",
+          "name": "havai kitarr",
+          "primary": true,
+          "sort-name": "havai kitarr",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fi",
+          "name": "havaijinkitara",
+          "primary": true,
+          "sort-name": "havaijinkitara",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "it",
+          "name": "Chitarra hawaiiana",
+          "primary": true,
+          "sort-name": "Chitarra hawaiiana",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "hr",
+          "name": "Havajska gitara",
+          "primary": true,
+          "sort-name": "Havajska gitara",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "pt_BR",
+          "name": "Guitarra havaiana",
+          "primary": true,
+          "sort-name": "Guitarra havaiana",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "guitarra hawaiana",
+          "primary": true,
+          "sort-name": "guitarra hawaiana",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        }
+      ],
+      "id": "c0ea0405-ae3f-4851-bf85-277fadff80e2",
+      "name": "Hawaiian guitar",
+      "score": 75,
+      "type": "String instrument",
+      "type-id": "cc00f97f-cf3d-3ae2-9163-041cb1a0d726"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Portuguese guitarra",
+          "primary": null,
+          "sort-name": "Portuguese guitarra",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "pt",
+          "name": "guitarra portuguesa",
+          "primary": true,
+          "sort-name": "guitarra portuguesa",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "Portuguese guitar",
+          "primary": true,
+          "sort-name": "Portuguese guitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "Guitare portugaise",
+          "primary": true,
+          "sort-name": "Guitare portugaise",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nl",
+          "name": "Portugese gitaar",
+          "primary": true,
+          "sort-name": "Portugese gitaar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "guitarra portuguesa",
+          "primary": true,
+          "sort-name": "guitarra portuguesa",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "portugiesische Gitarre",
+          "primary": true,
+          "sort-name": "portugiesische Gitarre",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        }
+      ],
+      "description": "Used in fado, it has twelve steel strings, strung in six courses.",
+      "disambiguation": "Portugese plucked lute",
+      "id": "ba4705aa-ff1d-48d5-ae80-7b2046fb451e",
+      "name": "Portuguese guitar",
+      "score": 75,
+      "type": "String instrument",
+      "type-id": "cc00f97f-cf3d-3ae2-9163-041cb1a0d726"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "Akustikgitarre",
+          "primary": true,
+          "sort-name": "Akustikgitarre",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "et",
+          "name": "akustiline kitarr",
+          "primary": true,
+          "sort-name": "akustiline kitarr",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "acoustic guitar",
+          "primary": true,
+          "sort-name": "acoustic guitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "pt",
+          "name": "guitarra acústica",
+          "primary": true,
+          "sort-name": "guitarra acústica",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "da",
+          "name": "akustisk guitar",
+          "primary": true,
+          "sort-name": "akustisk guitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "guitare acoustique",
+          "primary": true,
+          "sort-name": "guitare acoustique",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "zh",
+          "name": "空心吉它",
+          "primary": null,
+          "sort-name": "kōngxīn jítā",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "zh",
+          "name": "原聲吉他",
+          "primary": true,
+          "sort-name": "yuánshēng jítā",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nl",
+          "name": "akoestische gitaar",
+          "primary": true,
+          "sort-name": "akoestische gitaar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ko",
+          "name": "통기타",
+          "primary": true,
+          "sort-name": "tong-gita",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "yue",
+          "name": "木結他",
+          "primary": true,
+          "sort-name": "mù jié tā",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "zh_Hant",
+          "name": "木吉他",
+          "primary": null,
+          "sort-name": "mù jítā",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fi",
+          "name": "akustinen kitara",
+          "primary": true,
+          "sort-name": "akustinen kitara",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "th",
+          "name": "กีตาร์โปร่ง",
+          "primary": true,
+          "sort-name": "kītār̒ por̀ng",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "el",
+          "name": "ακουστική κιθάρα",
+          "primary": true,
+          "sort-name": "akoustikí kithára",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "it",
+          "name": "Chitarra acustica",
+          "primary": true,
+          "sort-name": "Chitarra acustica",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "pl",
+          "name": "gitara akustyczna",
+          "primary": true,
+          "sort-name": "gitara akustyczna",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "guitarra acústica",
+          "primary": true,
+          "sort-name": "guitarra acústica",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "hr",
+          "name": "akustična gitara",
+          "primary": true,
+          "sort-name": "akustična gitara",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "tr",
+          "name": "akustik gitar",
+          "primary": true,
+          "sort-name": "akustik gitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "アコースティック・ギター",
+          "primary": true,
+          "sort-name": "akōsutikku gitā",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        }
+      ],
+      "id": "00beaf8e-a781-431c-8130-7c2871696b7d",
+      "name": "acoustic guitar",
+      "score": 75,
+      "type": "String instrument",
+      "type-id": "cc00f97f-cf3d-3ae2-9163-041cb1a0d726"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "de",
+          "name": "Steel-Gitarre",
+          "primary": true,
+          "sort-name": "Steel-Gitarre",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "el",
+          "name": "κιθάρα χάλυβα",
+          "primary": true,
+          "sort-name": "κιθάρα χάλυβα",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "ja",
+          "name": "スティール・ギター",
+          "primary": true,
+          "sort-name": "スティール・ギター",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "steel guitar",
+          "primary": true,
+          "sort-name": "steel guitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "da",
+          "name": "stålguitar",
+          "primary": true,
+          "sort-name": "stålguitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fi",
+          "name": "steel-kitara",
+          "primary": true,
+          "sort-name": "steel-kitara",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "pt_BR",
+          "name": "violão de aço",
+          "primary": true,
+          "sort-name": "violão de aço",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "fr",
+          "name": "steel guitar",
+          "primary": true,
+          "sort-name": "steel guitar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "et",
+          "name": "steel-kitarr",
+          "primary": true,
+          "sort-name": "steel-kitarr",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "es",
+          "name": "guitarra steel",
+          "primary": true,
+          "sort-name": "guitarra steel",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "nl",
+          "name": "Hawaï-gitaar",
+          "primary": true,
+          "sort-name": "Hawaï-gitaar",
+          "type": "Instrument name",
+          "type-id": "2322fc94-fbf3-3c09-b23c-aa5ec8d14fcd"
+        }
+      ],
+      "id": "921330d6-eb1b-4e59-b4b6-824ebcdb89c2",
+      "name": "steel guitar",
+      "score": 75,
+      "type": "String instrument",
+      "type-id": "cc00f97f-cf3d-3ae2-9163-041cb1a0d726"
+    }
+  ],
+  "offset": 0
+}

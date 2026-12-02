@@ -1,0 +1,72 @@
+{
+  "aliases": [
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": "uk",
+      "name": "Cмердить, Наче Дух Підлітка",
+      "primary": false,
+      "sort-name": "Cмердить, Наче Дух Підлітка",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Smells Like Teen Spirit",
+      "primary": null,
+      "sort-name": "Smells Like Teen Spirit",
+      "type": null,
+      "type-id": null
+    }
+  ],
+  "attributes": [],
+  "disambiguation": "",
+  "id": "0779a68a-e96e-49f9-a55d-30dc6e3f5b3f",
+  "iswcs": [],
+  "language": "ukr",
+  "languages": [
+    "ukr"
+  ],
+  "relations": [
+    {
+      "attribute-ids": {
+        "translated": "ed11fcb1-5a18-4e1d-b12c-633ed19c8ee1"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "translated"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "work",
+      "type": "other version",
+      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+      "work": {
+        "attributes": [],
+        "disambiguation": "",
+        "id": "9840e142-269d-3fa3-9805-041a9235c18a",
+        "iswcs": [
+          "T-070.243.691-6"
+        ],
+        "language": "eng",
+        "languages": [
+          "eng"
+        ],
+        "title": "Smells Like Teen Spirit",
+        "type": "Song",
+        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+      }
+    }
+  ],
+  "title": "Cмердить, Наче Дух Підлітка (Smells Like Teen Spirit)",
+  "type": "Song",
+  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+}

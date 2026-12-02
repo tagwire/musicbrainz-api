@@ -1,0 +1,1269 @@
+{
+  "asin": "B000003TA4",
+  "barcode": "720642442524",
+  "country": "US",
+  "cover-art-archive": {
+    "artwork": true,
+    "back": true,
+    "count": 3,
+    "darkened": false,
+    "front": true
+  },
+  "date": "1991-09-24",
+  "disambiguation": "",
+  "id": "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d",
+  "media": [
+    {
+      "format": "CD",
+      "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+      "id": "ad05d769-9e34-3805-bc77-9b3c9226c727",
+      "position": 1,
+      "title": "",
+      "track-count": 12,
+      "track-offset": 0,
+      "tracks": [
+        {
+          "id": "bf8015c9-360a-3387-96c6-977139f567de",
+          "length": 301106,
+          "number": "1",
+          "position": 1,
+          "recording": {
+            "disambiguation": "",
+            "first-release-date": "1991-09-10",
+            "id": "5fb524f1-8cc8-4c04-a921-e34c0a911ea7",
+            "length": 301133,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "9840e142-269d-3fa3-9805-041a9235c18a",
+                  "iswcs": [
+                    "T-070.243.691-6"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [
+                    {
+                      "attribute-ids": {},
+                      "attribute-values": {},
+                      "attributes": [],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "based on",
+                      "type-id": "6bb1df6b-57f3-434d-8a39-5dc363d2eb78",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "82e0c916-2166-4a8d-b4bb-b2d93d0f731a",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Smells Like Flatley’s Feet",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {},
+                      "attribute-values": {},
+                      "attributes": [],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "based on",
+                      "type-id": "6bb1df6b-57f3-434d-8a39-5dc363d2eb78",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "031efb4d-5987-4f9c-89a2-feb7b05407d1",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Smells Like Freeland",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {},
+                      "attribute-values": {},
+                      "attributes": [],
+                      "begin": null,
+                      "direction": "backward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "musical quotation",
+                      "type-id": "c5decae0-535c-4730-aa5f-ab78eadd98ba",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "83d180f3-5f5e-44a6-b61a-ab7b064863bb",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Ballad of Nirvana",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "14bda63c-cb08-3df8-8b70-75090538b238",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Humppanirvana",
+                        "type": null,
+                        "type-id": null
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "94000490-f35c-3480-bc4d-192d5db2373e",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Outro",
+                        "type": null,
+                        "type-id": null
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "def89c82-320d-3c5a-93ee-17dce871a895",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Smells Like Nirvana",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "translated": "ed11fcb1-5a18-4e1d-b12c-633ed19c8ee1"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "translated"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "e91f188f-c3d7-3114-a055-5945471de05a",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Riecht wie Teen Spirit",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14",
+                        "translated": "ed11fcb1-5a18-4e1d-b12c-633ed19c8ee1"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody",
+                        "translated"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "63e5e0e5-f1ff-394c-8fe6-0363da9c0a61",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Ejaculatio Praecox",
+                        "type": null,
+                        "type-id": null
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "faa08807-85fc-306f-92ef-9353a7a635d0",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Smells Like Queer Spirit",
+                        "type": null,
+                        "type-id": null
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "07cf5778-6ebe-47eb-a06b-c805de8442d3",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Smells Like Thirtysomething Spirit",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "translated": "ed11fcb1-5a18-4e1d-b12c-633ed19c8ee1"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "translated"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "0779a68a-e96e-49f9-a55d-30dc6e3f5b3f",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Cмердить, Наче Дух Підлітка (Smells Like Teen Spirit)",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "edc168bb-527f-4f6d-bb09-12c88e025659",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Smells Like Colt Spirit",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "968ec0c9-6e54-438c-b72d-6a21934070e2",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Smells Like Birthday Cake",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "5e97660d-b755-4c4c-a565-3fe4d1489b6e",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Smells Like Two‐Spirit",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "translated": "ed11fcb1-5a18-4e1d-b12c-633ed19c8ee1"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "translated"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "199ceb2c-2582-4e60-b130-32e2f711f167",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Vleugje jeugdcultuur",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    }
+                  ],
+                  "title": "Smells Like Teen Spirit",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "Smells Like Teen Spirit",
+            "video": false
+          },
+          "title": "Smells Like Teen Spirit"
+        },
+        {
+          "id": "59a1a2e1-3241-3e96-8706-40625d0254c2",
+          "length": 254893,
+          "number": "2",
+          "position": 2,
+          "recording": {
+            "disambiguation": "Nevermind version",
+            "first-release-date": "1991-09-24",
+            "id": "593e9317-a327-4a31-b796-416c62dcf49d",
+            "length": 255000,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "9928c4f9-de11-3a16-b75d-b6730c9407bb",
+                  "iswcs": [
+                    "T-070.241.152-6"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [
+                    {
+                      "attribute-ids": {},
+                      "attribute-values": {},
+                      "attributes": [],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "arrangement",
+                      "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "mewithoutYou arrangement",
+                        "id": "7c1c51bb-ec91-4e74-8419-72a7e2ec6df4",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "In Bloom",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {},
+                      "attribute-values": {},
+                      "attributes": [],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "based on",
+                      "type-id": "6bb1df6b-57f3-434d-8a39-5dc363d2eb78",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "76049383-4f00-402c-ba68-8fed36486c06",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Panini",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    }
+                  ],
+                  "title": "In Bloom",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "In Bloom",
+            "video": false
+          },
+          "title": "In Bloom"
+        },
+        {
+          "id": "96f1d977-5538-32fd-8a7e-b7f1e0502c53",
+          "length": 219066,
+          "number": "3",
+          "position": 3,
+          "recording": {
+            "disambiguation": "original studio mix",
+            "first-release-date": "1991-09-24",
+            "id": "70ac6733-068f-4613-b06b-bea17cfbcc30",
+            "length": 219026,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "b6f84ea2-62b6-3c96-8fc3-1eef05d5b297",
+                  "iswcs": [
+                    "T-070.233.416-4"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "e368b344-73bd-4934-bd9a-d4fb35062923",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Young as You Are",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    }
+                  ],
+                  "title": "Come as You Are",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "Come as You Are",
+            "video": false
+          },
+          "title": "Come as You Are"
+        },
+        {
+          "id": "a3e33d29-d6d4-3952-9ee5-21df7e273fbb",
+          "length": 183840,
+          "number": "4",
+          "position": 4,
+          "recording": {
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "0cf9f95f-70e7-4f2e-8075-5d8ba38dd4a3",
+            "length": 183840,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "aka Imodium",
+                  "id": "8600462a-9a49-3a0b-98e5-4cf8084943c3",
+                  "iswcs": [
+                    "T-070.233.142-7"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [],
+                  "title": "Breed",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "Breed",
+            "video": false
+          },
+          "title": "Breed"
+        },
+        {
+          "id": "a13e1fb8-c7f5-3cf3-a781-c21aad6f479f",
+          "length": 256960,
+          "number": "5",
+          "position": 5,
+          "recording": {
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "3fac712c-4196-4865-8c1a-94231a7da309",
+            "length": 257040,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "8b01d145-f9d7-3988-ab29-df7e502b186d",
+                  "iswcs": [
+                    "T-070.241.731-9"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [],
+                  "title": "Lithium",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "Lithium",
+            "video": false
+          },
+          "title": "Lithium"
+        },
+        {
+          "id": "dbd27b03-b52a-3354-b029-87babdec06db",
+          "length": 177040,
+          "number": "6",
+          "position": 6,
+          "recording": {
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "d088ed9e-1921-4568-ae75-fba8b15ed206",
+            "length": 177000,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": null,
+                "direction": "forward",
+                "end": null,
+                "ended": false,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "f548fa27-1655-3a56-8985-6070b69b2f03",
+                  "iswcs": [
+                    "T-070.242.960-4"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [
+                    {
+                      "attribute-ids": {},
+                      "attribute-values": {},
+                      "attributes": [],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "ee3e2a70-2efa-3b84-9aa4-7160e484abd8",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "(New Wave) Polly",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    },
+                    {
+                      "attribute-ids": {
+                        "translated": "ed11fcb1-5a18-4e1d-b12c-633ed19c8ee1"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "translated"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "150e84ee-bf8e-4193-b750-16b2ba7ffd22",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Polly",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    }
+                  ],
+                  "title": "Polly",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "Polly",
+            "video": false
+          },
+          "title": "Polly"
+        },
+        {
+          "id": "9eae287a-e469-3da9-9ea0-4685f81986e8",
+          "length": 143000,
+          "number": "7",
+          "position": 7,
+          "recording": {
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "dbaa10b1-d46a-4960-8b50-4e2d80c8113c",
+            "length": 143000,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "c2959dde-b211-3bbe-8ffc-63c514bd3094",
+                  "iswcs": [
+                    "T-070.244.272-5"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [
+                    {
+                      "attribute-ids": {},
+                      "attribute-values": {},
+                      "attributes": [],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "lyrical quotation",
+                      "type-id": "c8283596-6f1f-42db-be9c-def66d387e78",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "6620f2ea-f121-3805-90c9-47cbfd3e0b5d",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Let’s Get Together",
+                        "type": "Song",
+                        "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                      }
+                    }
+                  ],
+                  "title": "Territorial Pissings",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "Territorial Pissings",
+            "video": false
+          },
+          "title": "Territorial Pissings"
+        },
+        {
+          "id": "fd7d4070-3209-342a-8bde-42801fd0f95f",
+          "length": 223893,
+          "number": "8",
+          "position": 8,
+          "recording": {
+            "disambiguation": "",
+            "first-release-date": "1991-09-10",
+            "id": "11cc49bd-f531-4cdd-9b59-e1f59b06c1d7",
+            "length": 223880,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "5c6fe999-dccf-3787-acdc-2f34f89764d9",
+                  "iswcs": [
+                    "T-070.233.809-7"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [],
+                  "title": "Drain You",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "Drain You",
+            "video": false
+          },
+          "title": "Drain You"
+        },
+        {
+          "id": "ebe7afe3-37af-3e2e-b625-71eae7e68ec3",
+          "length": 156840,
+          "number": "9",
+          "position": 9,
+          "recording": {
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "aef0677b-93b4-4c66-be74-10120d0e6f5a",
+            "length": 156800,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "60532845-551d-342d-8e69-2476f6b31edc",
+                  "iswcs": [
+                    "T-070.241.872-1"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [],
+                  "title": "Lounge Act",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "Lounge Act",
+            "video": false
+          },
+          "title": "Lounge Act"
+        },
+        {
+          "id": "940d4ede-b3e2-3e5c-b70f-de30b93df90f",
+          "length": 212493,
+          "number": "10",
+          "position": 10,
+          "recording": {
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "8bf26383-8b9b-4252-9cb3-0efa4d3f47f1",
+            "length": 212466,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "59dc616e-b638-393f-b3c8-aca28b2427a4",
+                  "iswcs": [
+                    "T-070.243.934-6"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [],
+                  "title": "Stay Away",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "Stay Away",
+            "video": false
+          },
+          "title": "Stay Away"
+        },
+        {
+          "id": "122c4760-c72a-32bd-b36e-d87b405e2da0",
+          "length": 196373,
+          "number": "11",
+          "position": 11,
+          "recording": {
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "ea61d42b-9a76-47fd-bcf7-df911640c309",
+            "length": 196373,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "ca5fafaf-5166-3b32-a7c0-db3a3edd3425",
+                  "iswcs": [
+                    "T-070.242.661-6"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [],
+                  "title": "On a Plain",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "On a Plain",
+            "video": false
+          },
+          "title": "On a Plain"
+        },
+        {
+          "id": "0b4c1ef7-8a76-3a6f-a98f-86f99d40d330",
+          "length": 1235160,
+          "number": "12",
+          "position": 12,
+          "recording": {
+            "disambiguation": "",
+            "first-release-date": "1991-09-24",
+            "id": "d506a8b2-4ba9-49b9-941f-40d1295ebd29",
+            "length": 1235066,
+            "relations": [
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "ordering-key": 2,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "09fd9873-81d5-3203-beb1-84ef9b00ab8d",
+                  "iswcs": [
+                    "T-072.735.692-4"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [],
+                  "title": "Endless, Nameless",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              },
+              {
+                "attribute-ids": {},
+                "attribute-values": {},
+                "attributes": [],
+                "begin": "1991-05",
+                "direction": "forward",
+                "end": "1991-05",
+                "ended": true,
+                "ordering-key": 1,
+                "source-credit": "",
+                "target-credit": "",
+                "target-type": "work",
+                "type": "performance",
+                "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+                "work": {
+                  "attributes": [],
+                  "disambiguation": "",
+                  "id": "124d8193-b050-3bce-a0cf-9d2c6da70e03",
+                  "iswcs": [
+                    "T-072.735.822-6"
+                  ],
+                  "language": "eng",
+                  "languages": [
+                    "eng"
+                  ],
+                  "relations": [
+                    {
+                      "attribute-ids": {
+                        "parody": "d73de9d3-934b-419c-8c83-2e48a5773b14"
+                      },
+                      "attribute-values": {},
+                      "attributes": [
+                        "parody"
+                      ],
+                      "begin": null,
+                      "direction": "forward",
+                      "end": null,
+                      "ended": false,
+                      "source-credit": "",
+                      "target-credit": "",
+                      "target-type": "work",
+                      "type": "other version",
+                      "type-id": "7440b539-19ab-4243-8c03-4f5942ca2218",
+                      "work": {
+                        "attributes": [],
+                        "disambiguation": "",
+                        "id": "1a3df83f-41c5-448c-8e28-5dec57d6d3f6",
+                        "iswcs": [],
+                        "language": null,
+                        "languages": [],
+                        "title": "Something in the Hay",
+                        "type": null,
+                        "type-id": null
+                      }
+                    }
+                  ],
+                  "title": "Something in the Way",
+                  "type": "Song",
+                  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+                }
+              }
+            ],
+            "title": "Something in the Way / Endless, Nameless",
+            "video": false
+          },
+          "title": "Something in the Way / Endless, Nameless"
+        }
+      ]
+    }
+  ],
+  "packaging": "Jewel Case",
+  "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+  "quality": "normal",
+  "relations": [],
+  "release-events": [
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "date": "1991-09-24"
+    }
+  ],
+  "status": "Official",
+  "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+  "text-representation": {
+    "language": "eng",
+    "script": "Latn"
+  },
+  "title": "Nevermind"
+}

@@ -1,0 +1,71 @@
+{
+  "cancelled": false,
+  "disambiguation": "",
+  "id": "3ec8e3a5-2b1e-41fc-bd4b-b1c22a336ad2",
+  "life-span": {
+    "begin": "1991-12-28",
+    "end": "1991-12-28",
+    "ended": true
+  },
+  "name": "Nirvana at Pat O'Brien Pavilion, CA, USA",
+  "relations": [
+    {
+      "artist": {
+        "country": "US",
+        "disambiguation": "1980s–1990s US grunge band",
+        "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+        "name": "Nirvana",
+        "sort-name": "Nirvana",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "artist",
+      "type": "main performer",
+      "type-id": "936c7c95-3156-3889-a062-8a0cd57f8946"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "place": {
+        "address": "",
+        "area": {
+          "disambiguation": "",
+          "id": "8c18e117-1dce-49d8-8fa5-4803107d470a",
+          "name": "Del Mar",
+          "sort-name": "Del Mar",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+        },
+        "coordinates": null,
+        "disambiguation": "",
+        "id": "c06c9972-a37e-4cb6-b157-c104938e5e35",
+        "name": "Pat O’Brien Pavilion",
+        "type": null,
+        "type-id": null
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "place",
+      "type": "held at",
+      "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+  ],
+  "setlist": "",
+  "time": "",
+  "type": "Concert",
+  "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
+}

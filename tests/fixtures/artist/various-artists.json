@@ -1,0 +1,21 @@
+{
+  "area": null,
+  "begin-area": null,
+  "country": null,
+  "disambiguation": "add compilations to this artist",
+  "end-area": null,
+  "gender": null,
+  "gender-id": null,
+  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+  "ipis": [],
+  "isnis": [],
+  "life-span": {
+    "begin": null,
+    "end": null,
+    "ended": false
+  },
+  "name": "Various Artists",
+  "sort-name": "Various Artists",
+  "type": "Other",
+  "type-id": "ac897045-5043-3294-969b-187360e45d86"
+}

@@ -1,0 +1,240 @@
+{
+  "release-count": 1,
+  "release-offset": 0,
+  "releases": [
+    {
+      "asin": "B000003TA4",
+      "barcode": "720642442524",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": true,
+        "back": true,
+        "count": 3,
+        "darkened": false,
+        "front": true
+      },
+      "date": "1991-09-24",
+      "disambiguation": "",
+      "id": "a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d",
+      "media": [
+        {
+          "format": "CD",
+          "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+          "id": "ad05d769-9e34-3805-bc77-9b3c9226c727",
+          "position": 1,
+          "title": "",
+          "track-count": 12,
+          "track-offset": 0,
+          "tracks": [
+            {
+              "id": "bf8015c9-360a-3387-96c6-977139f567de",
+              "length": 301106,
+              "number": "1",
+              "position": 1,
+              "recording": {
+                "disambiguation": "",
+                "first-release-date": "1991-09-10",
+                "id": "5fb524f1-8cc8-4c04-a921-e34c0a911ea7",
+                "length": 301133,
+                "title": "Smells Like Teen Spirit",
+                "video": false
+              },
+              "title": "Smells Like Teen Spirit"
+            },
+            {
+              "id": "59a1a2e1-3241-3e96-8706-40625d0254c2",
+              "length": 254893,
+              "number": "2",
+              "position": 2,
+              "recording": {
+                "disambiguation": "Nevermind version",
+                "first-release-date": "1991-09-24",
+                "id": "593e9317-a327-4a31-b796-416c62dcf49d",
+                "length": 255000,
+                "title": "In Bloom",
+                "video": false
+              },
+              "title": "In Bloom"
+            },
+            {
+              "id": "96f1d977-5538-32fd-8a7e-b7f1e0502c53",
+              "length": 219066,
+              "number": "3",
+              "position": 3,
+              "recording": {
+                "disambiguation": "original studio mix",
+                "first-release-date": "1991-09-24",
+                "id": "70ac6733-068f-4613-b06b-bea17cfbcc30",
+                "length": 219026,
+                "title": "Come as You Are",
+                "video": false
+              },
+              "title": "Come as You Are"
+            },
+            {
+              "id": "a3e33d29-d6d4-3952-9ee5-21df7e273fbb",
+              "length": 183840,
+              "number": "4",
+              "position": 4,
+              "recording": {
+                "disambiguation": "",
+                "first-release-date": "1991-09-24",
+                "id": "0cf9f95f-70e7-4f2e-8075-5d8ba38dd4a3",
+                "length": 183840,
+                "title": "Breed",
+                "video": false
+              },
+              "title": "Breed"
+            },
+            {
+              "id": "a13e1fb8-c7f5-3cf3-a781-c21aad6f479f",
+              "length": 256960,
+              "number": "5",
+              "position": 5,
+              "recording": {
+                "disambiguation": "",
+                "first-release-date": "1991-09-24",
+                "id": "3fac712c-4196-4865-8c1a-94231a7da309",
+                "length": 257040,
+                "title": "Lithium",
+                "video": false
+              },
+              "title": "Lithium"
+            },
+            {
+              "id": "dbd27b03-b52a-3354-b029-87babdec06db",
+              "length": 177040,
+              "number": "6",
+              "position": 6,
+              "recording": {
+                "disambiguation": "",
+                "first-release-date": "1991-09-24",
+                "id": "d088ed9e-1921-4568-ae75-fba8b15ed206",
+                "length": 177000,
+                "title": "Polly",
+                "video": false
+              },
+              "title": "Polly"
+            },
+            {
+              "id": "9eae287a-e469-3da9-9ea0-4685f81986e8",
+              "length": 143000,
+              "number": "7",
+              "position": 7,
+              "recording": {
+                "disambiguation": "",
+                "first-release-date": "1991-09-24",
+                "id": "dbaa10b1-d46a-4960-8b50-4e2d80c8113c",
+                "length": 143000,
+                "title": "Territorial Pissings",
+                "video": false
+              },
+              "title": "Territorial Pissings"
+            },
+            {
+              "id": "fd7d4070-3209-342a-8bde-42801fd0f95f",
+              "length": 223893,
+              "number": "8",
+              "position": 8,
+              "recording": {
+                "disambiguation": "",
+                "first-release-date": "1991-09-10",
+                "id": "11cc49bd-f531-4cdd-9b59-e1f59b06c1d7",
+                "length": 223880,
+                "title": "Drain You",
+                "video": false
+              },
+              "title": "Drain You"
+            },
+            {
+              "id": "ebe7afe3-37af-3e2e-b625-71eae7e68ec3",
+              "length": 156840,
+              "number": "9",
+              "position": 9,
+              "recording": {
+                "disambiguation": "",
+                "first-release-date": "1991-09-24",
+                "id": "aef0677b-93b4-4c66-be74-10120d0e6f5a",
+                "length": 156800,
+                "title": "Lounge Act",
+                "video": false
+              },
+              "title": "Lounge Act"
+            },
+            {
+              "id": "940d4ede-b3e2-3e5c-b70f-de30b93df90f",
+              "length": 212493,
+              "number": "10",
+              "position": 10,
+              "recording": {
+                "disambiguation": "",
+                "first-release-date": "1991-09-24",
+                "id": "8bf26383-8b9b-4252-9cb3-0efa4d3f47f1",
+                "length": 212466,
+                "title": "Stay Away",
+                "video": false
+              },
+              "title": "Stay Away"
+            },
+            {
+              "id": "122c4760-c72a-32bd-b36e-d87b405e2da0",
+              "length": 196373,
+              "number": "11",
+              "position": 11,
+              "recording": {
+                "disambiguation": "",
+                "first-release-date": "1991-09-24",
+                "id": "ea61d42b-9a76-47fd-bcf7-df911640c309",
+                "length": 196373,
+                "title": "On a Plain",
+                "video": false
+              },
+              "title": "On a Plain"
+            },
+            {
+              "id": "0b4c1ef7-8a76-3a6f-a98f-86f99d40d330",
+              "length": 1235160,
+              "number": "12",
+              "position": 12,
+              "recording": {
+                "disambiguation": "",
+                "first-release-date": "1991-09-24",
+                "id": "d506a8b2-4ba9-49b9-941f-40d1295ebd29",
+                "length": 1235066,
+                "title": "Something in the Way / Endless, Nameless",
+                "video": false
+              },
+              "title": "Something in the Way / Endless, Nameless"
+            }
+          ]
+        }
+      ],
+      "packaging": "Jewel Case",
+      "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+      "quality": "normal",
+      "release-events": [
+        {
+          "area": {
+            "disambiguation": "",
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States",
+            "type": null,
+            "type-id": null
+          },
+          "date": "1991-09-24"
+        }
+      ],
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nevermind"
+    }
+  ]
+}

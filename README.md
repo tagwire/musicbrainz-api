@@ -46,8 +46,9 @@ musicbrainz-api = { git = "https://github.com/tagwire/musicbrainz-api" }
 | Genre | ✅ | by collection | |
 | URL | ✅ | | ✅ |
 
-Non-MBID lookups (disc ID, ISRC…), annotation, CD stub and tag search,
-collections and submissions come in later versions.
+Recordings and works are also found by code: `client.by_isrc(isrc)`,
+`client.by_iswc(iswc)`. Disc ID and URL lookups, annotation, CD stub and
+tag search, collections and submissions come in later versions.
 
 ## Examples
 

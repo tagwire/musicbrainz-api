@@ -1,0 +1,42 @@
+{
+  "aliases": [],
+  "area": null,
+  "country": null,
+  "disambiguation": "",
+  "id": "819d1971-7ed7-4dff-9dbb-1dbcc5d1a2ac",
+  "ipis": [
+    "00196616827",
+    "00670170856"
+  ],
+  "isnis": [],
+  "label-code": null,
+  "life-span": {
+    "begin": null,
+    "end": null,
+    "ended": false
+  },
+  "name": "Sub Pop Publishing",
+  "relations": [
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discogs",
+      "type-id": "5b987f87-25bc-4a2d-b3f1-3618795b8207",
+      "url": {
+        "id": "a8dcb9f6-2c5d-46a2-a6de-861248a521ca",
+        "resource": "https://www.discogs.com/label/535423"
+      }
+    }
+  ],
+  "sort-name": "Sub Pop Publishing",
+  "type": "Publisher",
+  "type-id": "e9ad53b0-e3d0-3885-a10b-8193d501338c"
+}

@@ -16,8 +16,9 @@ use crate::error::Error;
 use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
 use crate::query::{
-    Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page, PagedEndpoint,
-    Paginator, Search, SearchBuilder, SearchPage, SearchQuery, Searchable,
+    Browsable, BrowseBuilder, BrowseStart, ByCode, ByCodeBuilder, Entity, Lookup, LookupBuilder,
+    LookupCode, Page, PagedEndpoint, Paginator, Search, SearchBuilder, SearchPage, SearchQuery,
+    Searchable,
 };
 use crate::transport::AsyncTransport;
 
@@ -154,6 +155,22 @@ impl<T: AsyncTransport> Client<T> {
         LookupBuilder {
             client: self,
             endpoint: Lookup::new(id),
+        }
+    }
+
+    /// Recordings holding an ISRC (empty if none). No pagination.
+    pub fn by_isrc(&self, isrc: crate::ids::Isrc) -> ByCodeBuilder<'_, Self, crate::ids::Isrc> {
+        ByCodeBuilder {
+            client: self,
+            endpoint: ByCode::new(isrc),
+        }
+    }
+
+    /// Works holding an ISWC (empty if none). No pagination.
+    pub fn by_iswc(&self, iswc: crate::ids::Iswc) -> ByCodeBuilder<'_, Self, crate::ids::Iswc> {
+        ByCodeBuilder {
+            client: self,
+            endpoint: ByCode::new(iswc),
         }
     }
 
@@ -360,5 +377,19 @@ impl<'c, T: AsyncTransport, E: Searchable> SearchBuilder<'c, Client<T>, E> {
             pages: self.pages(),
             buffer: VecDeque::new(),
         }
+    }
+}
+
+impl<T: AsyncTransport, K: LookupCode> ByCodeBuilder<'_, Client<T>, K>
+where
+    K::Item: Send,
+{
+    /// Executes the lookup.
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`]; an unknown code gives an empty list, not an error.
+    pub async fn send(self) -> Result<Vec<K::Item>, Error> {
+        self.client.execute(&self.endpoint).await
     }
 }

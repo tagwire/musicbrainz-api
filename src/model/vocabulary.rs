@@ -234,7 +234,8 @@ vocabulary! {
 }
 
 vocabulary! {
-    /// Format of a medium (common values; the full list is open).
+    /// Format of a medium (the list of the MusicBrainz server's test
+    /// database; the vocabulary stays open).
     pub enum MediumFormat {
         Cd = "CD",
         CdR = "CD-R",
@@ -253,6 +254,48 @@ vocabulary! {
         BluRay = "Blu-ray",
         Vhs = "VHS",
         MiniDisc = "MiniDisc",
+        DualDisc = "DualDisc",
+        LaserDisc = "LaserDisc",
+        Cartridge = "Cartridge",
+        ReelToReel = "Reel-to-reel",
+        Dat = "DAT",
+        WaxCylinder = "Wax Cylinder",
+        PianoRoll = "Piano Roll",
+        Dcc = "DCC",
+        HdDvd = "HD-DVD",
+        Vcd = "VCD",
+        Svcd = "SVCD",
+        Betamax = "Betamax",
+        UsbFlashDrive = "USB Flash Drive",
+        SlotMusic = "slotMusic",
+        Umd = "UMD",
+        Cd8cm = "8cm CD",
+        BluSpecCd = "Blu-spec CD",
+        ShmCd = "SHM-CD",
+        Hqcd = "HQCD",
+        HybridSacd = "Hybrid SACD",
+        CdG = "CD+G",
+        Cd8cmG = "8cm CD+G",
+        Cdv = "CDV",
+        DataCd = "Data CD",
+        DtsCd = "DTS CD",
+        Playbutton = "Playbutton",
+        MusicCard = "Music Card",
+        DvdPlus = "DVDplus",
+        VinylDisc = "VinylDisc",
+        Floppy35 = "3.5\" Floppy Disk",
+        EdisonDiamondDisc = "Edison Diamond Disc",
+        FlexiDisc = "Flexi-disc",
+        FlexiDisc7 = "7\" Flexi-disc",
+        Shellac = "Shellac",
+        Shellac10 = "10\" Shellac",
+        Shellac12 = "12\" Shellac",
+        Shellac7 = "7\" Shellac",
+        ShmSacd = "SHM-SACD",
+        PatheDisc = "Pathé disc",
+        Vhd = "VHD",
+        Ced = "CED",
+        CopyControlCd = "Copy Control CD",
         Other = "Other",
     }
 }

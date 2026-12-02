@@ -1,0 +1,364 @@
+{
+  "count": 2804426,
+  "created": "2026-12-02T07:21:29.844Z",
+  "offset": 0,
+  "releases": [
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "4976edcf-58c3-49b6-b6f1-2d8277e60d26",
+            "name": "Severed Heads",
+            "sort-name": "Severed Heads"
+          },
+          "name": "Severed Heads"
+        }
+      ],
+      "artist-credit-id": "50e3a002-fd56-37e1-96f7-ef06b04cb3b4",
+      "count": 1,
+      "country": "AU",
+      "date": "2004-06",
+      "id": "9828aa1f-a05b-4c34-ad27-278cf6b45b97",
+      "label-info": [
+        {
+          "catalog-number": "[none]",
+          "label": {
+            "id": "b1bff678-dc41-47f8-b247-5e2187f9d0ce",
+            "name": "sevcom.com"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 0,
+          "format": "Digital Media",
+          "id": "c5171724-58a8-32d4-8f75-be0321d336c8",
+          "track-count": 18
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+            "iso-3166-1-codes": [
+              "AU"
+            ],
+            "name": "Australia",
+            "sort-name": "Australia"
+          },
+          "date": "2004-06"
+        }
+      ],
+      "release-group": {
+        "id": "4e55bc8b-6bf3-38d9-8d23-2280e9e3e510",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "secondary-types": [
+          "Compilation"
+        ],
+        "title": "Bulkhead",
+        "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "script": "Latn"
+      },
+      "title": "Bulkhead Plus",
+      "track-count": 18
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "68898948-189b-4098-9f05-639333763b44",
+            "name": "Velvet Acid Christ",
+            "sort-name": "Velvet Acid Christ"
+          },
+          "name": "Velvet Acid Christ"
+        }
+      ],
+      "artist-credit-id": "04d85a84-c965-314a-a6e3-8d0862410381",
+      "count": 1,
+      "country": "XW",
+      "date": "2004",
+      "id": "a847a15d-7ac9-4b40-a831-efaa07a3ef45",
+      "label-info": [
+        {
+          "label": {
+            "id": "157afde4-4bf5-4039-8ad2-5a15acc85176",
+            "name": "[no label]"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 0,
+          "format": "Digital Media",
+          "id": "1fc4ff43-4d5e-30c5-ac57-a7c0538e656c",
+          "track-count": 13
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+            "iso-3166-1-codes": [
+              "XW"
+            ],
+            "name": "[Worldwide]",
+            "sort-name": "[Worldwide]"
+          },
+          "date": "2004"
+        }
+      ],
+      "release-group": {
+        "id": "001a816b-6124-3d70-a4b9-21dc214b10d7",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "secondary-types": [
+          "Compilation"
+        ],
+        "title": "Oblivion Interface",
+        "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Oblivion Interface",
+      "track-count": 13
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "video game, film & anime composer known for Final Fantasy",
+            "id": "92bb085a-2924-4479-b627-181a1835d2f5",
+            "name": "植松伸夫",
+            "sort-name": "Uematsu, Nobuo"
+          },
+          "name": "Nobuo Uematsu"
+        }
+      ],
+      "artist-credit-id": "d0164bb8-a683-399c-8d35-5183ecada098",
+      "barcode": "4988601460033",
+      "count": 4,
+      "country": "XW",
+      "date": "",
+      "id": "353d18b8-5aec-42f9-8d02-c732874beb26",
+      "label-info": [
+        {
+          "label": {
+            "id": "0d977a23-ac3f-4e96-a927-7e9cc9876d07",
+            "name": "SQUARE ENIX"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 0,
+          "format": "Digital Media",
+          "id": "4a5f38df-9d9b-372b-8c81-22122df74d17",
+          "track-count": 32
+        },
+        {
+          "disc-count": 0,
+          "format": "Digital Media",
+          "id": "068c97f3-eef9-389d-ad02-8c739064747a",
+          "track-count": 26
+        },
+        {
+          "disc-count": 0,
+          "format": "Digital Media",
+          "id": "c57f162e-49d5-361c-ba60-de12442ffbc1",
+          "track-count": 26
+        },
+        {
+          "disc-count": 0,
+          "format": "Digital Media",
+          "id": "503e39c2-42c7-3970-b3ee-c118484c248b",
+          "track-count": 26
+        }
+      ],
+      "packaging": "None",
+      "packaging-id": "119eba76-b343-3e02-a292-f0f00644bb9b",
+      "release-events": [
+        {
+          "area": {
+            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+            "iso-3166-1-codes": [
+              "XW"
+            ],
+            "name": "[Worldwide]",
+            "sort-name": "[Worldwide]"
+          },
+          "date": ""
+        }
+      ],
+      "release-group": {
+        "id": "d072b8eb-4047-3abf-8c67-a9afddfbbafa",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "22a628ad-c082-3c4f-b1b6-d41665107b88"
+        ],
+        "secondary-types": [
+          "Soundtrack"
+        ],
+        "title": "FINAL FANTASY IX Original Soundtrack",
+        "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Final Fantasy IX: Original Soundtrack",
+      "track-count": 110
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "US electronic",
+            "id": "95d28a10-d674-4cdb-997f-94e6fb75e97f",
+            "name": "Dismantled",
+            "sort-name": "Dismantled"
+          },
+          "name": "Dismantled"
+        }
+      ],
+      "artist-credit-id": "352ada31-88da-3576-a7f4-779582be11df",
+      "asin": "B000WZ9IWY",
+      "barcode": "",
+      "count": 1,
+      "country": "US",
+      "date": "2013",
+      "id": "3e18b018-5afb-48c5-897a-651ab724ebba",
+      "label-info": [
+        {
+          "catalog-number": "[none]",
+          "label": {
+            "id": "157afde4-4bf5-4039-8ad2-5a15acc85176",
+            "name": "[no label]"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 0,
+          "format": "Digital Media",
+          "id": "1e5f8e35-e9b1-3361-af02-c0ba291fe401",
+          "track-count": 4
+        }
+      ],
+      "packaging": "None",
+      "packaging-id": "119eba76-b343-3e02-a292-f0f00644bb9b",
+      "release-events": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "2013"
+        }
+      ],
+      "release-group": {
+        "id": "716bee51-0e85-3be7-8ac7-d21d930fd8b5",
+        "primary-type": "Single",
+        "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+        "title": "Dystopia",
+        "type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Dystopia",
+      "track-count": 4
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "cf4c1816-60a1-42b7-b6d0-2157f7b1cbaa",
+            "name": "Super Science",
+            "sort-name": "Super Science"
+          },
+          "name": "Super Science"
+        }
+      ],
+      "artist-credit-id": "ae56d4af-a1a4-3fa9-9814-d1d3ad46f928",
+      "count": 1,
+      "country": "US",
+      "date": "2002-11-08",
+      "id": "8c4249aa-4abf-4d42-9d4e-dd106419cfaa",
+      "label-info": [
+        {
+          "catalog-number": "mtk.mp3.093",
+          "label": {
+            "id": "b27a15e5-a52c-4fe7-999a-226b4e10c8ff",
+            "name": "Monotonik"
+          }
+        }
+      ],
+      "media": [
+        {
+          "disc-count": 0,
+          "format": "Digital Media",
+          "id": "1f1fe4d5-9bea-3a21-9835-400012f1632e",
+          "track-count": 2
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-codes": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "2002-11-08"
+        }
+      ],
+      "release-group": {
+        "id": "96f23abf-3ec9-3f5d-87c7-32bbed79a89d",
+        "primary-type": "EP",
+        "primary-type-id": "6d0c5bf6-7a33-3420-a519-44fc63eedebf",
+        "title": "Doh EP",
+        "type-id": "6d0c5bf6-7a33-3420-a519-44fc63eedebf"
+      },
+      "score": 100,
+      "status": "Official",
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Doh EP",
+      "track-count": 2
+    }
+  ]
+}

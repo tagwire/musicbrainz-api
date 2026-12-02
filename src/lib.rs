@@ -88,7 +88,7 @@ pub mod prelude {
     pub use crate::config::{
         BaseUrl, Contact, RateLimitScope, RetryPolicy, SecretString, Throttle, Timeouts, UserAgent,
     };
-    pub use crate::ids::{AnyMbid, Mbid};
+    pub use crate::ids::{AnyMbid, Isrc, Iswc, Mbid};
     pub use crate::model::{Area, Artist, PartialDate};
     pub use crate::query::{
         ArtistInc, ArtistQuery, LabelQuery, Limit, RecordingQuery, Rel, ReleaseGroupQuery,

@@ -1,0 +1,431 @@
+{
+  "artists": [
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Choir of King's College Cambridge",
+          "primary": null,
+          "sort-name": "Choir of King's College Cambridge",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "King’s College Choir, Cambridge",
+          "primary": null,
+          "sort-name": "King’s College Choir, Cambridge",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Kings College Choir",
+          "primary": null,
+          "sort-name": "Kings College Choir",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "King's College Choir",
+          "primary": null,
+          "sort-name": "King's College Choir",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Choir of Kings College Chapel, Cambridge",
+          "primary": null,
+          "sort-name": "Choir of Kings College Chapel, Cambridge",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The Choir of King's College",
+          "primary": null,
+          "sort-name": "The Choir of King's College",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Choir of King's College",
+          "primary": null,
+          "sort-name": "Choir of King's College",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The Choir of King's College, Cambridge",
+          "primary": null,
+          "sort-name": "The Choir of King's College, Cambridge",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Choir of Kings College, Cambridge",
+          "primary": null,
+          "sort-name": "Choir of Kings College, Cambridge",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United Kingdom",
+        "sort-name": "United Kingdom",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "GB",
+      "id": "67af7195-bcc0-413e-969b-b26f8a41d5ff",
+      "isnis": [
+        "0000000120342735"
+      ],
+      "life-span": {
+        "begin": "1441",
+        "ended": null
+      },
+      "name": "Choir of King’s College, Cambridge",
+      "score": 100,
+      "sort-name": "Choir of King’s College, Cambridge",
+      "type": "Choir",
+      "type-id": "6124967d-7e3a-3eba-b642-c9a2ffb44d94"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Ladysmith Black Mombazo",
+          "primary": null,
+          "sort-name": "Ladysmith Black Mombazo",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Ladysmith Black Mazembe",
+          "primary": null,
+          "sort-name": "Ladysmith Black Mazembe",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Ladysmith Black Mambozo",
+          "primary": null,
+          "sort-name": "Ladysmith Black Mambozo",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Ladismith Black Mambasa",
+          "primary": null,
+          "sort-name": "Ladismith Black Mambasa",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "c6891a88-8b87-4097-82c2-226b7a7b9f71",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Ladysmith",
+        "sort-name": "Ladysmith",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "begin-area": {
+        "id": "c6891a88-8b87-4097-82c2-226b7a7b9f71",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Ladysmith",
+        "sort-name": "Ladysmith",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "id": "c1982570-8efb-4cf7-bb5b-c9c026c0e8f4",
+      "isnis": [
+        "0000000121855567"
+      ],
+      "life-span": {
+        "begin": "1964",
+        "ended": null
+      },
+      "name": "Ladysmith Black Mambazo",
+      "score": 99,
+      "sort-name": "Ladysmith Black Mambazo",
+      "type": "Choir",
+      "type-id": "6124967d-7e3a-3eba-b642-c9a2ffb44d94"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Mo Tab",
+          "primary": null,
+          "sort-name": "Mo Tab",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "MoTab",
+          "primary": null,
+          "sort-name": "MoTab",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The Mormon Tabernacle Choir, Live in Jerusalem",
+          "primary": null,
+          "sort-name": "The Mormon Tabernacle Choir, Live in Jerusalem",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": "en",
+          "name": "The Mormon Tabernacle Choir",
+          "primary": null,
+          "sort-name": "Mormon Tabernacle Choir, The",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Tab Choir",
+          "primary": null,
+          "sort-name": "Tab Choir",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": "2018-10-05",
+          "locale": null,
+          "name": "Mormon Tabernacle Choir",
+          "primary": null,
+          "sort-name": "Mormon Tabernacle Choir",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Salt Lake Tabernacle Choir",
+          "primary": null,
+          "sort-name": "Salt Lake Tabernacle Choir",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "America's Choir",
+          "primary": null,
+          "sort-name": "America's Choir",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The Salt Lake Tabernacle Choir",
+          "primary": null,
+          "sort-name": "Salt Lake Tabernacle Choir, The",
+          "type": "Artist name",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc"
+        }
+      ],
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "begin-area": {
+        "id": "e5936529-76b1-449e-a2e9-6ed98fe8d0d9",
+        "life-span": {
+          "ended": null
+        },
+        "name": "Salt Lake City",
+        "sort-name": "Salt Lake City",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "country": "US",
+      "disambiguation": "fka Mormon Tabernacle Choir",
+      "id": "82799747-1c25-4df6-92e1-6803e330b7f7",
+      "isnis": [
+        "000000012035017X"
+      ],
+      "life-span": {
+        "begin": "1847-08",
+        "ended": null
+      },
+      "name": "The Tabernacle Choir at Temple Square",
+      "score": 98,
+      "sort-name": "Tabernacle Choir at Temple Square, The",
+      "type": "Choir",
+      "type-id": "6124967d-7e3a-3eba-b642-c9a2ffb44d94"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The St. John's Children Choir (The Countdown Kids)",
+          "primary": null,
+          "sort-name": "St. John's Children Choir, The (The Countdown Kids)",
+          "type": null
+        }
+      ],
+      "id": "96fb2a38-4628-49dc-8af4-c0d06a6a8000",
+      "life-span": {
+        "ended": null
+      },
+      "name": "The Countdown Kids",
+      "score": 97,
+      "sort-name": "Countdown Kids, The",
+      "type": "Choir",
+      "type-id": "6124967d-7e3a-3eba-b642-c9a2ffb44d94"
+    },
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Maranatha!",
+          "primary": null,
+          "sort-name": "Maranatha!",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Maranatha",
+          "primary": null,
+          "sort-name": "Maranatha",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Maranatha! Music",
+          "primary": null,
+          "sort-name": "Maranatha! Music",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Maranatha Music",
+          "primary": null,
+          "sort-name": "Maranatha Music",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "Maranatha Singers",
+          "primary": null,
+          "sort-name": "Maranatha Singers",
+          "type": null
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The Marantha Singers",
+          "primary": null,
+          "sort-name": "The Marantha Singers",
+          "type": "Search hint",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+        },
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "The Maranatha Singers",
+          "primary": null,
+          "sort-name": "The Maranatha Singers",
+          "type": null
+        }
+      ],
+      "area": {
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "life-span": {
+          "ended": null
+        },
+        "name": "United States",
+        "sort-name": "United States",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+      },
+      "country": "US",
+      "id": "c287f793-e8c9-4f83-8c21-9a6b9631a237",
+      "isnis": [
+        "000000009280396X"
+      ],
+      "life-span": {
+        "begin": "1971",
+        "ended": null
+      },
+      "name": "The Maranatha! Singers",
+      "score": 94,
+      "sort-name": "Maranatha! Singers, The",
+      "type": "Choir",
+      "type-id": "6124967d-7e3a-3eba-b642-c9a2ffb44d94"
+    }
+  ],
+  "count": 11163,
+  "created": "2026-12-02T07:21:42.724Z",
+  "offset": 0
+}

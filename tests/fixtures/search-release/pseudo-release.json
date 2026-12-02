@@ -1,0 +1,254 @@
+{
+  "count": 27205,
+  "created": "2026-12-02T07:21:30.562Z",
+  "offset": 0,
+  "releases": [
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "d77f4539-0661-4741-9307-60ebbd72f5ee",
+            "name": "東京スカパラダイスオーケストラ",
+            "sort-name": "Tokyo Ska Paradise Orchestra"
+          },
+          "name": "東京スカパラダイスオーケストラ"
+        }
+      ],
+      "artist-credit-id": "5cf81cd4-257e-3b03-a97c-93ddcb7f3992",
+      "count": 1,
+      "id": "e11119f9-1199-43fc-aa19-33637b61ecf7",
+      "media": [
+        {
+          "disc-count": 0,
+          "id": "6de1357e-7773-3908-a60f-1f51687988ca",
+          "track-count": 17
+        }
+      ],
+      "release-group": {
+        "id": "daf70a87-386f-46ba-8956-d4666122b187",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+        ],
+        "secondary-types": [
+          "Live"
+        ],
+        "title": "Gunslingers",
+        "type-id": "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+      },
+      "score": 100,
+      "status": "Pseudo-Release",
+      "status-id": "41121bb9-3413-3818-8a9a-9742318349aa",
+      "text-representation": {
+        "language": "jpn",
+        "script": "Latn"
+      },
+      "title": "Gunslingers",
+      "track-count": 17
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "d77f4539-0661-4741-9307-60ebbd72f5ee",
+            "name": "東京スカパラダイスオーケストラ",
+            "sort-name": "Tokyo Ska Paradise Orchestra"
+          },
+          "name": "Tokyo Ska Paradise Orchestra"
+        }
+      ],
+      "artist-credit-id": "4820eaa6-b252-3767-9f6f-72c21ce8c345",
+      "count": 1,
+      "id": "81582c87-153e-4269-8226-8080997a23cc",
+      "media": [
+        {
+          "disc-count": 0,
+          "id": "3d3cfd4a-275a-31d9-ac78-9a17079c75af",
+          "track-count": 14
+        }
+      ],
+      "release-group": {
+        "id": "6e43548e-7bbc-3189-b91d-e0e506f9a090",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "title": "グランプリ",
+        "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+      },
+      "score": 100,
+      "status": "Pseudo-Release",
+      "status-id": "41121bb9-3413-3818-8a9a-9742318349aa",
+      "text-representation": {
+        "language": "jpn",
+        "script": "Latn"
+      },
+      "title": "Grand Prix",
+      "track-count": 14
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "422d02bb-6f94-47fa-a16c-97c1ab41e335",
+            "name": "長岡成貢",
+            "sort-name": "Nagaoka, Seikō"
+          },
+          "name": "長岡成貢"
+        }
+      ],
+      "artist-credit-id": "cbb684f6-f2e8-3aa3-a605-13a122061709",
+      "count": 1,
+      "id": "94fab30d-0495-4610-8d1e-d440028eb31d",
+      "media": [
+        {
+          "disc-count": 0,
+          "id": "32b88ecc-efbb-3edd-8b91-5469697d7b1d",
+          "track-count": 43
+        }
+      ],
+      "release-group": {
+        "id": "fcec5e31-a323-346c-805b-11be18ee6522",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "22a628ad-c082-3c4f-b1b6-d41665107b88"
+        ],
+        "secondary-types": [
+          "Soundtrack"
+        ],
+        "title": "Sound Wave of Stellvia",
+        "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+      },
+      "score": 100,
+      "status": "Pseudo-Release",
+      "status-id": "41121bb9-3413-3818-8a9a-9742318349aa",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Sound Wave of Stellvia",
+      "track-count": 43
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "video game, film & anime composer known for Final Fantasy",
+            "id": "92bb085a-2924-4479-b627-181a1835d2f5",
+            "name": "植松伸夫",
+            "sort-name": "Uematsu, Nobuo"
+          },
+          "name": "植松伸夫"
+        }
+      ],
+      "artist-credit-id": "67c6e889-313b-3329-b783-5aa7b3478831",
+      "count": 2,
+      "country": "JP",
+      "date": "2002-10-23",
+      "id": "46d9629f-6b97-4174-85e1-c643f7451e6a",
+      "media": [
+        {
+          "disc-count": 1,
+          "format": "CD",
+          "id": "e5b24f5b-3c25-31fa-bcef-99532ae0e72d",
+          "track-count": 36
+        },
+        {
+          "disc-count": 1,
+          "format": "CD",
+          "id": "87839323-b56d-3aeb-97e0-a39e6a11377f",
+          "track-count": 29
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+            "iso-3166-1-codes": [
+              "JP"
+            ],
+            "name": "Japan",
+            "sort-name": "Japan"
+          },
+          "date": "2002-10-23"
+        }
+      ],
+      "release-group": {
+        "disambiguation": "PlayStation",
+        "id": "9770228e-bf9a-3ac5-9d8e-a4e077e43994",
+        "primary-type": "Album",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "22a628ad-c082-3c4f-b1b6-d41665107b88"
+        ],
+        "secondary-types": [
+          "Soundtrack"
+        ],
+        "title": "Final Fantasy & Final Fantasy II: Original Soundtrack",
+        "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+      },
+      "score": 100,
+      "status": "Pseudo-Release",
+      "status-id": "41121bb9-3413-3818-8a9a-9742318349aa",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Final Fantasy & Final Fantasy II: Original Soundtrack",
+      "track-count": 65
+    },
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "id": "fac271b8-b340-440a-9938-3d59d0f90b97",
+            "name": "新居昭乃",
+            "sort-name": "Arai, Akino"
+          },
+          "name": "新居昭乃"
+        }
+      ],
+      "artist-credit-id": "52932ee6-2b43-3560-9a55-f935a80857a8",
+      "count": 1,
+      "country": "JP",
+      "date": "2001-02-21",
+      "id": "4db6ec8d-aa82-47d5-b6dd-92e0f256fd9a",
+      "media": [
+        {
+          "disc-count": 0,
+          "format": "CD",
+          "id": "97be47ad-193c-3a4f-b8e9-5a5efa3ecc5b",
+          "track-count": 5
+        }
+      ],
+      "release-events": [
+        {
+          "area": {
+            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+            "iso-3166-1-codes": [
+              "JP"
+            ],
+            "name": "Japan",
+            "sort-name": "Japan"
+          },
+          "date": "2001-02-21"
+        }
+      ],
+      "release-group": {
+        "id": "0b862569-06db-3c6c-8e12-b29c33b5ea3f",
+        "primary-type": "Single",
+        "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+        "title": "花のかたち",
+        "type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9"
+      },
+      "score": 100,
+      "status": "Pseudo-Release",
+      "status-id": "41121bb9-3413-3818-8a9a-9742318349aa",
+      "text-representation": {
+        "script": "Latn"
+      },
+      "title": "Hana no Katachi",
+      "track-count": 5
+    }
+  ]
+}

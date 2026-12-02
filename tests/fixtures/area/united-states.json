@@ -1,0 +1,29 @@
+{
+  "aliases": [
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "USA",
+      "primary": null,
+      "sort-name": "USA",
+      "type": "Search hint",
+      "type-id": "7090dd35-e32e-3422-8a48-224821c2468b"
+    }
+  ],
+  "disambiguation": "",
+  "id": "489ce91b-6658-3307-9877-795b68554c98",
+  "iso-3166-1-codes": [
+    "US"
+  ],
+  "life-span": {
+    "begin": null,
+    "end": null,
+    "ended": false
+  },
+  "name": "United States",
+  "sort-name": "United States",
+  "type": "Country",
+  "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+}

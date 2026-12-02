@@ -1,8 +1,10 @@
 //! Identifiers. Every identifier is validated when it is built, so an invalid
 //! value can never be inserted into a request URL.
 
+mod codes;
 pub(crate) mod mbid;
 
+pub use codes::{Isrc, Iswc};
 pub use mbid::{AnyMbid, Collection, Mbid, MbidKind};
 
 /// An identifier could not be parsed.

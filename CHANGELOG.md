@@ -13,9 +13,19 @@ adheres to [Semantic Versioning](https://semver.org/).
 - Browse of events (by area, artist, collection, event, place), places (by
   area, collection), works (by artist, collection), and areas, genres,
   instruments and series (by collection), with their browse includes.
+- Lookups by code: `by_isrc` (recordings) and `by_iswc` (works), with the
+  validated `Isrc` and `Iswc` types; an unknown code gives an empty list.
 - Typed search queries for areas, events, instruments, places, series,
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
+
+### Fixed
+
+- Relationships in search results, which have no `target-type` (it is
+  inferred from the target's key), and the `relation-list` groups of area
+  and URL search results.
+- 42 medium formats were missing from `MediumFormat` (`Reel-to-reel`,
+  `8cm CD`…): they were decoded as `Unknown`.
 
 ### Changed
 

@@ -1,0 +1,90 @@
+{
+  "areas": [
+    {
+      "aliases": [
+        {
+          "begin-date": null,
+          "end-date": null,
+          "locale": null,
+          "name": "District of Columbia",
+          "primary": null,
+          "sort-name": "District of Columbia",
+          "type": null
+        }
+      ],
+      "id": "af59135f-38b5-4ea4-b4e2-dd28c5f0bad7",
+      "iso-3166-2-codes": [
+        "US-DC"
+      ],
+      "life-span": {
+        "ended": null
+      },
+      "name": "Washington, D.C.",
+      "relation-list": [
+        {
+          "relations": [
+            {
+              "area": {
+                "id": "489ce91b-6658-3307-9877-795b68554c98",
+                "life-span": {
+                  "ended": null
+                },
+                "name": "United States",
+                "sort-name": "United States",
+                "type": "Country",
+                "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+              },
+              "direction": "backward",
+              "target": "489ce91b-6658-3307-9877-795b68554c98",
+              "type": "part of",
+              "type-id": "de7cc874-8b1b-3a05-8272-f3834c968fb7"
+            }
+          ]
+        }
+      ],
+      "score": 100,
+      "sort-name": "Washington, D.C.",
+      "type": "Subdivision",
+      "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa"
+    },
+    {
+      "id": "39383cce-6f78-4afe-b19a-8377995ce702",
+      "iso-3166-2-codes": [
+        "US-WA"
+      ],
+      "life-span": {
+        "ended": null
+      },
+      "name": "Washington",
+      "relation-list": [
+        {
+          "relations": [
+            {
+              "area": {
+                "id": "489ce91b-6658-3307-9877-795b68554c98",
+                "life-span": {
+                  "ended": null
+                },
+                "name": "United States",
+                "sort-name": "United States",
+                "type": "Country",
+                "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de"
+              },
+              "direction": "backward",
+              "target": "489ce91b-6658-3307-9877-795b68554c98",
+              "type": "part of",
+              "type-id": "de7cc874-8b1b-3a05-8272-f3834c968fb7"
+            }
+          ]
+        }
+      ],
+      "score": 87,
+      "sort-name": "Washington",
+      "type": "Subdivision",
+      "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa"
+    }
+  ],
+  "count": 2,
+  "created": "2026-12-02T07:22:35.555Z",
+  "offset": 0
+}

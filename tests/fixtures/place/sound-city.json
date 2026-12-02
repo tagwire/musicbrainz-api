@@ -1,0 +1,177 @@
+{
+  "address": "15456 Cabrito Rd., Van Nuys, CA 91402, USA",
+  "aliases": [
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Sound City",
+      "primary": null,
+      "sort-name": "Sound City",
+      "type": null,
+      "type-id": null
+    },
+    {
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "locale": null,
+      "name": "Sound Studio",
+      "primary": null,
+      "sort-name": "Sound Studio",
+      "type": null,
+      "type-id": null
+    }
+  ],
+  "area": {
+    "disambiguation": "",
+    "id": "4dba3eb0-3541-4ac6-bc8e-7c63bf8b4d47",
+    "name": "Van Nuys",
+    "sort-name": "Van Nuys",
+    "type": null,
+    "type-id": null
+  },
+  "coordinates": {
+    "latitude": 34.217019,
+    "longitude": -118.470389
+  },
+  "disambiguation": "",
+  "id": "cf9bbd28-5023-430d-9ddd-dff6b739506c",
+  "life-span": {
+    "begin": "1969",
+    "end": null,
+    "ended": false
+  },
+  "name": "Sound City Studios",
+  "relations": [
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "discogs",
+      "type-id": "1c140ac8-8dc2-449e-92cb-52c90d525640",
+      "url": {
+        "id": "8df3cf6d-c84c-468d-95b4-1b212f437c94",
+        "resource": "https://www.discogs.com/label/269124"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "official homepage",
+      "type-id": "696b79da-7e45-40e6-a9d4-b31438eb7e5d",
+      "url": {
+        "id": "23f56d57-bdcc-44e2-a8a3-dc724bfbdbe2",
+        "resource": "http://soundcitystudios.net/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "official homepage",
+      "type-id": "696b79da-7e45-40e6-a9d4-b31438eb7e5d",
+      "url": {
+        "id": "4974bed0-7e05-4b72-b96e-92451b54c15d",
+        "resource": "https://soundcity.la/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "social network",
+      "type-id": "040de4d5-ace5-4cfb-8a45-95c5c73bce01",
+      "url": {
+        "id": "cf5a1313-c3a6-44fb-8d78-26fccf8ff1d8",
+        "resource": "https://twitter.com/SoundCityStudio"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "social network",
+      "type-id": "040de4d5-ace5-4cfb-8a45-95c5c73bce01",
+      "url": {
+        "id": "2af68a2c-b419-4510-ab31-9837724698ac",
+        "resource": "https://www.facebook.com/SoundCityStudios"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "social network",
+      "type-id": "040de4d5-ace5-4cfb-8a45-95c5c73bce01",
+      "url": {
+        "id": "ba05349d-ccfb-46dc-9505-de2f9068393f",
+        "resource": "https://www.instagram.com/soundcitystudios/"
+      }
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "forward",
+      "end": null,
+      "ended": false,
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "url",
+      "type": "wikidata",
+      "type-id": "e6826618-b410-4b8d-b3b5-52e29eac5e1f",
+      "url": {
+        "id": "560f5631-30c7-489f-851c-0c5f9c87e531",
+        "resource": "https://www.wikidata.org/wiki/Q2855065"
+      }
+    }
+  ],
+  "type": "Studio",
+  "type-id": "05fa6a09-ff92-3d34-bdbb-5141d3c24f38"
+}

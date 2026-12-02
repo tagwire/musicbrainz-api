@@ -1,0 +1,57 @@
+{
+  "attributes": [],
+  "disambiguation": "",
+  "id": "031efb4d-5987-4f9c-89a2-feb7b05407d1",
+  "iswcs": [],
+  "language": "eng",
+  "languages": [
+    "eng"
+  ],
+  "relations": [
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "83c7344c-4fe4-458f-a0e4-a1c977fb2426",
+        "length": 438988,
+        "title": "Smells Like Freeland",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "performance",
+      "type-id": "a3005666-a872-32c3-ad06-98af558e99b0"
+    },
+    {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "attributes": [],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "part of “Adam Freeland Essential Mix” DJ‐mix",
+        "id": "8401c60e-a8db-4bcb-a562-3cff7639454a",
+        "length": null,
+        "title": "Smellslike Freeland",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "performance",
+      "type-id": "a3005666-a872-32c3-ad06-98af558e99b0"
+    }
+  ],
+  "title": "Smells Like Freeland",
+  "type": "Song",
+  "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6"
+}

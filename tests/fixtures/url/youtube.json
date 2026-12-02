@@ -1,0 +1,56 @@
+{
+  "id": "0301e242-baea-4ab9-be3f-d2d03158e945",
+  "relations": [
+    {
+      "attribute-ids": {
+        "video": "112054d5-e706-4dd8-99ea-09aabee36cd6"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "video"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "official music video",
+        "id": "0f6d732d-ba76-4bbe-9bf3-8e996aa5ed8e",
+        "length": null,
+        "title": "Lithium",
+        "video": true
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "free streaming",
+      "type-id": "7e41ef12-a124-4324-afdb-fdbae687a89c"
+    },
+    {
+      "attribute-ids": {
+        "video": "112054d5-e706-4dd8-99ea-09aabee36cd6"
+      },
+      "attribute-values": {},
+      "attributes": [
+        "video"
+      ],
+      "begin": null,
+      "direction": "backward",
+      "end": null,
+      "ended": false,
+      "recording": {
+        "disambiguation": "",
+        "id": "3fac712c-4196-4865-8c1a-94231a7da309",
+        "length": 257040,
+        "title": "Lithium",
+        "video": false
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "target-type": "recording",
+      "type": "free streaming",
+      "type-id": "7e41ef12-a124-4324-afdb-fdbae687a89c"
+    }
+  ],
+  "resource": "https://www.youtube.com/watch?v=pkcJEvMcnEg"
+}

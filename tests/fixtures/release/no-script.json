@@ -1,0 +1,196 @@
+{
+  "aliases": [],
+  "artist-credit": [
+    {
+      "artist": {
+        "aliases": [],
+        "country": null,
+        "disambiguation": "",
+        "id": "e743f9b8-6dcc-4b6c-b376-db3f608c4fa2",
+        "name": "Nivyil",
+        "sort-name": "Brian Delma",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+      },
+      "joinphrase": "",
+      "name": "Nivyil"
+    }
+  ],
+  "asin": null,
+  "barcode": null,
+  "country": "US",
+  "cover-art-archive": {
+    "artwork": true,
+    "back": false,
+    "count": 1,
+    "darkened": false,
+    "front": true
+  },
+  "date": "2021-10-10",
+  "disambiguation": "",
+  "id": "695cf41c-a7bc-4968-b7e5-e84d89ec3074",
+  "label-info": [],
+  "media": [
+    {
+      "discs": [],
+      "format": "Digital Media",
+      "format-id": "907a28d9-b3b2-3ef6-89a8-7b18d91d4794",
+      "id": "6308adfc-5cd3-347a-bac0-bfa3650e5b60",
+      "position": 1,
+      "title": "",
+      "track-count": 2,
+      "track-offset": 0,
+      "tracks": [
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [],
+                "country": null,
+                "disambiguation": "",
+                "id": "e743f9b8-6dcc-4b6c-b376-db3f608c4fa2",
+                "name": "Nivyil",
+                "sort-name": "Brian Delma",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Nivyil"
+            }
+          ],
+          "id": "eec1d416-19f5-4fe9-8d1f-94f6b8ef6559",
+          "length": 156000,
+          "number": "1",
+          "position": 1,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": null,
+                  "disambiguation": "",
+                  "id": "e743f9b8-6dcc-4b6c-b376-db3f608c4fa2",
+                  "name": "Nivyil",
+                  "sort-name": "Brian Delma",
+                  "type": "Person",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+                },
+                "joinphrase": "",
+                "name": "Nivyil"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "2021-10-10",
+            "id": "1748632e-c414-4e70-8fea-76aade69950b",
+            "isrcs": [],
+            "length": 156000,
+            "title": "Vow",
+            "video": false
+          },
+          "title": "Vow"
+        },
+        {
+          "artist-credit": [
+            {
+              "artist": {
+                "aliases": [],
+                "country": null,
+                "disambiguation": "",
+                "id": "e743f9b8-6dcc-4b6c-b376-db3f608c4fa2",
+                "name": "Nivyil",
+                "sort-name": "Brian Delma",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Nivyil"
+            }
+          ],
+          "id": "4fee3ef8-a7b3-4f0b-9747-7e6cef16e51f",
+          "length": 140000,
+          "number": "2",
+          "position": 2,
+          "recording": {
+            "aliases": [],
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": null,
+                  "disambiguation": "",
+                  "id": "e743f9b8-6dcc-4b6c-b376-db3f608c4fa2",
+                  "name": "Nivyil",
+                  "sort-name": "Brian Delma",
+                  "type": "Person",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+                },
+                "joinphrase": "",
+                "name": "Nivyil"
+              }
+            ],
+            "disambiguation": "",
+            "first-release-date": "2021-10-10",
+            "id": "e0145106-a2f7-4446-be9d-50937be65a57",
+            "isrcs": [],
+            "length": 140000,
+            "title": "hysteriA",
+            "video": false
+          },
+          "title": "hysteriA"
+        }
+      ]
+    }
+  ],
+  "packaging": null,
+  "packaging-id": null,
+  "quality": "normal",
+  "release-events": [
+    {
+      "area": {
+        "disambiguation": "",
+        "id": "489ce91b-6658-3307-9877-795b68554c98",
+        "iso-3166-1-codes": [
+          "US"
+        ],
+        "name": "United States",
+        "sort-name": "United States",
+        "type": null,
+        "type-id": null
+      },
+      "date": "2021-10-10"
+    }
+  ],
+  "release-group": {
+    "aliases": [],
+    "artist-credit": [
+      {
+        "artist": {
+          "aliases": [],
+          "country": null,
+          "disambiguation": "",
+          "id": "e743f9b8-6dcc-4b6c-b376-db3f608c4fa2",
+          "name": "Nivyil",
+          "sort-name": "Brian Delma",
+          "type": "Person",
+          "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+        },
+        "joinphrase": "",
+        "name": "Nivyil"
+      }
+    ],
+    "disambiguation": "",
+    "first-release-date": "2021-10-10",
+    "id": "13d39e54-7c2c-4b8d-9929-811e649ac1d5",
+    "primary-type": "EP",
+    "primary-type-id": "6d0c5bf6-7a33-3420-a519-44fc63eedebf",
+    "secondary-type-ids": [],
+    "secondary-types": [],
+    "title": "҈ Beginning"
+  },
+  "status": "Official",
+  "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+  "text-representation": {
+    "language": "eng",
+    "script": null
+  },
+  "title": "҈ Beginning"
+}

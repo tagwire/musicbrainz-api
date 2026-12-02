@@ -10,8 +10,9 @@ use crate::error::Error;
 use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
 use crate::query::{
-    Browsable, BrowseBuilder, BrowseStart, Entity, Lookup, LookupBuilder, Page, PagedEndpoint,
-    Paginator, Search, SearchBuilder, SearchPage, SearchQuery, Searchable,
+    Browsable, BrowseBuilder, BrowseStart, ByCode, ByCodeBuilder, Entity, Lookup, LookupBuilder,
+    LookupCode, Page, PagedEndpoint, Paginator, Search, SearchBuilder, SearchPage, SearchQuery,
+    Searchable,
 };
 use crate::transport::BlockingTransport;
 
@@ -145,6 +146,22 @@ impl<T: BlockingTransport> BlockingClient<T> {
         LookupBuilder {
             client: self,
             endpoint: Lookup::new(id),
+        }
+    }
+
+    /// Recordings holding an ISRC (empty if none). No pagination.
+    pub fn by_isrc(&self, isrc: crate::ids::Isrc) -> ByCodeBuilder<'_, Self, crate::ids::Isrc> {
+        ByCodeBuilder {
+            client: self,
+            endpoint: ByCode::new(isrc),
+        }
+    }
+
+    /// Works holding an ISWC (empty if none). No pagination.
+    pub fn by_iswc(&self, iswc: crate::ids::Iswc) -> ByCodeBuilder<'_, Self, crate::ids::Iswc> {
+        ByCodeBuilder {
+            client: self,
+            endpoint: ByCode::new(iswc),
         }
     }
 
@@ -307,5 +324,16 @@ impl<'c, T: BlockingTransport, E: Searchable> SearchBuilder<'c, BlockingClient<T
             pages: self.pages(),
             buffer: std::collections::VecDeque::new(),
         }
+    }
+}
+
+impl<T: BlockingTransport, K: LookupCode> ByCodeBuilder<'_, BlockingClient<T>, K> {
+    /// Executes the lookup.
+    ///
+    /// # Errors
+    ///
+    /// Any [`Error`]; an unknown code gives an empty list, not an error.
+    pub fn send(self) -> Result<Vec<K::Item>, Error> {
+        self.client.execute(&self.endpoint)
     }
 }
