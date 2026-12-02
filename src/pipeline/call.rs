@@ -173,7 +173,11 @@ impl Call {
         }
         let retry = self.shared.settings.retry;
         let capped = retry_after.map(|d| d.min(retry.max_retry_after));
-        if resp.status == 503 {
+        // A rate-limit refusal: MusicBrainz sends 503; a mirror or a proxy
+        // in front of it may send 429 (RFC 6585). Both mean the request was
+        // not processed, and both are handled alike.
+        let refused = matches!(resp.status, 429 | 503);
+        if refused {
             self.scope = RateLimitScope::from_headers(&resp.headers);
             self.zone = RateLimitScope::raw_zone(&resp.headers).map(str::to_owned);
             #[cfg(feature = "tracing")]
@@ -193,20 +197,20 @@ impl Call {
             clock.mono,
         );
 
-        let is_503 = resp.status == 503;
-        let retryable_status = matches!(resp.status, 502..=504);
-        // ADR-011: writes are only retried on 503 (rate limit, refused before processing).
-        let allowed = self.request.method.is_idempotent() || is_503;
+        let retryable_status = refused || matches!(resp.status, 502 | 504);
+        // ADR-011: writes are only retried on a rate-limit refusal (refused
+        // before processing).
+        let allowed = self.request.method.is_idempotent() || refused;
         // ADR-024 amendment: with a limiter, a rate-limit refusal gives its
         // attempt back. The limiter already spaces the retries, so only the
         // deadline bounds them. Without a limiter, refusals use up attempts.
-        if is_503 && self.shared.limiter.is_some() {
+        if refused && self.shared.limiter.is_some() {
             self.attempts = self.attempts.saturating_sub(1);
         }
         let attempts_left = self.attempts < retry.max_attempts;
-        // A final 503 becomes a RateLimited error carrying the saturation state.
+        // A final refusal becomes a RateLimited error carrying the saturation state.
         let give_up = |call: &Self, resp: RawResponse| {
-            if is_503 {
+            if refused {
                 Err(call.rate_limited(retry_after, RateLimitCause::Refused))
             } else {
                 Ok(resp)
@@ -611,7 +615,7 @@ mod tests {
     }
 
     #[test]
-    fn post_is_not_retried_except_on_503() {
+    fn post_is_only_retried_on_a_refusal() {
         let r = run(settings(), Method::Post, vec![Resp(502, &[])]);
         assert_eq!(r.result.unwrap().status, 502);
         let r = run(
@@ -626,6 +630,45 @@ mod tests {
             vec![Resp(503, &[]), Resp(200, &[])],
         );
         assert_eq!(r.result.unwrap().status, 200);
+        // MBA-6: a 429 is a refusal too.
+        let r = run(
+            settings(),
+            Method::Post,
+            vec![Resp(429, &[]), Resp(200, &[])],
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+    }
+
+    /// MBA-6: a 429 (mirror, proxy) is handled like a 503: the limiter
+    /// slows down, the attempt is given back, and a final one becomes
+    /// `RateLimited`.
+    #[test]
+    fn a_429_is_a_rate_limit_refusal() {
+        let r = run(
+            settings(),
+            Method::Get,
+            vec![Resp(429, &[("retry-after", "1")]), Resp(200, &[])],
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(r.sent.len(), 2);
+        let s = Settings {
+            throttle: Throttle::disabled(),
+            rate_limit_opt_in: true,
+            ..settings()
+        };
+        let r = run(
+            s,
+            Method::Get,
+            vec![Resp(429, &[]), Resp(429, &[]), Resp(429, &[])],
+        );
+        assert!(matches!(
+            r.result,
+            Err(Error::RateLimited {
+                cause: RateLimitCause::Refused,
+                ..
+            })
+        ));
+        assert_eq!(r.sent.len(), 3);
     }
 
     #[test]
