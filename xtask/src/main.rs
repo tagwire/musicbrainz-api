@@ -11,6 +11,7 @@
 //! git-ignored and never published (ADR-015, option B).
 
 mod project;
+mod schema;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -140,7 +141,9 @@ fn target_of(case: &Case, fixtures: &Path) -> PathBuf {
 }
 
 /// `only`: cases whose file contains it; `missing`: cases not recorded yet.
-fn record(only: Option<&str>, missing: bool) -> Result<(), String> {
+/// `committed_only`: skips the `local` cases (licensed or personal data),
+/// for runs whose output may be published.
+fn record(only: Option<&str>, missing: bool, committed_only: bool) -> Result<(), String> {
     let client = BlockingClient::builder()
         .user_agent(project::user_agent())
         // Unattended tool: ride out 503 bursts rather than give up.
@@ -161,6 +164,7 @@ fn record(only: Option<&str>, missing: bool) -> Result<(), String> {
         .iter()
         .filter(|c| only.is_none_or(|o| c.file.contains(o)))
         .filter(|c| !missing || !target_of(c, &fixtures).exists())
+        .filter(|c| !committed_only || !c.local)
     {
         let resp = match client.execute(&RawGet(case)) {
             Ok(resp) => resp,
@@ -214,7 +218,7 @@ fn record(only: Option<&str>, missing: bool) -> Result<(), String> {
     Ok(())
 }
 
-const USAGE: &str = "usage: cargo xtask record [--only <substring>] [--missing]";
+const USAGE: &str = "usage: cargo xtask record [--only <substring>] [--missing] [--committed-only]\n       cargo xtask check-schema <musicbrainz_mmd-2.0.rng>";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -222,21 +226,30 @@ fn main() -> ExitCode {
         Some("record") => {
             let mut only = None;
             let mut missing = false;
+            let mut committed_only = false;
             let mut rest = args.iter().skip(1);
             let mut usage_error = false;
             while let Some(arg) = rest.next() {
                 match arg.as_str() {
                     "--only" => only = rest.next().map(String::as_str),
                     "--missing" => missing = true,
+                    "--committed-only" => committed_only = true,
                     _ => usage_error = true,
                 }
             }
             if usage_error {
                 Err(USAGE.to_owned())
             } else {
-                record(only, missing)
+                record(only, missing, committed_only)
             }
         }
+        Some("check-schema") => match args.get(1) {
+            Some(path) if args.len() == 2 => std::fs::read_to_string(path)
+                .map_err(|e| format!("{path}: {e}"))
+                .and_then(|rng| schema::check(&rng))
+                .map(|report| print!("{report}")),
+            _ => Err(USAGE.to_owned()),
+        },
         _ => Err(USAGE.to_owned()),
     };
     match result {
