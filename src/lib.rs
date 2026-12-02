@@ -86,7 +86,7 @@ pub mod prelude {
     pub use crate::Client;
     pub use crate::Error;
     pub use crate::config::{
-        BaseUrl, Contact, RetryPolicy, SecretString, Throttle, Timeouts, UserAgent,
+        BaseUrl, Contact, RateLimitScope, RetryPolicy, SecretString, Throttle, Timeouts, UserAgent,
     };
     pub use crate::ids::{AnyMbid, Mbid};
     pub use crate::model::{Area, Artist, PartialDate};

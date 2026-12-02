@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use crate::config::ConfigError;
+use crate::config::{ConfigError, RateLimitScope};
 use crate::ids::InvalidId;
 use crate::transport::{RawResponse, TransportError, TransportErrorKind};
 
@@ -31,21 +31,20 @@ pub enum Error {
     /// would exceed the request deadline.
     ///
     /// When `saturated` is `true`, the server kept refusing requests even at
-    /// the slowest rate: the cause is external — other clients on the same
-    /// IP address (other software on the network, an IPv4 address shared by
-    /// the Internet provider) or an overloaded server (ADR-025).
-    #[error("{}", if *saturated {
-        "rate limited: the server keeps refusing requests from this IP address \
-         (other clients on the same IP, or server overload)"
-    } else {
-        "rate limited by the server"
-    })]
+    /// the slowest rate: the cause is external (ADR-025). `scope` tells
+    /// which limit refused (ADR-026): [`RateLimitScope::Global`] means
+    /// MusicBrainz is busy for everybody; [`RateLimitScope::Ip`] points at
+    /// other clients on the same IP address (other software on the network,
+    /// an IPv4 address shared by the Internet provider).
+    #[error("{}", rate_limited_message(*saturated, *scope))]
     #[non_exhaustive]
     RateLimited {
         /// Delay requested by the server, if any.
         retry_after: Option<Duration>,
         /// The limiter was saturated: the refusals do not come from this crate's traffic.
         saturated: bool,
+        /// Which limit refused the request, from the last `503` received.
+        scope: RateLimitScope,
     },
     /// 404: the object does not exist.
     #[error("not found")]
@@ -133,6 +132,26 @@ impl From<TransportError> for Error {
     }
 }
 
+fn rate_limited_message(saturated: bool, scope: RateLimitScope) -> &'static str {
+    match (saturated, scope) {
+        (_, RateLimitScope::Global) => {
+            "rate limited: the MusicBrainz server is busy for every client; try again later"
+        }
+        (true, RateLimitScope::Ip) => {
+            "rate limited: the server keeps refusing requests from this IP address \
+             (other clients on the same IP)"
+        }
+        (true, RateLimitScope::UserAgent) => {
+            "rate limited: the server keeps refusing requests with this User-Agent"
+        }
+        (true, _) => {
+            "rate limited: the server keeps refusing requests \
+             (other clients on the same IP, or server overload)"
+        }
+        (false, _) => "rate limited by the server",
+    }
+}
+
 /// First bytes of a body, as lossy UTF-8. Never contains headers.
 pub(crate) fn excerpt(body: &[u8]) -> String {
     let cut = body.get(..EXCERPT_LEN).unwrap_or(body);
@@ -166,6 +185,7 @@ pub(crate) fn from_status(resp: &RawResponse) -> Error {
         503 => Error::RateLimited {
             retry_after,
             saturated: false,
+            scope: RateLimitScope::from_headers(&resp.headers),
         },
         status @ 500..=599 => Error::Server { status, message },
         status => Error::UnexpectedStatus {
@@ -179,6 +199,53 @@ pub(crate) fn from_status(resp: &RawResponse) -> Error {
 mod tests {
     use super::*;
     use crate::transport::Headers;
+
+    /// ADR-026: the scope comes from the zone header, and the message
+    /// names the cause.
+    #[test]
+    fn rate_limits_carry_their_scope() {
+        let busy = RawResponse::new(
+            503,
+            [
+                ("retry-after".to_owned(), "1".to_owned()),
+                ("x-ratelimit-zone".to_owned(), "global".to_owned()),
+            ]
+            .into_iter()
+            .collect(),
+            br#"{"error": "The MusicBrainz web server is currently busy."}"#.to_vec(),
+        );
+        let err = from_status(&busy);
+        assert!(matches!(
+            err,
+            Error::RateLimited {
+                retry_after: Some(d),
+                saturated: false,
+                scope: RateLimitScope::Global,
+                ..
+            } if d == Duration::from_secs(1)
+        ));
+        let message = |saturated, scope| {
+            Error::RateLimited {
+                retry_after: None,
+                saturated,
+                scope,
+            }
+            .to_string()
+        };
+        assert!(err.to_string().contains("busy for every client"));
+        assert!(message(true, RateLimitScope::Global).contains("busy for every client"));
+        assert!(message(true, RateLimitScope::Ip).contains("this IP address"));
+        assert!(message(true, RateLimitScope::UserAgent).contains("User-Agent"));
+        assert!(message(true, RateLimitScope::Unknown).contains("server overload"));
+        assert_eq!(
+            message(false, RateLimitScope::Ip),
+            "rate limited by the server"
+        );
+        assert_eq!(
+            message(false, RateLimitScope::Unknown),
+            "rate limited by the server"
+        );
+    }
 
     #[test]
     fn maps_status_then_body() {

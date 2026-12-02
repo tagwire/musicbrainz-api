@@ -11,7 +11,7 @@ use std::time::{Duration, Instant, SystemTime};
 use super::Shared;
 use super::mb_policy::MbPolicy;
 use super::retry::parse_retry_after;
-use crate::config::{RateLimitInfo, Timeouts};
+use crate::config::{RateLimitInfo, RateLimitScope, Timeouts};
 use crate::error::Error;
 use crate::throttle::{Adjust, Outcome, Policy, Reservation, ThrottleMode, Transition};
 use crate::transport::{HttpRequest, Method, RawResponse, TransportError, TransportErrorKind};
@@ -72,6 +72,8 @@ pub(crate) struct Call {
     state: State,
     attempts: u32,
     redirects: u32,
+    /// Limit named by the last `503` of this call (ADR-026).
+    scope: RateLimitScope,
     deadline: Instant,
     rng: u64,
 }
@@ -86,6 +88,7 @@ impl Call {
             state: State::Reserve,
             attempts: 0,
             redirects: 0,
+            scope: RateLimitScope::Unknown,
             deadline,
             rng,
         }
@@ -165,6 +168,9 @@ impl Call {
         }
         let retry = self.shared.settings.retry;
         let capped = retry_after.map(|d| d.min(retry.max_retry_after));
+        if resp.status == 503 {
+            self.scope = RateLimitScope::from_headers(&resp.headers);
+        }
         self.report(
             Outcome {
                 status: resp.status,
@@ -297,6 +303,7 @@ impl Call {
         Error::RateLimited {
             retry_after,
             saturated: self.is_saturated(),
+            scope: self.scope,
         }
     }
 
@@ -323,6 +330,7 @@ impl Call {
                     retry_after: raw_retry_after,
                     new_interval,
                     saturated,
+                    scope: self.scope,
                 });
             }
         }
@@ -805,6 +813,55 @@ mod tests {
             })
         ));
         assert_eq!(r.sent.len(), 6);
+    }
+
+    /// ADR-026: the scope of the last 503 reaches the callback and the
+    /// final error, including a deadline failure without a response.
+    #[test]
+    fn the_scope_of_the_last_refusal_is_reported() {
+        let seen = Arc::new(Mutex::new(vec![]));
+        let seen2 = Arc::clone(&seen);
+        let s = Settings {
+            deadline: Duration::from_secs(5),
+            on_rate_limited: Some(Arc::new(move |i: &RateLimitInfo| {
+                seen2.lock().unwrap().push(i.scope);
+            })),
+            ..settings()
+        };
+        let global = &[("retry-after", "1"), ("x-ratelimit-zone", "global")][..];
+        let ip = &[("retry-after", "1"), ("x-ratelimit-zone", "ip")][..];
+        // The third attempt would come after the deadline: it fails
+        // without sending, with the scope of the last refusal.
+        let script = vec![Resp(503, ip), Resp(503, global)];
+        let r = run(s, Method::Get, script);
+        assert!(matches!(
+            r.result,
+            Err(Error::RateLimited {
+                scope: RateLimitScope::Global,
+                ..
+            })
+        ));
+        assert_eq!(
+            *seen.lock().unwrap(),
+            vec![RateLimitScope::Ip, RateLimitScope::Global]
+        );
+        // No refusal at all: unknown.
+        let s = Settings {
+            deadline: Duration::from_secs(5),
+            ..settings()
+        };
+        let shared = Arc::new(Shared::new(s));
+        let t0 = Instant::now();
+        saturate(&shared, t0);
+        let r = run_shared(&shared, Method::Get, vec![], t0);
+        assert!(matches!(
+            r.result,
+            Err(Error::RateLimited {
+                scope: RateLimitScope::Unknown,
+                saturated: true,
+                ..
+            })
+        ));
     }
 
     #[test]

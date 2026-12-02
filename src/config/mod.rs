@@ -154,15 +154,19 @@ pub(crate) enum ThrottleScope {
 ///
 /// # If you keep receiving 503
 ///
-/// MusicBrainz limits each **IP address** to about one request per second,
-/// shared by everything behind it. Check, in that order:
+/// Look at the [`RateLimitScope`] of the error first (ADR-026).
+/// [`RateLimitScope::Global`] means the MusicBrainz server is busy for every
+/// client: nothing to do but wait. Otherwise, MusicBrainz limits each
+/// **IP address** to about one request per second, shared by everything
+/// behind it. Check, in that order:
 /// - other software on the same network querying MusicBrainz (Picard,
 ///   beets, Lidarr, media servers and their plugins…);
 /// - several processes of your own on the machine: enable the
-///   `cross-process` feature (phase 1) so that they share one budget;
+///   `cross-process` feature so that they share one budget;
 /// - an IPv4 address shared by your Internet provider with other
 ///   subscribers;
-/// - a general overload of musicbrainz.org (the refusals stop by themselves).
+/// - a User-Agent limit ([`RateLimitScope::UserAgent`]): use your own
+///   application name in the [`UserAgent`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Throttle {
     pub(crate) scope: ThrottleScope,
@@ -214,6 +218,48 @@ impl Default for Throttle {
     }
 }
 
+/// Which limit a rate-limit response (`503`) comes from, read from the
+/// `X-RateLimit-Zone` header (ADR-026).
+///
+/// MusicBrainz enforces several limits. Only [`Ip`](Self::Ip) depends on the
+/// traffic of this machine and its network; [`Global`](Self::Global) means
+/// the whole server is busy, for every client.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
+pub enum RateLimitScope {
+    /// The server-wide limit: MusicBrainz is busy for everybody.
+    Global,
+    /// The limit of the client's IP address (about one request per second).
+    Ip,
+    /// A limit on the User-Agent.
+    UserAgent,
+    /// No or unrecognised zone header.
+    #[default]
+    Unknown,
+}
+
+impl RateLimitScope {
+    /// From the `X-RateLimit-Zone` header, else `X-RateLimit-Who`.
+    pub(crate) fn from_headers(headers: &crate::transport::Headers) -> Self {
+        let value = headers
+            .get("x-ratelimit-zone")
+            .or_else(|| headers.get("x-ratelimit-who"));
+        let Some(value) = value else {
+            return Self::Unknown;
+        };
+        let value = value.trim().to_ascii_lowercase();
+        if value == "global" {
+            Self::Global
+        } else if value == "ip" || value.starts_with("ip=") || value.starts_with("ip:") {
+            Self::Ip
+        } else if value == "ua" || value.starts_with("ua=") || value.contains("user-agent") {
+            Self::UserAgent
+        } else {
+            Self::Unknown
+        }
+    }
+}
+
 /// Passed to the `on_rate_limited` callback after a rate-limit response.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[non_exhaustive]
@@ -227,6 +273,8 @@ pub struct RateLimitInfo {
     /// The limiter is saturated: refusals persist at the slowest rate, so
     /// their cause is external (ADR-025).
     pub saturated: bool,
+    /// Which limit refused the request (ADR-026).
+    pub scope: RateLimitScope,
 }
 
 pub(crate) type RateLimitCallback = Arc<dyn Fn(&RateLimitInfo) + Send + Sync>;
@@ -338,6 +386,65 @@ impl fmt::Debug for Settings {
 mod tests {
     #![allow(clippy::unwrap_used, reason = "tests")]
     use super::*;
+
+    /// ADR-026: the zone header names the limit; `Who` is the fallback.
+    #[test]
+    fn rate_limit_scope_from_headers() {
+        use crate::transport::Headers;
+        let scope = |pairs: &[(&str, &str)]| {
+            let headers: Headers = pairs
+                .iter()
+                .map(|(n, v)| (n.to_string(), v.to_string()))
+                .collect();
+            RateLimitScope::from_headers(&headers)
+        };
+        assert_eq!(
+            scope(&[
+                ("X-RateLimit-Zone", "global"),
+                ("x-ratelimit-who", "global")
+            ]),
+            RateLimitScope::Global
+        );
+        assert_eq!(
+            scope(&[("x-ratelimit-who", " Global ")]),
+            RateLimitScope::Global
+        );
+        assert_eq!(scope(&[("x-ratelimit-zone", "ip")]), RateLimitScope::Ip);
+        assert_eq!(
+            scope(&[("x-ratelimit-who", "ip=192.0.2.1")]),
+            RateLimitScope::Ip
+        );
+        assert_eq!(
+            scope(&[("x-ratelimit-zone", "ip:192.0.2.1")]),
+            RateLimitScope::Ip
+        );
+        assert_eq!(
+            scope(&[("x-ratelimit-zone", "ua")]),
+            RateLimitScope::UserAgent
+        );
+        assert_eq!(
+            scope(&[("x-ratelimit-zone", "ua=python")]),
+            RateLimitScope::UserAgent
+        );
+        assert_eq!(
+            scope(&[("x-ratelimit-zone", "per-user-agent")]),
+            RateLimitScope::UserAgent
+        );
+        assert_eq!(
+            scope(&[("x-ratelimit-zone", "iPhone")]),
+            RateLimitScope::Unknown
+        );
+        assert_eq!(
+            scope(&[("x-ratelimit-zone", "other")]),
+            RateLimitScope::Unknown
+        );
+        assert_eq!(scope(&[]), RateLimitScope::Unknown);
+        // The zone wins over the fallback.
+        assert_eq!(
+            scope(&[("x-ratelimit-zone", "ip"), ("x-ratelimit-who", "global")]),
+            RateLimitScope::Ip
+        );
+    }
 
     #[test]
     fn token_is_redacted() {

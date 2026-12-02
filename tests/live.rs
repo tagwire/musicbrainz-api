@@ -228,11 +228,60 @@ fn mixed_request(c: &BlockingClient, n: u32) -> Result<(), Error> {
     }
 }
 
+/// State of the calibration session, shared by the threads and the
+/// rate-limit callback.
+#[derive(Default)]
+struct Session {
+    /// Start of the current slowed-down period.
+    slowed_since: Option<Instant>,
+    /// The current period saw a refusal that is not the global limit.
+    period_not_global: bool,
+    /// Successes in the current period.
+    period_ok: u32,
+    /// Periods slowed down by the global limit only: time and successes.
+    global_time: Duration,
+    global_ok: u32,
+    /// Longest return to nominal after refusals that were not all global.
+    longest_recovery: Duration,
+    /// 503 per scope.
+    refusals: std::collections::BTreeMap<String, u64>,
+}
+
+impl Session {
+    /// Called after each request with the limiter mode.
+    fn observe(&mut self, mode: ThrottleMode, ok: bool, log: &dyn Fn(String)) {
+        let nominal = mode == ThrottleMode::Nominal;
+        match self.slowed_since {
+            Some(since) if nominal => {
+                let took = since.elapsed();
+                if self.period_not_global {
+                    self.longest_recovery = self.longest_recovery.max(took);
+                    log(format!("nominal again after {took:?}"));
+                } else {
+                    self.global_time += took;
+                    self.global_ok += self.period_ok;
+                    log(format!("nominal again after {took:?} (global limit only)"));
+                }
+                self.slowed_since = None;
+                self.period_not_global = false;
+                self.period_ok = 0;
+            }
+            None if !nominal => self.slowed_since = Some(Instant::now()),
+            _ => {}
+        }
+        if ok && self.slowed_since.is_some() {
+            self.period_ok += 1;
+        }
+    }
+}
+
 /// ADR-024 calibration session: requests from 2 threads for
-/// `MB_LIVE_SECONDS` (default 1 h), then the 4 criteria are measured:
-/// share of `503` among the responses, useful throughput, longest return
-/// to the nominal interval, failures. The criteria are reported, not
-/// asserted: they depend on the network the session runs from.
+/// `MB_LIVE_SECONDS` (default 1 h), then the 4 criteria are measured.
+/// Refusals are classified by limit (ADR-026): only those of the IP limit
+/// count towards the share of 503, and the periods slowed down by the
+/// global limit alone (MusicBrainz busy for everybody) are left out of the
+/// throughput and of the return to nominal. The criteria are reported, not
+/// asserted: they depend on the network and on the server's load.
 #[test]
 #[ignore = "network: musicbrainz.org, 1 hour by default"]
 fn calibration_session() {
@@ -247,22 +296,25 @@ fn calibration_session() {
             std::fs::File::create(format!("{p}.timeline")).unwrap(),
         ))
     });
-    let log = {
-        let timeline = timeline.clone();
-        move |line: String| {
-            if let Some(f) = &timeline {
-                let mut f = f.lock().unwrap();
-                writeln!(f, "{:>8.1}s {line}", start.elapsed().as_secs_f64()).unwrap();
-                f.flush().unwrap();
-            }
+    let log = Arc::new(move |line: String| {
+        if let Some(f) = &timeline {
+            let mut f = f.lock().unwrap();
+            writeln!(f, "{:>8.1}s {line}", start.elapsed().as_secs_f64()).unwrap();
+            f.flush().unwrap();
         }
-    };
+    });
+    let session = Arc::new(Mutex::new(Session::default()));
     let on_503 = {
-        let log = log.clone();
+        let (log, session) = (Arc::clone(&log), Arc::clone(&session));
         move |i: &musicbrainz_api::config::RateLimitInfo| {
+            let mut st = session.lock().unwrap();
+            *st.refusals.entry(format!("{:?}", i.scope)).or_default() += 1;
+            if i.scope != RateLimitScope::Global {
+                st.period_not_global = true;
+            }
             log(format!(
-                "503 retry-after={:?} -> interval {:?} saturated={}",
-                i.retry_after, i.new_interval, i.saturated
+                "503 {:?} retry-after={:?} -> interval {:?} saturated={}",
+                i.scope, i.retry_after, i.new_interval, i.saturated
             ));
         }
     };
@@ -275,50 +327,26 @@ fn calibration_session() {
     let next = Arc::new(AtomicU32::new(0));
     let ok = Arc::new(AtomicU32::new(0));
     let failures = Arc::new(AtomicU32::new(0));
-    // Start of the current non-nominal period, and the longest one.
-    let slowed_since: Arc<Mutex<Option<Instant>>> = Arc::new(Mutex::new(None));
-    let longest_recovery = Arc::new(Mutex::new(Duration::ZERO));
-
     let threads: Vec<_> = (0..2)
         .map(|_| {
-            let (c, next, ok, failures, log, slowed_since, longest) = (
+            let (c, next, ok, failures, log, session) = (
                 client.clone(),
                 Arc::clone(&next),
                 Arc::clone(&ok),
                 Arc::clone(&failures),
-                log.clone(),
-                Arc::clone(&slowed_since),
-                Arc::clone(&longest_recovery),
+                Arc::clone(&log),
+                Arc::clone(&session),
             );
             std::thread::spawn(move || {
                 while start.elapsed() < duration {
                     let n = next.fetch_add(1, Ordering::SeqCst);
                     let r = mixed_request(&c, n);
                     let s = c.throttle_stats().unwrap();
-                    {
-                        let mut since = slowed_since.lock().unwrap();
-                        match (s.mode, *since) {
-                            (ThrottleMode::Nominal, Some(t)) => {
-                                let mut l = longest.lock().unwrap();
-                                *l = (*l).max(t.elapsed());
-                                log(format!("nominal again after {:?}", t.elapsed()));
-                                *since = None;
-                            }
-                            (mode, None) if mode != ThrottleMode::Nominal => {
-                                *since = Some(Instant::now());
-                            }
-                            _ => {}
-                        }
-                    }
+                    session.lock().unwrap().observe(s.mode, r.is_ok(), &*log);
                     if r.is_ok() {
                         ok.fetch_add(1, Ordering::SeqCst);
                     } else {
                         failures.fetch_add(1, Ordering::SeqCst);
-                    }
-                    // Like an application would: do not retry at once a
-                    // request refused for rate limiting.
-                    if matches!(r, Err(Error::RateLimited { .. })) {
-                        std::thread::sleep(Duration::from_secs(5));
                     }
                     log(format!(
                         "#{n} {} interval {:?} mode {:?}",
@@ -326,6 +354,11 @@ fn calibration_session() {
                         s.interval,
                         s.mode
                     ));
+                    // Like an application would: do not retry at once a
+                    // request refused for rate limiting.
+                    if matches!(r, Err(Error::RateLimited { .. })) {
+                        std::thread::sleep(Duration::from_secs(5));
+                    }
                 }
             })
         })
@@ -338,27 +371,40 @@ fn calibration_session() {
     let stats = client.throttle_stats().unwrap();
     let ok = ok.load(Ordering::SeqCst);
     let failures = failures.load(Ordering::SeqCst);
-    let rate_limited = stats.rate_limited_total;
-    let responses = u64::from(ok) + u64::from(failures) + rate_limited;
+    let st = session.lock().unwrap();
+    // A period still open at the end counts as not global if it saw such
+    // a refusal, as global otherwise.
+    let open = st.slowed_since.map(|t| t.elapsed());
+    let (global_time, global_ok) = match open {
+        Some(d) if !st.period_not_global => (st.global_time + d, st.global_ok + st.period_ok),
+        _ => (st.global_time, st.global_ok),
+    };
+    let still_slowed = open.filter(|_| st.period_not_global);
+    let refusals: u64 = st.refusals.values().sum();
+    let ip_refusals = st.refusals.get("Ip").copied().unwrap_or(0)
+        + st.refusals.get("Unknown").copied().unwrap_or(0);
+    let responses = u64::from(ok) + u64::from(failures) + refusals;
     #[allow(clippy::cast_precision_loss, reason = "report")]
-    let share_503 = 100.0 * rate_limited as f64 / responses.max(1) as f64;
-    let throughput = f64::from(ok) / elapsed.as_secs_f64();
-    let longest = *longest_recovery.lock().unwrap();
-    let still_slowed = slowed_since.lock().unwrap().map(|t| t.elapsed());
+    let share_ip = 100.0 * ip_refusals as f64 / responses.max(1) as f64;
+    let useful_time = elapsed.saturating_sub(global_time).as_secs_f64().max(1.0);
+    let throughput = f64::from(ok - global_ok) / useful_time;
+    let longest = st.longest_recovery;
     let verdict = |pass: bool| if pass { "PASS" } else { "FAIL" };
     let report = format!(
         "duration: {elapsed:?}\nsuccesses: {ok}\nfailures: {failures}\n\
-         rate_limited_total (503): {rate_limited}\n\
+         503 by limit: {:?}\n\
+         slowed down by the global limit only: {global_time:?} ({global_ok} successes)\n\
          final interval: {:?}\nmode: {:?}\nwaited_total: {:?}\n\n\
-         ADR-024 criteria\n\
-         - 503 share < 1 %: {share_503:.2} % {}\n\
+         ADR-024 criteria (global-limit periods left out, ADR-026)\n\
+         - IP or unknown 503 share < 1 %: {share_ip:.2} % {}\n\
          - useful throughput >= 0.85 req/s: {throughput:.3} req/s {}\n\
          - return to nominal <= 3 min: longest {longest:?}{} {}\n\
          - no failure before the deadline: {failures} {}\n",
+        st.refusals,
         stats.interval,
         stats.mode,
         stats.waited_total,
-        verdict(share_503 < 1.0),
+        verdict(share_ip < 1.0),
         verdict(throughput >= 0.85),
         still_slowed.map_or(String::new(), |d| format!(
             ", still slowed for {d:?} at the end"

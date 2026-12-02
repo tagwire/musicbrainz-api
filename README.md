@@ -196,13 +196,21 @@ A shorter name is one line away: `use musicbrainz_api as mb;`.
 
 ## If you keep receiving 503
 
-MusicBrainz limits each **IP address**, not each program. When the server
-keeps refusing requests even at the slowest rate, this crate concludes that
-the cause is external, sends only spaced probe requests until the refusals
-stop, and reports `Error::RateLimited { saturated: true, .. }`. Look for other
-software querying MusicBrainz on your network (Picard, beets, Lidarr, media
-servers…), an IPv4 address shared by your Internet provider, or a general
-overload of musicbrainz.org.
+A `503` comes from one of two limits, and the error tells which one in
+`Error::RateLimited { scope, .. }`:
+
+- `RateLimitScope::Global`: the MusicBrainz server is busy for **every**
+  client ("The MusicBrainz web server is currently busy"). Nothing on your
+  side causes it; it passes by itself, sometimes after several minutes.
+- `RateLimitScope::Ip`: your **IP address** exceeds about one request per
+  second. The budget is shared by everything behind that address: look for
+  other software querying MusicBrainz on your network (Picard, beets,
+  Lidarr, media servers…), several processes of your own (enable
+  `cross-process`), or an IPv4 address shared by your Internet provider.
+
+In both cases the crate slows down. When the refusals persist even at the
+slowest rate, it only sends spaced probe requests until they stop, and
+reports `Error::RateLimited { saturated: true, .. }`.
 
 ## Features
 
