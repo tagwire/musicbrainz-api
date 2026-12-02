@@ -329,4 +329,26 @@ fn error_fixtures() {
         }
         other => unreachable!("{other:?}"),
     }
+
+    // Every recorded error: `*-not-found` is a 404, the others a 400 with
+    // the server's message.
+    let mut entries: Vec<_> = std::fs::read_dir(&root)
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .filter(|p| p.extension().is_some_and(|x| x == "json"))
+        .collect();
+    entries.sort();
+    for path in entries {
+        let name = path.file_stem().unwrap().to_string_lossy().into_owned();
+        let body = std::fs::read(&path).unwrap();
+        if name.ends_with("-not-found") {
+            let err = parse_json::<Artist>(&RawResponse::new(404, Headers::new(), body));
+            assert!(err.unwrap_err().is_not_found(), "{name}");
+        } else {
+            match parse_json::<Artist>(&RawResponse::new(400, Headers::new(), body)).unwrap_err() {
+                Error::BadRequest { message, .. } => assert!(message.is_some(), "{name}"),
+                other => unreachable!("{name}: {other:?}"),
+            }
+        }
+    }
 }

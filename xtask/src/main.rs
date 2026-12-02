@@ -1,6 +1,7 @@
 //! Project tasks.
 //!
-//! `cargo xtask record [--only <substring>]` records the fixtures listed in
+//! `cargo xtask record [--only <substring>] [--missing]` records the
+//! fixtures listed in
 //! `tests/fixtures/manifest.toml` from musicbrainz.org, through the crate's
 //! own rate limiter (1 request / 1.1 s), with the project's User-Agent
 //! ([`project::user_agent`]).
@@ -109,7 +110,17 @@ fn root() -> PathBuf {
         .map_or_else(|| PathBuf::from("."), Path::to_path_buf)
 }
 
-fn record(only: Option<&str>) -> Result<(), String> {
+/// Where a case is written: `resources/fixtures/` for local-only cases.
+fn target_of(case: &Case, fixtures: &Path) -> PathBuf {
+    if case.local {
+        root().join("resources/fixtures").join(&case.file)
+    } else {
+        fixtures.join(&case.file)
+    }
+}
+
+/// `only`: cases whose file contains it; `missing`: cases not recorded yet.
+fn record(only: Option<&str>, missing: bool) -> Result<(), String> {
     let client = BlockingClient::builder()
         .user_agent(project::user_agent())
         // Unattended tool: ride out 503 bursts rather than give up.
@@ -129,6 +140,7 @@ fn record(only: Option<&str>) -> Result<(), String> {
         .case
         .iter()
         .filter(|c| only.is_none_or(|o| c.file.contains(o)))
+        .filter(|c| !missing || !target_of(c, &fixtures).exists())
     {
         let resp = match client.execute(&RawGet(case)) {
             Ok(resp) => resp,
@@ -161,12 +173,7 @@ fn record(only: Option<&str>) -> Result<(), String> {
         }
         let mut text = serde_json::to_string_pretty(&value).map_err(|e| e.to_string())?;
         text.push('\n');
-        let base = if case.local {
-            root().join("resources/fixtures")
-        } else {
-            fixtures.clone()
-        };
-        let target = base.join(&case.file);
+        let target = target_of(case, &fixtures);
         if let Some(dir) = target.parent() {
             std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
         }
@@ -187,17 +194,30 @@ fn record(only: Option<&str>) -> Result<(), String> {
     Ok(())
 }
 
+const USAGE: &str = "usage: cargo xtask record [--only <substring>] [--missing]";
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let result = match args.first().map(String::as_str) {
         Some("record") => {
-            let only = match (args.get(1).map(String::as_str), args.get(2)) {
-                (Some("--only"), Some(o)) => Some(o.as_str()),
-                _ => None,
-            };
-            record(only)
+            let mut only = None;
+            let mut missing = false;
+            let mut rest = args.iter().skip(1);
+            let mut usage_error = false;
+            while let Some(arg) = rest.next() {
+                match arg.as_str() {
+                    "--only" => only = rest.next().map(String::as_str),
+                    "--missing" => missing = true,
+                    _ => usage_error = true,
+                }
+            }
+            if usage_error {
+                Err(USAGE.to_owned())
+            } else {
+                record(only, missing)
+            }
         }
-        _ => Err("usage: cargo xtask record [--only <substring>]".to_owned()),
+        _ => Err(USAGE.to_owned()),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,
