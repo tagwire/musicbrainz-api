@@ -9,8 +9,7 @@ Rust client for the [MusicBrainz](https://musicbrainz.org) web service
 affiliated with the MetaBrainz Foundation.
 
 > **Status: pre-release (0.1).** Read access to every MusicBrainz entity:
-> lookup, browse and search. Not published on crates.io yet; the API may
-> still change.
+> lookup, browse and search. The API may still change before 1.0.
 
 ## Why another client
 
@@ -30,11 +29,16 @@ affiliated with the MetaBrainz Foundation.
 
 ## Installation
 
-Not on crates.io yet: depend on the repository.
+```toml
+[dependencies]
+musicbrainz-api = "0.1"
+```
+
+For the async client, replace the default transport:
 
 ```toml
 [dependencies]
-musicbrainz-api = { git = "https://github.com/tagwire/musicbrainz-api" }
+musicbrainz-api = { version = "0.1", default-features = false, features = ["reqwest"] }
 ```
 
 ## Coverage
@@ -258,3 +262,9 @@ Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
 Data returned by MusicBrainz is subject to the
 [MusicBrainz data licenses](https://musicbrainz.org/doc/About/Data_License),
 not to the license of this crate.
+
+Unless you explicitly state otherwise, any contribution intentionally
+submitted for inclusion in the work by you, as defined in the Apache-2.0
+license, shall be dual licensed as above, without any additional terms or
+conditions. See [CONTRIBUTING.md](CONTRIBUTING.md) and, for security issues,
+[SECURITY.md](SECURITY.md).
