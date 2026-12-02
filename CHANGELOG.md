@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `auth::TokenSource` and `ClientBuilder::token_source`: the bearer token is
+  asked for just before each authenticated request; after a `401`, the
+  source is told and, if it has a new token, the request is retried once,
+  through the rate limiter. `oauth_token` installs a fixed token.
+- `Error::Token`: the token source could not supply a token; nothing was
+  sent.
+
 ## [0.2.1] - 2026-12-03
 
 ### Added

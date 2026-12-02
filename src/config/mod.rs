@@ -327,7 +327,7 @@ pub(crate) struct Settings {
     pub(crate) user_agent: Option<UserAgent>,
     pub(crate) base_url: BaseUrl,
     pub(crate) allow_insecure_http: bool,
-    pub(crate) token: Option<SecretString>,
+    pub(crate) auth: Option<crate::auth::Auth>,
     pub(crate) timeouts: Timeouts,
     pub(crate) max_body: usize,
     pub(crate) throttle: Throttle,
@@ -344,7 +344,7 @@ impl Default for Settings {
             user_agent: None,
             base_url: BaseUrl::musicbrainz(),
             allow_insecure_http: false,
-            token: None,
+            auth: None,
             timeouts: Timeouts::default(),
             max_body: 32 * 1024 * 1024,
             throttle: Throttle::shared(),
@@ -364,7 +364,7 @@ impl Settings {
             if !self.allow_insecure_http {
                 return Err(ConfigError::InsecureHttp);
             }
-            if self.token.is_some() {
+            if self.auth.is_some() {
                 return Err(ConfigError::InsecureAuthentication);
             }
         }
@@ -393,7 +393,7 @@ impl fmt::Debug for Settings {
             .field("user_agent", &self.user_agent)
             .field("base_url", &self.base_url)
             .field("allow_insecure_http", &self.allow_insecure_http)
-            .field("token", &self.token)
+            .field("auth", &self.auth)
             .field("timeouts", &self.timeouts)
             .field("max_body", &self.max_body)
             .field("throttle", &self.throttle)
@@ -475,7 +475,7 @@ mod tests {
     #[test]
     fn token_is_redacted() {
         let s = Settings {
-            token: Some(SecretString::new("hunter2")),
+            auth: Some(crate::auth::Auth::fixed(SecretString::new("hunter2"))),
             ..Settings::default()
         };
         assert!(!format!("{s:?}").contains("hunter2"));
@@ -491,7 +491,7 @@ mod tests {
         assert_eq!(s.validate(), Err(ConfigError::InsecureHttp));
         s.allow_insecure_http = true;
         assert_eq!(s.validate(), Ok(()));
-        s.token = Some(SecretString::new("t"));
+        s.auth = Some(crate::auth::Auth::fixed(SecretString::new("t")));
         assert_eq!(s.validate(), Err(ConfigError::InsecureAuthentication));
 
         let mut mb = Settings {

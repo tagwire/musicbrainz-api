@@ -55,6 +55,7 @@
 )]
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
+pub mod auth;
 mod client;
 pub mod config;
 pub mod endpoint;

@@ -63,6 +63,10 @@ pub enum Error {
     /// 401 or 403: missing or rejected authentication.
     #[error("unauthorized")]
     Unauthorized,
+    /// The [`TokenSource`](crate::auth::TokenSource) could not supply a
+    /// token; nothing was sent.
+    #[error("no OAuth token available: {0}")]
+    Token(#[source] crate::auth::TokenError),
     /// 400: the server rejected the request.
     #[error("bad request{}", message.as_deref().map(|m| format!(": {m}")).unwrap_or_default())]
     BadRequest {

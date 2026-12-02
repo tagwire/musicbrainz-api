@@ -184,7 +184,18 @@ pub fn parse_json<T: DeserializeOwned>(resp: &RawResponse) -> Result<T, Error> {
     })
 }
 
-/// Builds the HTTP request of an endpoint.
+/// The token source of an endpoint's requests, if it needs one.
+pub(crate) fn auth_of<E: Endpoint + ?Sized>(
+    settings: &Settings,
+    ep: &E,
+) -> Option<crate::auth::Auth> {
+    (ep.auth() == AuthRequirement::Required)
+        .then(|| settings.auth.clone())
+        .flatten()
+}
+
+/// Builds the HTTP request of an endpoint, without its `Authorization`
+/// header (see [`auth_of`]).
 pub(crate) fn build_request<E: Endpoint + ?Sized>(
     settings: &Settings,
     ep: &E,
@@ -216,11 +227,13 @@ pub(crate) fn build_request<E: Endpoint + ?Sized>(
         ("accept", accept.to_owned()),
     ];
     if ep.auth() == AuthRequirement::Required {
-        let token = settings.token.as_ref().ok_or(ConfigError::MissingToken)?;
+        // The token itself is asked for just before sending (`Call`).
+        if settings.auth.is_none() {
+            return Err(ConfigError::MissingToken.into());
+        }
         if !settings.base_url.is_https() {
             return Err(ConfigError::InsecureAuthentication.into());
         }
-        headers.push(("authorization", format!("Bearer {}", token.expose())));
     }
     let body = ep.body();
     if let Some(b) = &body {

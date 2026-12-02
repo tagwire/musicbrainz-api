@@ -5,7 +5,7 @@ use std::time::{Duration, Instant, SystemTime};
 
 use super::builder::{Blocking, ClientBuilder, HasUserAgent};
 use crate::config::{ConfigError, ThrottleStats};
-use crate::endpoint::{Endpoint, build_request};
+use crate::endpoint::{Endpoint, auth_of, build_request};
 use crate::error::Error;
 use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
@@ -130,7 +130,13 @@ impl<T: BlockingTransport> BlockingClient<T> {
         let request = build_request(&self.shared.settings, ep)?;
         let max_body = self.shared.settings.max_body;
         let limit = self.call_deadline();
-        let mut call = Call::new(Arc::clone(&self.shared), request, Instant::now(), limit);
+        let mut call = Call::new(
+            Arc::clone(&self.shared),
+            request,
+            auth_of(&self.shared.settings, ep),
+            Instant::now(),
+            limit,
+        );
         let mut event = Event::Ready;
         loop {
             // The thread sleeps on the system clock, which the core reads too.

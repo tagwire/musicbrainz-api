@@ -634,17 +634,19 @@ mod tests {
             request.url,
             format!("{base}/collection?editor=Some%20Editor%2F2&fmt=json")
         );
-        assert!(!request.headers.iter().any(|(k, _)| *k == "authorization"));
+        assert!(crate::endpoint::auth_of(&settings, &public).is_none());
         // Private collections need a token, checked before sending.
         let private = public.include_private();
         assert!(build_request(&settings, &private).is_err());
-        settings.token = Some(crate::config::SecretString::new("t"));
+        settings.auth = Some(crate::auth::Auth::fixed(crate::config::SecretString::new(
+            "t",
+        )));
         let request = build_request(&settings, &private).unwrap();
         assert_eq!(
             request.url,
             format!("{base}/collection?editor=Some%20Editor%2F2&inc=user-collections&fmt=json")
         );
-        assert!(request.headers.iter().any(|(k, _)| *k == "authorization"));
+        assert!(crate::endpoint::auth_of(&settings, &private).is_some());
     }
 
     #[test]

@@ -11,7 +11,7 @@ use futures_core::Stream;
 
 use super::builder::{Async, ClientBuilder, HasUserAgent};
 use crate::config::{ConfigError, ThrottleStats};
-use crate::endpoint::{Endpoint, build_request};
+use crate::endpoint::{Endpoint, auth_of, build_request};
 use crate::error::Error;
 use crate::ids::Mbid;
 use crate::pipeline::{Call, Clock, Event, Shared, Step};
@@ -144,6 +144,7 @@ impl<T: AsyncTransport> Client<T> {
         let mut call = Call::new(
             Arc::clone(&self.shared),
             request,
+            auth_of(&self.shared.settings, ep),
             self.transport.now(),
             limit,
         );
