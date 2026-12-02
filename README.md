@@ -65,7 +65,9 @@ like a browse) or `client.genre_names()` (names only, in one request).
 Collections can be read: `client.collection(id)` describes one,
 `client.collections_of(&editor)` lists an editor's collections, and their
 content is browsed like any linked entity (`browse::<Release>().by(id)`).
-Submissions come in a later version.
+With a token, the `user-*` includes return the user's own tags, genres and
+ratings, and `include_private()` their private collections. Submissions
+come in a later version.
 
 ## Examples
 
@@ -272,6 +274,38 @@ one request into the time left by a larger budget, use
 `client.with_deadline(left)`: a handle on the same client whose requests
 end at most `left` after they start (never later than the client's own
 deadline), and fail at once when the next slot comes too late.
+
+### Your own tags, genres and ratings
+
+The `user-*` includes return the authenticated user's own votes. They need
+an OAuth2 access token (scopes `tag`, `rating`; `musicbrainz:tag`,
+`musicbrainz:rating` for an application registered on MetaBrainz). Getting
+the token (authorization page, browser) is up to the application.
+
+```rust,no_run
+use musicbrainz_api::prelude::*;
+
+fn main() -> Result<(), musicbrainz_api::Error> {
+    let client = BlockingClient::builder()
+        .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+        .oauth_token(SecretString::new(std::env::var("MB_TOKEN").unwrap_or_default()))
+        .build()?;
+
+    let id: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+    let artist = client
+        .lookup(id)
+        .with(ArtistInc::UserTags)
+        .with(ArtistInc::UserRatings)
+        .send()?;
+    for tag in artist.user_tags.unwrap_or_default() {
+        println!("{}", tag.name);
+    }
+    Ok(())
+}
+```
+
+A token that expires is renewed by a `TokenSource` (`token_source(…)`):
+after a `401`, the request is retried once with the source's new token.
 
 ### Several processes on one machine
 

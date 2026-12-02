@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::common::{Alias, GenreTag, LifeSpan, Rating, Tag};
+use super::common::{Alias, GenreTag, LifeSpan, Rating, Tag, UserGenre, UserRating, UserTag};
 use super::de::{empty_as_none, lenient_number};
 use super::{
     Area, EventType, InstrumentType, LanguageCode, PlaceType, Relation, SeriesType, WorkType,
@@ -64,12 +64,21 @@ pub struct Work {
     /// Tags (`inc=tags`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+    /// The authenticated user's own tags (`inc=user-tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_tags: Option<Vec<UserTag>>,
     /// Genres (`inc=genres`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<GenreTag>>,
+    /// The authenticated user's own genres (`inc=user-genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_genres: Option<Vec<UserGenre>>,
     /// Average rating (`inc=ratings`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<Rating>,
+    /// The authenticated user's own rating (`inc=user-ratings`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_rating: Option<UserRating>,
 }
 mbid_kind!(Work, "work");
 
@@ -173,9 +182,15 @@ pub struct Place {
     /// Tags (`inc=tags`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+    /// The authenticated user's own tags (`inc=user-tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_tags: Option<Vec<UserTag>>,
     /// Genres (`inc=genres`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<GenreTag>>,
+    /// The authenticated user's own genres (`inc=user-genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_genres: Option<Vec<UserGenre>>,
     /// Relationships (`inc=*-rels`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub relations: Option<Vec<Relation>>,
@@ -237,15 +252,24 @@ pub struct Event {
     /// Tags (`inc=tags`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+    /// The authenticated user's own tags (`inc=user-tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_tags: Option<Vec<UserTag>>,
     /// Genres (`inc=genres`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<GenreTag>>,
+    /// The authenticated user's own genres (`inc=user-genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_genres: Option<Vec<UserGenre>>,
     /// Relationships (`inc=*-rels`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub relations: Option<Vec<Relation>>,
     /// Average rating (`inc=ratings`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<Rating>,
+    /// The authenticated user's own rating (`inc=user-ratings`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_rating: Option<UserRating>,
 }
 mbid_kind!(Event, "event");
 
@@ -284,9 +308,15 @@ pub struct Series {
     /// Tags (`inc=tags`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+    /// The authenticated user's own tags (`inc=user-tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_tags: Option<Vec<UserTag>>,
     /// Genres (`inc=genres`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<GenreTag>>,
+    /// The authenticated user's own genres (`inc=user-genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_genres: Option<Vec<UserGenre>>,
     /// Relationships (`inc=*-rels`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub relations: Option<Vec<Relation>>,
@@ -335,15 +365,24 @@ pub struct Instrument {
     /// Tags (`inc=tags`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+    /// The authenticated user's own tags (`inc=user-tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_tags: Option<Vec<UserTag>>,
     /// Genres (`inc=genres`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<GenreTag>>,
+    /// The authenticated user's own genres (`inc=user-genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_genres: Option<Vec<UserGenre>>,
     /// Relationships (`inc=*-rels`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub relations: Option<Vec<Relation>>,
     /// Average rating (`inc=ratings`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<Rating>,
+    /// The authenticated user's own rating (`inc=user-ratings`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_rating: Option<UserRating>,
 }
 mbid_kind!(Instrument, "instrument");
 

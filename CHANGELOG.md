@@ -14,6 +14,11 @@ adheres to [Semantic Versioning](https://semver.org/).
   through the rate limiter. `oauth_token` installs a fixed token.
 - `Error::Token`: the token source could not supply a token; nothing was
   sent.
+- `user-tags`, `user-ratings` and `user-genres` includes (`UserTags`,
+  `UserRatings`, `UserGenres`) wherever `tags`, `ratings` and `genres`
+  exist, decoded into `user_tags`, `user_rating` and `user_genres`
+  (`UserTag`, `UserRating`, `UserGenre`). They need a token, checked
+  before anything is sent.
 
 ## [0.2.1] - 2026-12-03
 

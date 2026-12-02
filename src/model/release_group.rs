@@ -4,7 +4,7 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
-use super::common::{Alias, GenreTag, LifeSpan, Rating, Tag};
+use super::common::{Alias, GenreTag, LifeSpan, Rating, Tag, UserGenre, UserRating, UserTag};
 use super::de::{empty_as_none, opt_millis, ser_opt_millis};
 use super::{
     Area, ArtistCredit, CountryCode, LabelType, PartialDate, Relation, Release,
@@ -68,12 +68,21 @@ pub struct ReleaseGroup {
     /// Tags (`inc=tags`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+    /// The authenticated user's own tags (`inc=user-tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_tags: Option<Vec<UserTag>>,
     /// Genres (`inc=genres`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<GenreTag>>,
+    /// The authenticated user's own genres (`inc=user-genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_genres: Option<Vec<UserGenre>>,
     /// Average rating (`inc=ratings`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<Rating>,
+    /// The authenticated user's own rating (`inc=user-ratings`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_rating: Option<UserRating>,
     /// Annotation (`inc=annotation`).
     #[serde(
         default,
@@ -139,12 +148,21 @@ pub struct Recording {
     /// Tags (`inc=tags`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+    /// The authenticated user's own tags (`inc=user-tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_tags: Option<Vec<UserTag>>,
     /// Genres (`inc=genres`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<GenreTag>>,
+    /// The authenticated user's own genres (`inc=user-genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_genres: Option<Vec<UserGenre>>,
     /// Average rating (`inc=ratings`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<Rating>,
+    /// The authenticated user's own rating (`inc=user-ratings`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_rating: Option<UserRating>,
     /// Annotation (`inc=annotation`).
     #[serde(
         default,
@@ -218,12 +236,21 @@ pub struct Label {
     /// Tags (`inc=tags`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+    /// The authenticated user's own tags (`inc=user-tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_tags: Option<Vec<UserTag>>,
     /// Genres (`inc=genres`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<GenreTag>>,
+    /// The authenticated user's own genres (`inc=user-genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_genres: Option<Vec<UserGenre>>,
     /// Average rating (`inc=ratings`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<Rating>,
+    /// The authenticated user's own rating (`inc=user-ratings`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_rating: Option<UserRating>,
     /// Annotation (`inc=annotation`).
     #[serde(
         default,

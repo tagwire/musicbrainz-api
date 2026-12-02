@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::common::{Alias, GenreTag, LifeSpan, Rating, Tag};
+use super::common::{Alias, GenreTag, LifeSpan, Rating, Tag, UserGenre, UserRating, UserTag};
 use super::de::empty_as_none;
 use super::{
     AreaType, ArtistType, CountryCode, Gender, Recording, Relation, Release, ReleaseGroup, Work,
@@ -73,12 +73,21 @@ pub struct Artist {
     /// Tags (`inc=tags`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+    /// The authenticated user's own tags (`inc=user-tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_tags: Option<Vec<UserTag>>,
     /// Genres (`inc=genres`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<GenreTag>>,
+    /// The authenticated user's own genres (`inc=user-genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_genres: Option<Vec<UserGenre>>,
     /// Average rating (`inc=ratings`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<Rating>,
+    /// The authenticated user's own rating (`inc=user-ratings`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_rating: Option<UserRating>,
     /// Annotation (`inc=annotation`).
     #[serde(
         default,
@@ -170,9 +179,15 @@ pub struct Area {
     /// Tags (`inc=tags`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+    /// The authenticated user's own tags (`inc=user-tags`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_tags: Option<Vec<UserTag>>,
     /// Genres (`inc=genres`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<GenreTag>>,
+    /// The authenticated user's own genres (`inc=user-genres`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_genres: Option<Vec<UserGenre>>,
     /// Relationships (`inc=*-rels`; `relation-list` in search results).
     #[serde(
         default,
@@ -235,6 +250,39 @@ mod tests {
         "rating": {"value": 4.5, "votes-count": 12},
         "annotation": "Line one.\nLine two."
     }"#;
+
+    /// The user's own votes, in the shape `musicbrainz-server` serializes
+    /// them (`Serializer/JSON/2/Utils.pm`): upvoted tags and genres only,
+    /// a 0–100 rating, `null` when not rated.
+    #[test]
+    fn decodes_the_users_own_tags_genres_and_rating() {
+        let json = r#"{
+            "id": "00000000-0000-4000-8000-000000000001",
+            "name": "Example Band", "sort-name": "Band, Example",
+            "user-tags": [{"name": "noise"}],
+            "user-genres": [{"id": "00000000-0000-4000-8000-0000000000aa",
+                             "name": "noise rock", "disambiguation": ""}],
+            "user-rating": {"value": 80}
+        }"#;
+        let a: Artist = serde_json::from_str(json).unwrap();
+        assert_eq!(a.user_tags.as_ref().unwrap()[0].name, "noise");
+        let genre = &a.user_genres.as_ref().unwrap()[0];
+        assert_eq!(
+            (genre.name.as_str(), &genre.disambiguation),
+            ("noise rock", &None)
+        );
+        assert_eq!(a.user_rating.unwrap().value, Some(80));
+        // Round trip.
+        let back: Artist = serde_json::from_value(serde_json::to_value(&a).unwrap()).unwrap();
+        assert_eq!(back, a);
+
+        let unrated: Artist = serde_json::from_str(
+            r#"{"id": "00000000-0000-4000-8000-000000000001", "name": "N",
+                "sort-name": "N", "user-rating": {"value": null}}"#,
+        )
+        .unwrap();
+        assert_eq!(unrated.user_rating.unwrap().value, None);
+    }
 
     #[test]
     fn decodes_supplementary_fields() {
