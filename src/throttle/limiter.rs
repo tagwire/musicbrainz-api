@@ -770,11 +770,13 @@ mod tests {
     #[cfg(feature = "cross-process")]
     #[test]
     fn a_machine_refusal_gives_the_local_slot_back() {
-        let dir = std::env::temp_dir().join(format!(
-            "mb-limiter-refusal-{}-{:?}",
-            std::process::id(),
-            Instant::now()
-        ));
+        // No `{:?}` of an `Instant` here: on Windows it holds a `:`.
+        let nanos = SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let dir =
+            std::env::temp_dir().join(format!("mb-limiter-refusal-{}-{nanos}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let wall = SystemTime::now();
         // Another process holds the machine slot 10 s ahead.
@@ -790,6 +792,7 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
         let r = l.reserve_within(t0, wall, Duration::MAX).unwrap();
         assert_eq!(r.wait(), Duration::ZERO);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
