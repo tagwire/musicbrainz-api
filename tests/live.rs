@@ -315,16 +315,9 @@ fn calibration_session() {
                     } else {
                         failures.fetch_add(1, Ordering::SeqCst);
                     }
-                    // Like an application would: do not hammer a saturated
-                    // limiter whose requests fail at once.
-                    let saturated = matches!(
-                        r,
-                        Err(Error::RateLimited {
-                            saturated: true,
-                            ..
-                        })
-                    );
-                    if saturated {
+                    // Like an application would: do not retry at once a
+                    // request refused for rate limiting.
+                    if matches!(r, Err(Error::RateLimited { .. })) {
                         std::thread::sleep(Duration::from_secs(5));
                     }
                     log(format!(

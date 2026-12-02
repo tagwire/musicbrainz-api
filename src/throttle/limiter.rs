@@ -345,6 +345,11 @@ impl Limiter {
                 st.at_cap_streak = 0;
                 st.success_streak = 0;
                 st.last_change_at = Some(now);
+                // The next slot was spaced for probes (up to 5 min): bring it
+                // back to one interval, or no request with a shorter deadline
+                // could ever get a slot.
+                let resume = add(now, st.interval);
+                st.next_slot = Some(st.next_slot.map_or(resume, |next| next.min(resume)));
                 Transition::Desaturated
             }
             Adjust::Success => {
@@ -700,6 +705,40 @@ mod tests {
                 new_interval: ms(4000)
             }
         );
+    }
+
+    /// Leaving saturation brings the next slot back to one interval, not
+    /// one probe spacing. (Live session of 2026-12-02: after a successful
+    /// probe at a 240 s spacing, every request with the default 120 s
+    /// deadline failed at once.)
+    #[test]
+    fn desaturation_brings_the_next_slot_back() {
+        let l = Limiter::new(LimiterConfig::default());
+        let mut now = Instant::now();
+        while l.stats().mode != ThrottleMode::Saturated {
+            slow_down(&l, now);
+        }
+        // Probes refused for a while: spacing 30 s, then 60 s, then 120 s.
+        for _ in 0..3 {
+            now += l.stats().interval;
+            slow_down(&l, now);
+        }
+        assert_eq!(l.stats().interval, Duration::from_secs(240));
+        // The probe that succeeds took its slot; the next one is 240 s later.
+        let probe = l.reserve(now);
+        now += probe.wait();
+        drop(probe);
+        assert_eq!(l.record(Adjust::Success, now), Transition::Desaturated);
+        assert_eq!(l.reserve(now).wait(), Duration::from_secs(8));
+        // A next slot already closer is kept.
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        while l.stats().mode != ThrottleMode::Saturated {
+            slow_down(&l, t0);
+        }
+        let late = t0 + Duration::from_secs(1_000);
+        assert_eq!(l.record(Adjust::Success, late), Transition::Desaturated);
+        assert_eq!(l.reserve(late).wait(), Duration::ZERO);
     }
 
     /// A reservation refused for being too late takes nothing.
