@@ -52,9 +52,10 @@ impl ClientBuilder<Async> {
     /// [`transport`](Self::transport).
     ///
     /// ```no_run
-    /// # use musicbrainz_api::transport::AsyncTransport;
-    /// # use musicbrainz_api::Client;
-    /// # fn demo<T: AsyncTransport>(my_transport: T) -> Result<Client<T>, musicbrainz_api::Error> {
+    /// # #[cfg(feature = "async")]
+    /// # fn demo<T: musicbrainz_api::transport::AsyncTransport>(
+    /// #     my_transport: T,
+    /// # ) -> Result<musicbrainz_api::Client<T>, musicbrainz_api::Error> {
     /// use musicbrainz_api::ClientBuilder;
     /// use musicbrainz_api::prelude::*;
     ///
