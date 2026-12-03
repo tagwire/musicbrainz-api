@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `with_deadline(Duration)` on both clients: a handle on the same client
+  whose requests end within a shorter deadline, for one call or a group of
+  calls, without building another client.
+
 ### Fixed
 
 - A request cancelled while it waits for its slot (a dropped future, a

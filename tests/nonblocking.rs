@@ -301,3 +301,30 @@ async fn cancelled_waits_leave_no_dead_time() {
     assert_eq!(start.elapsed(), Duration::from_secs(3));
     assert_eq!(client.throttle_stats().unwrap().queued, 0);
 }
+
+/// MBA-12: an async handle with a shorter deadline fails at once, and the
+/// client itself keeps its own deadline.
+#[cfg(feature = "reqwest")]
+#[tokio::test(start_paused = true)]
+async fn a_handle_deadline_bounds_one_call() {
+    let client = musicbrainz_api::ClientBuilder::new_async()
+        .user_agent(ua())
+        .transport(TokioClockTransport)
+        .throttle(Throttle::isolated().interval(Duration::from_secs(3)))
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    client.lookup(id).send().await.unwrap();
+    let start = tokio::time::Instant::now();
+    let short = client.with_deadline(Duration::from_secs(1));
+    assert!(matches!(
+        short.lookup(id).send().await,
+        Err(Error::RateLimited {
+            cause: RateLimitCause::NoSlotBeforeDeadline,
+            ..
+        })
+    ));
+    assert_eq!(start.elapsed(), Duration::ZERO);
+    client.lookup(id).send().await.unwrap();
+    assert_eq!(start.elapsed(), Duration::from_secs(3));
+}

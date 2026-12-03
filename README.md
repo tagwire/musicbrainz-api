@@ -267,7 +267,11 @@ needed.
 of a host share the strictest interval among those still alive: to change
 it while running, build a new client and drop the old one. To honour a
 server delay stored before a restart, call `client.defer_until(time)`: no
-request goes out through the client's limiter before that moment.
+request goes out through the client's limiter before that moment. To fit
+one request into the time left by a larger budget, use
+`client.with_deadline(left)`: a handle on the same client whose requests
+end at most `left` after they start (never later than the client's own
+deadline), and fail at once when the next slot comes too late.
 
 ### Several processes on one machine
 

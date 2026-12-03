@@ -83,8 +83,15 @@ pub(crate) struct Call {
 }
 
 impl Call {
-    pub(crate) fn new(shared: Arc<Shared>, request: HttpRequest, start: Instant) -> Self {
-        let deadline = start.checked_add(shared.settings.deadline).unwrap_or(start);
+    /// `limit` is the deadline of this call: the client's, or a shorter one
+    /// set with `with_deadline`.
+    pub(crate) fn new(
+        shared: Arc<Shared>,
+        request: HttpRequest,
+        start: Instant,
+        limit: Duration,
+    ) -> Self {
+        let deadline = start.checked_add(limit).unwrap_or(start);
         let rng = RandomState::new().hash_one(start) | 1;
         Self {
             shared,
@@ -471,7 +478,8 @@ mod tests {
             headers: vec![("authorization", "Bearer t".to_owned())],
             body: None,
         };
-        let mut call = Call::new(Arc::clone(shared), request, start).with_seed(42);
+        let limit = shared.settings.deadline;
+        let mut call = Call::new(Arc::clone(shared), request, start, limit).with_seed(42);
         let mut now = start;
         let wall = SystemTime::UNIX_EPOCH;
         let mut sent = vec![];
