@@ -28,8 +28,10 @@ macro_rules! client_doc {
         /// Async client. Cheap to clone; clones share their configuration.
         ///
         /// The rate limiter belongs to the process (ADR-014): every client
-        /// of the same host, blocking or async, shares it. Dropping a
-        /// request future gives up its slot (under-use, never excess).
+        /// of the same host, blocking or async, shares it. A request future
+        /// dropped while it waits for its slot (cancellation, timeout)
+        /// gives the slot back when no later request holds one; the rate
+        /// is never exceeded.
         ///
         /// ```no_run
         /// # #[cfg(feature = "reqwest")]

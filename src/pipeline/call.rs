@@ -110,7 +110,7 @@ impl Call {
         match (state, event) {
             (State::Reserve, Event::Ready) => self.reserve(clock),
             (State::Waiting(reservation), Event::Ready) => {
-                drop(reservation);
+                reservation.sent();
                 self.send(clock.mono)
             }
             (State::InFlight, Event::Response(resp)) => self.on_response(resp, clock),
@@ -145,7 +145,7 @@ impl Call {
         };
         let wait = reservation.wait();
         if wait.is_zero() {
-            drop(reservation);
+            reservation.sent();
             return self.send(now);
         }
         self.state = State::Waiting(reservation);
