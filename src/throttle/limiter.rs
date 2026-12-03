@@ -151,6 +151,12 @@ struct State {
     probe_changed_at: Option<Instant>,
     rate_limited_total: u64,
     waited_total: Duration,
+    /// Slots given back by reservations dropped before sending, as (next
+    /// slot before, next slot after); reused once they end the queue.
+    returned: Vec<(Option<Instant>, Instant)>,
+    /// Earliest next slot set by a slowdown or a deferral: given-back slots
+    /// never bring the next slot before it.
+    floor: Option<Instant>,
     /// Configurations of the live clients ([`Demand`]), by id. The limiter
     /// applies the strictest one.
     demands: Vec<(u64, LimiterConfig)>,
@@ -166,13 +172,20 @@ pub(crate) struct Limiter {
     machine: std::sync::OnceLock<super::cross_process::SlotFile>,
 }
 
-/// A reserved slot. Dropping it (sent, or cancelled task) releases its place
-/// in the queue count; the slot itself is never given back, so a cancelled
-/// task leads to under-use, never to excess.
+/// A reserved slot. Dropping it releases its place in the queue count.
+///
+/// A reservation dropped without [`sent`](Self::sent) (a cancelled task, a
+/// timeout around the request) gives its slot back, so that cancellations
+/// do not leave dead time behind them (MBA-11). Only slots at the end of
+/// the queue can be reused: the next slot moves back over the given-back
+/// slots that end the queue, never over a reservation still held or sent.
 #[derive(Debug)]
 pub(crate) struct Reservation {
     limiter: Arc<Limiter>,
     wait: Duration,
+    /// Next slot before and after this reservation.
+    taken: (Option<Instant>, Instant),
+    sent: bool,
 }
 
 impl Reservation {
@@ -180,11 +193,19 @@ impl Reservation {
     pub(crate) const fn wait(&self) -> Duration {
         self.wait
     }
+
+    /// The request is sent in this slot: the slot is used for good.
+    pub(crate) fn sent(mut self) {
+        self.sent = true;
+    }
 }
 
 impl Drop for Reservation {
     fn drop(&mut self) {
         self.limiter.queued.fetch_sub(1, Ordering::Relaxed);
+        if !self.sent {
+            self.limiter.give_back(self.taken);
+        }
     }
 }
 
@@ -225,6 +246,8 @@ impl Limiter {
                 probe_changed_at: None,
                 rate_limited_total: 0,
                 waited_total: Duration::ZERO,
+                returned: Vec::new(),
+                floor: None,
                 demands: Vec::new(),
                 next_demand: 0,
             }),
@@ -264,11 +287,15 @@ impl Limiter {
         }
     }
 
-    /// Reserves the next free slot. The caller must wait `wait()` before sending.
+    /// Reserves the next free slot for a request that is sent in it:
+    /// dropping the reservation keeps the slot taken (tests).
     #[cfg(test)]
     pub(crate) fn reserve(self: &Arc<Self>, now: Instant) -> Reservation {
-        self.reserve_within(now, SystemTime::now(), Duration::MAX)
-            .unwrap_or_else(|| unreachable!("no slot is beyond Duration::MAX"))
+        let mut r = self
+            .reserve_within(now, SystemTime::now(), Duration::MAX)
+            .unwrap_or_else(|| unreachable!("no slot is beyond Duration::MAX"));
+        r.sent = true;
+        r
     }
 
     /// Reserves the next free slot if the wait is shorter than `max_wait`;
@@ -284,6 +311,8 @@ impl Limiter {
     ) -> Option<Reservation> {
         let (local, spacing, taken) = {
             let mut st = self.lock();
+            // Given-back slots already in the past cannot end the queue any more.
+            st.returned.retain(|(_, next)| *next > now);
             let previous = st.next_slot;
             let slot = previous.map_or(now, |next| next.max(now));
             let local = slot.saturating_duration_since(now);
@@ -324,7 +353,29 @@ impl Limiter {
         Some(Reservation {
             limiter: Arc::clone(self),
             wait,
+            taken,
+            sent: false,
         })
+    }
+
+    /// Takes back the slot of a reservation dropped before sending. While
+    /// the next slot is the end of a given-back slot, it moves back to that
+    /// slot's start. A slot followed by a held or sent reservation stays
+    /// taken, as does one shifted by a slowdown: under-use, never excess.
+    fn give_back(&self, taken: (Option<Instant>, Instant)) {
+        let mut st = self.lock();
+        st.returned.push(taken);
+        while let Some(i) = st
+            .returned
+            .iter()
+            .position(|(_, next)| Some(*next) == st.next_slot)
+        {
+            let (previous, _) = st.returned.swap_remove(i);
+            st.next_slot = match (previous, st.floor) {
+                (Some(p), Some(f)) => Some(p.max(f)),
+                (p, f) => p.or(f),
+            };
+        }
     }
 
     /// Nobody sends before `until` (wall clock), for instance to honour a
@@ -340,6 +391,7 @@ impl Limiter {
         let earliest = add(now, delay);
         let mut st = self.lock();
         st.next_slot = Some(st.next_slot.map_or(earliest, |next| next.max(earliest)));
+        st.floor = Some(st.floor.map_or(earliest, |f| f.max(earliest)));
     }
 
     /// Applies a policy decision.
@@ -397,6 +449,7 @@ impl Limiter {
                 // Nobody sends before one full (new) spacing, nor before Retry-After.
                 let earliest = add(now, st.spacing().max(min_wait.unwrap_or(Duration::ZERO)));
                 st.next_slot = Some(st.next_slot.map_or(earliest, |next| next.max(earliest)));
+                st.floor = Some(st.floor.map_or(earliest, |f| f.max(earliest)));
                 transition
             }
             Adjust::Success if st.probe.is_some() => {
@@ -411,6 +464,7 @@ impl Limiter {
                 // could ever get a slot.
                 let resume = add(now, st.interval);
                 st.next_slot = Some(st.next_slot.map_or(resume, |next| next.min(resume)));
+                st.floor = st.floor.map(|f| f.min(resume));
                 Transition::Desaturated
             }
             Adjust::Success => {
@@ -924,6 +978,70 @@ mod tests {
         );
     }
 
+    /// Reserves for a request that may be cancelled (dropped before sending).
+    fn hold(l: &Arc<Limiter>, now: Instant) -> Reservation {
+        l.reserve_within(now, SystemTime::now(), Duration::MAX)
+            .unwrap_or_else(|| unreachable!("no slot is beyond Duration::MAX"))
+    }
+
+    /// MBA-11: a reservation dropped before sending gives its slot back.
+    #[test]
+    fn a_cancelled_wait_gives_its_slot_back() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        drop(l.reserve(t0)); // sent at t0
+        // Five requests cancelled one after the other while waiting.
+        for i in 1..=5 {
+            let at = t0 + ms(200 * i);
+            let r = hold(&l, at);
+            assert_eq!(r.wait(), BASE.saturating_sub(ms(200 * i)));
+            drop(r);
+        }
+        // The next request only waits for the one actually sent.
+        assert_eq!(l.reserve(t0 + ms(1_000)).wait(), ms(100));
+        assert_eq!(l.stats().queued, 0);
+    }
+
+    /// MBA-11: given-back slots are reused once they end the queue, in any
+    /// cancellation order; a slot followed by a held one stays taken.
+    #[test]
+    fn given_back_slots_are_reused_from_the_end_of_the_queue() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        drop(l.reserve(t0));
+        let a = hold(&l, t0); // BASE
+        let b = hold(&l, t0); // 2 BASE
+        let c = hold(&l, t0); // 3 BASE
+        drop(a);
+        // `a` is followed by `b` and `c`: nothing to reuse yet.
+        assert_eq!(l.reserve(t0).wait(), BASE * 4);
+        let l = Limiter::new(LimiterConfig::default());
+        drop(l.reserve(t0));
+        let a = hold(&l, t0);
+        let b2 = hold(&l, t0);
+        let c2 = hold(&l, t0);
+        drop(a);
+        drop(c2);
+        // `c2` ends the queue; `a` is still behind the held `b2`.
+        assert_eq!(hold(&l, t0).wait(), BASE * 3);
+        drop(b2);
+        // Every waiting request is gone: the queue starts after the sent one.
+        assert_eq!(l.reserve(t0).wait(), BASE);
+        drop((b, c));
+    }
+
+    /// MBA-11: a slowdown during the wait keeps the slot taken.
+    #[test]
+    fn a_slot_shifted_by_a_slowdown_stays_taken() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        drop(l.reserve(t0));
+        let r = hold(&l, t0);
+        l.record(Adjust::SlowDown { min_wait: None }, t0);
+        drop(r);
+        assert_eq!(l.reserve(t0).wait(), BASE * 2);
+    }
+
     /// MBA-4: a deferral pushes the next slot back, never forward, and is
     /// not a rate-limit response.
     #[test]
@@ -1056,6 +1174,72 @@ mod tests {
                 };
                 l.record(adjust, at);
             }
+            sends.sort_unstable();
+            let w = ms(window_ms);
+            let bound = usize::try_from(window_ms.div_ceil(1100)).unwrap() + 1;
+            for (i, start) in sends.iter().enumerate() {
+                let in_window = sends[i..].iter().take_while(|t| **t - *start < w).count();
+                proptest::prop_assert!(in_window <= bound, "{} > {}", in_window, bound);
+            }
+        }
+
+        /// MBA-11: the rate holds when waiting requests are cancelled and
+        /// give their slot back, with slowdowns in between.
+        #[test]
+        fn cancellations_never_exceed_the_rate(
+            arrivals in proptest::collection::vec(0u64..10_000, 1..150),
+            cancels in proptest::collection::vec(proptest::option::weighted(0.4, 0u64..1_000), 150),
+            slowdowns in proptest::collection::vec(proptest::bool::weighted(0.1), 150),
+            window_ms in 500u64..20_000,
+        ) {
+            let l = Limiter::new(LimiterConfig::default());
+            let t0 = Instant::now();
+            let mut arrivals = arrivals;
+            arrivals.sort_unstable();
+            // Waiting requests: (send time, cancel time, reservation).
+            let mut pending: Vec<(Instant, Option<Instant>, Reservation)> = vec![];
+            let mut sends = vec![];
+            let settle = |pending: &mut Vec<(Instant, Option<Instant>, Reservation)>,
+                              until: Instant,
+                              sends: &mut Vec<Instant>,
+                              i: usize| {
+                loop {
+                    // The earliest event among sends and cancellations.
+                    let next = pending
+                        .iter()
+                        .enumerate()
+                        .map(|(k, (at, cancel, _))| (cancel.map_or(*at, |c| c.min(*at)), k))
+                        .min();
+                    let Some((when, k)) = next else { break };
+                    if when > until {
+                        break;
+                    }
+                    let (at, cancel, r) = pending.swap_remove(k);
+                    if cancel.is_some_and(|c| c < at) {
+                        drop(r);
+                    } else {
+                        r.sent();
+                        sends.push(at);
+                        let adjust = if slowdowns[i % slowdowns.len()] {
+                            Adjust::SlowDown { min_wait: None }
+                        } else {
+                            Adjust::Success
+                        };
+                        l.record(adjust, at);
+                    }
+                }
+            };
+            for (i, a) in arrivals.iter().enumerate() {
+                let now = t0 + ms(*a);
+                settle(&mut pending, now, &mut sends, i);
+                let r = l
+                    .reserve_within(now, SystemTime::now(), Duration::MAX)
+                    .unwrap_or_else(|| unreachable!("no slot is beyond Duration::MAX"));
+                let at = now + r.wait();
+                let cancel = cancels[i % cancels.len()].map(|d| now + ms(d));
+                pending.push((at, cancel, r));
+            }
+            settle(&mut pending, t0 + Duration::from_secs(1_000_000), &mut sends, 0);
             sends.sort_unstable();
             let w = ms(window_ms);
             let bound = usize::try_from(window_ms.div_ceil(1100)).unwrap() + 1;

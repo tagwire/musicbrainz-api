@@ -275,3 +275,29 @@ async fn reqwest_transport_reads_tokio_time() {
     tokio::time::sleep(Duration::from_secs(3_600)).await;
     assert!(transport.now() - before >= Duration::from_secs(3_600));
 }
+
+/// MBA-11: requests cancelled while they wait for their slot give it
+/// back, so they leave no dead time behind them.
+#[cfg(feature = "reqwest")]
+#[tokio::test(start_paused = true)]
+async fn cancelled_waits_leave_no_dead_time() {
+    let client = musicbrainz_api::ClientBuilder::new_async()
+        .user_agent(ua())
+        .transport(TokioClockTransport)
+        .throttle(Throttle::isolated().interval(Duration::from_secs(3)))
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    client.lookup(id).send().await.unwrap();
+    let start = tokio::time::Instant::now();
+    for _ in 0..5 {
+        let cancelled =
+            tokio::time::timeout(Duration::from_millis(500), client.lookup(id).send()).await;
+        assert!(cancelled.is_err());
+    }
+    // The next request goes out 3 s after the one sent, not after the five
+    // cancelled slots (18 s before MBA-11).
+    client.lookup(id).send().await.unwrap();
+    assert_eq!(start.elapsed(), Duration::from_secs(3));
+    assert_eq!(client.throttle_stats().unwrap().queued, 0);
+}

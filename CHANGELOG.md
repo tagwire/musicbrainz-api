@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- A request cancelled while it waits for its slot (a dropped future, a
+  timeout around it) gives the slot back when it ends the queue, instead
+  of leaving dead time for every later request. A slot followed by a held
+  or sent one, or one pushed back by a slowdown or a deferral, stays taken:
+  the rate is never exceeded.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added
