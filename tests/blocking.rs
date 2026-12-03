@@ -487,3 +487,54 @@ fn a_deferral_holds_requests_back() {
     // The deferral is not a rate-limit response.
     assert_eq!(c.throttle_stats().unwrap().rate_limited_total, 0);
 }
+
+/// MBA-12: a handle with a shorter deadline fails at once when the next
+/// slot comes after it; the deadline can only become shorter.
+#[test]
+fn a_handle_deadline_only_shortens_the_client_one() {
+    let server = Server::start(vec![
+        Reply::json(200, ARTIST_JSON),
+        Reply::json(200, ARTIST_JSON),
+    ]);
+    let build = |deadline: Duration| {
+        BlockingClient::builder()
+            .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
+            .base_url(BaseUrl::parse(&server.base).unwrap())
+            .allow_insecure_http()
+            .throttle(Throttle::isolated().interval(Duration::from_secs(5)))
+            .deadline(deadline)
+            .build()
+            .unwrap()
+    };
+    let no_slot = |r: Result<Artist, Error>| {
+        matches!(
+            r,
+            Err(Error::RateLimited {
+                cause: RateLimitCause::NoSlotBeforeDeadline,
+                ..
+            })
+        )
+    };
+    let c = build(Duration::from_secs(120));
+    c.lookup(nirvana()).send().unwrap();
+    // The next slot is 5 s away: a 500 ms handle fails without waiting.
+    let start = Instant::now();
+    let short = c.with_deadline(Duration::from_millis(500));
+    assert!(no_slot(short.lookup(nirvana()).send()));
+    // A longer handle made from it keeps the shorter deadline.
+    assert!(no_slot(
+        short
+            .with_deadline(Duration::from_secs(60))
+            .lookup(nirvana())
+            .send()
+    ));
+    assert!(start.elapsed() < Duration::from_secs(1));
+    assert_eq!(server.received().len(), 1);
+    // A handle cannot extend the client's deadline either.
+    let strict = build(Duration::from_secs(1));
+    strict.lookup(nirvana()).send().unwrap();
+    let longer = strict.with_deadline(Duration::from_secs(60));
+    let start = Instant::now();
+    assert!(no_slot(longer.lookup(nirvana()).send()));
+    assert!(start.elapsed() < Duration::from_secs(1));
+}

@@ -5,7 +5,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
 use std::task::{Context, Poll};
-use std::time::SystemTime;
+use std::time::{Duration, SystemTime};
 
 use futures_core::Stream;
 
@@ -55,6 +55,8 @@ client_doc! {
     pub struct Client<T: AsyncTransport = crate::transport::ReqwestTransport> {
         shared: Arc<Shared>,
         transport: Arc<T>,
+        /// Shorter deadline of this handle (`with_deadline`), if any.
+        deadline: Option<Duration>,
     }
 }
 
@@ -63,6 +65,8 @@ client_doc! {
     pub struct Client<T: AsyncTransport> {
         shared: Arc<Shared>,
         transport: Arc<T>,
+        /// Shorter deadline of this handle (`with_deadline`), if any.
+        deadline: Option<Duration>,
     }
 }
 
@@ -103,6 +107,7 @@ impl<T: AsyncTransport> ClientBuilder<Async, T, HasUserAgent> {
         Ok(Client {
             shared: Arc::new(Shared::new(self.settings)),
             transport: Arc::new(self.transport),
+            deadline: None,
         })
     }
 }
@@ -112,6 +117,7 @@ impl<T: AsyncTransport> Clone for Client<T> {
         Self {
             shared: Arc::clone(&self.shared),
             transport: Arc::clone(&self.transport),
+            deadline: self.deadline,
         }
     }
 }
@@ -134,7 +140,13 @@ impl<T: AsyncTransport> Client<T> {
     pub async fn execute<E: Endpoint + Sync + ?Sized>(&self, ep: &E) -> Result<E::Output, Error> {
         let request = build_request(&self.shared.settings, ep)?;
         let max_body = self.shared.settings.max_body;
-        let mut call = Call::new(Arc::clone(&self.shared), request, self.transport.now());
+        let limit = self.call_deadline();
+        let mut call = Call::new(
+            Arc::clone(&self.shared),
+            request,
+            self.transport.now(),
+            limit,
+        );
         let mut event = Event::Ready;
         loop {
             match call.advance(event, Clock::at(self.transport.now())) {
@@ -258,6 +270,37 @@ impl<T: AsyncTransport> Client<T> {
             client: self,
             endpoint: Search::new(query),
         }
+    }
+
+    /// A handle on this client whose requests end at most `deadline` after
+    /// they start, waits and retries included.
+    ///
+    /// The handle shares everything with this client (settings, limiter,
+    /// transport): it is as cheap as a clone and registers nothing new.
+    /// The deadline can only become shorter: the handle keeps the shortest
+    /// of `deadline`, the client's
+    /// [`deadline`](crate::ClientBuilder::deadline) and the one of a handle
+    /// it was made from. When the next request slot comes after it, the
+    /// request fails at once with
+    /// [`RateLimitCause::NoSlotBeforeDeadline`](crate::RateLimitCause::NoSlotBeforeDeadline),
+    /// without waiting. Each request of a pagination gets its own deadline.
+    ///
+    /// Use it to fit a request into the time left by an enclosing budget:
+    /// `client.with_deadline(left).lookup(id).send()`, or
+    /// `client.with_deadline(left).execute(&endpoint)`.
+    #[must_use]
+    pub fn with_deadline(&self, deadline: Duration) -> Self {
+        Self {
+            shared: Arc::clone(&self.shared),
+            transport: Arc::clone(&self.transport),
+            deadline: Some(self.deadline.map_or(deadline, |d| d.min(deadline))),
+        }
+    }
+
+    /// Deadline of a request sent through this handle.
+    fn call_deadline(&self) -> Duration {
+        let client = self.shared.settings.deadline;
+        self.deadline.map_or(client, |d| d.min(client))
     }
 
     /// State of the rate limiter used by this client (`None` if disabled).
