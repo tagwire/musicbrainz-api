@@ -1,5 +1,4 @@
 //! Authenticated requests: token source, single retry after a `401`.
-#![cfg(feature = "ureq")]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -73,10 +72,10 @@ fn transport(replies: &[u16]) -> &'static Scripted {
 
 fn builder() -> musicbrainz_api::ClientBuilder<
     musicbrainz_api::Blocking,
-    musicbrainz_api::DefaultTransport,
+    musicbrainz_api::NoTransport,
     musicbrainz_api::HasUserAgent,
 > {
-    BlockingClient::builder()
+    musicbrainz_api::ClientBuilder::blocking()
         .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
         .base_url(BaseUrl::parse("https://mb.example").unwrap())
         .throttle(Throttle::isolated())

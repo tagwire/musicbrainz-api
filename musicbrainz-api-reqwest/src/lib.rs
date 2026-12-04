@@ -1,11 +1,47 @@
-//! Async transport based on `reqwest` (requires tokio, ADR-018).
+//! Async transport for [`musicbrainz-api`](musicbrainz_api), based on
+//! [`reqwest`] (rustls, gzip). Needs a tokio runtime.
+//!
+//! ```no_run
+//! # async fn demo() -> Result<(), musicbrainz_api::Error> {
+//! use musicbrainz_api::prelude::*;
+//!
+//! let client = musicbrainz_api_reqwest::builder()?
+//!     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+//!     .build()?;
+//! let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+//! let artist = client.lookup(nirvana).send().await?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! This crate follows the minor versions of `reqwest` 0.x (and later its
+//! major versions): moving to a new one is a new major version of this
+//! crate, never of `musicbrainz-api`.
+#![forbid(unsafe_code)]
 
 use std::time::{Duration, Instant};
 
-use super::{
+use musicbrainz_api::config::Timeouts;
+use musicbrainz_api::transport::{
     AsyncTransport, Headers, HttpRequest, Method, RawResponse, TransportError, TransportErrorKind,
 };
-use crate::config::Timeouts;
+use musicbrainz_api::{Async, ClientBuilder};
+/// The `reqwest` version this crate is built on, for
+/// [`ReqwestTransport::from_client`].
+pub use reqwest;
+
+/// An async client over [`ReqwestTransport`].
+pub type Client = musicbrainz_api::Client<ReqwestTransport>;
+
+/// Builder of an async client over a new [`ReqwestTransport`]. Set the
+/// User-Agent, then `build()`.
+///
+/// # Errors
+///
+/// [`TransportError`] if the TLS backend cannot be initialised.
+pub fn builder() -> Result<ClientBuilder<Async, ReqwestTransport>, TransportError> {
+    Ok(ClientBuilder::new_async().transport(ReqwestTransport::new()?))
+}
 
 /// Async transport based on [`reqwest`] (rustls, gzip). Needs a tokio
 /// runtime: sleeping uses `tokio::time::sleep`.
@@ -42,6 +78,15 @@ impl ReqwestTransport {
     }
 }
 
+/// A method added to the core after this transport was written.
+fn unsupported(method: Method) -> TransportError {
+    let msg = format!("HTTP method {method:?} not supported by this transport");
+    TransportError::new(
+        TransportErrorKind::Other,
+        Some(Box::new(std::io::Error::other(msg))),
+    )
+}
+
 fn classify(e: reqwest::Error) -> TransportError {
     let kind = if e.is_timeout() {
         TransportErrorKind::Timeout
@@ -67,6 +112,7 @@ impl AsyncTransport for ReqwestTransport {
             Method::Post => reqwest::Method::POST,
             Method::Put => reqwest::Method::PUT,
             Method::Delete => reqwest::Method::DELETE,
+            other => return Err(unsupported(other)),
         };
         let mut builder = self
             .client
@@ -111,17 +157,17 @@ impl AsyncTransport for ReqwestTransport {
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, reason = "tests")]
+    use super::echo_server;
     use super::*;
-    use crate::transport::{Body, HttpRequest, Method, echo_server};
+    use musicbrainz_api::transport::{Body, HttpRequest, Method};
 
     async fn send(method: Method, body: Option<Body>) -> echo_server::Received {
         let (url, rx) = echo_server::start();
-        let req = HttpRequest {
-            method,
-            url: format!("{url}/ws/2/x"),
-            headers: vec![("user-agent", "t".to_owned())],
-            body,
-        };
+        let mut req =
+            HttpRequest::new(method, format!("{url}/ws/2/x")).with_header("user-agent", "t");
+        if let Some(body) = body {
+            req = req.with_body(body);
+        }
         let resp = ReqwestTransport::new()
             .unwrap()
             .send(req, &Timeouts::default(), 1024)
@@ -141,13 +187,62 @@ mod tests {
             assert_eq!(line, format!("{name} /ws/2/x HTTP/1.1"));
             assert_eq!(body, Vec::<u8>::new());
         }
-        let xml = Body {
-            content_type: "application/xml; charset=UTF-8",
-            bytes: b"<metadata/>".to_vec(),
-        };
+        let xml = Body::new("application/xml; charset=UTF-8", b"<metadata/>".to_vec());
         let (line, length, body) = send(Method::Post, Some(xml)).await;
         assert_eq!(line, "POST /ws/2/x HTTP/1.1");
         assert_eq!(length.as_deref(), Some("11"));
         assert_eq!(body, b"<metadata/>");
+    }
+}
+
+/// A one-request HTTP/1.1 server on 127.0.0.1 for the transport tests: it
+/// answers `200` and hands back the request line and body it received.
+#[cfg(test)]
+mod echo_server {
+    #![allow(clippy::unwrap_used, clippy::indexing_slicing, reason = "tests")]
+
+    use std::io::{BufRead, BufReader, Read, Write};
+    use std::net::TcpListener;
+    use std::sync::mpsc;
+    use std::thread;
+
+    /// What the server received: request line, `content-length`, body.
+    pub(crate) type Received = (String, Option<String>, Vec<u8>);
+
+    /// Starts the server; returns its base URL and the receiver of what it
+    /// receives.
+    pub(crate) fn start() -> (String, mpsc::Receiver<Received>) {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        let (tx, rx) = mpsc::channel();
+        thread::spawn(move || {
+            let (stream, _) = listener.accept().unwrap();
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            let mut line = String::new();
+            reader.read_line(&mut line).unwrap();
+            let mut length = None;
+            loop {
+                let mut h = String::new();
+                reader.read_line(&mut h).unwrap();
+                if h.trim().is_empty() {
+                    break;
+                }
+                if let Some((n, v)) = h.split_once(':') {
+                    if n.eq_ignore_ascii_case("content-length") {
+                        length = Some(v.trim().to_owned());
+                    }
+                }
+            }
+            let n = length.as_deref().map_or(0, |v| v.parse().unwrap());
+            let mut body = vec![0; n];
+            reader.read_exact(&mut body).unwrap();
+            let mut out = stream;
+            out.write_all(
+                b"HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: 2\r\nconnection: close\r\n\r\n{}",
+            )
+            .unwrap();
+            tx.send((line.trim_end().to_owned(), length, body)).unwrap();
+        });
+        (url, rx)
     }
 }

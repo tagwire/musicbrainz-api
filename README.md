@@ -8,7 +8,7 @@ Rust client for the [MusicBrainz](https://musicbrainz.org) web service
 (WS/2), built on its public documentation. An independent project, not
 affiliated with the MetaBrainz Foundation.
 
-> **Status: pre-release (0.3).** Read access to every MusicBrainz entity:
+> **Status: pre-release (0.4).** Read access to every MusicBrainz entity:
 > lookup, browse and search; with an OAuth2 token, the user's own data and
 > submissions (tags, ratings, barcodes, ISRCs, collections), with tokens
 > renewed automatically. The API may still change before 1.0.
@@ -23,7 +23,9 @@ affiliated with the MetaBrainz Foundation.
   automatically when the server answers `503`.
 - **I/O-free core.** Request building, retries, rate limiting and parsing are
   pure code, tested with a simulated clock. Transports only send, receive and
-  sleep: `ureq` (blocking, default), `reqwest` (async, tokio), or your own.
+  sleep: `ureq` (blocking), `reqwest` (async, tokio), or your own. They live
+  in their own crates, so a new version of `ureq` or `reqwest` never forces
+  a new major version of this one.
 - **Types that prevent mistakes.** `Mbid<Artist>` is not an `Mbid<Release>`,
   includes are typed per entity, and a client cannot be built without a
   User-Agent.
@@ -31,17 +33,28 @@ affiliated with the MetaBrainz Foundation.
 
 ## Installation
 
-```toml
-[dependencies]
-musicbrainz-api = "0.3"
-```
-
-For the async client, replace the default transport:
+The client and its transport are two crates. For the blocking client,
+over [`ureq`](https://crates.io/crates/ureq):
 
 ```toml
 [dependencies]
-musicbrainz-api = { version = "0.3", default-features = false, features = ["reqwest"] }
+musicbrainz-api = "0.4"
+musicbrainz-api-ureq = "0.1"
 ```
+
+For the async client, over [`reqwest`](https://crates.io/crates/reqwest)
+and tokio:
+
+```toml
+[dependencies]
+musicbrainz-api = { version = "0.4", default-features = false, features = ["async"] }
+musicbrainz-api-reqwest = "0.1"
+```
+
+Each transport crate follows the breaking versions of its HTTP library;
+`musicbrainz-api` itself exposes no type of either. Any other HTTP client
+can be plugged in through the `BlockingTransport` or `AsyncTransport`
+trait (see [Your own async transport](#your-own-async-transport)).
 
 ## Coverage
 
@@ -86,7 +99,7 @@ one.
 use musicbrainz_api::prelude::*;
 
 fn main() -> Result<(), musicbrainz_api::Error> {
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
         .build()?;
 
@@ -112,7 +125,7 @@ use musicbrainz_api::model::{ReleaseGroup, ReleaseGroupType};
 use musicbrainz_api::prelude::*;
 
 fn main() -> Result<(), musicbrainz_api::Error> {
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
         .build()?;
 
@@ -143,7 +156,7 @@ use musicbrainz_api::model::{CountryCode, Release};
 use musicbrainz_api::prelude::*;
 
 fn main() -> Result<(), musicbrainz_api::Error> {
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
         .build()?;
 
@@ -166,14 +179,14 @@ meaning of the query. `SearchQuery::raw` accepts hand-written Lucene.
 
 ### Async
 
-With the `reqwest` feature (tokio runtime):
+With `musicbrainz-api-reqwest` (tokio runtime):
 
 ```rust,no_run
 use musicbrainz_api::prelude::*;
 
 #[tokio::main]
 async fn main() -> Result<(), musicbrainz_api::Error> {
-    let client = Client::builder()
+    let client = musicbrainz_api_reqwest::builder()?
         .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
         .build()?;
 
@@ -189,7 +202,7 @@ clients of the same process share one rate limiter.
 
 ### Your own async transport
 
-With the `async` feature alone (no `reqwest`), bring your own HTTP client
+With the `async` feature, bring your own HTTP client
 and runtime by implementing `AsyncTransport`, then build the client with
 `ClientBuilder::new_async()`:
 
@@ -243,7 +256,7 @@ the time the sleeps let pass.
 use musicbrainz_api::prelude::*;
 
 fn main() -> Result<(), musicbrainz_api::Error> {
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
         .build()?;
 
@@ -291,7 +304,7 @@ the token (authorization page, browser) is up to the application.
 use musicbrainz_api::prelude::*;
 
 fn main() -> Result<(), musicbrainz_api::Error> {
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
         .oauth_token(SecretString::new(std::env::var("MB_TOKEN").unwrap_or_default()))
         .build()?;
@@ -336,7 +349,7 @@ let token = RefreshingToken::new(
     load_tokens(),               // stored after the user signed in
     |new: &OAuthTokens| save_tokens(new), // after each renewal
 );
-let client = BlockingClient::builder()
+let client = musicbrainz_api_ureq::builder()
     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
     .refreshing_token(token)
     .build()?;
@@ -371,7 +384,7 @@ use musicbrainz_api::model::{Collection, Release};
 use musicbrainz_api::prelude::*;
 use musicbrainz_api::submit::{Ratings, TagVotes};
 
-let client = BlockingClient::builder()
+let client = musicbrainz_api_ureq::builder()
     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
     .oauth_token(SecretString::new(std::env::var("MB_TOKEN").unwrap_or_default()))
     .build()?;
@@ -446,10 +459,8 @@ reports `Error::RateLimited { saturated: true, .. }`.
 
 | Feature | Default | Effect |
 |---|:-:|---|
-| `blocking` | ✅ | `BlockingClient` and the `BlockingTransport` trait |
-| `ureq` | ✅ | Blocking transport based on `ureq` (rustls) |
-| `async` | | Async `Client` and the `AsyncTransport` trait, without implementation |
-| `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
+| `blocking` | ✅ | `BlockingClient` and the `BlockingTransport` trait (transport: `musicbrainz-api-ureq`) |
+| `async` | | Async `Client` and the `AsyncTransport` trait (transport: `musicbrainz-api-reqwest`) |
 | `tracing` | | Rate-limiter events under the `musicbrainz_api::throttle` target; never tokens nor bodies |
 | `cross-process` | | Rate shared between the processes of a machine (locked file) |
 | `submit` | | Submissions: tags, ratings, barcodes, ISRCs, collection contents |
@@ -462,7 +473,7 @@ example to keep the blocking client and enable `tracing`:
 
 ```toml
 [dependencies]
-musicbrainz-api = { version = "0.3", features = ["tracing"] }
+musicbrainz-api = { version = "0.4", features = ["tracing"] }
 ```
 
 With `tracing`, the rate limiter emits these events under the

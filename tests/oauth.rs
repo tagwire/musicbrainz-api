@@ -1,5 +1,5 @@
 //! Token renewal through a client, against a scripted server.
-#![cfg(all(feature = "oauth", feature = "ureq"))]
+#![cfg(feature = "oauth")]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -73,7 +73,7 @@ fn a_rejected_token_is_renewed_on_the_metabrainz_test_server() {
         ),
         (200, ARTIST),
     ]);
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(user_agent())
         .base_url(BaseUrl::parse("https://test.musicbrainz.org").unwrap())
         .throttle(Throttle::isolated())
@@ -101,7 +101,7 @@ fn a_rejected_token_is_renewed_on_the_metabrainz_test_server() {
 fn a_metabrainz_token_needs_an_endpoint_on_another_server() {
     let saved: &'static Mutex<Vec<OAuthTokens>> = Box::leak(Box::default());
     let mirror = BaseUrl::parse("https://mirror.example").unwrap();
-    let err = BlockingClient::builder()
+    let err = musicbrainz_api_ureq::builder()
         .user_agent(user_agent())
         .base_url(mirror.clone())
         .refreshing_token(token(saved))
@@ -117,7 +117,7 @@ fn a_metabrainz_token_needs_an_endpoint_on_another_server() {
         .token_url("https://auth.example/oauth2/token")
         .unwrap();
     assert!(
-        BlockingClient::builder()
+        musicbrainz_api_ureq::builder()
             .user_agent(user_agent())
             .base_url(mirror)
             .refreshing_token(explicit)
@@ -127,11 +127,11 @@ fn a_metabrainz_token_needs_an_endpoint_on_another_server() {
 }
 
 /// The async client accepts the same token, and its futures stay `Send`.
-#[cfg(feature = "reqwest")]
 #[allow(dead_code, reason = "compile-time check")]
 fn async_requests_with_a_refreshing_token_are_send(token: RefreshingToken) {
     fn send<F: Send>(_: F) {}
-    let client = Client::builder()
+    let client = musicbrainz_api_reqwest::builder()
+        .unwrap()
         .user_agent(user_agent())
         .refreshing_token(token)
         .build()

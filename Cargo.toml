@@ -1,5 +1,5 @@
 [workspace]
-members = ["xtask"]
+members = ["musicbrainz-api-ureq", "musicbrainz-api-reqwest", "xtask"]
 # Built by `cargo fuzz` on nightly, with its own lock file.
 exclude = ["fuzz"]
 resolver = "3"
@@ -10,7 +10,7 @@ version = "0.4.0"
 edition = "2024"
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
-description = "MusicBrainz API client: typed requests, process-wide rate limiting, blocking and async transports"
+description = "MusicBrainz API client: typed requests, process-wide rate limiting, blocking and async clients over pluggable transports"
 repository = "https://github.com/tagwire/musicbrainz-api"
 readme = "README.md"
 keywords = ["musicbrainz", "music", "metadata", "api", "client"]
@@ -20,15 +20,13 @@ categories = ["api-bindings", "multimedia::audio"]
 include = ["/src/**", "/Cargo.toml", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
 
 [features]
-default = ["blocking", "ureq"]
-## `BlockingClient` and the `BlockingTransport` trait.
+default = ["blocking"]
+## `BlockingClient` and the `BlockingTransport` trait. The `ureq` transport
+## is in the `musicbrainz-api-ureq` crate.
 blocking = []
-## Blocking transport based on `ureq` (rustls).
-ureq = ["blocking", "dep:ureq"]
-## Async `Client` and the `AsyncTransport` trait, without any implementation.
+## Async `Client` and the `AsyncTransport` trait. The `reqwest` transport is
+## in the `musicbrainz-api-reqwest` crate.
 async = ["dep:futures-core"]
-## Async transport based on `reqwest` (rustls); requires a tokio runtime (ADR-018).
-reqwest = ["async", "dep:reqwest", "dep:tokio"]
 ## Rate-limiter events (target `musicbrainz_api::throttle`). Never carries
 ## tokens or bodies.
 tracing = ["dep:tracing"]
@@ -55,25 +53,28 @@ uuid = { version = "1.10", default-features = false, features = ["std"] }
 fs4 = { version = "1.1", optional = true }
 jiff_1 = { package = "jiff", version = "1", optional = true, default-features = false, features = ["std"] }
 futures-core = { version = "0.3.30", optional = true, default-features = false, features = ["std"] }
-reqwest = { version = "0.13", optional = true, default-features = false, features = ["rustls", "gzip"] }
-tokio = { version = "1.40", optional = true, default-features = false, features = ["time"] }
 tracing = { version = "0.1.40", optional = true, default-features = false, features = ["std"] }
-ureq = { version = "3.1", optional = true, default-features = false, features = ["rustls", "gzip"] }
 
 [dev-dependencies]
+# Path only: dev-dependencies are dropped from the published package.
+musicbrainz-api-reqwest = { path = "musicbrainz-api-reqwest" }
+musicbrainz-api-ureq = { path = "musicbrainz-api-ureq" }
 flate2 = "1.0.30"
 proptest = "1.5"
 serde_ignored = "0.1.10"
 tokio = { version = "1.40", features = ["macros", "rt-multi-thread", "time", "net", "io-util", "test-util"] }
 trybuild = "1.0.100"
 
-[lints.rust]
+[lints]
+workspace = true
+
+[workspace.lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
 unreachable_pub = "warn"
 unexpected_cfgs = { level = "warn", check-cfg = ["cfg(docsrs)", "cfg(fuzzing)"] }
 
-[lints.clippy]
+[workspace.lints.clippy]
 pedantic = { level = "warn", priority = -1 }
 unwrap_used = "deny"
 expect_used = "deny"

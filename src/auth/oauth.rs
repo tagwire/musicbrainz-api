@@ -96,7 +96,6 @@ impl OAuthTokens {
 /// its own backend, with a [`TokenSource`] of its own.
 ///
 /// ```no_run
-/// # #[cfg(feature = "ureq")]
 /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
 /// use musicbrainz_api::auth::{OAuthTokens, RefreshingToken};
 /// use musicbrainz_api::prelude::*;
@@ -109,14 +108,12 @@ impl OAuthTokens {
 ///     load(),
 ///     |tokens: &OAuthTokens| save(tokens),
 /// );
-/// let client = BlockingClient::builder()
+/// let client = musicbrainz_api_ureq::builder()
 ///     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
 ///     .refreshing_token(token)
 ///     .build()?;
 /// # Ok(())
 /// # }
-/// # #[cfg(not(feature = "ureq"))]
-/// # fn main() {}
 /// ```
 #[derive(Clone)]
 pub struct RefreshingToken {

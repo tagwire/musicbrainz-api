@@ -9,7 +9,6 @@
 //! cargo +1.100.1 test --test compile_fail -- --ignored
 //! TRYBUILD=overwrite cargo +1.100.1 test --test compile_fail -- --ignored   # to update
 //! ```
-#![cfg(all(feature = "ureq", not(feature = "async")))]
 
 #[test]
 #[ignore = "pinned toolchain only: run by the `ui` CI job"]
@@ -18,6 +17,7 @@ fn compile_fail() {
     t.pass("tests/ui/browse_inferred.rs");
     for case in [
         "no_user_agent",
+        "no_transport",
         "mbid_kind_mismatch",
         "browse_not_allowed",
         "browse_twice",

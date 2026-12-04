@@ -15,7 +15,6 @@
 //! MB_LIVE_SECONDS=3600 MB_LIVE_REPORT=calibration.txt \
 //!   cargo test --all-features --test live calibration_session -- --ignored --nocapture
 //! ```
-#![cfg(all(feature = "ureq", feature = "reqwest"))]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -59,7 +58,7 @@ fn outcome<T>(r: &Result<T, Error>) -> String {
 #[test]
 #[ignore = "network: musicbrainz.org"]
 fn lookup_nirvana() {
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(user_agent())
         .build()
         .unwrap();
@@ -103,7 +102,7 @@ fn two_hundred_lookups_from_threads_and_tasks() {
             ));
         }
     };
-    let blocking = BlockingClient::builder()
+    let blocking = musicbrainz_api_ureq::builder()
         .user_agent(user_agent())
         .on_rate_limited(on_503.clone())
         .deadline(Duration::from_secs(600))
@@ -147,7 +146,8 @@ fn two_hundred_lookups_from_threads_and_tasks() {
         .build()
         .unwrap();
     runtime.block_on(async {
-        let client = Client::builder()
+        let client = musicbrainz_api_reqwest::builder()
+            .unwrap()
             .user_agent(user_agent())
             .on_rate_limited(on_503)
             .deadline(Duration::from_secs(600))
@@ -209,7 +209,7 @@ fn two_hundred_lookups_from_threads_and_tasks() {
 
 /// One request of the calibration mix: lookups, browses and searches, so
 /// that the session looks like an application's traffic.
-fn mixed_request(c: &BlockingClient, n: u32) -> Result<(), Error> {
+fn mixed_request(c: &musicbrainz_api_ureq::BlockingClient, n: u32) -> Result<(), Error> {
     let artist: Mbid<Artist> = ARTISTS[n as usize % ARTISTS.len()].parse().unwrap();
     let words = ["love", "blue", "night", "home", "river", "light", "time"];
     let word = words[n as usize % words.len()];
@@ -321,7 +321,7 @@ fn calibration_session() {
             ));
         }
     };
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(user_agent())
         .on_rate_limited(on_503)
         .build()

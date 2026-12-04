@@ -42,8 +42,9 @@ them:
 
 - **The core does no I/O.** Request building, retries, rate limiting and
   parsing are pure code, tested with a simulated clock. Network code lives
-  only in the transports (`ureq`, `reqwest`); the crate without default
-  features must not depend on them.
+  only in the transport crates (`musicbrainz-api-ureq`,
+  `musicbrainz-api-reqwest`); `musicbrainz-api` must not depend on any HTTP
+  library, whatever its features.
 - **The rate limiter is the only way out.** Every request, retries
   included, goes through the process-wide limiter. Nothing may bypass it.
 - **No `unsafe`, no panics in library code:** `unwrap`, `expect`, `panic!`

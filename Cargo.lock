@@ -767,9 +767,10 @@ dependencies = [
  "fs4",
  "futures-core",
  "jiff",
+ "musicbrainz-api-reqwest",
+ "musicbrainz-api-ureq",
  "percent-encoding",
  "proptest",
- "reqwest",
  "serde",
  "serde_ignored",
  "serde_json",
@@ -778,8 +779,24 @@ dependencies = [
  "tokio",
  "tracing",
  "trybuild",
- "ureq",
  "uuid",
+]
+
+[[package]]
+name = "musicbrainz-api-reqwest"
+version = "0.1.0"
+dependencies = [
+ "musicbrainz-api",
+ "reqwest",
+ "tokio",
+]
+
+[[package]]
+name = "musicbrainz-api-ureq"
+version = "0.1.0"
+dependencies = [
+ "musicbrainz-api",
+ "ureq",
 ]
 
 [[package]]
@@ -2029,6 +2046,7 @@ name = "xtask"
 version = "0.0.0"
 dependencies = [
  "musicbrainz-api",
+ "musicbrainz-api-ureq",
  "percent-encoding",
  "roxmltree",
  "serde",

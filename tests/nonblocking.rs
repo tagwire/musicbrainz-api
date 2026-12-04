@@ -1,6 +1,6 @@
 //! Async client: `reqwest` transport on tokio, and a transport that runs
 //! without any async runtime (ADR-018: the core does not depend on tokio).
-#![cfg(all(feature = "async", feature = "ureq"))]
+#![cfg(feature = "async")]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -21,7 +21,7 @@ use common::{ARTIST_JSON, Reply, Server};
 use musicbrainz_api::config::{Throttle, Timeouts};
 use musicbrainz_api::prelude::*;
 use musicbrainz_api::transport::{
-    AsyncTransport, BlockingTransport, HttpRequest, RawResponse, TransportError, UreqTransport,
+    AsyncTransport, BlockingTransport, HttpRequest, RawResponse, TransportError,
 };
 
 const NIRVANA: &str = "5b11f4ce-a62d-471e-81fc-a69a8278c7da";
@@ -29,8 +29,6 @@ const NIRVANA: &str = "5b11f4ce-a62d-471e-81fc-a69a8278c7da";
 fn ua() -> UserAgent {
     UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap()
 }
-
-#[cfg(feature = "reqwest")]
 #[tokio::test]
 async fn reqwest_lookup_retry_and_limits() {
     let server = Server::start(vec![
@@ -38,7 +36,8 @@ async fn reqwest_lookup_retry_and_limits() {
         Reply::json(200, ARTIST_JSON),
         Reply::json(200, &format!("{{\"pad\":\"{}\"}}", "x".repeat(5_000))),
     ]);
-    let client = Client::builder()
+    let client = musicbrainz_api_reqwest::builder()
+        .unwrap()
         .user_agent(ua())
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
@@ -65,15 +64,14 @@ async fn reqwest_lookup_retry_and_limits() {
         Err(Error::BodyTooLarge { limit: 1_000, .. })
     ));
 }
-
-#[cfg(feature = "reqwest")]
 #[tokio::test]
 async fn reqwest_follows_redirects_through_the_core() {
     let server = Server::start(vec![
         Reply::new(307).header("Location", &format!("/ws/2/artist/{NIRVANA}?moved=1")),
         Reply::json(200, ARTIST_JSON),
     ]);
-    let client = Client::builder()
+    let client = musicbrainz_api_reqwest::builder()
+        .unwrap()
         .user_agent(ua())
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
@@ -87,7 +85,7 @@ async fn reqwest_follows_redirects_through_the_core() {
 
 /// An `AsyncTransport` with no runtime at all: sends with ureq inline and
 /// sleeps with a thread-based timer future.
-struct NoRuntimeTransport(UreqTransport);
+struct NoRuntimeTransport(musicbrainz_api_ureq::UreqTransport);
 
 struct Sleep {
     deadline: std::time::Instant,
@@ -161,7 +159,9 @@ fn async_client_runs_without_tokio() {
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
         .throttle(Throttle::isolated().interval(Duration::from_millis(30)))
-        .transport(NoRuntimeTransport(UreqTransport::new()))
+        .transport(NoRuntimeTransport(
+            musicbrainz_api_ureq::UreqTransport::new(),
+        ))
         .build()
         .unwrap();
     let id: Mbid<Artist> = NIRVANA.parse().unwrap();
@@ -176,15 +176,15 @@ fn send_future_is_send() {
     fn assert_send<T: Send>(_: &T) {}
     let client = musicbrainz_api::ClientBuilder::new_async()
         .user_agent(ua())
-        .transport(NoRuntimeTransport(UreqTransport::new()))
+        .transport(NoRuntimeTransport(
+            musicbrainz_api_ureq::UreqTransport::new(),
+        ))
         .build()
         .unwrap();
     let id: Mbid<Artist> = NIRVANA.parse().unwrap();
     let fut = client.lookup(id).send();
     assert_send(&fut);
 }
-
-#[cfg(feature = "reqwest")]
 #[tokio::test]
 async fn item_stream_walks_every_page() {
     use futures_core::Stream;
@@ -193,7 +193,8 @@ async fn item_stream_walks_every_page() {
         Reply::json(200, &common::release_page(3, 0, 2)),
         Reply::json(200, &common::release_page(3, 2, 1)),
     ]);
-    let client = Client::builder()
+    let client = musicbrainz_api_reqwest::builder()
+        .unwrap()
         .user_agent(ua())
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
@@ -218,10 +219,7 @@ async fn item_stream_walks_every_page() {
 
 /// Answers every request with the same artist, without any network, and
 /// sleeps and reads the time on tokio's clock.
-#[cfg(feature = "reqwest")]
 struct TokioClockTransport;
-
-#[cfg(feature = "reqwest")]
 impl AsyncTransport for TokioClockTransport {
     fn send(
         &self,
@@ -248,7 +246,6 @@ impl AsyncTransport for TokioClockTransport {
 /// MBA-1: under tokio's paused time, the core reads the transport's clock,
 /// so waits do not pile up. 10 lookups take 9 intervals of virtual time,
 /// and none fails on a 10 s deadline.
-#[cfg(feature = "reqwest")]
 #[tokio::test(start_paused = true)]
 async fn paused_time_spaces_requests_by_one_interval() {
     let client = musicbrainz_api::ClientBuilder::new_async()
@@ -267,10 +264,9 @@ async fn paused_time_spaces_requests_by_one_interval() {
 }
 
 /// MBA-1: `ReqwestTransport` reads the clock its sleeps use.
-#[cfg(feature = "reqwest")]
 #[tokio::test(start_paused = true)]
 async fn reqwest_transport_reads_tokio_time() {
-    let transport = musicbrainz_api::transport::ReqwestTransport::new().unwrap();
+    let transport = musicbrainz_api_reqwest::ReqwestTransport::new().unwrap();
     let before = transport.now();
     tokio::time::sleep(Duration::from_secs(3_600)).await;
     assert!(transport.now() - before >= Duration::from_secs(3_600));
@@ -278,7 +274,6 @@ async fn reqwest_transport_reads_tokio_time() {
 
 /// MBA-11: requests cancelled while they wait for their slot give it
 /// back, so they leave no dead time behind them.
-#[cfg(feature = "reqwest")]
 #[tokio::test(start_paused = true)]
 async fn cancelled_waits_leave_no_dead_time() {
     let client = musicbrainz_api::ClientBuilder::new_async()
@@ -304,7 +299,6 @@ async fn cancelled_waits_leave_no_dead_time() {
 
 /// MBA-12: an async handle with a shorter deadline fails at once, and the
 /// client itself keeps its own deadline.
-#[cfg(feature = "reqwest")]
 #[tokio::test(start_paused = true)]
 async fn a_handle_deadline_bounds_one_call() {
     let client = musicbrainz_api::ClientBuilder::new_async()

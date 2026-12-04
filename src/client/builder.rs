@@ -14,9 +14,11 @@ pub enum NoUserAgent {}
 /// Builder state: User-Agent set, `build()` is available.
 #[derive(Debug)]
 pub enum HasUserAgent {}
-/// No transport chosen: `build()` uses the default transport of the feature set.
+/// Builder state: no transport yet, `build()` is not available. Give one
+/// with [`ClientBuilder::transport`], or start from a transport crate's
+/// `builder()` (`musicbrainz-api-ureq`, `musicbrainz-api-reqwest`).
 #[derive(Debug, Clone, Copy, Default)]
-pub struct DefaultTransport;
+pub struct NoTransport;
 /// Marker: builds a [`BlockingClient`](crate::BlockingClient).
 #[derive(Debug)]
 pub enum Blocking {}
@@ -24,31 +26,31 @@ pub enum Blocking {}
 #[derive(Debug)]
 pub enum Async {}
 
-/// Client builder. Obtained with `BlockingClient::builder()`,
-/// `Client::builder()`, [`ClientBuilder::blocking`] or
-/// [`ClientBuilder::new_async`].
+/// Client builder. Obtained from a transport crate
+/// (`musicbrainz_api_ureq::builder()`, `musicbrainz_api_reqwest::builder()`),
+/// or with [`ClientBuilder::blocking`] or [`ClientBuilder::new_async`] and
+/// [`transport`](Self::transport). `build()` needs a User-Agent and a
+/// transport.
 #[derive(Debug)]
 #[must_use]
-pub struct ClientBuilder<K, T = DefaultTransport, U = NoUserAgent> {
+pub struct ClientBuilder<K, T = NoTransport, U = NoUserAgent> {
     pub(crate) settings: Settings,
     pub(crate) transport: T,
     marker: PhantomData<fn() -> (K, U)>,
 }
 
 impl ClientBuilder<Blocking> {
-    /// Builder of a blocking client.
+    /// Builder of a blocking client, for any
+    /// [`BlockingTransport`](crate::transport::BlockingTransport): give it
+    /// with [`transport`](Self::transport).
     pub fn blocking() -> Self {
         Self::empty()
     }
 }
 
 impl ClientBuilder<Async> {
-    /// Builder of an async client, for any transport.
-    ///
-    /// With the `reqwest` feature, `Client::builder()` is the same builder
-    /// with `reqwest` as the default transport. With
-    /// only the `async` feature, this is the entry point: give your
-    /// [`AsyncTransport`](crate::transport::AsyncTransport) with
+    /// Builder of an async client, for any
+    /// [`AsyncTransport`](crate::transport::AsyncTransport): give it with
     /// [`transport`](Self::transport).
     ///
     /// ```no_run
@@ -75,7 +77,7 @@ impl<K> ClientBuilder<K> {
     pub(crate) fn empty() -> Self {
         Self {
             settings: Settings::default(),
-            transport: DefaultTransport,
+            transport: NoTransport,
             marker: PhantomData,
         }
     }

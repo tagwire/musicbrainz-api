@@ -23,77 +23,34 @@ use crate::query::{
 };
 use crate::transport::AsyncTransport;
 
-macro_rules! client_doc {
-    ($item:item) => {
-        /// Async client. Cheap to clone; clones share their configuration.
-        ///
-        /// The rate limiter belongs to the process (ADR-014): every client
-        /// of the same host, blocking or async, shares it. A request future
-        /// dropped while it waits for its slot (cancellation, timeout)
-        /// gives the slot back when no later request holds one; the rate
-        /// is never exceeded.
-        ///
-        /// ```no_run
-        /// # #[cfg(feature = "reqwest")]
-        /// # async fn demo() -> Result<(), musicbrainz_api::Error> {
-        /// use musicbrainz_api::prelude::*;
-        ///
-        /// let client = Client::builder()
-        ///     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
-        ///     .build()?;
-        /// let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
-        /// let artist = client.lookup(nirvana).with(ArtistInc::Aliases).send().await?;
-        /// # Ok(())
-        /// # }
-        /// ```
-        $item
-    };
-}
-
-#[cfg(feature = "reqwest")]
-client_doc! {
-    pub struct Client<T: AsyncTransport = crate::transport::ReqwestTransport> {
-        shared: Arc<Shared>,
-        transport: Arc<T>,
-        /// Shorter deadline of this handle (`with_deadline`), if any.
-        deadline: Option<Duration>,
-    }
-}
-
-#[cfg(not(feature = "reqwest"))]
-client_doc! {
-    pub struct Client<T: AsyncTransport> {
-        shared: Arc<Shared>,
-        transport: Arc<T>,
-        /// Shorter deadline of this handle (`with_deadline`), if any.
-        deadline: Option<Duration>,
-    }
-}
-
-#[cfg(feature = "reqwest")]
-impl Client {
-    /// Builder of a client using [`ReqwestTransport`](crate::transport::ReqwestTransport)
-    /// (or another transport via `.transport(…)`).
-    pub fn builder() -> ClientBuilder<Async> {
-        ClientBuilder::new_async()
-    }
-}
-
-#[cfg(feature = "reqwest")]
-impl ClientBuilder<Async, super::builder::DefaultTransport, HasUserAgent> {
-    /// Builds the client with the default `reqwest` transport.
-    ///
-    /// # Errors
-    ///
-    /// [`ConfigError`] if the settings are inconsistent or TLS cannot be
-    /// initialised.
-    pub fn build(self) -> Result<Client, ConfigError> {
-        let transport =
-            crate::transport::ReqwestTransport::new().map_err(|e| ConfigError::InvalidSetting {
-                reason: format!("cannot initialise the HTTP client: {e}"),
-            })?;
-        self.transport(transport).build()
-    }
+/// Async client. Cheap to clone; clones share their configuration.
+///
+/// The rate limiter belongs to the process (ADR-014): every client of the
+/// same host, blocking or async, shares it. A request future dropped while
+/// it waits for its slot (cancellation, timeout) gives the slot back when
+/// no later request holds one; the rate is never exceeded.
+///
+/// Built with `musicbrainz_api_reqwest::builder()` (crate
+/// `musicbrainz-api-reqwest`, tokio), or with [`ClientBuilder::new_async`]
+/// and any [`AsyncTransport`].
+///
+/// ```no_run
+/// # async fn demo() -> Result<(), musicbrainz_api::Error> {
+/// use musicbrainz_api::prelude::*;
+///
+/// let client = musicbrainz_api_reqwest::builder()?
+///     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+///     .build()?;
+/// let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+/// let artist = client.lookup(nirvana).with(ArtistInc::Aliases).send().await?;
+/// # Ok(())
+/// # }
+/// ```
+pub struct Client<T: AsyncTransport> {
+    shared: Arc<Shared>,
+    transport: Arc<T>,
+    /// Shorter deadline of this handle (`with_deadline`), if any.
+    deadline: Option<Duration>,
 }
 
 impl<T: AsyncTransport> ClientBuilder<Async, T, HasUserAgent> {

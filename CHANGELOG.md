@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `HttpRequest::new`, `with_header`, `with_body` and `Body::new`, to test a
+  transport of your own.
+
 ### Changed (breaking)
 
 - `Error::BadRequest`, `Error::NotFound`, `Error::Unauthorized`,
@@ -20,6 +25,25 @@ adheres to [Semantic Versioning](https://semver.org/).
   are `Error::Redirect { reason, .. }` instead of `Error::InvalidInput`.
 - Every struct variant of `Error` is `#[non_exhaustive]`: match them with
   `{ .., }`, and fields can be added within a major version.
+- The transports leave this crate: the blocking transport is in the new
+  crate [`musicbrainz-api-ureq`](https://crates.io/crates/musicbrainz-api-ureq),
+  the async one in
+  [`musicbrainz-api-reqwest`](https://crates.io/crates/musicbrainz-api-reqwest).
+  Each follows the breaking versions of its HTTP library, so moving to a
+  new `ureq` or `reqwest` never forces a new major version of
+  `musicbrainz-api`, which exposes no type of either any more.
+  - The `ureq` and `reqwest` features are removed; the default features
+    are `blocking` only.
+  - `BlockingClient::builder()` becomes `musicbrainz_api_ureq::builder()`,
+    `Client::builder()` becomes `musicbrainz_api_reqwest::builder()?`.
+    `BlockingClient` and `Client` have no default transport type any more:
+    `musicbrainz_api_ureq::BlockingClient` and
+    `musicbrainz_api_reqwest::Client` name the usual ones.
+  - `UreqTransport` and `ReqwestTransport` (with `from_agent` and
+    `from_client`) move to those crates, which re-export `ureq` and
+    `reqwest`.
+  - `DefaultTransport` is replaced by `NoTransport`: `build()` needs a
+    transport, checked at compile time.
 - `Pages`, `Items`, `PageStream` and `ItemStream` lose their lifetime
   parameter: they hold a clone of the client instead of a borrow, so a
   function can return them and they can move to another thread or task

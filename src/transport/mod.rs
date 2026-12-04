@@ -19,15 +19,7 @@ use std::fmt;
 mod blocking;
 #[cfg(feature = "async")]
 mod nonblocking;
-#[cfg(feature = "reqwest")]
-mod reqwest;
-#[cfg(feature = "ureq")]
-mod ureq;
 
-#[cfg(feature = "reqwest")]
-pub use self::reqwest::ReqwestTransport;
-#[cfg(feature = "ureq")]
-pub use self::ureq::UreqTransport;
 #[cfg(feature = "blocking")]
 pub use blocking::BlockingTransport;
 #[cfg(feature = "async")]
@@ -76,6 +68,17 @@ pub struct Body {
     pub bytes: Vec<u8>,
 }
 
+impl Body {
+    /// A body of `content_type`, for testing a transport.
+    #[must_use]
+    pub const fn new(content_type: &'static str, bytes: Vec<u8>) -> Self {
+        Self {
+            content_type,
+            bytes,
+        }
+    }
+}
+
 impl fmt::Debug for Body {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Body")
@@ -100,6 +103,32 @@ pub struct HttpRequest {
 }
 
 impl HttpRequest {
+    /// A request without headers nor body, for testing a transport: the
+    /// core builds the real ones.
+    #[must_use]
+    pub fn new(method: Method, url: impl Into<String>) -> Self {
+        Self {
+            method,
+            url: url.into(),
+            headers: Vec::new(),
+            body: None,
+        }
+    }
+
+    /// Adds a header (`name` in lowercase).
+    #[must_use]
+    pub fn with_header(mut self, name: &'static str, value: impl Into<String>) -> Self {
+        self.headers.push((name, value.into()));
+        self
+    }
+
+    /// Sets the body.
+    #[must_use]
+    pub fn with_body(mut self, body: Body) -> Self {
+        self.body = Some(body);
+        self
+    }
+
     /// Value of the first header named `name` (lowercase).
     #[must_use]
     pub fn header(&self, name: &str) -> Option<&str> {
@@ -278,57 +307,5 @@ impl StdError for TransportError {
         self.source
             .as_deref()
             .map(|e| e as &(dyn StdError + 'static))
-    }
-}
-
-/// A one-request HTTP/1.1 server on 127.0.0.1 for the transport tests: it
-/// answers `200` and hands back the request line and body it received.
-#[cfg(all(test, any(feature = "ureq", feature = "reqwest")))]
-pub(crate) mod echo_server {
-    #![allow(clippy::unwrap_used, clippy::indexing_slicing, reason = "tests")]
-
-    use std::io::{BufRead, BufReader, Read, Write};
-    use std::net::TcpListener;
-    use std::sync::mpsc;
-    use std::thread;
-
-    /// What the server received: request line, `content-length`, body.
-    pub(crate) type Received = (String, Option<String>, Vec<u8>);
-
-    /// Starts the server; returns its base URL and the receiver of what it
-    /// receives.
-    pub(crate) fn start() -> (String, mpsc::Receiver<Received>) {
-        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-        let url = format!("http://{}", listener.local_addr().unwrap());
-        let (tx, rx) = mpsc::channel();
-        thread::spawn(move || {
-            let (stream, _) = listener.accept().unwrap();
-            let mut reader = BufReader::new(stream.try_clone().unwrap());
-            let mut line = String::new();
-            reader.read_line(&mut line).unwrap();
-            let mut length = None;
-            loop {
-                let mut h = String::new();
-                reader.read_line(&mut h).unwrap();
-                if h.trim().is_empty() {
-                    break;
-                }
-                if let Some((n, v)) = h.split_once(':') {
-                    if n.eq_ignore_ascii_case("content-length") {
-                        length = Some(v.trim().to_owned());
-                    }
-                }
-            }
-            let n = length.as_deref().map_or(0, |v| v.parse().unwrap());
-            let mut body = vec![0; n];
-            reader.read_exact(&mut body).unwrap();
-            let mut out = stream;
-            out.write_all(
-                b"HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: 2\r\nconnection: close\r\n\r\n{}",
-            )
-            .unwrap();
-            tx.send((line.trim_end().to_owned(), length, body)).unwrap();
-        });
-        (url, rx)
     }
 }

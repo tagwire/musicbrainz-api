@@ -1,0 +1,13 @@
+error[E0599]: the method `build` exists for struct `ClientBuilder<Blocking, NoTransport, HasUserAgent>`, but its trait bounds were not satisfied
+ --> tests/ui/no_transport.rs:7:54
+  |
+7 |     let _ = ClientBuilder::blocking().user_agent(ua).build();
+  |                                                      ^^^^^ method cannot be called on `ClientBuilder<Blocking, NoTransport, HasUserAgent>` due to unsatisfied trait bounds
+  |
+ ::: src/client/builder.rs
+  |
+  | pub struct NoTransport;
+  | ---------------------- doesn't satisfy `NoTransport: BlockingTransport`
+  |
+  = note: the following trait bounds were not satisfied:
+          `NoTransport: BlockingTransport`

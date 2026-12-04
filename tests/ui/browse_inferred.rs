@@ -2,7 +2,7 @@
 use musicbrainz_api::prelude::*;
 
 fn main() {
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("T", "1", Contact::email("t@example.org")).unwrap())
         .build()
         .unwrap();

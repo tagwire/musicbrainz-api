@@ -29,17 +29,13 @@ fn core_types_are_send_sync_unpin() {
     shareable::<Page<Release>>();
     shareable::<Scored<Artist>>();
 }
-
-#[cfg(feature = "ureq")]
 #[test]
 fn blocking_client_is_send_sync() {
-    shareable::<musicbrainz_api::BlockingClient>();
+    shareable::<musicbrainz_api_ureq::BlockingClient>();
 }
-
-#[cfg(feature = "reqwest")]
 #[test]
 fn async_client_is_send_sync() {
-    shareable::<musicbrainz_api::Client>();
+    shareable::<musicbrainz_api_reqwest::Client>();
 }
 
 fn spawnable<T: Send + 'static>(_: &T) {}
@@ -47,13 +43,12 @@ fn spawnable<T: Send + 'static>(_: &T) {}
 /// Audit ARC-003: pagination iterators and streams own their client: a
 /// function can build the client and return them, and they can move to
 /// another thread or task.
-#[cfg(feature = "ureq")]
 #[test]
 fn blocking_iterators_own_their_client() {
     use musicbrainz_api::prelude::*;
 
     fn releases(artist: Mbid<Artist>) -> impl Iterator<Item = Result<Release, Error>> {
-        let client = BlockingClient::builder()
+        let client = musicbrainz_api_ureq::builder()
             .user_agent(UserAgent::new("Test", "1", Contact::email("t@example.org")).unwrap())
             .build()
             .unwrap();
@@ -64,13 +59,12 @@ fn blocking_iterators_own_their_client() {
     spawnable(&items);
     std::thread::spawn(move || drop(items)).join().unwrap();
 }
-
-#[cfg(feature = "reqwest")]
 #[test]
 fn async_streams_own_their_client() {
     use musicbrainz_api::prelude::*;
 
-    let client = Client::builder()
+    let client = musicbrainz_api_reqwest::builder()
+        .unwrap()
         .user_agent(UserAgent::new("Test", "1", Contact::email("t@example.org")).unwrap())
         .build()
         .unwrap();
@@ -81,13 +75,12 @@ fn async_streams_own_their_client() {
     let pages = client_free_pages(artist);
     spawnable(&pages);
 }
-
-#[cfg(feature = "reqwest")]
 fn client_free_pages(
     artist: Mbid<Artist>,
 ) -> impl futures_core::Stream<Item = Result<Page<Release>, Error>> + Send + 'static {
     use musicbrainz_api::prelude::*;
-    Client::builder()
+    musicbrainz_api_reqwest::builder()
+        .unwrap()
         .user_agent(UserAgent::new("Test", "1", Contact::email("t@example.org")).unwrap())
         .build()
         .unwrap()
