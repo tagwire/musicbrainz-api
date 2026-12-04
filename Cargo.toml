@@ -29,7 +29,8 @@ ureq = ["blocking", "dep:ureq"]
 async = ["dep:futures-core"]
 ## Async transport based on `reqwest` (rustls); requires a tokio runtime (ADR-018).
 reqwest = ["async", "dep:reqwest", "dep:tokio"]
-## Spans and events. Never carries tokens or bodies.
+## Rate-limiter events (target `musicbrainz_api::throttle`). Never carries
+## tokens or bodies.
 tracing = ["dep:tracing"]
 ## Rate-limit coordination between the processes of a machine, through a
 ## locked file (ADR-014, level 2). Also needs `.coordinate_across_processes()`.

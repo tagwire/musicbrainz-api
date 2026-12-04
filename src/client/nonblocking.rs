@@ -457,8 +457,8 @@ type PageFuture<'c, P> =
     Pin<Box<dyn Future<Output = (P, Result<Page<<P as PagedEndpoint>::Item>, Error>)> + Send + 'c>>;
 
 /// Stream of the pages of a paginated request. See [`BrowseBuilder::pages`].
-/// Dropping it cancels the request in flight (its rate-limiter slot is lost,
-/// never exceeded).
+/// Dropping it cancels the request in flight: a request still waiting for its
+/// rate-limiter slot gives the slot back, one already sent keeps it.
 #[must_use = "streams do nothing unless polled"]
 pub struct PageStream<'c, T: AsyncTransport, P: PagedEndpoint> {
     client: &'c Client<T>,

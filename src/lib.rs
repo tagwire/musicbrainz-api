@@ -43,7 +43,7 @@
 //! | `ureq` | ✅ | Blocking transport based on `ureq` (rustls) |
 //! | `async` | | Async [`Client`] and the `AsyncTransport` trait, without implementation |
 //! | `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
-//! | `tracing` | | Events `throttle.slowdown` / `throttle.recovered`; never tokens nor bodies |
+//! | `tracing` | | Rate-limiter events under the `musicbrainz_api::throttle` target (see the README); never tokens nor bodies |
 //! | `cross-process` | | Rate shared between the processes of a machine (locked file) |
 //! | `submit` | | Submissions: tags, ratings, barcodes, ISRCs, collection contents |
 //! | `oauth` | | Access tokens renewed with their refresh token (`auth::RefreshingToken`) |

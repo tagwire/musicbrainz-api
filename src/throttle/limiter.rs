@@ -157,6 +157,10 @@ struct State {
     /// Earliest next slot set by a slowdown or a deferral: given-back slots
     /// never bring the next slot before it.
     floor: Option<Instant>,
+    /// Slots handed out while saturated, spaced for probes. After the
+    /// saturation ends, new slots are placed between them, never closer
+    /// than one interval to any of them.
+    pinned: Vec<Instant>,
     /// Configurations of the live clients ([`Demand`]), by id. The limiter
     /// applies the strictest one.
     demands: Vec<(u64, LimiterConfig)>,
@@ -185,6 +189,8 @@ pub(crate) struct Reservation {
     wait: Duration,
     /// Next slot before and after this reservation.
     taken: (Option<Instant>, Instant),
+    /// This reservation's slot, if it was pinned (taken while saturated).
+    pinned: Option<Instant>,
     sent: bool,
 }
 
@@ -204,7 +210,7 @@ impl Drop for Reservation {
     fn drop(&mut self) {
         self.limiter.queued.fetch_sub(1, Ordering::Relaxed);
         if !self.sent {
-            self.limiter.give_back(self.taken);
+            self.limiter.give_back(self.taken, self.pinned);
         }
     }
 }
@@ -247,6 +253,7 @@ impl Limiter {
                 rate_limited_total: 0,
                 waited_total: Duration::ZERO,
                 returned: Vec::new(),
+                pinned: Vec::new(),
                 floor: None,
                 demands: Vec::new(),
                 next_demand: 0,
@@ -309,19 +316,26 @@ impl Limiter {
         wall: SystemTime,
         max_wait: Duration,
     ) -> Option<Reservation> {
-        let (local, spacing, taken) = {
+        let (local, spacing, taken, pinned) = {
             let mut st = self.lock();
             // Given-back slots already in the past cannot end the queue any more.
             st.returned.retain(|(_, next)| *next > now);
+            let interval = st.interval;
+            // Slots more than one interval in the past cannot conflict any more.
+            st.pinned.retain(|p| add(*p, interval) > now);
             let previous = st.next_slot;
-            let slot = previous.map_or(now, |next| next.max(now));
+            let slot = st.clear_of_pinned(previous.map_or(now, |next| next.max(now)));
             let local = slot.saturating_duration_since(now);
             if local >= max_wait && !local.is_zero() {
                 return None;
             }
             let next = add(slot, st.spacing());
             st.next_slot = Some(next);
-            (local, st.spacing(), (previous, next))
+            let pinned = st.probe.is_some().then_some(slot);
+            if let Some(p) = pinned {
+                st.pinned.push(p);
+            }
+            (local, st.spacing(), (previous, next), pinned)
         };
         // The machine-wide slot is taken outside the lock (file I/O).
         #[cfg(feature = "cross-process")]
@@ -343,6 +357,7 @@ impl Limiter {
             if st.next_slot == Some(next) {
                 st.next_slot = previous;
             }
+            st.unpin(pinned);
             return None;
         }
         {
@@ -354,6 +369,7 @@ impl Limiter {
             limiter: Arc::clone(self),
             wait,
             taken,
+            pinned,
             sent: false,
         })
     }
@@ -362,8 +378,9 @@ impl Limiter {
     /// the next slot is the end of a given-back slot, it moves back to that
     /// slot's start. A slot followed by a held or sent reservation stays
     /// taken, as does one shifted by a slowdown: under-use, never excess.
-    fn give_back(&self, taken: (Option<Instant>, Instant)) {
+    fn give_back(&self, taken: (Option<Instant>, Instant), pinned: Option<Instant>) {
         let mut st = self.lock();
+        st.unpin(pinned);
         st.returned.push(taken);
         while let Some(i) = st
             .returned
@@ -539,10 +556,37 @@ impl State {
         };
     }
 
+    /// Forgets a pinned slot that will not be used.
+    fn unpin(&mut self, slot: Option<Instant>) {
+        if let Some(i) = slot.and_then(|s| self.pinned.iter().position(|p| *p == s)) {
+            self.pinned.swap_remove(i);
+        }
+    }
+
+    /// The first instant at or after `slot` that is at least one interval
+    /// away from every pinned slot. Each step moves past one pinned slot, so
+    /// the loop ends.
+    fn clear_of_pinned(&self, mut slot: Instant) -> Instant {
+        for _ in 0..=self.pinned.len() {
+            let conflict = self.pinned.iter().find(|p| gap(slot, **p) < self.interval);
+            match conflict {
+                Some(p) => slot = add(*p, self.interval),
+                None => break,
+            }
+        }
+        slot
+    }
+
     /// Spacing of the next slots: the probe spacing while saturated.
     fn spacing(&self) -> Duration {
         self.probe.unwrap_or(self.interval)
     }
+}
+
+/// Time between two instants, in either order.
+fn gap(a: Instant, b: Instant) -> Duration {
+    a.saturating_duration_since(b)
+        .max(b.saturating_duration_since(a))
 }
 
 /// Bound used when `Instant + Duration` overflows: about one year.
@@ -880,6 +924,68 @@ mod tests {
         let late = t0 + Duration::from_secs(1_000);
         assert_eq!(l.record(Adjust::Success, late), Transition::Desaturated);
         assert_eq!(l.reserve(late).wait(), Duration::ZERO);
+    }
+
+    /// Audit CON-001: slots handed out while saturated are still held when a
+    /// probe succeeds. The slots given after it fill the gaps between them,
+    /// never closer than one interval to any of them.
+    #[test]
+    fn slots_after_desaturation_keep_clear_of_held_ones() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        while l.stats().mode != ThrottleMode::Saturated {
+            slow_down(&l, t0);
+        }
+        // The probe and three requests held behind it, 30 s apart.
+        let probe = l.reserve(t0);
+        let now = t0 + probe.wait();
+        let held: Vec<_> = (0..3).map(|_| hold(&l, now)).collect();
+        let mut slots: Vec<Instant> = held.iter().map(|r| now + r.wait()).collect();
+        // The probe succeeds 3 s into its slot: the next slot comes back
+        // to 8 s, while the held slots stay where they are.
+        let ok = now + Duration::from_secs(3);
+        assert_eq!(l.record(Adjust::Success, ok), Transition::Desaturated);
+        let interval = l.stats().interval;
+        let new: Vec<_> = (0..12).map(|_| hold(&l, ok)).collect();
+        assert_eq!(new.first().map(Reservation::wait), Some(interval));
+        slots.extend(new.iter().map(|r| ok + r.wait()));
+        slots.sort();
+        for pair in slots.windows(2) {
+            let gap = pair[1].saturating_duration_since(pair[0]);
+            assert!(
+                gap >= interval,
+                "two slots {gap:?} apart (interval {interval:?})"
+            );
+        }
+        // Cancelled held slots are free again; only the probe, sent, stays.
+        drop(held);
+        drop(new);
+        assert_eq!(l.lock().pinned, vec![now]);
+    }
+
+    /// The exact slots after a desaturation: each new slot takes the first
+    /// gap at least one interval away from the held slots, and a slot
+    /// exactly one interval before a held one is not a conflict.
+    #[test]
+    fn slots_after_desaturation_fill_the_gaps() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        while l.stats().mode != ThrottleMode::Saturated {
+            slow_down(&l, t0);
+        }
+        let probe = l.reserve(t0);
+        let now = t0 + probe.wait();
+        let _held: Vec<_> = (0..3).map(|_| hold(&l, now)).collect();
+        let ok = now + Duration::from_secs(6);
+        assert_eq!(l.record(Adjust::Success, ok), Transition::Desaturated);
+        assert_eq!(l.stats().interval, Duration::from_secs(8));
+        let new: Vec<_> = (0..8).map(|_| hold(&l, ok)).collect();
+        let at: Vec<u64> = new
+            .iter()
+            .map(|r| (ok + r.wait()).saturating_duration_since(now).as_secs())
+            .collect();
+        // Held slots at 30, 60 and 90 s.
+        assert_eq!(at, [14, 22, 38, 46, 68, 76, 98, 106]);
     }
 
     /// A reservation refused for being too late takes nothing.
