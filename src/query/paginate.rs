@@ -12,6 +12,9 @@ use super::search::{Scored, Search, Searchable};
 use crate::endpoint::Endpoint;
 
 /// An endpoint that returns pages and can be re-issued at another offset.
+///
+/// Like [`Endpoint`], the trait is open, and a method added within 1.x
+/// always has a default.
 pub trait PagedEndpoint: Endpoint<Output = Page<Self::Item>> + Clone {
     /// Type of the items.
     type Item;

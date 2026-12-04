@@ -6,6 +6,20 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `guide` module: recipes for an artist's whole catalogue, tagging a CD
+  from its disc ID, and respecting the rate limit in a multi-threaded
+  service or across processes. The examples are compiled with the tests.
+
+### Changed
+
+- `Endpoint` and `PagedEndpoint` document that they stay open: a method
+  added within 1.x always has a default.
+- The CI compares the public API with the latest release
+  (`cargo semver-checks`), and a test pins the `Send`, `Sync` and `Unpin`
+  guarantees of the main public types.
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

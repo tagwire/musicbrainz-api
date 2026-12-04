@@ -1,8 +1,10 @@
 //! Client for the [MusicBrainz](https://musicbrainz.org) web
 //! service (WS/2).
 //!
-//! **Status: pre-release (0.1).** Lookup, browse and search of every
-//! MusicBrainz entity. The
+//! **Status: 0.x, heading for 1.0.** Lookup, browse and search of every
+//! MusicBrainz entity, collections, OAuth2 tokens and submissions. The
+//! [`guide`] has recipes (an artist's whole catalogue, tagging from a disc
+//! ID, rate limiting in a multi-threaded service); the
 //! [README](https://github.com/tagwire/musicbrainz-api#examples) has more
 //! examples: browse with automatic pagination, search, async, errors.
 //!
@@ -62,6 +64,7 @@ mod client;
 pub mod config;
 pub mod endpoint;
 mod error;
+pub mod guide;
 pub mod ids;
 pub mod model;
 mod pipeline;
