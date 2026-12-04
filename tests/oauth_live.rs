@@ -2,12 +2,13 @@
 //! `test.metabrainz.org`, never the main servers. Ignored by default.
 //!
 //! It needs the tokens of a test account, signed in once to an application
-//! registered on `test.metabrainz.org` (scope `musicbrainz:tag`), in a JSON
-//! file whose path is in `MB_TEST_OAUTH_FILE`:
+//! registered on `test.metabrainz.org` or `test.musicbrainz.org` (scope
+//! `tag`), in a JSON file whose path is in `MB_TEST_OAUTH_FILE`. `cargo
+//! xtask oauth-login` writes it:
 //!
 //! ```text
 //! {"client_id": "…", "client_secret": "…",
-//!  "access_token": "meba_…", "refresh_token": "meba_…"}
+//!  "access_token": "…", "refresh_token": "…"}
 //! ```
 //!
 //! ```text

@@ -1,6 +1,12 @@
-//! `cargo xtask oauth-login [--out <file>]`: signs the test account in once
-//! on `test.metabrainz.org` (authorization code grant) and writes its
+//! `cargo xtask oauth-login [--provider metabrainz|musicbrainz] [--out <file>]`:
+//! signs the test account in once (authorization code grant) and writes its
 //! tokens to a git-ignored JSON file, for `tests/oauth_live.rs`.
+//!
+//! The provider is where the application is registered:
+//! `test.metabrainz.org` (default; tokens start with `meba_`) or, for an
+//! application registered on `test.musicbrainz.org` itself, `musicbrainz`
+//! (type "Web application", so that the redirect URI may be
+//! `http://localhost:<port>/…`).
 //!
 //! The application's credentials come from the environment, never from
 //! the command line (shell history):
@@ -23,10 +29,37 @@ use serde::{Deserialize, Serialize};
 
 use crate::project;
 
-const AUTHORIZE: &str = "https://test.metabrainz.org/oauth2/authorize";
-const TOKEN: &str = "https://test.metabrainz.org/oauth2/token";
-/// What the live tests need.
-const SCOPES: &str = "musicbrainz:tag musicbrainz:rating musicbrainz:collection";
+/// Where the application is registered.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Provider {
+    MetaBrainz,
+    MusicBrainz,
+}
+
+impl Provider {
+    pub(crate) fn parse(s: &str) -> Option<Self> {
+        match s {
+            "metabrainz" => Some(Self::MetaBrainz),
+            "musicbrainz" => Some(Self::MusicBrainz),
+            _ => None,
+        }
+    }
+
+    const fn root(self) -> &'static str {
+        match self {
+            Self::MetaBrainz => "https://test.metabrainz.org",
+            Self::MusicBrainz => "https://test.musicbrainz.org",
+        }
+    }
+
+    /// What the live tests need.
+    const fn scopes(self) -> &'static str {
+        match self {
+            Self::MetaBrainz => "musicbrainz:tag musicbrainz:rating musicbrainz:collection",
+            Self::MusicBrainz => "tag rating collection",
+        }
+    }
+}
 
 /// The file read by `tests/oauth_live.rs`.
 #[derive(Serialize)]
@@ -55,7 +88,7 @@ struct TokenError {
     error_description: Option<String>,
 }
 
-pub(crate) fn run(out: &Path) -> Result<(), String> {
+pub(crate) fn run(provider: Provider, out: &Path) -> Result<(), String> {
     let git_ignored = out
         .file_name()
         .and_then(|n| n.to_str())
@@ -70,13 +103,18 @@ pub(crate) fn run(out: &Path) -> Result<(), String> {
     let client_secret = env("MB_OAUTH_CLIENT_SECRET")?;
     let redirect_uri = env("MB_OAUTH_REDIRECT_URI")?;
     let state = random_state();
-    let url = format!(
-        "{AUTHORIZE}?response_type=code&client_id={}&redirect_uri={}&scope={}&state={state}\
-         &approval_prompt=force",
+    let mut url = format!(
+        "{}/oauth2/authorize?response_type=code&client_id={}&redirect_uri={}&scope={}\
+         &state={state}&approval_prompt=force",
+        provider.root(),
         enc(&client_id),
         enc(&redirect_uri),
-        enc(SCOPES),
+        enc(provider.scopes()),
     );
+    if provider == Provider::MusicBrainz {
+        // Without it, MusicBrainz issues no refresh token.
+        url.push_str("&access_type=offline");
+    }
     eprintln!("Open this page, sign in with the TEST account and allow access:\n\n  {url}\n");
     open_browser(&url);
 
@@ -95,7 +133,7 @@ pub(crate) fn run(out: &Path) -> Result<(), String> {
         .get("code")
         .ok_or("no `code` in the redirect address")?;
 
-    let tokens = exchange(code, &client_id, &client_secret, &redirect_uri)?;
+    let tokens = exchange(provider, code, &client_id, &client_secret, &redirect_uri)?;
     let refresh_token = tokens
         .refresh_token
         .as_deref()
@@ -220,6 +258,7 @@ fn query_params(url: &str) -> HashMap<String, String> {
 }
 
 fn exchange(
+    provider: Provider,
     code: &str,
     client_id: &str,
     client_secret: &str,
@@ -230,7 +269,7 @@ fn exchange(
         .build()
         .into();
     let mut resp = agent
-        .post(TOKEN)
+        .post(format!("{}/oauth2/token", provider.root()))
         .header("user-agent", project::user_agent().as_str())
         .header("accept", "application/json")
         .send_form([
