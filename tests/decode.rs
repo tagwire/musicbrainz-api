@@ -412,7 +412,12 @@ fn error_fixtures() {
 
     let bad = std::fs::read(root.join("artist-invalid-inc.json")).unwrap();
     match parse_json::<Artist>(&RawResponse::new(400, Headers::new(), bad)).unwrap_err() {
-        Error::BadRequest { message, help } => {
+        Error::Status {
+            status: 400,
+            message,
+            help,
+            ..
+        } => {
             assert!(message.unwrap().contains("not a valid inc parameter"));
             assert!(help.is_some());
         }
@@ -435,7 +440,11 @@ fn error_fixtures() {
             assert!(err.unwrap_err().is_not_found(), "{name}");
         } else {
             match parse_json::<Artist>(&RawResponse::new(400, Headers::new(), body)).unwrap_err() {
-                Error::BadRequest { message, .. } => assert!(message.is_some(), "{name}"),
+                Error::Status {
+                    status: 400,
+                    message,
+                    ..
+                } => assert!(message.is_some(), "{name}"),
                 other => unreachable!("{name}: {other:?}"),
             }
         }

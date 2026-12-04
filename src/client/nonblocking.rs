@@ -410,13 +410,13 @@ impl<T: AsyncTransport, E: Entity> LookupBuilder<'_, Client<T>, E> {
     ///
     /// # Errors
     ///
-    /// Any [`Error`]; [`Error::NotFound`] if the MBID does not exist.
+    /// Any [`Error`]; a `404` ([`Error::is_not_found`]) if the MBID does not exist.
     pub async fn send(self) -> Result<E, Error> {
         self.client.execute(&self.endpoint).await
     }
 }
 
-impl<'c, T: AsyncTransport, E: Browsable> BrowseBuilder<'c, Client<T>, E> {
+impl<T: AsyncTransport, E: Browsable> BrowseBuilder<'_, Client<T>, E> {
     /// Fetches one page (API default size, 25, unless `limit` is set).
     ///
     /// # Errors
@@ -429,12 +429,12 @@ impl<'c, T: AsyncTransport, E: Browsable> BrowseBuilder<'c, Client<T>, E> {
     /// All the pages as a [`Stream`](futures_core::Stream), fetched one by
     /// one as it is polled (100 items per page unless `limit` is set). Ends
     /// after the first error.
-    pub fn pages(self) -> PageStream<'c, T, crate::query::Browse<E>>
+    pub fn pages(self) -> PageStream<T, crate::query::Browse<E>>
     where
-        E: Send + 'c,
+        E: Send,
     {
         PageStream {
-            client: self.client,
+            client: self.client.clone(),
             paginator: Paginator::new(self.endpoint.for_iteration()),
             in_flight: None,
         }
@@ -442,9 +442,9 @@ impl<'c, T: AsyncTransport, E: Browsable> BrowseBuilder<'c, Client<T>, E> {
 
     /// All the items as a [`Stream`](futures_core::Stream), page after page.
     /// Ends after the first error.
-    pub fn items(self) -> ItemStream<'c, T, crate::query::Browse<E>>
+    pub fn items(self) -> ItemStream<T, crate::query::Browse<E>>
     where
-        E: Send + 'c,
+        E: Send,
     {
         ItemStream {
             pages: self.pages(),
@@ -453,20 +453,20 @@ impl<'c, T: AsyncTransport, E: Browsable> BrowseBuilder<'c, Client<T>, E> {
     }
 }
 
-type PageFuture<'c, P> =
-    Pin<Box<dyn Future<Output = (P, Result<Page<<P as PagedEndpoint>::Item>, Error>)> + Send + 'c>>;
+type PageFuture<P> =
+    Pin<Box<dyn Future<Output = (P, Result<Page<<P as PagedEndpoint>::Item>, Error>)> + Send>>;
 
 /// Stream of the pages of a paginated request. See [`BrowseBuilder::pages`].
 /// Dropping it cancels the request in flight: a request still waiting for its
 /// rate-limiter slot gives the slot back, one already sent keeps it.
 #[must_use = "streams do nothing unless polled"]
-pub struct PageStream<'c, T: AsyncTransport, P: PagedEndpoint> {
-    client: &'c Client<T>,
+pub struct PageStream<T: AsyncTransport, P: PagedEndpoint> {
+    client: Client<T>,
     paginator: Paginator<P>,
-    in_flight: Option<PageFuture<'c, P>>,
+    in_flight: Option<PageFuture<P>>,
 }
 
-impl<T: AsyncTransport, P: PagedEndpoint> std::fmt::Debug for PageStream<'_, T, P> {
+impl<T: AsyncTransport, P: PagedEndpoint> std::fmt::Debug for PageStream<T, P> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("PageStream")
             .field("in_flight", &self.in_flight.is_some())
@@ -474,10 +474,10 @@ impl<T: AsyncTransport, P: PagedEndpoint> std::fmt::Debug for PageStream<'_, T, 
     }
 }
 
-impl<'c, T, P> Stream for PageStream<'c, T, P>
+impl<T, P> Stream for PageStream<T, P>
 where
-    T: AsyncTransport,
-    P: PagedEndpoint + Send + Sync + Unpin + 'c,
+    T: AsyncTransport + 'static,
+    P: PagedEndpoint + Send + Sync + Unpin + 'static,
     P::Item: Send,
 {
     type Item = Result<Page<P::Item>, Error>;
@@ -488,7 +488,7 @@ where
             let Some(request) = this.paginator.take() else {
                 return Poll::Ready(None);
             };
-            let client = this.client;
+            let client = this.client.clone();
             this.in_flight = Some(Box::pin(async move {
                 let result = client.execute(&request).await;
                 (request, result)
@@ -512,12 +512,12 @@ where
 
 /// Stream of the items of a paginated request. See [`BrowseBuilder::items`].
 #[must_use = "streams do nothing unless polled"]
-pub struct ItemStream<'c, T: AsyncTransport, P: PagedEndpoint> {
-    pages: PageStream<'c, T, P>,
+pub struct ItemStream<T: AsyncTransport, P: PagedEndpoint> {
+    pages: PageStream<T, P>,
     buffer: VecDeque<P::Item>,
 }
 
-impl<T: AsyncTransport, P: PagedEndpoint> std::fmt::Debug for ItemStream<'_, T, P> {
+impl<T: AsyncTransport, P: PagedEndpoint> std::fmt::Debug for ItemStream<T, P> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("ItemStream")
             .field("buffered", &self.buffer.len())
@@ -525,10 +525,10 @@ impl<T: AsyncTransport, P: PagedEndpoint> std::fmt::Debug for ItemStream<'_, T, 
     }
 }
 
-impl<'c, T, P> Stream for ItemStream<'c, T, P>
+impl<T, P> Stream for ItemStream<T, P>
 where
-    T: AsyncTransport,
-    P: PagedEndpoint + Send + Sync + Unpin + 'c,
+    T: AsyncTransport + 'static,
+    P: PagedEndpoint + Send + Sync + Unpin + 'static,
     P::Item: Send + Unpin,
 {
     type Item = Result<P::Item, Error>;
@@ -549,7 +549,7 @@ where
     }
 }
 
-impl<'c, T: AsyncTransport, E: Searchable> SearchBuilder<'c, Client<T>, E> {
+impl<T: AsyncTransport, E: Searchable> SearchBuilder<'_, Client<T>, E> {
     /// Fetches one page of results (API default size, 25, unless `limit` is set).
     ///
     /// # Errors
@@ -560,21 +560,21 @@ impl<'c, T: AsyncTransport, E: Searchable> SearchBuilder<'c, Client<T>, E> {
     }
 
     /// All the pages of results as a stream (100 per page unless `limit` is set).
-    pub fn pages(self) -> PageStream<'c, T, Search<E>>
+    pub fn pages(self) -> PageStream<T, Search<E>>
     where
-        E: Send + 'c,
+        E: Send,
     {
         PageStream {
-            client: self.client,
+            client: self.client.clone(),
             paginator: Paginator::new(self.endpoint.for_iteration()),
             in_flight: None,
         }
     }
 
     /// All the results as a stream, page after page.
-    pub fn items(self) -> ItemStream<'c, T, Search<E>>
+    pub fn items(self) -> ItemStream<T, Search<E>>
     where
-        E: Send + 'c,
+        E: Send,
     {
         ItemStream {
             pages: self.pages(),
@@ -623,7 +623,7 @@ impl<T: AsyncTransport> DiscLookupBuilder<'_, Client<T>> {
     }
 }
 
-impl<'c, T: AsyncTransport> GenresBuilder<'c, Client<T>> {
+impl<T: AsyncTransport> GenresBuilder<'_, Client<T>> {
     /// Fetches one page (API default size, 25, unless `limit` is set).
     ///
     /// # Errors
@@ -635,9 +635,9 @@ impl<'c, T: AsyncTransport> GenresBuilder<'c, Client<T>> {
 
     /// All the pages as a [`Stream`](futures_core::Stream) (100 genres per
     /// page unless `limit` is set). Ends after the first error.
-    pub fn pages(self) -> PageStream<'c, T, crate::query::AllGenres> {
+    pub fn pages(self) -> PageStream<T, crate::query::AllGenres> {
         PageStream {
-            client: self.client,
+            client: self.client.clone(),
             paginator: Paginator::new(self.endpoint.for_iteration()),
             in_flight: None,
         }
@@ -645,7 +645,7 @@ impl<'c, T: AsyncTransport> GenresBuilder<'c, Client<T>> {
 
     /// All the genres as a stream, page after page. Ends after the first
     /// error.
-    pub fn items(self) -> ItemStream<'c, T, crate::query::AllGenres> {
+    pub fn items(self) -> ItemStream<T, crate::query::AllGenres> {
         ItemStream {
             pages: self.pages(),
             buffer: VecDeque::new(),

@@ -6,6 +6,25 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (breaking)
+
+- `Error::BadRequest`, `Error::NotFound`, `Error::Unauthorized`,
+  `Error::Server` and `Error::UnexpectedStatus` are replaced by one
+  variant, `Error::Status { status, message, help, body_excerpt,
+  retry_after, .. }`, for every error status other than a rate-limit
+  refusal. `401` and `403` are no longer merged: `is_unauthorized()` (sign
+  in again) and `is_forbidden()` (missing scope) tell them apart, and
+  `status()` gives the code. `is_not_found()` and `is_retryable()` keep
+  their meaning.
+- Refused redirects (more than 5, an unusable `Location`, HTTPS to HTTP)
+  are `Error::Redirect { reason, .. }` instead of `Error::InvalidInput`.
+- Every struct variant of `Error` is `#[non_exhaustive]`: match them with
+  `{ .., }`, and fields can be added within a major version.
+- `Pages`, `Items`, `PageStream` and `ItemStream` lose their lifetime
+  parameter: they hold a clone of the client instead of a borrow, so a
+  function can return them and they can move to another thread or task
+  (`tokio::spawn`).
+
 ### Fixed
 
 - A deadline beyond the clock's range (`deadline(Duration::MAX)`) no longer

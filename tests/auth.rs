@@ -123,7 +123,7 @@ fn a_fixed_token_is_not_retried_and_public_requests_carry_none() {
         .include_private()
         .send()
         .unwrap_err();
-    assert!(matches!(err, Error::Unauthorized), "{err:?}");
+    assert!(err.is_unauthorized(), "{err:?}");
     assert_eq!(
         *t.seen.lock().unwrap(),
         [None, Some("Bearer fixed".to_owned())]

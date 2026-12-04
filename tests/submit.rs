@@ -82,7 +82,7 @@ fn a_submission_is_one_post() {
     c.submit(&TagVotes::new().upvote(nirvana(), ["grunge"]))
         .unwrap();
     let err = c.submit(&Ratings::new().rate(nirvana(), 60)).unwrap_err();
-    assert!(matches!(err, Error::BadRequest { .. }), "{err:?}");
+    assert!(matches!(err, Error::Status { status: 400, .. }), "{err:?}");
     let seen = t.seen.lock().unwrap();
     assert_eq!(seen.len(), 2);
     assert_eq!(seen[0].0, Method::Post);
@@ -109,7 +109,10 @@ fn a_long_collection_change_reports_each_request() {
     assert_eq!(outcome.succeeded, 50);
     assert_eq!(outcome.failed.len(), 1);
     assert_eq!(outcome.failed[0].0, 0..400);
-    assert!(matches!(outcome.failed[0].1, Error::BadRequest { .. }));
+    assert!(matches!(
+        outcome.failed[0].1,
+        Error::Status { status: 400, .. }
+    ));
     let seen = t.seen.lock().unwrap();
     assert_eq!(seen.len(), 2);
     assert!(

@@ -62,7 +62,7 @@ async fn reqwest_lookup_retry_and_limits() {
     );
     assert!(matches!(
         client.lookup(id).send().await,
-        Err(Error::BodyTooLarge { limit: 1_000 })
+        Err(Error::BodyTooLarge { limit: 1_000, .. })
     ));
 }
 

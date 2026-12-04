@@ -74,7 +74,11 @@ fn status_errors_are_mapped() {
     let c = client(&server, Throttle::disabled());
     assert!(c.lookup(nirvana()).send().unwrap_err().is_not_found());
     match c.lookup(nirvana()).send().unwrap_err() {
-        Error::BadRequest { message, .. } => assert_eq!(message.as_deref(), Some("Invalid inc")),
+        Error::Status {
+            status: 400,
+            message,
+            ..
+        } => assert_eq!(message.as_deref(), Some("Invalid inc")),
         other => unreachable!("{other:?}"),
     }
 }
@@ -109,7 +113,7 @@ fn body_limit_stops_reading() {
         .unwrap();
     assert!(matches!(
         c.lookup(nirvana()).send(),
-        Err(Error::BodyTooLarge { limit: 1_000 })
+        Err(Error::BodyTooLarge { limit: 1_000, .. })
     ));
 }
 

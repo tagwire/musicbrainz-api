@@ -16,6 +16,7 @@ const EXCERPT_LEN: usize = 512;
 pub enum Error {
     /// A value given by the caller was rejected locally, before sending.
     #[error("invalid {what}: {reason}")]
+    #[non_exhaustive]
     InvalidInput {
         /// What was invalid.
         what: &'static str,
@@ -57,42 +58,44 @@ pub enum Error {
         /// What ended the request: a refusal or the deadline.
         cause: RateLimitCause,
     },
-    /// 404: the object does not exist.
-    #[error("not found")]
-    NotFound,
-    /// 401 or 403: missing or rejected authentication.
-    #[error("unauthorized")]
-    Unauthorized,
     /// The [`TokenSource`](crate::auth::TokenSource) could not supply a
     /// token; nothing was sent.
     #[error("no OAuth token available: {0}")]
     Token(#[source] crate::auth::TokenError),
-    /// 400: the server rejected the request.
-    #[error("bad request{}", message.as_deref().map(|m| format!(": {m}")).unwrap_or_default())]
-    BadRequest {
-        /// `error` field of the response.
+    /// The server answered with an error status other than a rate-limit
+    /// refusal: `400`, `401`, `403`, `404`, a `5xx`, or any other
+    /// unexpected status. [`is_not_found`](Self::is_not_found),
+    /// [`is_unauthorized`](Self::is_unauthorized) and
+    /// [`is_forbidden`](Self::is_forbidden) name the common cases;
+    /// [`status`](Self::status) gives the code.
+    ///
+    /// A `401` means a missing, expired or rejected token (sign in again);
+    /// a `403`, a token without the needed scope (ask for other scopes).
+    #[error("{}", status_message(*status, message.as_deref()))]
+    #[non_exhaustive]
+    Status {
+        /// Status code.
+        status: u16,
+        /// `error` field of a JSON error body, if any.
         message: Option<String>,
-        /// `help` field of the response.
+        /// `help` field of a JSON error body, if any.
         help: Option<String>,
-    },
-    /// Other 5xx.
-    #[error("server error {status}")]
-    Server {
-        /// Status code.
-        status: u16,
-        /// `error` field of the response, if any.
-        message: Option<String>,
-    },
-    /// Any other unexpected status.
-    #[error("unexpected status {status}")]
-    UnexpectedStatus {
-        /// Status code.
-        status: u16,
         /// First bytes of the body.
         body_excerpt: String,
+        /// Delay requested by the server (`Retry-After`), if any.
+        retry_after: Option<Duration>,
+    },
+    /// A redirect was refused: more than 5 in a row, a `Location` that
+    /// cannot be followed, or a redirect from HTTPS to plain HTTP.
+    #[error("redirect refused: {reason}")]
+    #[non_exhaustive]
+    Redirect {
+        /// Why.
+        reason: String,
     },
     /// The response could not be decoded.
     #[error("cannot decode the response at `{path}`: {source}")]
+    #[non_exhaustive]
     Decode {
         /// Path of the failing value, e.g. `releases[3].media[0].tracks[7].length`.
         path: String,
@@ -104,6 +107,7 @@ pub enum Error {
     },
     /// The response body exceeded the configured limit.
     #[error("response body larger than {limit} bytes")]
+    #[non_exhaustive]
     BodyTooLarge {
         /// The limit, in bytes.
         limit: usize,
@@ -133,15 +137,38 @@ impl Error {
         match self {
             Self::Transport(e) => e.is_transient(),
             Self::RateLimited { .. } => true,
-            Self::Server { status, .. } => matches!(*status, 502..=504),
+            Self::Status { status, .. } => matches!(*status, 502..=504),
             _ => false,
         }
     }
 
-    /// Whether the object does not exist.
+    /// Whether the object does not exist (`404`).
     #[must_use]
     pub const fn is_not_found(&self) -> bool {
-        matches!(self, Self::NotFound)
+        matches!(self, Self::Status { status: 404, .. })
+    }
+
+    /// Whether the token was missing, expired or rejected (`401`): sign in
+    /// again.
+    #[must_use]
+    pub const fn is_unauthorized(&self) -> bool {
+        matches!(self, Self::Status { status: 401, .. })
+    }
+
+    /// Whether the token lacks the scope this request needs (`403`): ask
+    /// for other scopes.
+    #[must_use]
+    pub const fn is_forbidden(&self) -> bool {
+        matches!(self, Self::Status { status: 403, .. })
+    }
+
+    /// The HTTP status of an [`Error::Status`].
+    #[must_use]
+    pub const fn status(&self) -> Option<u16> {
+        match self {
+            Self::Status { status, .. } => Some(*status),
+            _ => None,
+        }
     }
 }
 
@@ -160,6 +187,21 @@ impl From<TransportError> for Error {
             TransportErrorKind::BodyTooLarge { limit } => Self::BodyTooLarge { limit },
             _ => Self::Transport(e),
         }
+    }
+}
+
+fn status_message(status: u16, message: Option<&str>) -> String {
+    let what = match status {
+        400 => "bad request".to_owned(),
+        401 => "unauthorized".to_owned(),
+        403 => "forbidden".to_owned(),
+        404 => "not found".to_owned(),
+        500..=599 => format!("server error {status}"),
+        _ => format!("unexpected status {status}"),
+    };
+    match message {
+        Some(m) => format!("{what}: {m}"),
+        None => what,
     }
 }
 
@@ -220,19 +262,18 @@ pub(crate) fn from_status(resp: &RawResponse) -> Error {
     let body: Option<ErrorBody> = serde_json::from_slice(&resp.body).ok();
     let (message, help) = body.map_or((None, None), |b| (b.error, b.help));
     match resp.status {
-        400 => Error::BadRequest { message, help },
-        401 | 403 => Error::Unauthorized,
-        404 => Error::NotFound,
         429 | 503 => Error::RateLimited {
             retry_after,
             saturated: false,
             scope: RateLimitScope::from_headers(&resp.headers),
             cause: RateLimitCause::Refused,
         },
-        status @ 500..=599 => Error::Server { status, message },
-        status => Error::UnexpectedStatus {
+        status => Error::Status {
             status,
+            message,
+            help,
             body_excerpt: excerpt(&resp.body),
+            retry_after,
         },
     }
 }
@@ -336,6 +377,43 @@ mod tests {
         assert_eq!(refused("soon"), None);
     }
 
+    /// Audit ARC-001: 401 and 403 are told apart, and every error status
+    /// keeps its code, the server's message and the start of the body.
+    #[test]
+    fn error_statuses_keep_their_code_and_body() {
+        let status = |code: u16, body: &[u8]| {
+            from_status(&RawResponse::new(code, Headers::new(), body.to_vec()))
+        };
+        let unauthorized = status(401, b"");
+        assert!(unauthorized.is_unauthorized() && !unauthorized.is_forbidden());
+        assert_eq!(unauthorized.to_string(), "unauthorized");
+        let forbidden = status(403, br#"{"error":"missing scope"}"#);
+        assert!(forbidden.is_forbidden() && !forbidden.is_unauthorized());
+        assert_eq!(forbidden.status(), Some(403));
+        assert_eq!(forbidden.to_string(), "forbidden: missing scope");
+        assert!(status(404, b"").is_not_found());
+        assert_eq!(status(500, b"").to_string(), "server error 500");
+        assert!(status(502, b"").is_retryable());
+        assert!(!status(500, b"").is_retryable());
+        match status(418, b"teapot") {
+            Error::Status {
+                status: 418,
+                body_excerpt,
+                ..
+            } => assert_eq!(body_excerpt, "teapot"),
+            other => unreachable!("{other:?}"),
+        }
+        assert_eq!(status(418, b"").to_string(), "unexpected status 418");
+        let headers: Headers = [("retry-after", "30")].into_iter().collect();
+        match from_status(&RawResponse::new(502, headers, Vec::new())) {
+            Error::Status { retry_after, .. } => {
+                assert_eq!(retry_after, Some(Duration::from_secs(30)));
+            }
+            other => unreachable!("{other:?}"),
+        }
+        assert_eq!(status(200, b"").status(), Some(200));
+    }
+
     #[test]
     fn maps_status_then_body() {
         let resp = RawResponse::new(
@@ -344,7 +422,12 @@ mod tests {
             br#"{"error":"Invalid inc","help":"see doc"}"#.to_vec(),
         );
         match from_status(&resp) {
-            Error::BadRequest { message, help } => {
+            Error::Status {
+                status: 400,
+                message,
+                help,
+                ..
+            } => {
                 assert_eq!(message.as_deref(), Some("Invalid inc"));
                 assert_eq!(help.as_deref(), Some("see doc"));
             }
