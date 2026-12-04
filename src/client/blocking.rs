@@ -418,13 +418,13 @@ impl<T: BlockingTransport, E: Entity> LookupBuilder<'_, BlockingClient<T>, E> {
     ///
     /// # Errors
     ///
-    /// Any [`Error`]; [`Error::NotFound`] if the MBID does not exist.
+    /// Any [`Error`]; a `404` ([`Error::is_not_found`]) if the MBID does not exist.
     pub fn send(self) -> Result<E, Error> {
         self.client.execute(&self.endpoint)
     }
 }
 
-impl<'c, T: BlockingTransport, E: Browsable> BrowseBuilder<'c, BlockingClient<T>, E> {
+impl<T: BlockingTransport, E: Browsable> BrowseBuilder<'_, BlockingClient<T>, E> {
     /// Fetches one page (API default size, 25, unless `limit` is set).
     ///
     /// # Errors
@@ -436,15 +436,15 @@ impl<'c, T: BlockingTransport, E: Browsable> BrowseBuilder<'c, BlockingClient<T>
 
     /// All the pages, fetched one by one as the iterator advances (100 items
     /// per page unless `limit` is set). Stops after the first error.
-    pub fn pages(self) -> Pages<'c, T, crate::query::Browse<E>> {
+    pub fn pages(self) -> Pages<T, crate::query::Browse<E>> {
         Pages {
-            client: self.client,
+            client: self.client.clone(),
             paginator: Paginator::new(self.endpoint.for_iteration()),
         }
     }
 
     /// All the items, page after page. Stops after the first error.
-    pub fn items(self) -> Items<'c, T, crate::query::Browse<E>> {
+    pub fn items(self) -> Items<T, crate::query::Browse<E>> {
         Items {
             pages: self.pages(),
             buffer: std::collections::VecDeque::new(),
@@ -456,12 +456,12 @@ impl<'c, T: BlockingTransport, E: Browsable> BrowseBuilder<'c, BlockingClient<T>
 /// [`BrowseBuilder::pages`].
 #[derive(Debug)]
 #[must_use = "iterators do nothing unless consumed"]
-pub struct Pages<'c, T: BlockingTransport, P> {
-    client: &'c BlockingClient<T>,
+pub struct Pages<T: BlockingTransport, P> {
+    client: BlockingClient<T>,
     paginator: Paginator<P>,
 }
 
-impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Pages<'_, T, P> {
+impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Pages<T, P> {
     type Item = Result<Page<P::Item>, Error>;
 
     fn next(&mut self) -> Option<Self::Item> {
@@ -476,12 +476,12 @@ impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Pages<'_, T, P> {
 /// [`BrowseBuilder::items`].
 #[derive(Debug)]
 #[must_use = "iterators do nothing unless consumed"]
-pub struct Items<'c, T: BlockingTransport, P: PagedEndpoint> {
-    pages: Pages<'c, T, P>,
+pub struct Items<T: BlockingTransport, P: PagedEndpoint> {
+    pages: Pages<T, P>,
     buffer: std::collections::VecDeque<P::Item>,
 }
 
-impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Items<'_, T, P> {
+impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Items<T, P> {
     type Item = Result<P::Item, Error>;
 
     fn next(&mut self) -> Option<Self::Item> {
@@ -497,7 +497,7 @@ impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Items<'_, T, P> {
     }
 }
 
-impl<'c, T: BlockingTransport, E: Searchable> SearchBuilder<'c, BlockingClient<T>, E> {
+impl<T: BlockingTransport, E: Searchable> SearchBuilder<'_, BlockingClient<T>, E> {
     /// Fetches one page of results (API default size, 25, unless `limit` is set).
     ///
     /// # Errors
@@ -508,15 +508,15 @@ impl<'c, T: BlockingTransport, E: Searchable> SearchBuilder<'c, BlockingClient<T
     }
 
     /// All the pages of results (100 per page unless `limit` is set).
-    pub fn pages(self) -> Pages<'c, T, Search<E>> {
+    pub fn pages(self) -> Pages<T, Search<E>> {
         Pages {
-            client: self.client,
+            client: self.client.clone(),
             paginator: Paginator::new(self.endpoint.for_iteration()),
         }
     }
 
     /// All the results, page after page.
-    pub fn items(self) -> Items<'c, T, Search<E>> {
+    pub fn items(self) -> Items<T, Search<E>> {
         Items {
             pages: self.pages(),
             buffer: std::collections::VecDeque::new(),
@@ -561,7 +561,7 @@ impl<T: BlockingTransport> DiscLookupBuilder<'_, BlockingClient<T>> {
     }
 }
 
-impl<'c, T: BlockingTransport> GenresBuilder<'c, BlockingClient<T>> {
+impl<T: BlockingTransport> GenresBuilder<'_, BlockingClient<T>> {
     /// Fetches one page (API default size, 25, unless `limit` is set).
     ///
     /// # Errors
@@ -573,15 +573,15 @@ impl<'c, T: BlockingTransport> GenresBuilder<'c, BlockingClient<T>> {
 
     /// All the pages (100 genres per page unless `limit` is set). Stops
     /// after the first error.
-    pub fn pages(self) -> Pages<'c, T, crate::query::AllGenres> {
+    pub fn pages(self) -> Pages<T, crate::query::AllGenres> {
         Pages {
-            client: self.client,
+            client: self.client.clone(),
             paginator: Paginator::new(self.endpoint.for_iteration()),
         }
     }
 
     /// All the genres, page after page. Stops after the first error.
-    pub fn items(self) -> Items<'c, T, crate::query::AllGenres> {
+    pub fn items(self) -> Items<T, crate::query::AllGenres> {
         Items {
             pages: self.pages(),
             buffer: std::collections::VecDeque::new(),

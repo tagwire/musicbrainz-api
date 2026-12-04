@@ -405,21 +405,18 @@ impl Call {
         };
         self.redirects = self.redirects.saturating_add(1);
         if self.redirects > MAX_REDIRECTS {
-            return self.finish(Err(Error::InvalidInput {
-                what: "redirect",
+            return self.finish(Err(Error::Redirect {
                 reason: format!("more than {MAX_REDIRECTS} redirects"),
             }));
         }
         let Some(target) = resolve(&self.request.url, location) else {
-            return self.finish(Err(Error::InvalidInput {
-                what: "redirect",
+            return self.finish(Err(Error::Redirect {
                 reason: "unsupported Location header".to_owned(),
             }));
         };
         let was_https = self.request.url.starts_with("https://");
         if was_https && !target.starts_with("https://") {
-            return self.finish(Err(Error::InvalidInput {
-                what: "redirect",
+            return self.finish(Err(Error::Redirect {
                 reason: "refusing to leave HTTPS".to_owned(),
             }));
         }
@@ -1018,25 +1015,13 @@ mod tests {
             Method::Get,
             vec![Resp(302, &[("location", "http://musicbrainz.org/x")])],
         );
-        assert!(matches!(
-            r.result,
-            Err(Error::InvalidInput {
-                what: "redirect",
-                ..
-            })
-        ));
+        assert!(matches!(r.result, Err(Error::Redirect { .. })));
 
         let loop_script = (0..7)
             .map(|_| Resp(302, &[("location", "/again")]))
             .collect();
         let r = run(settings(), Method::Get, loop_script);
-        assert!(matches!(
-            r.result,
-            Err(Error::InvalidInput {
-                what: "redirect",
-                ..
-            })
-        ));
+        assert!(matches!(r.result, Err(Error::Redirect { .. })));
         assert_eq!(r.sent.len(), 6);
     }
 
@@ -1181,10 +1166,7 @@ mod tests {
             vec![Resp(401, &[]), Resp(401, &[])],
         );
         let resp = r.result.unwrap();
-        assert!(matches!(
-            crate::error::from_status(&resp),
-            Error::Unauthorized
-        ));
+        assert!(crate::error::from_status(&resp).is_unauthorized());
         assert_eq!(r.sent.len(), 2);
         assert_eq!(*source.rejected.lock().unwrap(), ["t1"]);
     }

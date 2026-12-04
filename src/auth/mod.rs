@@ -62,7 +62,7 @@ pub trait TokenSource: Send + Sync + 'static {
     /// The server refused `token` with a `401`. Returns `true` when a
     /// different token is now available, in which case the request is
     /// retried once; `false` (the default) gives up with
-    /// [`Error::Unauthorized`](crate::Error::Unauthorized).
+    /// an [`Error::Status`](crate::Error::Status) `401`.
     fn rejected(&self, token: &SecretString) -> bool {
         let _ = token;
         false
