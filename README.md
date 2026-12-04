@@ -438,7 +438,7 @@ A `503` comes from one of two limits, and the error tells which one in
   Lidarr, media servers…), several processes of your own (enable
   `cross-process`), or an IPv4 address shared by your Internet provider.
 
-In both cases the crate slows down. When the refusals persist even at the
+In every case the crate slows down. When the refusals persist even at the
 slowest rate, it only sends spaced probe requests until they stop, and
 reports `Error::RateLimited { saturated: true, .. }`.
 
@@ -450,7 +450,7 @@ reports `Error::RateLimited { saturated: true, .. }`.
 | `ureq` | ✅ | Blocking transport based on `ureq` (rustls) |
 | `async` | | Async `Client` and the `AsyncTransport` trait, without implementation |
 | `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
-| `tracing` | | Rate-limiter events; never tokens nor bodies |
+| `tracing` | | Rate-limiter events under the `musicbrainz_api::throttle` target; never tokens nor bodies |
 | `cross-process` | | Rate shared between the processes of a machine (locked file) |
 | `submit` | | Submissions: tags, ratings, barcodes, ISRCs, collection contents |
 | `oauth` | | `RefreshingToken`: access tokens renewed with their refresh token |
@@ -464,6 +464,18 @@ example to keep the blocking client and enable `tracing`:
 [dependencies]
 musicbrainz-api = { version = "0.3", features = ["tracing"] }
 ```
+
+With `tracing`, the rate limiter emits these events under the
+`musicbrainz_api::throttle` target (no spans):
+
+| Event | Level | Fields |
+|---|---|---|
+| `throttle.refused` | debug | `scope`, `zone` |
+| `throttle.slowdown` | warn | `interval_ms` |
+| `throttle.recovered` | info | `interval_ms` |
+| `throttle.saturated` | warn | `probe_interval_s` |
+| `throttle.desaturated` | info | |
+| cross-process coordination unavailable | warn | `path`, `error` |
 
 ## Minimum Supported Rust Version
 

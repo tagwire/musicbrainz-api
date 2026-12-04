@@ -7,4 +7,7 @@ exclude_re = [
     'cross_process.rs.*delete ! in SlotFile::reserve',
     # A read error other than end-of-file cannot be provoked on a regular file.
     'cross_process.rs.*match guard e.kind\(\) == std::io::ErrorKind::UnexpectedEof with true',
+    # Pruning given-back or pinned slots that end exactly now: a slot is never
+    # before `now` anyway, so keeping them one more call changes nothing.
+    'limiter.rs.*replace > with >= in Limiter::reserve_within',
 ]

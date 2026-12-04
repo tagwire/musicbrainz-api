@@ -70,6 +70,9 @@ enum State {
     Finished,
 }
 
+/// Deadline used when `start + limit` overflows: about a hundred years.
+const FAR_DEADLINE: Duration = Duration::from_secs(100 * 365 * 24 * 3600);
+
 /// One request in progress.
 #[derive(Debug)]
 pub(crate) struct Call {
@@ -104,7 +107,12 @@ impl Call {
         start: Instant,
         limit: Duration,
     ) -> Self {
-        let deadline = start.checked_add(limit).unwrap_or(start);
+        // A deadline beyond the clock's range (`Duration::MAX` for "no
+        // deadline") is far in the future, never already expired.
+        let deadline = start
+            .checked_add(limit)
+            .or_else(|| start.checked_add(FAR_DEADLINE))
+            .unwrap_or(start);
         let rng = RandomState::new().hash_one(start) | 1;
         Self {
             shared,
@@ -835,6 +843,17 @@ mod tests {
         let r = run(s, Method::Get, script);
         assert!(r.elapsed < Duration::from_secs(3), "{:?}", r.elapsed);
         assert!(matches!(r.result, Err(Error::RateLimited { .. })));
+    }
+
+    #[test]
+    fn an_unbounded_deadline_does_not_expire() {
+        let s = Settings {
+            deadline: Duration::MAX,
+            ..settings()
+        };
+        let r = run(s, Method::Get, vec![Scripted::Json(200, "{}")]);
+        assert_eq!(r.sent.len(), 1);
+        assert!(r.result.is_ok(), "{:?}", r.result.err());
     }
 
     /// Puts the shared limiter in saturation (ADR-025).

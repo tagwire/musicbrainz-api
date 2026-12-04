@@ -6,6 +6,18 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- A deadline beyond the clock's range (`deadline(Duration::MAX)`) no longer
+  makes every request fail at once with `NoSlotBeforeDeadline`: it is taken
+  as a deadline far in the future.
+- When a probe ends a saturation, the slots handed out next keep at least
+  one interval away from the slots still held from the saturation, instead
+  of possibly falling a few milliseconds from one of them.
+- Documentation: supported versions in `SECURITY.md`, the `tracing`
+  feature (its events are now listed in the README), the fate of the slot
+  when a `PageStream` is dropped, and the fixture recording command.
+
 ### Added
 
 - `guide` module: recipes for an artist's whole catalogue, tagging a CD
