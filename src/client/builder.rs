@@ -115,9 +115,34 @@ impl<K, T, U> ClientBuilder<K, T, U> {
         self
     }
 
-    /// OAuth2 bearer token, sent only to requests that need it.
+    /// A fixed OAuth2 bearer token, sent only to requests that need it.
+    ///
+    /// Replaces any [`token_source`](Self::token_source).
     pub fn oauth_token(mut self, token: SecretString) -> Self {
-        self.settings.token = Some(token);
+        self.settings.auth = Some(crate::auth::Auth::fixed(token));
+        self
+    }
+
+    /// Where the OAuth2 bearer token comes from, asked before each request
+    /// that needs it (see [`TokenSource`](crate::auth::TokenSource)).
+    ///
+    /// Replaces any [`oauth_token`](Self::oauth_token).
+    pub fn token_source(mut self, source: impl crate::auth::TokenSource) -> Self {
+        self.settings.auth = Some(crate::auth::Auth::from_source(Arc::new(source)));
+        self
+    }
+
+    /// An OAuth2 token renewed by the client itself, with the refresh
+    /// token, shortly before it expires and after a `401` (see
+    /// [`RefreshingToken`](crate::auth::RefreshingToken)).
+    ///
+    /// Replaces any [`oauth_token`](Self::oauth_token) or
+    /// [`token_source`](Self::token_source). `build()` fails when the token
+    /// endpoint cannot be derived from the server (see
+    /// [`RefreshingToken::token_url`](crate::auth::RefreshingToken::token_url)).
+    #[cfg(feature = "oauth")]
+    pub fn refreshing_token(mut self, token: crate::auth::RefreshingToken) -> Self {
+        self.settings.auth = Some(crate::auth::Auth::refreshing(token));
         self
     }
 

@@ -148,6 +148,58 @@ mod tests {
     }
 
     #[test]
+    fn user_includes_need_a_token_before_sending() {
+        let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse().unwrap();
+        let ep = Lookup::new(nirvana)
+            .with(ArtistInc::UserRatings)
+            .with(ArtistInc::Tags)
+            .with(ArtistInc::UserGenres)
+            .with(ArtistInc::UserTags);
+        assert_eq!(ep.auth(), AuthRequirement::Required);
+        assert!(matches!(
+            build_request(&settings(), &ep),
+            Err(Error::Config(crate::config::ConfigError::MissingToken))
+        ));
+        let mut with_token = settings();
+        with_token.auth = Some(crate::auth::Auth::fixed(crate::config::SecretString::new(
+            "t",
+        )));
+        assert_eq!(
+            build_request(&with_token, &ep).unwrap().url,
+            "https://musicbrainz.org/ws/2/artist/5b11f4ce-a62d-471e-81fc-a69a8278c7da?inc=tags+user-tags+user-ratings+user-genres&fmt=json"
+        );
+        assert_eq!(
+            Lookup::new(nirvana).with(ArtistInc::Tags).auth(),
+            AuthRequirement::None
+        );
+    }
+
+    #[test]
+    fn release_collections_need_a_token_only_for_private_ones() {
+        let release: Mbid<Release> = "b3b7e934-445b-4c68-a097-730c6a6d47e6".parse().unwrap();
+        let public = Lookup::new(release).with(ReleaseInc::Collections);
+        assert_eq!(public.auth(), AuthRequirement::None);
+        assert_eq!(
+            build_request(&settings(), &public).unwrap().url,
+            "https://musicbrainz.org/ws/2/release/b3b7e934-445b-4c68-a097-730c6a6d47e6?inc=collections&fmt=json"
+        );
+        let private = Lookup::new(release).with(ReleaseInc::UserCollections);
+        assert_eq!(private.auth(), AuthRequirement::Required);
+        assert!(matches!(
+            build_request(&settings(), &private),
+            Err(Error::Config(crate::config::ConfigError::MissingToken))
+        ));
+        let mut with_token = settings();
+        with_token.auth = Some(crate::auth::Auth::fixed(crate::config::SecretString::new(
+            "t",
+        )));
+        assert_eq!(
+            build_request(&with_token, &private).unwrap().url,
+            "https://musicbrainz.org/ws/2/release/b3b7e934-445b-4c68-a097-730c6a6d47e6?inc=user-collections&fmt=json"
+        );
+    }
+
+    #[test]
     fn exact_urls_and_filter_checks() {
         let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse().unwrap();
         let ep = Lookup::new(nirvana)

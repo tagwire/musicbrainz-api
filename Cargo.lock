@@ -2029,10 +2029,12 @@ name = "xtask"
 version = "0.0.0"
 dependencies = [
  "musicbrainz-api",
+ "percent-encoding",
  "roxmltree",
  "serde",
  "serde_json",
  "toml",
+ "ureq",
 ]
 
 [[package]]

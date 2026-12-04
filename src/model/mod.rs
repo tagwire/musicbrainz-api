@@ -32,7 +32,7 @@ pub use artist::{Area, Artist, Genre};
 pub use cdstub::{CdStub, CdStubTrack};
 pub use codes::{CountryCode, LanguageCode, ScriptCode};
 pub use collection::Collection;
-pub use common::{Alias, GenreTag, LifeSpan, Rating, Tag};
+pub use common::{Alias, GenreTag, LifeSpan, Rating, Tag, UserGenre, UserRating, UserTag};
 pub use credit::{ArtistCredit, credit_string};
 pub use date::PartialDate;
 pub use linked::{Coordinates, Event, Instrument, Place, Series, Url, Work, WorkAttribute};

@@ -112,6 +112,42 @@ pub struct GenreTag {
     pub count: i32,
 }
 
+/// One of the authenticated user's own tags (`inc=user-tags`): only the
+/// tags they voted for.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UserTag {
+    /// Tag name.
+    pub name: String,
+}
+
+/// One of the authenticated user's own genres (`inc=user-genres`): only
+/// the genres they voted for.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UserGenre {
+    /// MBID of the genre.
+    pub id: Mbid<super::Genre>,
+    /// Genre name.
+    pub name: String,
+    /// Disambiguation comment.
+    #[serde(
+        default,
+        deserialize_with = "empty_as_none",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disambiguation: Option<String>,
+}
+
+/// The authenticated user's own rating (`inc=user-ratings`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UserRating {
+    /// 0 to 100, in steps of 20 (one star); `None` when not rated.
+    #[serde(default)]
+    pub value: Option<u8>,
+}
+
 /// Average rating of an entity.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]

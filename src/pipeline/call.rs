@@ -11,7 +11,8 @@ use std::time::{Duration, Instant, SystemTime};
 use super::Shared;
 use super::mb_policy::MbPolicy;
 use super::retry::parse_retry_after;
-use crate::config::{RateLimitInfo, RateLimitScope, Timeouts};
+use crate::auth::Auth;
+use crate::config::{RateLimitInfo, RateLimitScope, SecretString, Timeouts};
 use crate::error::{Error, RateLimitCause};
 use crate::throttle::{Adjust, Outcome, Policy, Reservation, ThrottleMode, Transition};
 use crate::transport::{HttpRequest, Method, RawResponse, TransportError, TransportErrorKind};
@@ -63,6 +64,9 @@ enum State {
     Waiting(Reservation),
     /// Request handed to the transport.
     InFlight,
+    /// Token renewal handed to the transport (`oauth`).
+    #[cfg(feature = "oauth")]
+    Renewing(crate::auth::oauth::Lease),
     Finished,
 }
 
@@ -80,6 +84,14 @@ pub(crate) struct Call {
     zone: Option<String>,
     deadline: Instant,
     rng: u64,
+    /// Token source of an authenticated request; `None` for a public one,
+    /// and dropped when a redirect leaves the origin.
+    auth: Option<Auth>,
+    /// Token of the attempt in flight, to tell the source which one a
+    /// `401` rejected.
+    sent_token: Option<SecretString>,
+    /// The single retry after a `401` (ADR-023) was used.
+    auth_retried: bool,
 }
 
 impl Call {
@@ -88,6 +100,7 @@ impl Call {
     pub(crate) fn new(
         shared: Arc<Shared>,
         request: HttpRequest,
+        auth: Option<Auth>,
         start: Instant,
         limit: Duration,
     ) -> Self {
@@ -103,6 +116,9 @@ impl Call {
             zone: None,
             deadline,
             rng,
+            auth,
+            sent_token: None,
+            auth_retried: false,
         }
     }
 
@@ -122,6 +138,21 @@ impl Call {
             }
             (State::InFlight, Event::Response(resp)) => self.on_response(resp, clock),
             (State::InFlight, Event::TransportError(err)) => self.on_transport_error(err, clock),
+            #[cfg(feature = "oauth")]
+            (State::Renewing(lease), Event::Response(resp)) => {
+                let renewed = lease.complete(&resp, clock);
+                drop(lease);
+                match renewed {
+                    Ok(()) => self.reserve(clock),
+                    Err(e) => self.finish(Err(Error::Token(e))),
+                }
+            }
+            #[cfg(feature = "oauth")]
+            (State::Renewing(lease), Event::TransportError(err)) => {
+                drop(lease);
+                let e = crate::auth::TokenError::msg(format!("token renewal failed: {err}"));
+                self.finish(Err(Error::Token(e)))
+            }
             (_, _) => self.finish(Err(Error::InvalidInput {
                 what: "call",
                 reason: "event received in an unexpected state".to_owned(),
@@ -139,6 +170,10 @@ impl Call {
         if now >= self.deadline {
             let err = self.rate_limited(None, RateLimitCause::NoSlotBeforeDeadline);
             return self.finish(Err(err));
+        }
+        #[cfg(feature = "oauth")]
+        if let Some(step) = self.renew_if_due(clock) {
+            return step;
         }
         let Some(limiter) = &self.shared.limiter else {
             return self.send(now);
@@ -160,6 +195,19 @@ impl Call {
     }
 
     fn send(&mut self, now: Instant) -> Step {
+        let mut request = self.request.clone();
+        if let Some(auth) = &self.auth {
+            // Asked at each attempt: a source may have a newer token.
+            match auth.source.token() {
+                Ok(token) => {
+                    request
+                        .headers
+                        .push(("authorization", format!("Bearer {}", token.expose())));
+                    self.sent_token = Some(token);
+                }
+                Err(e) => return self.finish(Err(Error::Token(e))),
+            }
+        }
         self.attempts = self.attempts.saturating_add(1);
         self.state = State::InFlight;
         let settings = &self.shared.settings;
@@ -167,7 +215,58 @@ impl Call {
         let timeouts = settings
             .timeouts
             .total(settings.timeouts.total_timeout().min(remaining));
-        Step::Send(self.request.clone(), timeouts)
+        Step::Send(request, timeouts)
+    }
+
+    /// Renews the token first when it is about to expire or was rejected
+    /// (ADR-023). The renewal goes to the token endpoint, outside the web
+    /// service's rate limit, and is not one of the retry policy's attempts.
+    #[cfg(feature = "oauth")]
+    fn renew_if_due(&mut self, clock: Clock) -> Option<Step> {
+        use crate::auth::TokenError;
+        use crate::auth::oauth::Acquire;
+        let renewal = self.auth.as_ref()?.renewal.clone()?;
+        let now = clock.mono;
+        match renewal.acquire(&self.shared.settings, clock) {
+            Acquire::Ready => None,
+            Acquire::Failed(e) => Some(self.finish(Err(Error::Token(e)))),
+            Acquire::Wait(d) => {
+                if now.checked_add(d).is_none_or(|t| t >= self.deadline) {
+                    let e = TokenError::msg("the token was still being renewed at the deadline");
+                    return Some(self.finish(Err(Error::Token(e))));
+                }
+                self.state = State::Reserve;
+                Some(Step::Wait(d))
+            }
+            Acquire::Renew(request, lease) => {
+                self.state = State::Renewing(lease);
+                let settings = &self.shared.settings;
+                let remaining = self.deadline.saturating_duration_since(now);
+                let timeouts = settings
+                    .timeouts
+                    .total(settings.timeouts.total_timeout().min(remaining));
+                Some(Step::Send(request, timeouts))
+            }
+        }
+    }
+
+    /// A `401` on an authenticated request: retried once, through the
+    /// limiter, when the source has another token (ADR-023). The server
+    /// rejects before processing, so this holds for writes too.
+    fn retry_unauthorized(&mut self, clock: Clock) -> Option<Step> {
+        if self.auth_retried {
+            return None;
+        }
+        let auth = self.auth.as_ref()?;
+        let token = self.sent_token.take()?;
+        if !auth.source.rejected(&token) {
+            return None;
+        }
+        self.auth_retried = true;
+        // Not one of the retry policy's attempts.
+        self.attempts = self.attempts.saturating_sub(1);
+        self.state = State::Reserve;
+        Some(self.reserve(clock))
     }
 
     fn on_response(&mut self, resp: RawResponse, clock: Clock) -> Step {
@@ -177,6 +276,20 @@ impl Call {
             .and_then(|v| parse_retry_after(v, clock.wall));
         if matches!(resp.status, 301 | 302 | 303 | 307 | 308) {
             return self.on_redirect(resp, clock);
+        }
+        if resp.status == 401 {
+            self.report(
+                Outcome {
+                    status: resp.status,
+                    retry_after: None,
+                },
+                None,
+                clock.mono,
+            );
+            if let Some(step) = self.retry_unauthorized(clock) {
+                return step;
+            }
+            return self.finish(Ok(resp));
         }
         let retry = self.shared.settings.retry;
         let capped = retry_after.map(|d| d.min(retry.max_retry_after));
@@ -304,7 +417,7 @@ impl Call {
         }
         if origin(&target) != origin(&self.request.url) {
             // Credentials never follow a redirect to another host.
-            self.request.headers.retain(|(n, _)| *n != "authorization");
+            self.auth = None;
         }
         if resp.status == 303 {
             self.request.method = Method::Get;
@@ -433,11 +546,15 @@ mod tests {
     use std::sync::Mutex;
 
     use super::*;
-    use crate::config::{Contact, SecretString, Settings, Throttle, UserAgent};
+    use crate::auth::{TokenError, TokenSource};
+    use crate::config::{Contact, Settings, Throttle, UserAgent};
     use crate::pipeline::RetryPolicy;
+    use crate::transport::Headers;
 
     enum Scripted {
         Resp(u16, &'static [(&'static str, &'static str)]),
+        #[cfg_attr(not(feature = "oauth"), allow(dead_code, reason = "oauth tests"))]
+        Json(u16, &'static str),
         Fail(TransportErrorKind),
     }
 
@@ -471,15 +588,26 @@ mod tests {
         script: Vec<Scripted>,
         start: Instant,
     ) -> Run {
+        let auth = Auth::fixed(SecretString::new("t"));
+        run_auth(shared, method, script, start, Some(auth))
+    }
+
+    fn run_auth(
+        shared: &Arc<Shared>,
+        method: Method,
+        script: Vec<Scripted>,
+        start: Instant,
+        auth: Option<Auth>,
+    ) -> Run {
         let mut script: VecDeque<_> = script.into();
         let request = HttpRequest {
             method,
             url: "https://musicbrainz.org/ws/2/artist/x?fmt=json".to_owned(),
-            headers: vec![("authorization", "Bearer t".to_owned())],
+            headers: vec![],
             body: None,
         };
         let limit = shared.settings.deadline;
-        let mut call = Call::new(Arc::clone(shared), request, start, limit).with_seed(42);
+        let mut call = Call::new(Arc::clone(shared), request, auth, start, limit).with_seed(42);
         let mut now = start;
         let wall = SystemTime::UNIX_EPOCH;
         let mut sent = vec![];
@@ -498,6 +626,9 @@ mod tests {
                             headers.iter().copied().collect(),
                             Vec::new(),
                         )),
+                        Scripted::Json(status, body) => {
+                            Event::Response(RawResponse::new(status, Headers::new(), body.into()))
+                        }
                         Scripted::Fail(kind) => {
                             Event::TransportError(TransportError::new(kind, None))
                         }
@@ -968,6 +1099,113 @@ mod tests {
         );
     }
 
+    /// Hands out `t1`, then `t2` once `t1` is rejected; counts the calls.
+    #[derive(Default)]
+    struct Rotating {
+        rejected: Mutex<Vec<String>>,
+        renew: bool,
+    }
+
+    impl TokenSource for Rotating {
+        fn token(&self) -> Result<SecretString, TokenError> {
+            let n = self.rejected.lock().unwrap().len();
+            Ok(SecretString::new(format!("t{}", n + 1)))
+        }
+
+        fn rejected(&self, token: &SecretString) -> bool {
+            self.rejected
+                .lock()
+                .unwrap()
+                .push(token.expose().to_owned());
+            self.renew
+        }
+    }
+
+    fn run_with(source: Arc<Rotating>, method: Method, script: Vec<Scripted>) -> Run {
+        let shared = Arc::new(Shared::new(settings()));
+        run_auth(
+            &shared,
+            method,
+            script,
+            Instant::now(),
+            Some(Auth::from_source(source)),
+        )
+    }
+
+    #[test]
+    fn a_401_is_retried_once_with_a_new_token_through_the_limiter() {
+        let source = Arc::new(Rotating {
+            renew: true,
+            ..Rotating::default()
+        });
+        // A write, too: the server refuses before processing.
+        let r = run_with(
+            Arc::clone(&source),
+            Method::Post,
+            vec![Resp(401, &[]), Resp(200, &[])],
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+        assert_eq!(r.sent[0].1.header("authorization"), Some("Bearer t1"));
+        assert_eq!(r.sent[1].1.header("authorization"), Some("Bearer t2"));
+        assert_eq!(*source.rejected.lock().unwrap(), ["t1"]);
+        // The retry waited for its slot like any other request.
+        assert!(r.sent[1].0 - r.sent[0].0 >= Duration::from_millis(1100));
+
+        // Only once: a second 401 is final.
+        let source = Arc::new(Rotating {
+            renew: true,
+            ..Rotating::default()
+        });
+        let r = run_with(
+            Arc::clone(&source),
+            Method::Get,
+            vec![Resp(401, &[]), Resp(401, &[])],
+        );
+        let resp = r.result.unwrap();
+        assert!(matches!(
+            crate::error::from_status(&resp),
+            Error::Unauthorized
+        ));
+        assert_eq!(r.sent.len(), 2);
+        assert_eq!(*source.rejected.lock().unwrap(), ["t1"]);
+    }
+
+    #[test]
+    fn a_401_is_final_when_the_source_has_nothing_new() {
+        let source = Arc::new(Rotating::default());
+        let r = run_with(Arc::clone(&source), Method::Get, vec![Resp(401, &[])]);
+        assert_eq!(r.result.unwrap().status, 401);
+        assert_eq!(r.sent.len(), 1);
+        assert_eq!(*source.rejected.lock().unwrap(), ["t1"]);
+
+        // A public request has no token to renew.
+        let shared = Arc::new(Shared::new(settings()));
+        let r = run_auth(
+            &shared,
+            Method::Get,
+            vec![Resp(401, &[])],
+            Instant::now(),
+            None,
+        );
+        assert_eq!(r.sent.len(), 1);
+        assert_eq!(r.sent[0].1.header("authorization"), None);
+    }
+
+    #[test]
+    fn a_failing_source_sends_nothing() {
+        struct Broken;
+        impl TokenSource for Broken {
+            fn token(&self) -> Result<SecretString, TokenError> {
+                Err(TokenError::msg("signed out"))
+            }
+        }
+        let shared = Arc::new(Shared::new(settings()));
+        let auth = Auth::from_source(Arc::new(Broken));
+        let r = run_auth(&shared, Method::Get, vec![], Instant::now(), Some(auth));
+        assert!(matches!(r.result, Err(Error::Token(ref e)) if e.to_string() == "signed out"));
+        assert!(r.sent.is_empty());
+    }
+
     #[test]
     fn token_is_never_in_debug_output() {
         let r = run(settings(), Method::Get, vec![Resp(200, &[])]);
@@ -1013,5 +1251,173 @@ mod tests {
             "{:?}",
             now - storm_end
         );
+    }
+
+    #[cfg(feature = "oauth")]
+    mod renewal {
+        #![allow(clippy::panic, reason = "tests")]
+        use super::Scripted::Json;
+        use super::*;
+        use crate::auth::{OAuthTokens, RefreshingToken};
+
+        const TOKEN_URL: &str = "https://metabrainz.org/oauth2/token";
+        const RENEWED: &str = r#"{"access_token":"meba_a2","token_type":"Bearer",
+            "expires_in":3600,"refresh_token":"meba_r2"}"#;
+
+        fn refreshing(expired: bool) -> (RefreshingToken, Arc<Mutex<Vec<OAuthTokens>>>) {
+            let saved = Arc::new(Mutex::new(Vec::new()));
+            let log = Arc::clone(&saved);
+            let mut tokens =
+                OAuthTokens::new(SecretString::new("meba_a1"), SecretString::new("meba_r1"));
+            if expired {
+                // The wall clock of these tests is the epoch.
+                tokens = tokens.with_expiry(SystemTime::UNIX_EPOCH);
+            }
+            let token = RefreshingToken::new("id", SecretString::new("s"), tokens, move |t| {
+                log.lock().unwrap().push(t.clone());
+            });
+            (token, saved)
+        }
+
+        fn run_with(token: &RefreshingToken, script: Vec<Scripted>) -> Run {
+            let shared = Arc::new(Shared::new(settings()));
+            let auth = Auth::refreshing(token.clone());
+            run_auth(&shared, Method::Post, script, Instant::now(), Some(auth))
+        }
+
+        #[test]
+        fn an_expired_token_is_renewed_before_the_request() {
+            let (token, saved) = refreshing(true);
+            let r = run_with(&token, vec![Json(200, RENEWED), Resp(200, &[])]);
+            assert_eq!(r.result.unwrap().status, 200);
+            assert_eq!(r.sent.len(), 2);
+            assert_eq!(r.sent[0].1.url, TOKEN_URL);
+            assert_eq!(r.sent[0].1.header("authorization"), None);
+            assert_eq!(r.sent[1].1.header("authorization"), Some("Bearer meba_a2"));
+            let saved = saved.lock().unwrap();
+            assert_eq!(saved.len(), 1);
+            assert_eq!(saved[0].refresh_token.expose(), "meba_r2");
+
+            // Fresh now: the next request goes straight out.
+            let r = run_with(&token, vec![Resp(200, &[])]);
+            assert_eq!(r.sent.len(), 1);
+            assert_eq!(r.sent[0].1.header("authorization"), Some("Bearer meba_a2"));
+        }
+
+        #[test]
+        fn a_401_renews_the_token_and_retries_once() {
+            let (token, saved) = refreshing(false);
+            let r = run_with(
+                &token,
+                vec![Resp(401, &[]), Json(200, RENEWED), Resp(200, &[])],
+            );
+            assert_eq!(r.result.unwrap().status, 200);
+            assert_eq!(r.sent[0].1.header("authorization"), Some("Bearer meba_a1"));
+            assert_eq!(r.sent[1].1.url, TOKEN_URL);
+            assert_eq!(r.sent[2].1.header("authorization"), Some("Bearer meba_a2"));
+            assert_eq!(saved.lock().unwrap().len(), 1);
+
+            // Rejected again after renewal: final, no second renewal.
+            let r = run_with(
+                &token,
+                vec![Resp(401, &[]), Json(200, RENEWED), Resp(401, &[])],
+            );
+            assert_eq!(r.result.unwrap().status, 401);
+            assert_eq!(r.sent.len(), 3);
+        }
+
+        #[test]
+        fn a_refused_refresh_token_fails_every_request_without_sending() {
+            let (token, saved) = refreshing(true);
+            let r = run_with(&token, vec![Json(400, r#"{"error":"invalid_grant"}"#)]);
+            assert!(
+                matches!(r.result, Err(Error::Token(ref e)) if e.to_string().contains("sign in again"))
+            );
+            assert_eq!(r.sent.len(), 1);
+            let r = run_with(&token, vec![]);
+            assert!(matches!(r.result, Err(Error::Token(_))));
+            assert!(r.sent.is_empty());
+            assert!(saved.lock().unwrap().is_empty());
+        }
+
+        #[test]
+        fn a_failed_renewal_is_tried_again_by_the_next_request() {
+            let (token, _) = refreshing(true);
+            let r = run_with(&token, vec![Fail(TransportErrorKind::Connect)]);
+            assert!(
+                matches!(r.result, Err(Error::Token(ref e)) if e.to_string().contains("renewal failed"))
+            );
+            let r = run_with(&token, vec![Json(200, RENEWED), Resp(200, &[])]);
+            assert_eq!(r.result.unwrap().status, 200);
+        }
+
+        #[test]
+        fn one_renewal_at_a_time() {
+            let (token, saved) = refreshing(true);
+            let shared = Arc::new(Shared::new(settings()));
+            let request = HttpRequest {
+                method: Method::Get,
+                url: "https://musicbrainz.org/ws/2/artist/x?fmt=json".to_owned(),
+                headers: vec![],
+                body: None,
+            };
+            let start = Instant::now();
+            let clock = |mono| Clock {
+                mono,
+                wall: SystemTime::UNIX_EPOCH,
+            };
+            let new_call = || {
+                Call::new(
+                    Arc::clone(&shared),
+                    request.clone(),
+                    Some(Auth::refreshing(token.clone())),
+                    start,
+                    Duration::from_secs(120),
+                )
+            };
+            let (mut a, mut b) = (new_call(), new_call());
+            let Step::Send(renewal, _) = a.advance(Event::Ready, clock(start)) else {
+                panic!("a renews");
+            };
+            assert_eq!(renewal.url, TOKEN_URL);
+            let Step::Wait(d) = b.advance(Event::Ready, clock(start)) else {
+                panic!("b waits");
+            };
+            let ok = RawResponse::new(200, Headers::new(), RENEWED.into());
+            // `a` goes on to its own request, `b` too once it looks again.
+            assert!(matches!(
+                a.advance(Event::Response(ok), clock(start)),
+                Step::Send(..)
+            ));
+            let mut now = start + d;
+            let mut step = b.advance(Event::Ready, clock(now));
+            while let Step::Wait(w) = step {
+                now += w;
+                step = b.advance(Event::Ready, clock(now));
+            }
+            let Step::Send(req, _) = step else {
+                panic!("b sends");
+            };
+            assert_eq!(req.header("authorization"), Some("Bearer meba_a2"));
+            assert_eq!(saved.lock().unwrap().len(), 1);
+
+            // A call dropped while renewing lets the next one renew.
+            assert!(
+                Auth::refreshing(token.clone())
+                    .source
+                    .rejected(&SecretString::new("meba_a2"))
+            );
+            let mut c = new_call();
+            assert!(matches!(
+                c.advance(Event::Ready, clock(now)),
+                Step::Send(..)
+            ));
+            drop(c);
+            let mut d = new_call();
+            let Step::Send(again, _) = d.advance(Event::Ready, clock(now)) else {
+                panic!("d renews");
+            };
+            assert_eq!(again.url, TOKEN_URL);
+        }
     }
 }

@@ -1,0 +1,152 @@
+//! OAuth2 authentication: where the bearer token comes from.
+//!
+//! A request that needs authentication (private data, submissions) asks
+//! the client's [`TokenSource`] for a token just before it is sent. If the
+//! server answers `401`, the source is told the token was rejected and,
+//! if it has a new one, the request is retried **once**, through the rate
+//! limiter like any other attempt.
+//!
+//! Getting the first token (authorization page, browser, local redirect)
+//! depends on each application and stays outside this crate. MusicBrainz
+//! accounts move to MetaBrainz: applications registered there get tokens
+//! starting with `meba_` and scopes such as `musicbrainz:tag`.
+//!
+//! With the `oauth` feature, [`RefreshingToken`] renews the access token
+//! itself, with the refresh token, before it expires or after a `401`.
+
+use std::fmt;
+use std::sync::Arc;
+
+use crate::config::SecretString;
+
+#[cfg(feature = "oauth")]
+pub(crate) mod oauth;
+#[cfg(feature = "oauth")]
+pub use oauth::{OAuthTokens, RefreshingToken};
+
+/// Where the bearer token of authenticated requests comes from.
+///
+/// [`ClientBuilder::oauth_token`](crate::ClientBuilder::oauth_token)
+/// installs a fixed token; implement this trait to supply tokens your
+/// application refreshes itself (for instance through its own backend,
+/// which holds the client secret).
+///
+/// `token` is called before each authenticated request, from any thread
+/// and, with the async client, from inside the runtime: it must return
+/// quickly, from a cached value. Do slow work (network) elsewhere.
+///
+/// ```
+/// use std::sync::Mutex;
+/// use musicbrainz_api::config::SecretString;
+/// use musicbrainz_api::auth::{TokenError, TokenSource};
+///
+/// /// A token another part of the application keeps up to date.
+/// struct Shared(Mutex<Option<SecretString>>);
+///
+/// impl TokenSource for Shared {
+///     fn token(&self) -> Result<SecretString, TokenError> {
+///         let guard = self.0.lock().map_err(|_| TokenError::msg("poisoned"))?;
+///         guard.clone().ok_or_else(|| TokenError::msg("not signed in"))
+///     }
+/// }
+/// ```
+pub trait TokenSource: Send + Sync + 'static {
+    /// The token to send now.
+    ///
+    /// # Errors
+    ///
+    /// [`TokenError`] when no token is available; the request fails with
+    /// [`Error::Token`](crate::Error::Token) without being sent.
+    fn token(&self) -> Result<SecretString, TokenError>;
+
+    /// The server refused `token` with a `401`. Returns `true` when a
+    /// different token is now available, in which case the request is
+    /// retried once; `false` (the default) gives up with
+    /// [`Error::Unauthorized`](crate::Error::Unauthorized).
+    fn rejected(&self, token: &SecretString) -> bool {
+        let _ = token;
+        false
+    }
+}
+
+/// A fixed token, installed by `oauth_token`.
+pub(crate) struct StaticToken(pub(crate) SecretString);
+
+impl TokenSource for StaticToken {
+    fn token(&self) -> Result<SecretString, TokenError> {
+        Ok(self.0.clone())
+    }
+}
+
+/// The client's token source, shared by every clone of the client.
+#[derive(Clone)]
+pub(crate) struct Auth {
+    pub(crate) source: Arc<dyn TokenSource>,
+    /// Renews the token through the client's transport (`oauth`).
+    #[cfg(feature = "oauth")]
+    pub(crate) renewal: Option<RefreshingToken>,
+}
+
+impl Auth {
+    pub(crate) fn fixed(token: SecretString) -> Self {
+        Self::from_source(Arc::new(StaticToken(token)))
+    }
+
+    pub(crate) fn from_source(source: Arc<dyn TokenSource>) -> Self {
+        Self {
+            source,
+            #[cfg(feature = "oauth")]
+            renewal: None,
+        }
+    }
+
+    #[cfg(feature = "oauth")]
+    pub(crate) fn refreshing(token: RefreshingToken) -> Self {
+        Self {
+            source: token.as_source(),
+            renewal: Some(token),
+        }
+    }
+
+    /// Checks what can be checked once the server is known: the token
+    /// endpoint of a refreshing token.
+    #[cfg(feature = "oauth")]
+    pub(crate) fn check(
+        &self,
+        base: &crate::config::BaseUrl,
+    ) -> Result<(), crate::config::ConfigError> {
+        if let Some(renewal) = &self.renewal {
+            renewal.endpoint(base)?;
+        }
+        Ok(())
+    }
+}
+
+impl fmt::Debug for Auth {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("\"<redacted>\"")
+    }
+}
+
+/// A [`TokenSource`] could not supply a token.
+#[derive(Debug, thiserror::Error)]
+#[error("{0}")]
+pub struct TokenError(Box<dyn std::error::Error + Send + Sync>);
+
+impl TokenError {
+    /// Wraps the underlying error.
+    pub fn new(source: impl Into<Box<dyn std::error::Error + Send + Sync>>) -> Self {
+        Self(source.into())
+    }
+
+    /// An error with only a message.
+    pub fn msg(message: impl fmt::Display) -> Self {
+        Self(message.to_string().into())
+    }
+
+    /// The underlying error.
+    #[must_use]
+    pub fn into_inner(self) -> Box<dyn std::error::Error + Send + Sync> {
+        self.0
+    }
+}

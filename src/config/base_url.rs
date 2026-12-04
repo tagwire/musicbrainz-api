@@ -127,6 +127,12 @@ impl BaseUrl {
         }
     }
 
+    /// `scheme://host[:port][/prefix]`, without trailing slash.
+    #[cfg(feature = "oauth")]
+    pub(crate) fn root(&self) -> String {
+        format!("{}{}", self.origin(), self.prefix)
+    }
+
     /// `scheme://host[:port][/prefix]/ws/2`, without trailing slash.
     pub(crate) fn ws_root(&self) -> String {
         format!("{}{}/ws/2", self.origin(), self.prefix)

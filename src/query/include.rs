@@ -8,7 +8,9 @@
 //! includes (e.g. `isrcs` needs `recordings`) are checked at run time, before
 //! anything is sent, and fail with [`Error::InvalidInput`].
 //!
-//! The `user-*` includes arrive with authentication (phase 3).
+//! The `user-*` includes return the authenticated user's own tags,
+//! genres and rating: a request using one needs a token, checked before
+//! anything is sent.
 
 use crate::error::Error;
 use crate::model::{
@@ -248,8 +250,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -267,7 +275,16 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
+        /// The public collections that hold this release.
+        Collections = "collections",
+        /// The collections that hold this release, the authenticated user's
+        /// private ones included (token required).
+        UserCollections = "user-collections",
     } + rels + levels
 }
 
@@ -280,8 +297,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -296,8 +319,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -309,8 +338,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -320,8 +355,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -338,7 +379,11 @@ include_enum! {
         Isrcs = "isrcs",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -348,8 +393,14 @@ include_enum! {
         ArtistCredits = "artist-credits",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -360,8 +411,14 @@ include_enum! {
         Isrcs = "isrcs",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -371,8 +428,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -382,7 +445,11 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -392,8 +459,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -414,8 +487,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -425,7 +504,11 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -435,7 +518,11 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -445,8 +532,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -461,7 +554,11 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -471,8 +568,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -502,8 +605,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -513,7 +622,11 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -523,7 +636,11 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 
@@ -533,8 +650,14 @@ include_enum! {
         Aliases = "aliases",
         Annotation = "annotation",
         Tags = "tags",
+        /// The authenticated user's own tags (token required).
+        UserTags = "user-tags",
         Ratings = "ratings",
+        /// The authenticated user's own rating (token required).
+        UserRatings = "user-ratings",
         Genres = "genres",
+        /// The authenticated user's own genres (token required).
+        UserGenres = "user-genres",
     } + rels
 }
 

@@ -65,7 +65,12 @@ like a browse) or `client.genre_names()` (names only, in one request).
 Collections can be read: `client.collection(id)` describes one,
 `client.collections_of(&editor)` lists an editor's collections, and their
 content is browsed like any linked entity (`browse::<Release>().by(id)`).
-Submissions come in a later version.
+With a token, the `user-*` includes return the user's own tags, genres and
+ratings, and `include_private()` their private collections. A release
+lookup lists the collections that hold the release (`ReleaseInc::Collections`;
+`ReleaseInc::UserCollections` adds the user's private ones). With the
+`submit` feature, tags, ratings, barcodes and ISRCs can be submitted, and
+entities added to or removed from a collection.
 
 ## Examples
 
@@ -273,6 +278,139 @@ one request into the time left by a larger budget, use
 end at most `left` after they start (never later than the client's own
 deadline), and fail at once when the next slot comes too late.
 
+### Your own tags, genres and ratings
+
+The `user-*` includes return the authenticated user's own votes. They need
+an OAuth2 access token (scopes `tag`, `rating`; `musicbrainz:tag`,
+`musicbrainz:rating` for an application registered on MetaBrainz). Getting
+the token (authorization page, browser) is up to the application.
+
+```rust,no_run
+use musicbrainz_api::prelude::*;
+
+fn main() -> Result<(), musicbrainz_api::Error> {
+    let client = BlockingClient::builder()
+        .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+        .oauth_token(SecretString::new(std::env::var("MB_TOKEN").unwrap_or_default()))
+        .build()?;
+
+    let id: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+    let artist = client
+        .lookup(id)
+        .with(ArtistInc::UserTags)
+        .with(ArtistInc::UserRatings)
+        .send()?;
+    for tag in artist.user_tags.unwrap_or_default() {
+        println!("{}", tag.name);
+    }
+    Ok(())
+}
+```
+
+`ReleaseInc::UserCollections` needs the `collection` scope
+(`musicbrainz:collection` on MetaBrainz).
+
+### Tokens that renew themselves
+
+An access token lasts an hour. With the `oauth` feature, a
+`RefreshingToken` renews it with the refresh token, a minute before it
+expires and after a `401` (the request is then retried once). The renewal
+goes through the client's own transport, one at a time. Tokens starting with
+`meba_` (applications registered on MetaBrainz) are renewed on
+`metabrainz.org`, or on `test.metabrainz.org` for `test.musicbrainz.org`;
+older ones on the MusicBrainz server itself.
+
+```rust,no_run
+# #[cfg(feature = "oauth")]
+# fn main() -> Result<(), Box<dyn std::error::Error>> {
+use musicbrainz_api::auth::{OAuthTokens, RefreshingToken};
+use musicbrainz_api::prelude::*;
+
+# fn load_tokens() -> OAuthTokens { unimplemented!() }
+# fn save_tokens(_: &OAuthTokens) {}
+let token = RefreshingToken::new(
+    "my-client-id",
+    SecretString::new(std::env::var("MB_CLIENT_SECRET")?),
+    load_tokens(),               // stored after the user signed in
+    |new: &OAuthTokens| save_tokens(new), // after each renewal
+);
+let client = BlockingClient::builder()
+    .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+    .refreshing_token(token)
+    .build()?;
+# Ok(())
+# }
+# #[cfg(not(feature = "oauth"))]
+# fn main() {}
+```
+
+On metabrainz.org, **each renewal issues a new refresh token**, and
+presenting an old one revokes every token of the user for the application:
+always store the tokens the callback receives, and never share a refresh
+token between processes. The renewal sends the client secret: this suits
+applications running on a server. An installed application renews through
+its own backend and gives the client a `TokenSource` of its own
+(`token_source(…)`); after a `401`, the request is retried once with the
+source's new token. Signing the user in (authorization page, browser,
+code exchange) stays up to the application.
+
+### Submissions
+
+The `submit` feature sends tags, ratings, release barcodes and recording
+ISRCs, and changes the content of the user's collections. Each needs a
+token with the matching scope; nothing is sent when a value is invalid or
+the token is missing. The `client` parameter MusicBrainz requires is taken
+from the User-Agent (`MyTagger-1.2.0`).
+
+```rust,no_run
+# #[cfg(feature = "submit")]
+# fn main() -> Result<(), musicbrainz_api::Error> {
+use musicbrainz_api::model::{Collection, Release};
+use musicbrainz_api::prelude::*;
+use musicbrainz_api::submit::{Ratings, TagVotes};
+
+let client = BlockingClient::builder()
+    .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+    .oauth_token(SecretString::new(std::env::var("MB_TOKEN").unwrap_or_default()))
+    .build()?;
+
+let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+client.submit(
+    &TagVotes::new()
+        .upvote(nirvana, ["grunge", "rock"])
+        .withdraw(nirvana, ["seattle"]),
+)?;
+client.submit(&Ratings::new().rate(nirvana, 80))?; // 0 to 100: 4 stars
+
+let shelf: Mbid<Collection> = "f34c079d-374e-4436-9448-da92dedef3cd".parse()?;
+let releases: Vec<Mbid<Release>> = vec!["b52a8f31-b5ab-34e9-92f4-f5b7110220f0".parse()?];
+let outcome = client.add_to_collection(shelf, &releases)?; // 400 per request
+assert!(outcome.is_complete());
+# Ok(())
+# }
+# #[cfg(not(feature = "submit"))]
+# fn main() {}
+```
+
+`TagVotes` changes only the tags it names. Its counterpart
+`TagReplacement` makes the user's upvoted tags on an entity exactly the
+list given, withdrawing the others: the API's behaviour when no vote is
+given, a type of its own here so that it is never chosen by accident.
+`Barcodes` (GTIN checked locally) and `Isrcs` open edits, which need an
+account with a verified e-mail address.
+
+| Submission | Scope (MusicBrainz) | Scope (MetaBrainz) |
+|---|---|---|
+| `TagVotes`, `TagReplacement` | `tag` | `musicbrainz:tag` |
+| `Ratings` | `rating` | `musicbrainz:rating` |
+| `Barcodes` | `submit_barcode` | `musicbrainz:submit_barcode` |
+| `Isrcs` | `submit_isrc` | `musicbrainz:submit_isrc` |
+| `add_to_collection`, `remove_from_collection` | `collection` | `musicbrainz:collection` |
+
+To try submissions without touching real data, point the client at
+`BaseUrl::parse("https://test.musicbrainz.org")`, with an account and an
+application of `test.metabrainz.org`.
+
 ### Several processes on one machine
 
 The limiter is shared by the whole process. When several processes query
@@ -312,6 +450,8 @@ reports `Error::RateLimited { saturated: true, .. }`.
 | `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
 | `tracing` | | Rate-limiter events; never tokens nor bodies |
 | `cross-process` | | Rate shared between the processes of a machine (locked file) |
+| `submit` | | Submissions: tags, ratings, barcodes, ISRCs, collection contents |
+| `oauth` | | `RefreshingToken`: access tokens renewed with their refresh token |
 | `jiff_1` | | Conversion from `Timestamp` to `jiff::Timestamp` |
 
 Features are enabled in `Cargo.toml`; see [Installation](#installation) for

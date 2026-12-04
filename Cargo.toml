@@ -34,6 +34,12 @@ tracing = ["dep:tracing"]
 ## Rate-limit coordination between the processes of a machine, through a
 ## locked file (ADR-014, level 2). Also needs `.coordinate_across_processes()`.
 cross-process = ["dep:fs4"]
+## Submissions: tags, ratings, barcodes, ISRCs, collection contents
+## (`submit` module). Needs an OAuth2 token.
+submit = []
+## `RefreshingToken`: OAuth2 access tokens renewed with their refresh
+## token, from musicbrainz.org or metabrainz.org.
+oauth = []
 ## `From<Timestamp>` for `jiff::Timestamp` (jiff 1.x).
 jiff_1 = ["dep:jiff_1"]
 

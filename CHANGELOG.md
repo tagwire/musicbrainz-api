@@ -6,6 +6,47 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `auth::TokenSource` and `ClientBuilder::token_source`: the bearer token is
+  asked for just before each authenticated request; after a `401`, the
+  source is told and, if it has a new token, the request is retried once,
+  through the rate limiter. `oauth_token` installs a fixed token.
+- `Error::Token`: the token source could not supply a token; nothing was
+  sent.
+- `user-tags`, `user-ratings` and `user-genres` includes (`UserTags`,
+  `UserRatings`, `UserGenres`) wherever `tags`, `ratings` and `genres`
+  exist, decoded into `user_tags`, `user_rating` and `user_genres`
+  (`UserTag`, `UserRating`, `UserGenre`). They need a token, checked
+  before anything is sent.
+- `collections` and `user-collections` includes on a release lookup
+  (`ReleaseInc::Collections`, `ReleaseInc::UserCollections`): the
+  collections that hold the release, decoded into `Release::collections`;
+  the second one adds the user's private collections and needs a token.
+- `submit` feature and module: `TagVotes` (explicit upvote, downvote,
+  withdraw), `TagReplacement` (the user's upvoted tags on an entity become
+  exactly a list), `Ratings` (0 to 100), `Barcodes` and `Isrcs` (edits, with
+  an optional edit note), sent with `client.submit(&…)`; and
+  `add_to_collection` / `remove_from_collection`, split into requests of at
+  most 400 entities and 16 KiB, reported in a `BatchOutcome`. Each is checked
+  locally before sending (tag names, rating range, token).
+- `ids::Gtin`: an EAN/UPC barcode with its check digit verified.
+- `UserAgent::submission_client()`: the `client` parameter of submissions
+  (`name-version`), derived from the User-Agent.
+- `Endpoint::submission()`, a provided method: a submission carries the
+  `client` parameter.
+- `oauth` feature: `auth::RefreshingToken` and `auth::OAuthTokens`,
+  installed with `ClientBuilder::refreshing_token`. The access token is
+  renewed with the refresh token a minute before it expires and after a
+  `401`, through the client's own transport, one renewal at a time; a
+  callback receives the new tokens (refresh tokens rotate on metabrainz.org).
+  The token endpoint follows the server and the token (`meba_` tokens on
+  metabrainz.org or test.metabrainz.org), or is set with `token_url`. A
+  refused refresh token fails every later request with `Error::Token`,
+  without sending it.
+- `ConfigError::TokenUrlRequired`: the token endpoint of a `meba_` token
+  cannot be derived for a server other than musicbrainz.org.
+
 ## [0.2.1] - 2026-12-03
 
 ### Added

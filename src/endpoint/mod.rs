@@ -139,6 +139,14 @@ pub trait Endpoint {
         None
     }
 
+    /// Whether this request is a submission. A submission carries the
+    /// `client` parameter MusicBrainz requires, taken from the User-Agent
+    /// ([`UserAgent::submission_client`](crate::config::UserAgent::submission_client)).
+    /// Default: `false`.
+    fn submission(&self) -> bool {
+        false
+    }
+
     /// Authentication requirement. Default: none.
     fn auth(&self) -> AuthRequirement {
         AuthRequirement::None
@@ -184,7 +192,18 @@ pub fn parse_json<T: DeserializeOwned>(resp: &RawResponse) -> Result<T, Error> {
     })
 }
 
-/// Builds the HTTP request of an endpoint.
+/// The token source of an endpoint's requests, if it needs one.
+pub(crate) fn auth_of<E: Endpoint + ?Sized>(
+    settings: &Settings,
+    ep: &E,
+) -> Option<crate::auth::Auth> {
+    (ep.auth() == AuthRequirement::Required)
+        .then(|| settings.auth.clone())
+        .flatten()
+}
+
+/// Builds the HTTP request of an endpoint, without its `Authorization`
+/// header (see [`auth_of`]).
 pub(crate) fn build_request<E: Endpoint + ?Sized>(
     settings: &Settings,
     ep: &E,
@@ -192,8 +211,17 @@ pub(crate) fn build_request<E: Endpoint + ?Sized>(
     ep.validate()?;
     let mut path = PathWriter::default();
     ep.path(&mut path);
+    let user_agent = settings
+        .user_agent
+        .as_ref()
+        .ok_or(ConfigError::InvalidUserAgent {
+            reason: "missing".to_owned(),
+        })?;
     let mut query = QueryWriter::default();
     ep.query(&mut query);
+    if ep.submission() {
+        query.pair("client", user_agent.submission_client());
+    }
     let (fmt, accept) = match ep.format() {
         ResponseFormat::Json => ("json", "application/json"),
         ResponseFormat::Text => ("txt", "text/plain"),
@@ -205,22 +233,18 @@ pub(crate) fn build_request<E: Endpoint + ?Sized>(
         path.finish(),
         query.finish()
     );
-    let user_agent = settings
-        .user_agent
-        .as_ref()
-        .ok_or(ConfigError::InvalidUserAgent {
-            reason: "missing".to_owned(),
-        })?;
     let mut headers = vec![
         ("user-agent", user_agent.as_str().to_owned()),
         ("accept", accept.to_owned()),
     ];
     if ep.auth() == AuthRequirement::Required {
-        let token = settings.token.as_ref().ok_or(ConfigError::MissingToken)?;
+        // The token itself is asked for just before sending (`Call`).
+        if settings.auth.is_none() {
+            return Err(ConfigError::MissingToken.into());
+        }
         if !settings.base_url.is_https() {
             return Err(ConfigError::InsecureAuthentication.into());
         }
-        headers.push(("authorization", format!("Bearer {}", token.expose())));
     }
     let body = ep.body();
     if let Some(b) = &body {

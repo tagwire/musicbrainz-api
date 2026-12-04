@@ -1,4 +1,5 @@
-//! Standard codes used as lookup keys: ISRC (recordings), ISWC (works).
+//! Standard codes: ISRC (recordings) and ISWC (works), used as lookup keys,
+//! and GTIN (release barcodes), used by submissions.
 
 use std::fmt;
 use std::str::FromStr;
@@ -118,6 +119,76 @@ impl FromStr for Iswc {
     }
 }
 
+/// Global Trade Item Number: the EAN or UPC barcode of a release, e.g.
+/// `5099749534728`.
+///
+/// 8, 12, 13 or 14 digits with a valid check digit, as MusicBrainz requires
+/// for a barcode submission; spaces and hyphens are ignored. EAN-2 and
+/// EAN-5 add-ons are not part of a GTIN.
+///
+/// ```
+/// use musicbrainz_api::ids::Gtin;
+///
+/// let ean: Gtin = "5 099749 534728".parse()?;
+/// assert_eq!(ean.as_str(), "5099749534728");
+/// assert!("5099749534729".parse::<Gtin>().is_err()); // wrong check digit
+/// # Ok::<(), musicbrainz_api::ids::InvalidId>(())
+/// ```
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct Gtin {
+    digits: [u8; 14],
+    len: u8,
+}
+
+impl Gtin {
+    /// The digits.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        // Only ASCII digits are ever stored.
+        self.digits
+            .get(..usize::from(self.len))
+            .and_then(|d| std::str::from_utf8(d).ok())
+            .unwrap_or_default()
+    }
+}
+
+impl FromStr for Gtin {
+    type Err = InvalidId;
+
+    fn from_str(s: &str) -> Result<Self, InvalidId> {
+        let invalid = |why: &str| InvalidId::new("gtin", format!("`{s}` is not a GTIN: {why}"));
+        let mut digits = [0u8; 14];
+        let mut len = 0usize;
+        for c in s.trim().chars().filter(|c| !matches!(c, '-' | ' ')) {
+            if !c.is_ascii_digit() {
+                return Err(invalid("digits only"));
+            }
+            let slot = digits
+                .get_mut(len)
+                .ok_or_else(|| invalid("8, 12, 13 or 14 digits"))?;
+            *slot = u8::try_from(c).map_err(|_| invalid("digits only"))?;
+            len = len.saturating_add(1);
+        }
+        if !matches!(len, 8 | 12 | 13 | 14) {
+            return Err(invalid("8, 12, 13 or 14 digits"));
+        }
+        // Weights 3, 1, 3… from the digit before the check digit.
+        let body = digits.get(..len).unwrap_or_default();
+        let (check, rest) = body.split_last().ok_or_else(|| invalid("empty"))?;
+        let sum = rest.iter().rev().enumerate().fold(0u32, |sum, (i, d)| {
+            let weight = if i % 2 == 0 { 3 } else { 1 };
+            sum.saturating_add(u32::from(d.saturating_sub(b'0')).saturating_mul(weight))
+        });
+        if 10u32.saturating_sub(sum % 10) % 10 != u32::from(check.saturating_sub(b'0')) {
+            return Err(invalid("wrong check digit"));
+        }
+        Ok(Self {
+            digits,
+            len: u8::try_from(len).map_err(|_| invalid("too long"))?,
+        })
+    }
+}
+
 macro_rules! code_traits {
     ($($ty:ident),*) => {$(
         impl fmt::Display for $ty {
@@ -146,12 +217,41 @@ macro_rules! code_traits {
         }
     )*};
 }
-code_traits!(Isrc, Iswc);
+code_traits!(Isrc, Iswc, Gtin);
 
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, reason = "tests")]
     use super::*;
+
+    #[test]
+    fn gtin_forms() {
+        for (input, digits) in [
+            ("5099749534728", "5099749534728"), // EAN-13
+            ("5 099749 534728", "5099749534728"),
+            ("036000291452", "036000291452"),     // UPC-A
+            ("96385074", "96385074"),             // EAN-8
+            ("10012345678902", "10012345678902"), // GTIN-14
+            ("0000000000000", "0000000000000"),
+        ] {
+            assert_eq!(input.parse::<Gtin>().unwrap().as_str(), digits, "{input}");
+        }
+        for bad in [
+            "",
+            "5099749534729",      // check digit
+            "509974953472",       // 12 digits, wrong check digit
+            "50997495347281",     // 14 digits, wrong check digit
+            "5099749534728 12",   // EAN-2 add-on
+            "509974953472812345", // EAN-5 add-on
+            "1234567",
+            "50997495347X8",
+            "５099749534728",
+        ] {
+            assert!(bad.parse::<Gtin>().is_err(), "{bad}");
+        }
+        let g: Gtin = serde_json::from_str("\"036000291452\"").unwrap();
+        assert_eq!(serde_json::to_string(&g).unwrap(), "\"036000291452\"");
+    }
 
     #[test]
     fn isrc_forms() {

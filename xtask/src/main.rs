@@ -6,10 +6,16 @@
 //! own rate limiter (1 request / 1.1 s), with the project's User-Agent
 //! ([`project::user_agent`]).
 //!
+//! `cargo xtask oauth-login [--provider metabrainz|musicbrainz] [--out <file>]`
+//! signs the test account in on test.metabrainz.org or test.musicbrainz.org
+//! and writes its tokens for the live OAuth test
+//! (see [`oauth_login`]).
+//!
 //! Cases marked `local = true` contain CC BY-NC-SA data (tags, ratings,
 //! genres, annotations): they are written to `resources/fixtures/`, which is
 //! git-ignored and never published (ADR-015, option B).
 
+mod oauth_login;
 mod project;
 mod schema;
 
@@ -218,7 +224,7 @@ fn record(only: Option<&str>, missing: bool, committed_only: bool) -> Result<(),
     Ok(())
 }
 
-const USAGE: &str = "usage: cargo xtask record [--only <substring>] [--missing] [--committed-only]\n       cargo xtask check-schema <musicbrainz_mmd-2.0.rng>";
+const USAGE: &str = "usage: cargo xtask record [--only <substring>] [--missing] [--committed-only]\n       cargo xtask check-schema <musicbrainz_mmd-2.0.rng>\n       cargo xtask oauth-login [--provider metabrainz|musicbrainz] [--out <.env.file>]";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -250,6 +256,24 @@ fn main() -> ExitCode {
                 .map(|report| print!("{report}")),
             _ => Err(USAGE.to_owned()),
         },
+        Some("oauth-login") => {
+            let mut provider = Some(oauth_login::Provider::MetaBrainz);
+            let mut out = Some(".env.oauth.json");
+            let mut rest = args.iter().skip(1);
+            while let Some(arg) = rest.next() {
+                match arg.as_str() {
+                    "--provider" => {
+                        provider = rest.next().and_then(|p| oauth_login::Provider::parse(p));
+                    }
+                    "--out" => out = rest.next().map(String::as_str),
+                    _ => provider = None,
+                }
+            }
+            match (provider, out) {
+                (Some(provider), Some(out)) => oauth_login::run(provider, Path::new(out)),
+                _ => Err(USAGE.to_owned()),
+            }
+        }
         _ => Err(USAGE.to_owned()),
     };
     match result {

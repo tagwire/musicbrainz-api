@@ -346,7 +346,17 @@ fn committed_fixtures_hold_no_supplementary_data() {
             serde_json::Value::Object(map) => {
                 for (k, v) in map {
                     let key = k.as_str();
-                    if ["tags", "genres", "rating", "ratings", "annotation"].contains(&key) {
+                    let supplementary = [
+                        "tags",
+                        "genres",
+                        "rating",
+                        "ratings",
+                        "annotation",
+                        "user-tags",
+                        "user-genres",
+                        "user-rating",
+                    ];
+                    if supplementary.contains(&key) {
                         found.push(format!("{path}.{k}"));
                     }
                     walk(v, found, &format!("{path}.{k}"));

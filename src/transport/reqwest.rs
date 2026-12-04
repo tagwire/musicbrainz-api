@@ -107,3 +107,47 @@ impl AsyncTransport for ReqwestTransport {
         tokio::time::Instant::now().into_std()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, reason = "tests")]
+    use super::*;
+    use crate::transport::{Body, HttpRequest, Method, echo_server};
+
+    async fn send(method: Method, body: Option<Body>) -> echo_server::Received {
+        let (url, rx) = echo_server::start();
+        let req = HttpRequest {
+            method,
+            url: format!("{url}/ws/2/x"),
+            headers: vec![("user-agent", "t".to_owned())],
+            body,
+        };
+        let resp = ReqwestTransport::new()
+            .unwrap()
+            .send(req, &Timeouts::default(), 1024)
+            .await
+            .unwrap();
+        assert_eq!(resp.status, 200);
+        tokio::task::spawn_blocking(move || rx.recv().unwrap())
+            .await
+            .unwrap()
+    }
+
+    /// As for `ureq`: `PUT` and `DELETE` without a body, `POST` with one.
+    #[tokio::test]
+    async fn sends_each_method_with_or_without_a_body() {
+        for (method, name) in [(Method::Put, "PUT"), (Method::Delete, "DELETE")] {
+            let (line, _, body) = send(method, None).await;
+            assert_eq!(line, format!("{name} /ws/2/x HTTP/1.1"));
+            assert_eq!(body, Vec::<u8>::new());
+        }
+        let xml = Body {
+            content_type: "application/xml; charset=UTF-8",
+            bytes: b"<metadata/>".to_vec(),
+        };
+        let (line, length, body) = send(Method::Post, Some(xml)).await;
+        assert_eq!(line, "POST /ws/2/x HTTP/1.1");
+        assert_eq!(length.as_deref(), Some("11"));
+        assert_eq!(body, b"<metadata/>");
+    }
+}
