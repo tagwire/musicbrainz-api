@@ -19,6 +19,10 @@ adheres to [Semantic Versioning](https://semver.org/).
   exist, decoded into `user_tags`, `user_rating` and `user_genres`
   (`UserTag`, `UserRating`, `UserGenre`). They need a token, checked
   before anything is sent.
+- `collections` and `user-collections` includes on a release lookup
+  (`ReleaseInc::Collections`, `ReleaseInc::UserCollections`): the
+  collections that hold the release, decoded into `Release::collections`;
+  the second one adds the user's private collections and needs a token.
 
 ## [0.2.1] - 2026-12-03
 

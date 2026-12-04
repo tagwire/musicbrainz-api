@@ -66,7 +66,9 @@ Collections can be read: `client.collection(id)` describes one,
 `client.collections_of(&editor)` lists an editor's collections, and their
 content is browsed like any linked entity (`browse::<Release>().by(id)`).
 With a token, the `user-*` includes return the user's own tags, genres and
-ratings, and `include_private()` their private collections. Submissions
+ratings, and `include_private()` their private collections. A release
+lookup lists the collections that hold the release (`ReleaseInc::Collections`;
+`ReleaseInc::UserCollections` adds the user's private ones). Submissions
 come in a later version.
 
 ## Examples
@@ -303,6 +305,9 @@ fn main() -> Result<(), musicbrainz_api::Error> {
     Ok(())
 }
 ```
+
+`ReleaseInc::UserCollections` needs the `collection` scope
+(`musicbrainz:collection` on MetaBrainz).
 
 A token that expires is renewed by a `TokenSource` (`token_source(…)`):
 after a `401`, the request is retried once with the source's new token.

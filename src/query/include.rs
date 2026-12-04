@@ -280,6 +280,11 @@ include_enum! {
         Genres = "genres",
         /// The authenticated user's own genres (token required).
         UserGenres = "user-genres",
+        /// The public collections that hold this release.
+        Collections = "collections",
+        /// The collections that hold this release, the authenticated user's
+        /// private ones included (token required).
+        UserCollections = "user-collections",
     } + rels + levels
 }
 

@@ -124,11 +124,6 @@ fn entities() -> Vec<(&'static str, Option<BTreeSet<&'static str>>)> {
 /// Schema names left out on purpose: (define, or `*` for any; name; why).
 const ACCEPTED: &[(&str, &str, &str)] = &[
     ("*", "puids", "PUIDs were retired in 2013"),
-    (
-        "def_release-element",
-        "collections",
-        "collections holding the release: not modelled yet",
-    ),
     ("*", "ipi", "the JSON sends only the `ipis` list"),
     (
         "def_work-element",

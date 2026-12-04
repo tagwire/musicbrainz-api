@@ -173,4 +173,31 @@ mod tests {
         );
         assert_eq!(odd.item_count, 0);
     }
+
+    /// `inc=collections` / `inc=user-collections` on a release lookup, in
+    /// the shape of `musicbrainz-server`'s own web service tests
+    /// (`JSON/LookupRelease.pm`); names made up.
+    #[test]
+    fn a_release_lists_the_collections_that_hold_it() {
+        let json = r#"{"id": "00000000-0000-4000-8000-000000000002",
+            "title": "Example Album",
+            "collections": [{"id": "00000000-0000-4000-8000-000000000001",
+                "name": "Private shelf", "description": "", "editor": "Some Editor",
+                "type": "Release", "type-id": "d94659b2-4ce5-3a98-b4b8-da1131cf33ee",
+                "entity-type": "release", "release-count": 1}]}"#;
+        let r: crate::model::Release = serde_json::from_str(json).unwrap();
+        let held = r.collections.unwrap();
+        assert_eq!(held.len(), 1);
+        let c = held.first().unwrap();
+        assert_eq!(c.name, "Private shelf");
+        assert_eq!(c.editor.as_str(), "Some Editor");
+        assert_eq!(c.entity_type, CollectionEntityType::Release);
+        assert_eq!(c.item_count, 1);
+
+        // Without the include, the key is absent.
+        let bare: crate::model::Release =
+            serde_json::from_str(r#"{"id": "00000000-0000-4000-8000-000000000002", "title": "T"}"#)
+                .unwrap();
+        assert_eq!(bare.collections, None);
+    }
 }
