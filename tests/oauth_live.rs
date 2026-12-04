@@ -24,64 +24,34 @@
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
+    clippy::panic,
     clippy::print_stdout,
     reason = "tests"
 )]
 
 #[path = "../xtask/src/project.rs"]
 mod project;
+#[path = "support/token_file.rs"]
+mod token_file;
 
-use std::path::PathBuf;
-use std::sync::{Arc, Mutex};
-use std::time::SystemTime;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU32, Ordering};
 
-use musicbrainz_api::auth::{OAuthTokens, RefreshingToken};
 use musicbrainz_api::prelude::*;
-
-#[derive(serde::Deserialize, serde::Serialize)]
-struct Stored {
-    client_id: String,
-    client_secret: String,
-    access_token: String,
-    refresh_token: String,
-}
 
 #[test]
 #[ignore = "live: test.musicbrainz.org, needs MB_TEST_OAUTH_FILE"]
 fn an_expired_token_is_renewed_and_works() {
-    let Ok(path) = std::env::var("MB_TEST_OAUTH_FILE") else {
+    let Some(path) = token_file::path() else {
         println!("MB_TEST_OAUTH_FILE not set: skipped");
         return;
     };
-    let path = PathBuf::from(path);
-    let stored: Stored =
-        serde_json::from_str(&std::fs::read_to_string(&path).expect("token file")).unwrap();
-    let renewals = Arc::new(Mutex::new(0_u32));
-
-    let file = path.clone();
+    let renewals = Arc::new(AtomicU32::new(0));
     let count = Arc::clone(&renewals);
-    let (client_id, client_secret) = (stored.client_id.clone(), stored.client_secret.clone());
-    let token = RefreshingToken::new(
-        stored.client_id,
-        SecretString::new(stored.client_secret),
-        // Pretend it expired: the first request renews it.
-        OAuthTokens::new(
-            SecretString::new(stored.access_token),
-            SecretString::new(stored.refresh_token),
-        )
-        .with_expiry(SystemTime::UNIX_EPOCH),
-        move |new: &OAuthTokens| {
-            let rewritten = Stored {
-                client_id: client_id.clone(),
-                client_secret: client_secret.clone(),
-                access_token: new.access_token.expose().to_owned(),
-                refresh_token: new.refresh_token.expose().to_owned(),
-            };
-            std::fs::write(&file, serde_json::to_string_pretty(&rewritten).unwrap())
-                .expect("the new tokens must be saved");
-            *count.lock().unwrap() += 1;
-        },
-    );
+    // Pretend it expired: the first request renews it.
+    let token = token_file::load(&path, true, move || {
+        count.fetch_add(1, Ordering::SeqCst);
+    });
     let client = BlockingClient::builder()
         .user_agent(project::user_agent())
         .base_url(BaseUrl::parse("https://test.musicbrainz.org").unwrap())
@@ -96,17 +66,14 @@ fn an_expired_token_is_renewed_and_works() {
         .send()
         .unwrap();
     assert!(artist.user_tags.is_some());
-    assert_eq!(*renewals.lock().unwrap(), 1);
+    assert_eq!(renewals.load(Ordering::SeqCst), 1);
     let expires = token
         .tokens()
         .expires_at
         .expect("expires_in in the response");
     println!(
         "renewed; the new access token expires in {} s",
-        expires
-            .duration_since(SystemTime::now())
-            .unwrap_or_default()
-            .as_secs()
+        token_file::seconds_left(expires)
     );
 
     // The new token is used as is.
@@ -115,5 +82,5 @@ fn an_expired_token_is_renewed_and_works() {
         .with(ArtistInc::UserTags)
         .send()
         .unwrap();
-    assert_eq!(*renewals.lock().unwrap(), 1);
+    assert_eq!(renewals.load(Ordering::SeqCst), 1);
 }

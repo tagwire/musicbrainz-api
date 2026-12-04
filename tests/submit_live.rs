@@ -1,29 +1,32 @@
 //! Live submission tests against `test.musicbrainz.org`, never the main
-//! server. Ignored by default; they need an OAuth2 access token of a test
-//! account, from an application registered on `test.metabrainz.org` with
-//! the scopes `musicbrainz:tag`, `musicbrainz:rating` and
-//! `musicbrainz:collection`:
+//! server. Ignored by default; they need the tokens of a test account with
+//! the scopes `tag`, `rating` and `collection` (`musicbrainz:` prefixed on
+//! MetaBrainz): either the token file written by `cargo xtask oauth-login`
+//! (renewed as needed), or a bare access token in `MB_TEST_TOKEN`:
 //!
 //! ```text
-//! MB_TEST_TOKEN=meba_… \
+//! MB_TEST_OAUTH_FILE=.env.oauth.json \
 //! MB_TEST_COLLECTION=<MBID of a release collection of the test account> \
 //!   cargo test --all-features --test submit_live -- --ignored --nocapture --test-threads 1
 //! ```
 //!
-//! Keep the values in a git-ignored file (`.env.test`) and load it with
-//! `set -a; . ./.env.test; set +a`. Each test puts the data back as it was.
+//! Each test puts the data back as it was.
 //! `MB_TEST_COLLECTION` is optional: without it, the collection test is
 //! skipped.
 #![cfg(all(feature = "submit", feature = "ureq"))]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
+    clippy::panic,
     clippy::print_stdout,
     reason = "tests"
 )]
 
 #[path = "../xtask/src/project.rs"]
 mod project;
+#[cfg(feature = "oauth")]
+#[path = "support/token_file.rs"]
+mod token_file;
 
 use musicbrainz_api::model::{Collection, Release};
 use musicbrainz_api::prelude::*;
@@ -38,14 +41,20 @@ const RELEASE: &str = "b52a8f31-b5ab-34e9-92f4-f5b7110220f0";
 const TAG: &str = "musicbrainz-api live test";
 
 fn client() -> Option<BlockingClient> {
+    let builder = BlockingClient::builder()
+        .user_agent(project::user_agent())
+        .base_url(BaseUrl::parse("https://test.musicbrainz.org").unwrap());
+    #[cfg(feature = "oauth")]
+    if let Some(path) = token_file::path() {
+        let token = token_file::load(&path, false, || println!("token renewed and saved"));
+        return Some(builder.refreshing_token(token).build().unwrap());
+    }
     let Ok(token) = std::env::var("MB_TEST_TOKEN") else {
-        println!("MB_TEST_TOKEN not set: skipped");
+        println!("neither MB_TEST_OAUTH_FILE nor MB_TEST_TOKEN set: skipped");
         return None;
     };
     Some(
-        BlockingClient::builder()
-            .user_agent(project::user_agent())
-            .base_url(BaseUrl::parse("https://test.musicbrainz.org").unwrap())
+        builder
             .oauth_token(SecretString::new(token))
             .build()
             .unwrap(),

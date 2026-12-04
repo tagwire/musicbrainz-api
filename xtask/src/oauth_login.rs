@@ -68,6 +68,9 @@ struct Stored<'a> {
     client_secret: &'a str,
     access_token: &'a str,
     refresh_token: &'a str,
+    /// Seconds since the Unix epoch.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    expires_at: Option<u64>,
 }
 
 #[derive(Deserialize)]
@@ -143,6 +146,10 @@ pub(crate) fn run(provider: Provider, out: &Path) -> Result<(), String> {
         client_secret: &client_secret,
         access_token: &tokens.access_token,
         refresh_token,
+        expires_at: tokens.expires_in.and_then(|s| {
+            let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
+            now.ok().map(|d| d.as_secs().saturating_add(s))
+        }),
     })
     .map_err(|e| e.to_string())?;
     write_private(out, json.as_bytes())?;
