@@ -43,6 +43,8 @@
 //! | `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
 //! | `tracing` | | Events `throttle.slowdown` / `throttle.recovered`; never tokens nor bodies |
 //! | `cross-process` | | Rate shared between the processes of a machine (locked file) |
+//! | `submit` | | Submissions: tags, ratings, barcodes, ISRCs, collection contents |
+//! | `oauth` | | Access tokens renewed with their refresh token (`auth::RefreshingToken`) |
 //! | `jiff_1` | | Conversion from [`model::Timestamp`] to `jiff::Timestamp` |
 #![forbid(unsafe_code)]
 #![cfg_attr(

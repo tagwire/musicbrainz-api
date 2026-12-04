@@ -310,8 +310,49 @@ fn main() -> Result<(), musicbrainz_api::Error> {
 `ReleaseInc::UserCollections` needs the `collection` scope
 (`musicbrainz:collection` on MetaBrainz).
 
-A token that expires is renewed by a `TokenSource` (`token_source(…)`):
-after a `401`, the request is retried once with the source's new token.
+### Tokens that renew themselves
+
+An access token lasts an hour. With the `oauth` feature, a
+`RefreshingToken` renews it with the refresh token, a minute before it
+expires and after a `401` (the request is then retried once). The renewal
+goes through the client's own transport, one at a time. Tokens starting with
+`meba_` (applications registered on MetaBrainz) are renewed on
+`metabrainz.org`, or on `test.metabrainz.org` for `test.musicbrainz.org`;
+older ones on the MusicBrainz server itself.
+
+```rust,no_run
+# #[cfg(feature = "oauth")]
+# fn main() -> Result<(), Box<dyn std::error::Error>> {
+use musicbrainz_api::auth::{OAuthTokens, RefreshingToken};
+use musicbrainz_api::prelude::*;
+
+# fn load_tokens() -> OAuthTokens { unimplemented!() }
+# fn save_tokens(_: &OAuthTokens) {}
+let token = RefreshingToken::new(
+    "my-client-id",
+    SecretString::new(std::env::var("MB_CLIENT_SECRET")?),
+    load_tokens(),               // stored after the user signed in
+    |new: &OAuthTokens| save_tokens(new), // after each renewal
+);
+let client = BlockingClient::builder()
+    .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+    .refreshing_token(token)
+    .build()?;
+# Ok(())
+# }
+# #[cfg(not(feature = "oauth"))]
+# fn main() {}
+```
+
+On metabrainz.org, **each renewal issues a new refresh token**, and
+presenting an old one revokes every token of the user for the application:
+always store the tokens the callback receives, and never share a refresh
+token between processes. The renewal sends the client secret: this suits
+applications running on a server. An installed application renews through
+its own backend and gives the client a `TokenSource` of its own
+(`token_source(…)`); after a `401`, the request is retried once with the
+source's new token. Signing the user in (authorization page, browser,
+code exchange) stays up to the application.
 
 ### Submissions
 
@@ -410,6 +451,7 @@ reports `Error::RateLimited { saturated: true, .. }`.
 | `tracing` | | Rate-limiter events; never tokens nor bodies |
 | `cross-process` | | Rate shared between the processes of a machine (locked file) |
 | `submit` | | Submissions: tags, ratings, barcodes, ISRCs, collection contents |
+| `oauth` | | `RefreshingToken`: access tokens renewed with their refresh token |
 | `jiff_1` | | Conversion from `Timestamp` to `jiff::Timestamp` |
 
 Features are enabled in `Cargo.toml`; see [Installation](#installation) for

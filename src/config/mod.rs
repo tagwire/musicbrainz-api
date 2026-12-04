@@ -44,6 +44,15 @@ pub enum ConfigError {
     /// The request needs authentication but no token is configured.
     #[error("this request requires an OAuth token")]
     MissingToken,
+    /// The token endpoint of a refreshing token cannot be derived from
+    /// the server: give it with `RefreshingToken::token_url`.
+    #[error(
+        "the OAuth token endpoint for `{host}` is unknown: set it with `RefreshingToken::token_url`"
+    )]
+    TokenUrlRequired {
+        /// Host of the configured server.
+        host: String,
+    },
     /// Another invalid setting.
     #[error("invalid setting: {reason}")]
     InvalidSetting {
@@ -367,6 +376,10 @@ impl Settings {
             if self.auth.is_some() {
                 return Err(ConfigError::InsecureAuthentication);
             }
+        }
+        #[cfg(feature = "oauth")]
+        if let Some(auth) = &self.auth {
+            auth.check(&self.base_url)?;
         }
         let loosened = self.throttle.scope == ThrottleScope::Disabled
             || self.throttle.interval < Duration::from_secs(1);

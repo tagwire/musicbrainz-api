@@ -37,6 +37,9 @@ cross-process = ["dep:fs4"]
 ## Submissions: tags, ratings, barcodes, ISRCs, collection contents
 ## (`submit` module). Needs an OAuth2 token.
 submit = []
+## `RefreshingToken`: OAuth2 access tokens renewed with their refresh
+## token, from musicbrainz.org or metabrainz.org.
+oauth = []
 ## `From<Timestamp>` for `jiff::Timestamp` (jiff 1.x).
 jiff_1 = ["dep:jiff_1"]
 

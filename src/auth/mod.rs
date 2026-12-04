@@ -10,11 +10,19 @@
 //! depends on each application and stays outside this crate. MusicBrainz
 //! accounts move to MetaBrainz: applications registered there get tokens
 //! starting with `meba_` and scopes such as `musicbrainz:tag`.
+//!
+//! With the `oauth` feature, [`RefreshingToken`] renews the access token
+//! itself, with the refresh token, before it expires or after a `401`.
 
 use std::fmt;
 use std::sync::Arc;
 
 use crate::config::SecretString;
+
+#[cfg(feature = "oauth")]
+pub(crate) mod oauth;
+#[cfg(feature = "oauth")]
+pub use oauth::{OAuthTokens, RefreshingToken};
 
 /// Where the bearer token of authenticated requests comes from.
 ///
@@ -72,11 +80,45 @@ impl TokenSource for StaticToken {
 
 /// The client's token source, shared by every clone of the client.
 #[derive(Clone)]
-pub(crate) struct Auth(pub(crate) Arc<dyn TokenSource>);
+pub(crate) struct Auth {
+    pub(crate) source: Arc<dyn TokenSource>,
+    /// Renews the token through the client's transport (`oauth`).
+    #[cfg(feature = "oauth")]
+    pub(crate) renewal: Option<RefreshingToken>,
+}
 
 impl Auth {
     pub(crate) fn fixed(token: SecretString) -> Self {
-        Self(Arc::new(StaticToken(token)))
+        Self::from_source(Arc::new(StaticToken(token)))
+    }
+
+    pub(crate) fn from_source(source: Arc<dyn TokenSource>) -> Self {
+        Self {
+            source,
+            #[cfg(feature = "oauth")]
+            renewal: None,
+        }
+    }
+
+    #[cfg(feature = "oauth")]
+    pub(crate) fn refreshing(token: RefreshingToken) -> Self {
+        Self {
+            source: token.as_source(),
+            renewal: Some(token),
+        }
+    }
+
+    /// Checks what can be checked once the server is known: the token
+    /// endpoint of a refreshing token.
+    #[cfg(feature = "oauth")]
+    pub(crate) fn check(
+        &self,
+        base: &crate::config::BaseUrl,
+    ) -> Result<(), crate::config::ConfigError> {
+        if let Some(renewal) = &self.renewal {
+            renewal.endpoint(base)?;
+        }
+        Ok(())
     }
 }
 

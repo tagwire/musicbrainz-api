@@ -35,6 +35,17 @@ adheres to [Semantic Versioning](https://semver.org/).
   (`name-version`), derived from the User-Agent.
 - `Endpoint::submission()`, a provided method: a submission carries the
   `client` parameter.
+- `oauth` feature: `auth::RefreshingToken` and `auth::OAuthTokens`,
+  installed with `ClientBuilder::refreshing_token`. The access token is
+  renewed with the refresh token a minute before it expires and after a
+  `401`, through the client's own transport, one renewal at a time; a
+  callback receives the new tokens (refresh tokens rotate on metabrainz.org).
+  The token endpoint follows the server and the token (`meba_` tokens on
+  metabrainz.org or test.metabrainz.org), or is set with `token_url`. A
+  refused refresh token fails every later request with `Error::Token`,
+  without sending it.
+- `ConfigError::TokenUrlRequired`: the token endpoint of a `meba_` token
+  cannot be derived for a server other than musicbrainz.org.
 
 ## [0.2.1] - 2026-12-03
 
