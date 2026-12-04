@@ -119,6 +119,13 @@ pub enum ResponseFormat {
 ///
 /// Endpoint values are immutable: executing one never modifies it, so the
 /// same endpoint can be executed again.
+///
+/// # Your own endpoints
+///
+/// The trait is open: a request the crate does not cover yet can be written
+/// as an `Endpoint` and run with `execute`, through the same rate limiter,
+/// retries and checks as every other request. Within 1.x, a method added to
+/// this trait always has a default, so an implementation keeps compiling.
 pub trait Endpoint {
     /// Parsed result.
     type Output;
