@@ -124,3 +124,44 @@ impl BlockingTransport for UreqTransport {
         Ok(RawResponse::new(status, headers, body))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, reason = "tests")]
+    use super::*;
+    use crate::transport::{Body, HttpRequest, echo_server};
+
+    fn send(method: Method, body: Option<Body>) -> echo_server::Received {
+        let (url, rx) = echo_server::start();
+        let req = HttpRequest {
+            method,
+            url: format!("{url}/ws/2/x"),
+            headers: vec![("user-agent", "t".to_owned())],
+            body,
+        };
+        let resp = UreqTransport::new()
+            .send(req, &Timeouts::default(), 1024)
+            .unwrap();
+        assert_eq!(resp.status, 200);
+        rx.recv().unwrap()
+    }
+
+    /// Submissions use every method: `PUT` and `DELETE` without a body
+    /// (collections), `POST` with an XML body.
+    #[test]
+    fn sends_each_method_with_or_without_a_body() {
+        for (method, name) in [(Method::Put, "PUT"), (Method::Delete, "DELETE")] {
+            let (line, _, body) = send(method, None);
+            assert_eq!(line, format!("{name} /ws/2/x HTTP/1.1"));
+            assert_eq!(body, Vec::<u8>::new());
+        }
+        let xml = Body {
+            content_type: "application/xml; charset=UTF-8",
+            bytes: b"<metadata/>".to_vec(),
+        };
+        let (line, length, body) = send(Method::Post, Some(xml));
+        assert!(line.starts_with("POST /ws/2/x "), "{line}");
+        assert_eq!(length.as_deref(), Some("11"));
+        assert_eq!(body, b"<metadata/>");
+    }
+}

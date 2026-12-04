@@ -39,7 +39,11 @@ impl Contact {
 /// # Ok::<(), musicbrainz_api::config::ConfigError>(())
 /// ```
 #[derive(Clone, PartialEq, Eq)]
-pub struct UserAgent(String);
+pub struct UserAgent {
+    header: String,
+    /// `name-version`, the `client` parameter of submissions.
+    client: String,
+}
 
 impl UserAgent {
     /// Builds and validates a User-Agent. The crate name and version are
@@ -70,17 +74,38 @@ impl UserAgent {
                 reason: format!("invalid contact `{c}`"),
             });
         }
-        Ok(Self(format!(
-            "{name}/{version} ( {c} ) {}/{}",
-            env!("CARGO_PKG_NAME"),
-            env!("CARGO_PKG_VERSION")
-        )))
+        Ok(Self {
+            header: format!(
+                "{name}/{version} ( {c} ) {}/{}",
+                env!("CARGO_PKG_NAME"),
+                env!("CARGO_PKG_VERSION")
+            ),
+            // MusicBrainz reads `client` as `name-version`, with no `-` in
+            // the version: a `-` there (`1.0-beta`) becomes a `.`.
+            client: format!("{name}-{}", version.replace('-', ".")),
+        })
     }
 
     /// The header value.
     #[must_use]
     pub fn as_str(&self) -> &str {
-        &self.0
+        &self.header
+    }
+
+    /// The `client` parameter that submissions carry: `name-version`, e.g.
+    /// `MyTagger-1.2.0`. The documented form has no `-` in the version: a
+    /// `-` there becomes a `.`.
+    ///
+    /// ```
+    /// use musicbrainz_api::config::{Contact, UserAgent};
+    ///
+    /// let ua = UserAgent::new("MyTagger", "1.2.0-beta", Contact::email("me@example.com"))?;
+    /// assert_eq!(ua.submission_client(), "MyTagger-1.2.0.beta");
+    /// # Ok::<(), musicbrainz_api::config::ConfigError>(())
+    /// ```
+    #[must_use]
+    pub fn submission_client(&self) -> &str {
+        &self.client
     }
 }
 
@@ -100,13 +125,13 @@ fn check_token(what: &str, value: &str) -> Result<(), ConfigError> {
 
 impl fmt::Debug for UserAgent {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("UserAgent").field(&self.0).finish()
+        f.debug_tuple("UserAgent").field(&self.header).finish()
     }
 }
 
 impl fmt::Display for UserAgent {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&self.0)
+        f.write_str(&self.header)
     }
 }
 

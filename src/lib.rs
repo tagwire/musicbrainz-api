@@ -64,6 +64,8 @@ pub mod ids;
 pub mod model;
 mod pipeline;
 pub mod query;
+#[cfg(feature = "submit")]
+pub mod submit;
 mod throttle;
 pub mod transport;
 

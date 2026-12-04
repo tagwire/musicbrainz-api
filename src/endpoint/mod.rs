@@ -139,6 +139,14 @@ pub trait Endpoint {
         None
     }
 
+    /// Whether this request is a submission. A submission carries the
+    /// `client` parameter MusicBrainz requires, taken from the User-Agent
+    /// ([`UserAgent::submission_client`](crate::config::UserAgent::submission_client)).
+    /// Default: `false`.
+    fn submission(&self) -> bool {
+        false
+    }
+
     /// Authentication requirement. Default: none.
     fn auth(&self) -> AuthRequirement {
         AuthRequirement::None
@@ -203,8 +211,17 @@ pub(crate) fn build_request<E: Endpoint + ?Sized>(
     ep.validate()?;
     let mut path = PathWriter::default();
     ep.path(&mut path);
+    let user_agent = settings
+        .user_agent
+        .as_ref()
+        .ok_or(ConfigError::InvalidUserAgent {
+            reason: "missing".to_owned(),
+        })?;
     let mut query = QueryWriter::default();
     ep.query(&mut query);
+    if ep.submission() {
+        query.pair("client", user_agent.submission_client());
+    }
     let (fmt, accept) = match ep.format() {
         ResponseFormat::Json => ("json", "application/json"),
         ResponseFormat::Text => ("txt", "text/plain"),
@@ -216,12 +233,6 @@ pub(crate) fn build_request<E: Endpoint + ?Sized>(
         path.finish(),
         query.finish()
     );
-    let user_agent = settings
-        .user_agent
-        .as_ref()
-        .ok_or(ConfigError::InvalidUserAgent {
-            reason: "missing".to_owned(),
-        })?;
     let mut headers = vec![
         ("user-agent", user_agent.as_str().to_owned()),
         ("accept", accept.to_owned()),

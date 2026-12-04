@@ -68,8 +68,9 @@ content is browsed like any linked entity (`browse::<Release>().by(id)`).
 With a token, the `user-*` includes return the user's own tags, genres and
 ratings, and `include_private()` their private collections. A release
 lookup lists the collections that hold the release (`ReleaseInc::Collections`;
-`ReleaseInc::UserCollections` adds the user's private ones). Submissions
-come in a later version.
+`ReleaseInc::UserCollections` adds the user's private ones). With the
+`submit` feature, tags, ratings, barcodes and ISRCs can be submitted, and
+entities added to or removed from a collection.
 
 ## Examples
 
@@ -312,6 +313,63 @@ fn main() -> Result<(), musicbrainz_api::Error> {
 A token that expires is renewed by a `TokenSource` (`token_source(…)`):
 after a `401`, the request is retried once with the source's new token.
 
+### Submissions
+
+The `submit` feature sends tags, ratings, release barcodes and recording
+ISRCs, and changes the content of the user's collections. Each needs a
+token with the matching scope; nothing is sent when a value is invalid or
+the token is missing. The `client` parameter MusicBrainz requires is taken
+from the User-Agent (`MyTagger-1.2.0`).
+
+```rust,no_run
+# #[cfg(feature = "submit")]
+# fn main() -> Result<(), musicbrainz_api::Error> {
+use musicbrainz_api::model::{Collection, Release};
+use musicbrainz_api::prelude::*;
+use musicbrainz_api::submit::{Ratings, TagVotes};
+
+let client = BlockingClient::builder()
+    .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+    .oauth_token(SecretString::new(std::env::var("MB_TOKEN").unwrap_or_default()))
+    .build()?;
+
+let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+client.submit(
+    &TagVotes::new()
+        .upvote(nirvana, ["grunge", "rock"])
+        .withdraw(nirvana, ["seattle"]),
+)?;
+client.submit(&Ratings::new().rate(nirvana, 80))?; // 0 to 100: 4 stars
+
+let shelf: Mbid<Collection> = "f34c079d-374e-4436-9448-da92dedef3cd".parse()?;
+let releases: Vec<Mbid<Release>> = vec!["b52a8f31-b5ab-34e9-92f4-f5b7110220f0".parse()?];
+let outcome = client.add_to_collection(shelf, &releases)?; // 400 per request
+assert!(outcome.is_complete());
+# Ok(())
+# }
+# #[cfg(not(feature = "submit"))]
+# fn main() {}
+```
+
+`TagVotes` changes only the tags it names. Its counterpart
+`TagReplacement` makes the user's upvoted tags on an entity exactly the
+list given, withdrawing the others: the API's behaviour when no vote is
+given, a type of its own here so that it is never chosen by accident.
+`Barcodes` (GTIN checked locally) and `Isrcs` open edits, which need an
+account with a verified e-mail address.
+
+| Submission | Scope (MusicBrainz) | Scope (MetaBrainz) |
+|---|---|---|
+| `TagVotes`, `TagReplacement` | `tag` | `musicbrainz:tag` |
+| `Ratings` | `rating` | `musicbrainz:rating` |
+| `Barcodes` | `submit_barcode` | `musicbrainz:submit_barcode` |
+| `Isrcs` | `submit_isrc` | `musicbrainz:submit_isrc` |
+| `add_to_collection`, `remove_from_collection` | `collection` | `musicbrainz:collection` |
+
+To try submissions without touching real data, point the client at
+`BaseUrl::parse("https://test.musicbrainz.org")`, with an account and an
+application of `test.metabrainz.org`.
+
 ### Several processes on one machine
 
 The limiter is shared by the whole process. When several processes query
@@ -351,6 +409,7 @@ reports `Error::RateLimited { saturated: true, .. }`.
 | `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
 | `tracing` | | Rate-limiter events; never tokens nor bodies |
 | `cross-process` | | Rate shared between the processes of a machine (locked file) |
+| `submit` | | Submissions: tags, ratings, barcodes, ISRCs, collection contents |
 | `jiff_1` | | Conversion from `Timestamp` to `jiff::Timestamp` |
 
 Features are enabled in `Cargo.toml`; see [Installation](#installation) for

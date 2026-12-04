@@ -317,6 +317,74 @@ impl<T: BlockingTransport> BlockingClient<T> {
         self.deadline.map_or(client, |d| d.min(client))
     }
 
+    /// Sends a submission: tag votes, ratings, barcodes or ISRCs (see the
+    /// [`submit`](crate::submit) module). Needs a token.
+    ///
+    /// # Errors
+    ///
+    /// [`Error::InvalidInput`] or [`Error::Config`] before sending (nothing
+    /// to submit, an invalid tag or rating, no token); otherwise any
+    /// [`Error`] of the request.
+    #[cfg(feature = "submit")]
+    pub fn submit<S: crate::submit::Submission + Sync>(&self, submission: &S) -> Result<(), Error> {
+        self.execute(submission)
+    }
+
+    /// Adds entities to a collection of the user (`PUT`, scope
+    /// `collection`), in requests of at most 400 entities. Unknown
+    /// identifiers are ignored by MusicBrainz, and an entity already held
+    /// is not an error.
+    ///
+    /// # Errors
+    ///
+    /// An [`Error`] before anything is sent (no token, no User-Agent).
+    /// A request that fails afterwards is reported in
+    /// [`BatchOutcome::failed`](crate::submit::BatchOutcome::failed), and
+    /// the next requests are still sent.
+    #[cfg(feature = "submit")]
+    pub fn add_to_collection<E: crate::submit::Collectable>(
+        &self,
+        collection: Mbid<crate::model::Collection>,
+        entities: &[Mbid<E>],
+    ) -> Result<crate::submit::BatchOutcome, Error> {
+        self.edit_collection(collection, entities, crate::transport::Method::Put)
+    }
+
+    /// Removes entities from a collection of the user (`DELETE`, scope
+    /// `collection`), in requests of at most 400 entities.
+    ///
+    /// # Errors
+    ///
+    /// As [`add_to_collection`](Self::add_to_collection).
+    #[cfg(feature = "submit")]
+    pub fn remove_from_collection<E: crate::submit::Collectable>(
+        &self,
+        collection: Mbid<crate::model::Collection>,
+        entities: &[Mbid<E>],
+    ) -> Result<crate::submit::BatchOutcome, Error> {
+        self.edit_collection(collection, entities, crate::transport::Method::Delete)
+    }
+
+    #[cfg(feature = "submit")]
+    fn edit_collection<E: crate::submit::Collectable>(
+        &self,
+        collection: Mbid<crate::model::Collection>,
+        entities: &[Mbid<E>],
+        method: crate::transport::Method,
+    ) -> Result<crate::submit::BatchOutcome, Error> {
+        let plan = crate::submit::plan_collection_edit(
+            &self.shared.settings,
+            collection,
+            entities,
+            method,
+        )?;
+        let mut outcome = crate::submit::BatchOutcome::default();
+        for (range, edit) in plan {
+            outcome.record(range, self.execute(&edit));
+        }
+        Ok(outcome)
+    }
+
     /// State of the rate limiter used by this client (`None` if disabled).
     #[must_use]
     pub fn throttle_stats(&self) -> Option<ThrottleStats> {

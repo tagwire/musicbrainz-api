@@ -23,6 +23,18 @@ adheres to [Semantic Versioning](https://semver.org/).
   (`ReleaseInc::Collections`, `ReleaseInc::UserCollections`): the
   collections that hold the release, decoded into `Release::collections`;
   the second one adds the user's private collections and needs a token.
+- `submit` feature and module: `TagVotes` (explicit upvote, downvote,
+  withdraw), `TagReplacement` (the user's upvoted tags on an entity become
+  exactly a list), `Ratings` (0 to 100), `Barcodes` and `Isrcs` (edits, with
+  an optional edit note), sent with `client.submit(&…)`; and
+  `add_to_collection` / `remove_from_collection`, split into requests of at
+  most 400 entities and 16 KiB, reported in a `BatchOutcome`. Each is checked
+  locally before sending (tag names, rating range, token).
+- `ids::Gtin`: an EAN/UPC barcode with its check digit verified.
+- `UserAgent::submission_client()`: the `client` parameter of submissions
+  (`name-version`), derived from the User-Agent.
+- `Endpoint::submission()`, a provided method: a submission carries the
+  `client` parameter.
 
 ## [0.2.1] - 2026-12-03
 
