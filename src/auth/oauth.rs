@@ -96,6 +96,7 @@ impl OAuthTokens {
 /// its own backend, with a [`TokenSource`] of its own.
 ///
 /// ```no_run
+/// # #[cfg(feature = "ureq")]
 /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
 /// use musicbrainz_api::auth::{OAuthTokens, RefreshingToken};
 /// use musicbrainz_api::prelude::*;
@@ -114,6 +115,8 @@ impl OAuthTokens {
 ///     .build()?;
 /// # Ok(())
 /// # }
+/// # #[cfg(not(feature = "ureq"))]
+/// # fn main() {}
 /// ```
 #[derive(Clone)]
 pub struct RefreshingToken {
