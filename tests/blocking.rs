@@ -1,5 +1,4 @@
 //! Blocking client + `ureq` transport against a local scripted server.
-#![cfg(feature = "ureq")]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -19,8 +18,8 @@ use musicbrainz_api::prelude::*;
 
 const NIRVANA: &str = "5b11f4ce-a62d-471e-81fc-a69a8278c7da";
 
-fn client(server: &Server, throttle: Throttle) -> BlockingClient {
-    BlockingClient::builder()
+fn client(server: &Server, throttle: Throttle) -> musicbrainz_api_ureq::BlockingClient {
+    musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
@@ -103,7 +102,7 @@ fn retries_503_then_succeeds() {
 fn body_limit_stops_reading() {
     let big = format!("{{\"pad\":\"{}\"}}", "x".repeat(10_000));
     let server = Server::start(vec![Reply::json(200, &big)]);
-    let c = BlockingClient::builder()
+    let c = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
@@ -122,7 +121,7 @@ fn timeout_is_a_transport_error() {
     let server = Server::start(vec![
         Reply::json(200, ARTIST_JSON).delay(Duration::from_secs(2)),
     ]);
-    let c = BlockingClient::builder()
+    let c = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
@@ -198,7 +197,7 @@ fn clients_of_the_same_host_share_the_limiter() {
 #[test]
 fn configuration_is_validated() {
     let ua = || UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap();
-    let err = BlockingClient::builder()
+    let err = musicbrainz_api_ureq::builder()
         .user_agent(ua())
         .throttle(Throttle::disabled())
         .build()
@@ -207,7 +206,7 @@ fn configuration_is_validated() {
         err,
         musicbrainz_api::config::ConfigError::RateLimitOptInRequired
     );
-    let err = BlockingClient::builder()
+    let err = musicbrainz_api_ureq::builder()
         .user_agent(ua())
         .base_url(BaseUrl::parse("http://localhost:1").unwrap())
         .build()
@@ -439,14 +438,14 @@ fn collections_are_looked_up_and_listed_by_editor() {
 #[test]
 fn the_shared_interval_follows_the_live_clients() {
     let build = |interval: u64| {
-        BlockingClient::builder()
+        musicbrainz_api_ureq::builder()
             .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
             .base_url(BaseUrl::parse("https://mba3.invalid/ws/2").unwrap())
             .throttle(Throttle::shared().interval(Duration::from_secs(interval)))
             .build()
             .unwrap()
     };
-    let interval = |c: &BlockingClient| c.throttle_stats().unwrap().interval;
+    let interval = |c: &musicbrainz_api_ureq::BlockingClient| c.throttle_stats().unwrap().interval;
     let relaxed = build(1);
     let strict = build(10);
     let clone = strict.clone();
@@ -468,7 +467,7 @@ fn the_shared_interval_follows_the_live_clients() {
 #[test]
 fn a_deferral_holds_requests_back() {
     let server = Server::start(vec![Reply::json(200, ARTIST_JSON)]);
-    let c = BlockingClient::builder()
+    let c = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
@@ -501,7 +500,7 @@ fn a_handle_deadline_only_shortens_the_client_one() {
         Reply::json(200, ARTIST_JSON),
     ]);
     let build = |deadline: Duration| {
-        BlockingClient::builder()
+        musicbrainz_api_ureq::builder()
             .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
             .base_url(BaseUrl::parse(&server.base).unwrap())
             .allow_insecure_http()

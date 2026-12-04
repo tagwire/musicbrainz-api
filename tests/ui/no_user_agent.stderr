@@ -1,9 +1,9 @@
-error[E0599]: no method named `build` found for struct `ClientBuilder<Blocking>` in the current scope
- --> tests/ui/no_user_agent.rs:3:56
+error[E0599]: no method named `build` found for struct `musicbrainz_api::client::builder::ClientBuilder<musicbrainz_api::client::builder::Blocking, UreqTransport>` in the current scope
+ --> tests/ui/no_user_agent.rs:3:45
   |
-3 |     let _ = musicbrainz_api::BlockingClient::builder().build();
-  |                                                        ^^^^^ method not found in `ClientBuilder<Blocking>`
+3 |     let _ = musicbrainz_api_ureq::builder().build();
+  |                                             ^^^^^ method not found in `musicbrainz_api::client::builder::ClientBuilder<musicbrainz_api::client::builder::Blocking, UreqTransport>`
   |
   = note: the method was found for
-          - `ClientBuilder<Blocking, DefaultTransport, HasUserAgent>`
-          - `ClientBuilder<Blocking, T, HasUserAgent>`
+          - `musicbrainz_api::client::builder::ClientBuilder<musicbrainz_api::client::builder::Blocking, T, musicbrainz_api::client::builder::HasUserAgent>`
+          - `musicbrainz_api::client::builder::ClientBuilder<musicbrainz_api::client::builder::Async, T, musicbrainz_api::client::builder::HasUserAgent>`

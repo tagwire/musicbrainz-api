@@ -3,7 +3,7 @@
 //!
 //! The test binary runs itself three times as children (the ignored test
 //! below, selected with an environment variable).
-#![cfg(all(feature = "cross-process", feature = "ureq"))]
+#![cfg(feature = "cross-process")]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -88,7 +88,7 @@ fn child_process_lookups() {
     ) else {
         return;
     };
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
         .base_url(BaseUrl::parse(&base).unwrap())
         .allow_insecure_http()

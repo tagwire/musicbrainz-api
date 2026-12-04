@@ -17,7 +17,7 @@ use crate::config::Timeouts;
 ///
 /// # Other runtimes
 ///
-/// [`ReqwestTransport`](crate::transport::ReqwestTransport) requires tokio.
+/// `ReqwestTransport` (crate `musicbrainz-api-reqwest`) requires tokio.
 /// For another runtime, implement this trait on top of its HTTP client and
 /// timer:
 ///
@@ -60,7 +60,7 @@ pub trait AsyncTransport: Send + Sync {
     /// runtime clock that can differ from the system clock, such as tokio
     /// with paused time in tests: return
     /// `tokio::time::Instant::now().into_std()`, as
-    /// [`ReqwestTransport`](crate::transport::ReqwestTransport) does.
+    /// `ReqwestTransport` (crate `musicbrainz-api-reqwest`) does.
     /// Otherwise each wait would end before the core sees time pass, and
     /// the limiter would push every new request further back.
     ///

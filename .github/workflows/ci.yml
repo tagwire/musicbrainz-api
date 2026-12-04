@@ -59,9 +59,12 @@ jobs:
       - name: Feature powerset (Linux)
         if: runner.os == 'Linux'
         run: cargo hack test --feature-powerset --depth 2
+      - name: Transport crates and xtask (Linux)
+        if: runner.os == 'Linux'
+        run: cargo test -p musicbrainz-api-ureq -p musicbrainz-api-reqwest -p xtask
       - name: All features
         if: runner.os != 'Linux'
-        run: cargo test --all-features
+        run: cargo test --workspace --all-features
 
   ui:
     # trybuild compares exact diagnostics: pinned toolchain, default features.
@@ -86,10 +89,10 @@ jobs:
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: stable
-      - name: The core pulls no network dependency
+      - name: The core pulls no network dependency, whatever its features
         run: |
-          deps=$(cargo tree -p musicbrainz-api --no-default-features -e normal --prefix none)
-          if echo "$deps" | grep -E '^(ureq|reqwest|tokio|hyper) '; then
+          deps=$(cargo tree -p musicbrainz-api --all-features -e normal --prefix none)
+          if echo "$deps" | grep -E '^(ureq|reqwest|tokio|hyper|rustls) '; then
             echo "network dependency in the I/O-free core"; exit 1
           fi
 
@@ -117,7 +120,7 @@ jobs:
       - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-hack
-      - run: cargo hack check --rust-version --all-features --all-targets -p musicbrainz-api
+      - run: cargo hack check --rust-version --all-features --all-targets -p musicbrainz-api -p musicbrainz-api-ureq -p musicbrainz-api-reqwest
 
   package:
     runs-on: ubuntu-latest
@@ -135,6 +138,13 @@ jobs:
           if echo "$list" | grep -E '^(tests/|xtask/|fuzz/|specifications/|marketing/)'; then exit 1; fi
           echo "$list" | grep -qx LICENSE-MIT
           echo "$list" | grep -qx LICENSE-APACHE
+          for crate in musicbrainz-api-ureq musicbrainz-api-reqwest; do
+            list=$(cargo package --list --allow-dirty -p "$crate")
+            echo "$list"
+            echo "$list" | grep -qx LICENSE-MIT
+            echo "$list" | grep -qx LICENSE-APACHE
+            echo "$list" | grep -qx src/lib.rs
+          done
 
   # Compares the public API with the latest release on crates.io: a
   # breaking change needs a matching version bump.
@@ -161,7 +171,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: nightly
-      - run: cargo doc --all-features --no-deps -p musicbrainz-api
+      - run: cargo doc --all-features --no-deps -p musicbrainz-api -p musicbrainz-api-ureq -p musicbrainz-api-reqwest
         env:
           RUSTDOCFLAGS: -D warnings --cfg docsrs
 

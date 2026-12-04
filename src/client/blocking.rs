@@ -17,72 +17,32 @@ use crate::query::{
 };
 use crate::transport::BlockingTransport;
 
-macro_rules! blocking_client_doc {
-    ($item:item) => {
-        /// Blocking client. Cheap to clone; clones share their configuration.
-        ///
-        /// The rate limiter belongs to the process (ADR-014): every client
-        /// of the same host, blocking or async, shares it.
-        ///
-        /// ```no_run
-        /// # #[cfg(feature = "ureq")]
-        /// # fn main() -> Result<(), musicbrainz_api::Error> {
-        /// use musicbrainz_api::prelude::*;
-        ///
-        /// let client = BlockingClient::builder()
-        ///     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
-        ///     .build()?;
-        /// let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
-        /// let artist = client.lookup(nirvana).with(ArtistInc::Aliases).send()?;
-        /// # Ok(())
-        /// # }
-        /// # #[cfg(not(feature = "ureq"))]
-        /// # fn main() {}
-        /// ```
-        $item
-    };
-}
-
-#[cfg(feature = "ureq")]
-blocking_client_doc! {
-    pub struct BlockingClient<T: BlockingTransport = crate::transport::UreqTransport> {
-        shared: Arc<Shared>,
-        transport: Arc<T>,
-        /// Shorter deadline of this handle (`with_deadline`), if any.
-        deadline: Option<Duration>,
-    }
-}
-
-#[cfg(not(feature = "ureq"))]
-blocking_client_doc! {
-    pub struct BlockingClient<T: BlockingTransport> {
-        shared: Arc<Shared>,
-        transport: Arc<T>,
-        /// Shorter deadline of this handle (`with_deadline`), if any.
-        deadline: Option<Duration>,
-    }
-}
-
-#[cfg(feature = "ureq")]
-impl BlockingClient {
-    /// Builder of a client using [`UreqTransport`](crate::transport::UreqTransport)
-    /// (or another transport via `.transport(…)`).
-    pub fn builder() -> ClientBuilder<Blocking> {
-        ClientBuilder::blocking()
-    }
-}
-
-#[cfg(feature = "ureq")]
-impl ClientBuilder<Blocking, super::builder::DefaultTransport, HasUserAgent> {
-    /// Builds the client with the default `ureq` transport.
-    ///
-    /// # Errors
-    ///
-    /// [`ConfigError`] if the settings are inconsistent.
-    pub fn build(self) -> Result<BlockingClient, ConfigError> {
-        self.transport(crate::transport::UreqTransport::new())
-            .build()
-    }
+/// Blocking client. Cheap to clone; clones share their configuration.
+///
+/// The rate limiter belongs to the process (ADR-014): every client of the
+/// same host, blocking or async, shares it.
+///
+/// Built with `musicbrainz_api_ureq::builder()` (crate
+/// `musicbrainz-api-ureq`), or with [`ClientBuilder::blocking`] and any
+/// [`BlockingTransport`].
+///
+/// ```no_run
+/// # fn main() -> Result<(), musicbrainz_api::Error> {
+/// use musicbrainz_api::prelude::*;
+///
+/// let client = musicbrainz_api_ureq::builder()
+///     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+///     .build()?;
+/// let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
+/// let artist = client.lookup(nirvana).with(ArtistInc::Aliases).send()?;
+/// # Ok(())
+/// # }
+/// ```
+pub struct BlockingClient<T: BlockingTransport> {
+    shared: Arc<Shared>,
+    transport: Arc<T>,
+    /// Shorter deadline of this handle (`with_deadline`), if any.
+    deadline: Option<Duration>,
 }
 
 impl<T: BlockingTransport> ClientBuilder<Blocking, T, HasUserAgent> {
@@ -246,12 +206,11 @@ impl<T: BlockingTransport> BlockingClient<T> {
     /// is required; the URL parameter follows from the identifier's type.
     ///
     /// ```no_run
-    /// # #[cfg(feature = "ureq")]
     /// # fn main() -> Result<(), musicbrainz_api::Error> {
     /// use musicbrainz_api::model::Release;
     /// use musicbrainz_api::prelude::*;
     ///
-    /// # let client = BlockingClient::builder()
+    /// # let client = musicbrainz_api_ureq::builder()
     /// #     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
     /// #     .build()?;
     /// let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
@@ -264,8 +223,6 @@ impl<T: BlockingTransport> BlockingClient<T> {
     /// }
     /// # Ok(())
     /// # }
-    /// # #[cfg(not(feature = "ureq"))]
-    /// # fn main() {}
     /// ```
     pub fn browse<E: Browsable>(&self) -> BrowseStart<'_, Self, E> {
         BrowseStart {

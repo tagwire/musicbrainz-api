@@ -22,7 +22,6 @@ mod schema;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use musicbrainz_api::BlockingClient;
 use musicbrainz_api::endpoint::{Endpoint, PathWriter, QueryWriter};
 use musicbrainz_api::transport::RawResponse;
 use serde::Deserialize;
@@ -150,7 +149,7 @@ fn target_of(case: &Case, fixtures: &Path) -> PathBuf {
 /// `committed_only`: skips the `local` cases (licensed or personal data),
 /// for runs whose output may be published.
 fn record(only: Option<&str>, missing: bool, committed_only: bool) -> Result<(), String> {
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(project::user_agent())
         // Unattended tool: ride out 503 bursts rather than give up.
         .retry(musicbrainz_api::config::RetryPolicy::default().max_attempts(10))

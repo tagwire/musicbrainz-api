@@ -8,6 +8,6 @@ mod nonblocking;
 
 #[cfg(feature = "blocking")]
 pub use blocking::{BlockingClient, Items, Pages};
-pub use builder::{Async, Blocking, ClientBuilder, DefaultTransport, HasUserAgent, NoUserAgent};
+pub use builder::{Async, Blocking, ClientBuilder, HasUserAgent, NoTransport, NoUserAgent};
 #[cfg(feature = "async")]
 pub use nonblocking::{Client, ItemStream, PageStream};

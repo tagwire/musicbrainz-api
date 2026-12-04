@@ -269,8 +269,7 @@ fn check_tag(name: &str, withdraw: bool) -> Result<(), Error> {
 /// Genres are tags: upvoting `rock` votes for the genre.
 ///
 /// ```
-/// # #[cfg(feature = "ureq")]
-/// # fn demo(client: &musicbrainz_api::BlockingClient) -> Result<(), musicbrainz_api::Error> {
+/// # fn demo(client: &musicbrainz_api_ureq::BlockingClient) -> Result<(), musicbrainz_api::Error> {
 /// use musicbrainz_api::prelude::*;
 /// use musicbrainz_api::submit::TagVotes;
 ///
@@ -383,8 +382,7 @@ post_submission!(TagVotes, "tag");
 /// a few tags, use [`TagVotes`].
 ///
 /// ```
-/// # #[cfg(feature = "ureq")]
-/// # fn demo(client: &musicbrainz_api::BlockingClient) -> Result<(), musicbrainz_api::Error> {
+/// # fn demo(client: &musicbrainz_api_ureq::BlockingClient) -> Result<(), musicbrainz_api::Error> {
 /// use musicbrainz_api::prelude::*;
 /// use musicbrainz_api::submit::TagReplacement;
 ///
@@ -459,8 +457,7 @@ post_submission!(TagReplacement, "tag");
 /// user's rating.
 ///
 /// ```
-/// # #[cfg(feature = "ureq")]
-/// # fn demo(client: &musicbrainz_api::BlockingClient) -> Result<(), musicbrainz_api::Error> {
+/// # fn demo(client: &musicbrainz_api_ureq::BlockingClient) -> Result<(), musicbrainz_api::Error> {
 /// use musicbrainz_api::prelude::*;
 /// use musicbrainz_api::submit::Ratings;
 ///
@@ -523,8 +520,7 @@ post_submission!(Ratings, "rating");
 /// barcode is skipped by the server.
 ///
 /// ```
-/// # #[cfg(feature = "ureq")]
-/// # fn demo(client: &musicbrainz_api::BlockingClient) -> Result<(), musicbrainz_api::Error> {
+/// # fn demo(client: &musicbrainz_api_ureq::BlockingClient) -> Result<(), musicbrainz_api::Error> {
 /// use musicbrainz_api::ids::Gtin;
 /// use musicbrainz_api::model::Release;
 /// use musicbrainz_api::prelude::*;
@@ -596,8 +592,7 @@ post_submission!(Barcodes, "release");
 /// removing one is an edit made on the website.
 ///
 /// ```
-/// # #[cfg(feature = "ureq")]
-/// # fn demo(client: &musicbrainz_api::BlockingClient) -> Result<(), musicbrainz_api::Error> {
+/// # fn demo(client: &musicbrainz_api_ureq::BlockingClient) -> Result<(), musicbrainz_api::Error> {
 /// use musicbrainz_api::ids::Isrc;
 /// use musicbrainz_api::model::Recording;
 /// use musicbrainz_api::prelude::*;

@@ -1,6 +1,5 @@
 //! ADR-014 end-to-end: 4 threads and 2 async tasks, one blocking and one
 //! async client on the same host, never exceed the shared rate.
-#![cfg(all(feature = "ureq", feature = "reqwest"))]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -27,7 +26,7 @@ fn threads_and_tasks_share_the_rate() {
     let server = Server::start((0..TOTAL).map(|_| Reply::json(200, ARTIST_JSON)).collect());
     let base = BaseUrl::parse(&server.base).unwrap();
     let ua = || UserAgent::new("T", "1", Contact::email("t@example.org")).unwrap();
-    let blocking = BlockingClient::builder()
+    let blocking = musicbrainz_api_ureq::builder()
         .user_agent(ua())
         .base_url(base.clone())
         .allow_insecure_http()
@@ -54,7 +53,8 @@ fn threads_and_tasks_share_the_rate() {
         .build()
         .unwrap();
     rt.block_on(async {
-        let client = Client::builder()
+        let client = musicbrainz_api_reqwest::builder()
+            .unwrap()
             .user_agent(ua())
             .base_url(base)
             .allow_insecure_http()

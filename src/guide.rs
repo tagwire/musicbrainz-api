@@ -20,13 +20,12 @@ pub mod artist_catalog {
     //! after page (100 items per request) at the allowed rate.
     //!
     //! ```no_run
-    //! # #[cfg(feature = "ureq")]
     //! # fn main() -> Result<(), musicbrainz_api::Error> {
     //! use musicbrainz_api::model::{Recording, Release, ReleaseGroup};
     //! use musicbrainz_api::prelude::*;
     //! use musicbrainz_api::query::ReleaseBrowseInc;
     //!
-    //! let client = BlockingClient::builder()
+    //! let client = musicbrainz_api_ureq::builder()
     //!     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
     //!     .build()?;
     //! let artist: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
@@ -54,8 +53,6 @@ pub mod artist_catalog {
     //! }
     //! # Ok(())
     //! # }
-    //! # #[cfg(not(feature = "ureq"))]
-    //! # fn main() {}
     //! ```
     //!
     //! Things to know:
@@ -80,14 +77,13 @@ pub mod tag_from_disc_id {
     //! the releases that hold the disc, with their tracks.
     //!
     //! ```no_run
-    //! # #[cfg(feature = "ureq")]
     //! # fn main() -> Result<(), musicbrainz_api::Error> {
     //! use musicbrainz_api::ids::{DiscId, Toc};
     //! use musicbrainz_api::model::{Release, credit_string};
     //! use musicbrainz_api::prelude::*;
     //! use musicbrainz_api::query::{DiscIdResult, ReleaseInc};
     //!
-    //! let client = BlockingClient::builder()
+    //! let client = musicbrainz_api_ureq::builder()
     //!     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
     //!     .build()?;
     //!
@@ -130,8 +126,6 @@ pub mod tag_from_disc_id {
     //! }
     //! # Ok(())
     //! # }
-    //! # #[cfg(not(feature = "ureq"))]
-    //! # fn main() {}
     //! ```
     //!
     //! Things to know:
@@ -156,13 +150,12 @@ pub mod rate_in_services {
     //! the client (a cheap handle) or share it.
     //!
     //! ```no_run
-    //! # #[cfg(feature = "ureq")]
     //! # fn main() -> Result<(), musicbrainz_api::Error> {
     //! use std::time::Duration;
     //!
     //! use musicbrainz_api::prelude::*;
     //!
-    //! let client = BlockingClient::builder()
+    //! let client = musicbrainz_api_ureq::builder()
     //!     .user_agent(UserAgent::new("MyService", "2.0.0", Contact::url("https://example.org"))?)
     //!     // Called on every rate-limit refusal: feed your metrics or logs.
     //!     .on_rate_limited(|info| eprintln!("rate limited: {info:?}"))
@@ -193,8 +186,6 @@ pub mod rate_in_services {
     //! }
     //! # Ok(())
     //! # }
-    //! # #[cfg(not(feature = "ureq"))]
-    //! # fn main() {}
     //! ```
     //!
     //! Things to know:

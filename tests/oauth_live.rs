@@ -20,7 +20,7 @@
 //! rewrites it** with the new tokens: refresh tokens rotate, and the old one
 //! is useless afterwards (presenting it again revokes every token of the
 //! account for the application).
-#![cfg(all(feature = "oauth", feature = "ureq"))]
+#![cfg(feature = "oauth")]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -52,7 +52,7 @@ fn an_expired_token_is_renewed_and_works() {
     let token = token_file::load(&path, true, move || {
         count.fetch_add(1, Ordering::SeqCst);
     });
-    let client = BlockingClient::builder()
+    let client = musicbrainz_api_ureq::builder()
         .user_agent(project::user_agent())
         .base_url(BaseUrl::parse("https://test.musicbrainz.org").unwrap())
         .refreshing_token(token.clone())

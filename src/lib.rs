@@ -12,18 +12,20 @@
 //!   the whole process, 1 request / 1.1 s, no burst, retries go through it,
 //!   and it slows down automatically on `503` responses.
 //! - **I/O-free core**: request building, retries, rate limiting and parsing
-//!   are pure code; transports only send, receive and sleep.
+//!   are pure code; transports only send, receive and sleep. They live in
+//!   their own crates: `musicbrainz-api-ureq` (blocking) and
+//!   `musicbrainz-api-reqwest` (async, tokio), or any HTTP client through
+//!   the [`transport`] traits.
 //! - **Types that prevent mistakes**: `Mbid<Artist>` is not an
 //!   `Mbid<Release>`, includes are typed per entity, a client cannot be built
 //!   without a User-Agent.
 //! - **Tolerant models**: an unknown value never fails a response.
 //!
 //! ```no_run
-//! # #[cfg(feature = "ureq")]
 //! # fn main() -> Result<(), musicbrainz_api::Error> {
 //! use musicbrainz_api::prelude::*;
 //!
-//! let client = BlockingClient::builder()
+//! let client = musicbrainz_api_ureq::builder()
 //!     .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
 //!     .build()?;
 //! let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse()?;
@@ -31,18 +33,14 @@
 //! assert_eq!(artist.name, "Nirvana");
 //! # Ok(())
 //! # }
-//! # #[cfg(not(feature = "ureq"))]
-//! # fn main() {}
 //! ```
 //!
 //! # Features
 //!
 //! | Feature | Default | Effect |
 //! |---|:-:|---|
-//! | `blocking` | ✅ | [`BlockingClient`] and the blocking transport trait |
-//! | `ureq` | ✅ | Blocking transport based on `ureq` (rustls) |
-//! | `async` | | Async [`Client`] and the `AsyncTransport` trait, without implementation |
-//! | `reqwest` | | Async transport based on `reqwest` (rustls); requires tokio |
+//! | `blocking` | ✅ | [`BlockingClient`] and the blocking transport trait (transport: `musicbrainz-api-ureq`) |
+//! | `async` | | Async [`Client`] and the `AsyncTransport` trait (transport: `musicbrainz-api-reqwest`) |
 //! | `tracing` | | Rate-limiter events under the `musicbrainz_api::throttle` target (see the README); never tokens nor bodies |
 //! | `cross-process` | | Rate shared between the processes of a machine (locked file) |
 //! | `submit` | | Submissions: tags, ratings, barcodes, ISRCs, collection contents |
@@ -74,7 +72,7 @@ pub mod submit;
 mod throttle;
 pub mod transport;
 
-pub use client::{Async, Blocking, ClientBuilder, DefaultTransport, HasUserAgent, NoUserAgent};
+pub use client::{Async, Blocking, ClientBuilder, HasUserAgent, NoTransport, NoUserAgent};
 #[cfg(feature = "blocking")]
 pub use client::{BlockingClient, Items, Pages};
 #[cfg(feature = "async")]
@@ -82,7 +80,7 @@ pub use client::{Client, ItemStream, PageStream};
 pub use error::{Error, RateLimitCause};
 
 /// Compiles the README examples (they need every transport).
-#[cfg(all(doctest, feature = "ureq", feature = "reqwest"))]
+#[cfg(doctest)]
 #[doc = include_str!("../README.md")]
 struct ReadmeDoctests;
 

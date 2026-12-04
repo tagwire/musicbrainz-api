@@ -1,6 +1,6 @@
 //! Submissions through a client, against a scripted server: what is sent,
 //! and how a collection change split into several requests reports back.
-#![cfg(all(feature = "submit", feature = "ureq"))]
+#![cfg(feature = "submit")]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -61,7 +61,7 @@ fn client(
 ) -> (BlockingClient<&'static Scripted>, &'static Scripted) {
     let t: &'static Scripted = Box::leak(Box::default());
     t.replies.lock().unwrap().extend(replies);
-    let c = BlockingClient::builder()
+    let c = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("Tagger", "2.1", Contact::email("test@example.org")).unwrap())
         .base_url(BaseUrl::parse("https://mb.example").unwrap())
         .throttle(Throttle::isolated())
@@ -128,7 +128,7 @@ fn a_long_collection_change_reports_each_request() {
 #[test]
 fn nothing_is_sent_without_a_token() {
     let t: &'static Scripted = Box::leak(Box::default());
-    let c = BlockingClient::builder()
+    let c = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("Tagger", "2.1", Contact::email("test@example.org")).unwrap())
         .throttle(Throttle::isolated())
         .transport(t)
@@ -147,9 +147,8 @@ fn nothing_is_sent_without_a_token() {
 }
 
 /// The async methods give `Send` futures, usable in `tokio::spawn`.
-#[cfg(feature = "reqwest")]
 #[allow(dead_code, reason = "compile-time check")]
-fn async_submissions_are_send(c: &musicbrainz_api::Client) {
+fn async_submissions_are_send(c: &musicbrainz_api_reqwest::Client) {
     fn send<F: Send>(_: F) {}
     let collection: Mbid<Collection> = "f34c079d-374e-4436-9448-da92dedef3cd".parse().unwrap();
     send(c.submit(&Ratings::new().rate(nirvana(), 60)));

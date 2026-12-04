@@ -13,7 +13,7 @@
 //! Each test puts the data back as it was.
 //! `MB_TEST_COLLECTION` is optional: without it, the collection test is
 //! skipped.
-#![cfg(all(feature = "submit", feature = "ureq"))]
+#![cfg(feature = "submit")]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -40,8 +40,8 @@ const RELEASE: &str = "b52a8f31-b5ab-34e9-92f4-f5b7110220f0";
 /// A tag nobody else is likely to vote for.
 const TAG: &str = "musicbrainz-api live test";
 
-fn client() -> Option<BlockingClient> {
-    let builder = BlockingClient::builder()
+fn client() -> Option<musicbrainz_api_ureq::BlockingClient> {
+    let builder = musicbrainz_api_ureq::builder()
         .user_agent(project::user_agent())
         .base_url(BaseUrl::parse("https://test.musicbrainz.org").unwrap());
     #[cfg(feature = "oauth")]
@@ -61,7 +61,7 @@ fn client() -> Option<BlockingClient> {
     )
 }
 
-fn my_tags(c: &BlockingClient, id: Mbid<Artist>) -> Vec<String> {
+fn my_tags(c: &musicbrainz_api_ureq::BlockingClient, id: Mbid<Artist>) -> Vec<String> {
     let artist = c.lookup(id).with(ArtistInc::UserTags).send().unwrap();
     artist
         .user_tags
@@ -112,7 +112,7 @@ fn collection_add_then_remove() {
     };
     let collection: Mbid<Collection> = collection.parse().unwrap();
     let release: Mbid<Release> = RELEASE.parse().unwrap();
-    let held = |c: &BlockingClient| {
+    let held = |c: &musicbrainz_api_ureq::BlockingClient| {
         c.lookup(release)
             .with(ReleaseInc::UserCollections)
             .send()
