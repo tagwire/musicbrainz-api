@@ -55,6 +55,14 @@ adheres to [Semantic Versioning](https://semver.org/).
   decoding falls from 6.2 to 2.6 times the body, and the time by 40 %.
   Scores, lenient fields and error paths (`works[3].title`) are unchanged.
 
+### Documentation
+
+- `cross-process`: the slot file is read and written with synchronous
+  calls, an async client included; keep it on a local disk.
+- `submit`: a submission refused with `503` or `429` is sent again. Behind
+  a proxy that may answer `503` after forwarding the request, a barcode or
+  ISRC submission could open the same edit twice.
+
 ## [0.5.1] - 2026-12-05
 
 ### Changed
