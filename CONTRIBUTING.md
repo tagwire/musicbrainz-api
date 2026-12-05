@@ -45,7 +45,7 @@ CI (`.github/workflows/ci.yml`) runs more than that:
 | `msrv` | Every feature combination builds, and the tests pass, on Rust 1.85 |
 | `minimal-versions` | The lowest dependency versions our requirements allow still build |
 | `package` | The packages contain the right files and build |
-| `semver` | `cargo semver-checks` against the last release |
+| `semver` | `cargo semver-checks` of the three published crates against their last release |
 | `docs` | rustdoc with `-D warnings` on a dated nightly (as docs.rs) |
 | `fuzz-check` | The fuzz crate builds and passes clippy |
 | `deny` | Licences, advisories, sources (`deny.toml`); advisories of the fuzz crate |
