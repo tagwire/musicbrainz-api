@@ -175,6 +175,35 @@ fn gzip_bodies_are_decompressed() {
     );
 }
 
+/// The limit applies to the decompressed body: a small gzip body that
+/// inflates past it is refused (decompression bomb).
+#[test]
+fn the_body_limit_applies_after_decompression() {
+    let json = format!("{{\"pad\":\"{}\"}}", "x".repeat(1 << 20));
+    let mut enc = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::best());
+    enc.write_all(json.as_bytes()).unwrap();
+    let gz = enc.finish().unwrap();
+    assert!(gz.len() < 10_000, "{}", gz.len());
+    let server = Server::start(vec![
+        Reply::new(200)
+            .header("Content-Type", "application/json")
+            .header("Content-Encoding", "gzip")
+            .body(gz),
+    ]);
+    let c = musicbrainz_api_ureq::builder()
+        .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::disabled())
+        .max_body(10_000)
+        .build()
+        .unwrap();
+    assert!(matches!(
+        c.lookup(nirvana()).send(),
+        Err(Error::BodyTooLarge { limit: 10_000, .. })
+    ));
+}
+
 /// Two independent clients of the same host share one limiter.
 #[test]
 fn clients_of_the_same_host_share_the_limiter() {
