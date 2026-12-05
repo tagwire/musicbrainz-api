@@ -5,27 +5,42 @@
 //! file, reads the slot, writes the following one and releases the lock.
 //! Only the slot is shared: the adaptive interval stays per process.
 //!
-//! This is the only file of the core doing I/O. Any I/O error switches the
-//! limiter back to process-only coordination for good, with a single
-//! warning: coordination failing is never an error for a request.
+//! This is the only file of the core doing I/O. It never blocks on the
+//! lock: when another process holds it, the caller is told to try again a
+//! few milliseconds later, and waits as it waits for a slot (an async
+//! client yields to its runtime). After an I/O error, or a lock held for
+//! longer than `LOCK_TIMEOUT`, the limiter falls back to process-only
+//! coordination and tries the file again `RETRY_AFTER` later: coordination
+//! failing is never an error for a request.
 //!
 //! The file format is a stable interface (ADR-022): two major versions of
 //! the crate in one process coordinate through it.
 
-use std::fs::{File, OpenOptions};
+use std::fs::OpenOptions;
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Mutex, PoisonError};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-/// A slot further than this in the future is aberrant (clock jump).
-const MAX_AHEAD_MS: u64 = 60_000;
-/// Longest wait for the lock.
+/// A slot further than this in the future is aberrant (clock jump). Above
+/// the longest spacing the limiter uses (5 min between saturation probes),
+/// so that a slot written during a saturation still holds the other
+/// processes back.
+const MAX_AHEAD_MS: u64 = 600_000;
+/// Longest the lock may stay held by others before coordination is
+/// suspended.
 const LOCK_TIMEOUT: Duration = Duration::from_millis(500);
+/// Pause before trying a held lock again.
+pub(crate) const LOCK_RETRY: Duration = Duration::from_millis(5);
+/// Two busy answers further apart than this belong to different episodes
+/// of contention.
+const BUSY_GAP: Duration = Duration::from_millis(100);
+/// How long coordination stays suspended after a failure.
+const RETRY_AFTER: Duration = Duration::from_secs(60);
 
 /// Pure slot computation: `(slot, next)` from the value read in the file.
 ///
-/// - no value, or an aberrant one (more than 60 s ahead): the slot is now;
+/// - no value, or an aberrant one (more than 10 min ahead): the slot is now;
 /// - otherwise the later of the stored slot and now.
 pub(crate) fn next_slot(read_ms: Option<u64>, now_ms: u64, interval_ms: u64) -> (u64, u64) {
     let slot = match read_ms {
@@ -35,11 +50,34 @@ pub(crate) fn next_slot(read_ms: Option<u64>, now_ms: u64, interval_ms: u64) -> 
     (slot, slot.saturating_add(interval_ms))
 }
 
+/// Answer of the machine-wide coordination.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Machine {
+    /// Wait before the slot. A wait of `max_wait` or more is reported
+    /// without taking the slot.
+    Wait(Duration),
+    /// Another process holds the lock: try again after [`LOCK_RETRY`].
+    Busy,
+    /// Coordination unavailable for now: the caller keeps its own slot.
+    Off,
+}
+
+/// Health of the coordination, shared by the reservations of the process.
+#[derive(Debug, Default)]
+struct Health {
+    /// First and last busy answers of the current contention.
+    busy: Option<(Instant, Instant)>,
+    /// Coordination suspended until then.
+    off_until: Option<Instant>,
+    /// A failure was reported and no reservation succeeded since.
+    failing: bool,
+}
+
 /// The slot file of one host.
 #[derive(Debug)]
 pub(crate) struct SlotFile {
     path: PathBuf,
-    disabled: AtomicBool,
+    health: Mutex<Health>,
 }
 
 fn millis(d: Duration) -> u64 {
@@ -50,47 +88,99 @@ impl SlotFile {
     pub(crate) fn new(path: PathBuf) -> Self {
         Self {
             path,
-            disabled: AtomicBool::new(false),
+            health: Mutex::new(Health::default()),
         }
     }
 
-    /// Reserves the next machine-wide slot; returns the wait, or `None` when
-    /// coordination is unavailable (the caller keeps its own slot). A wait
-    /// of `max_wait` or more is returned without taking the slot.
+    fn health(&self) -> std::sync::MutexGuard<'_, Health> {
+        self.health.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Reserves the next machine-wide slot, without ever blocking on the
+    /// lock. `now` and `wall` are the same moment on the two clocks.
     pub(crate) fn reserve(
         &self,
+        now: Instant,
         wall: SystemTime,
         interval: Duration,
         max_wait: Duration,
-    ) -> Option<Duration> {
-        if self.disabled.load(Ordering::Relaxed) {
-            return None;
+    ) -> Machine {
+        if self.health().off_until.is_some_and(|until| now < until) {
+            return Machine::Off;
         }
         match self.try_reserve(wall, interval, max_wait) {
-            Ok(wait) => Some(wait),
-            Err(e) => {
-                if !self.disabled.swap(true, Ordering::Relaxed) {
+            Ok(Some(wait)) => {
+                let mut h = self.health();
+                h.busy = None;
+                h.off_until = None;
+                if std::mem::take(&mut h.failing) {
                     #[cfg(feature = "tracing")]
-                    tracing::warn!(
+                    tracing::info!(
                         target: "musicbrainz_api::throttle",
                         path = %self.path.display(),
-                        error = %e,
-                        "cross-process coordination unavailable; falling back to this process only"
+                        "cross-process coordination restored"
                     );
-                    #[cfg(not(feature = "tracing"))]
-                    let _ = e;
                 }
-                None
+                Machine::Wait(wait)
+            }
+            Ok(None) => {
+                let mut h = self.health();
+                let first = match h.busy {
+                    Some((first, last)) if now.saturating_duration_since(last) <= BUSY_GAP => first,
+                    _ => now,
+                };
+                h.busy = Some((first, now));
+                if now.saturating_duration_since(first) < LOCK_TIMEOUT {
+                    return Machine::Busy;
+                }
+                let e = std::io::Error::new(
+                    std::io::ErrorKind::TimedOut,
+                    "slot file lock held by another process for too long",
+                );
+                self.suspend(&mut h, now, &e);
+                Machine::Off
+            }
+            Err(e) => {
+                self.suspend(&mut self.health(), now, &e);
+                Machine::Off
             }
         }
     }
 
+    /// Falls back to process-only coordination for `RETRY_AFTER`. Only the
+    /// first failure of a series is a warning.
+    fn suspend(&self, h: &mut Health, now: Instant, e: &std::io::Error) {
+        h.busy = None;
+        h.off_until = Some(now.checked_add(RETRY_AFTER).unwrap_or(now));
+        let first = !std::mem::replace(&mut h.failing, true);
+        #[cfg(feature = "tracing")]
+        if first {
+            tracing::warn!(
+                target: "musicbrainz_api::throttle",
+                path = %self.path.display(),
+                error = %e,
+                retry_in_s = RETRY_AFTER.as_secs(),
+                "cross-process coordination unavailable; falling back to this process only"
+            );
+        } else {
+            tracing::debug!(
+                target: "musicbrainz_api::throttle",
+                path = %self.path.display(),
+                error = %e,
+                "cross-process coordination still unavailable"
+            );
+        }
+        #[cfg(not(feature = "tracing"))]
+        let _ = (first, e, &self.path);
+    }
+
+    /// `Ok(None)` when another process holds the lock.
     fn try_reserve(
         &self,
         wall: SystemTime,
         interval: Duration,
         max_wait: Duration,
-    ) -> std::io::Result<Duration> {
+    ) -> std::io::Result<Option<Duration>> {
         if let Some(dir) = self.path.parent() {
             std::fs::create_dir_all(dir)?;
         }
@@ -100,7 +190,12 @@ impl SlotFile {
             .create(true)
             .truncate(false)
             .open(&self.path)?;
-        lock_with_timeout(&file)?;
+        // Fully qualified: std's inherent `File::try_lock` needs Rust 1.89.
+        match fs4::FileExt::try_lock(&file) {
+            Ok(()) => {}
+            Err(fs4::TryLockError::WouldBlock) => return Ok(None),
+            Err(fs4::TryLockError::Error(e)) => return Err(e),
+        }
         let result = (|| {
             let mut buf = [0u8; 8];
             file.seek(SeekFrom::Start(0))?;
@@ -126,27 +221,7 @@ impl SlotFile {
         let unlocked = fs4::FileExt::unlock(&file);
         let wait = result?;
         unlocked?;
-        Ok(wait)
-    }
-}
-
-fn lock_with_timeout(file: &File) -> std::io::Result<()> {
-    let start = Instant::now();
-    loop {
-        // Fully qualified: std's inherent `File::try_lock` needs Rust 1.89.
-        match fs4::FileExt::try_lock(file) {
-            Ok(()) => return Ok(()),
-            Err(fs4::TryLockError::WouldBlock) if start.elapsed() < LOCK_TIMEOUT => {
-                std::thread::sleep(Duration::from_millis(5));
-            }
-            Err(fs4::TryLockError::WouldBlock) => {
-                return Err(std::io::Error::new(
-                    std::io::ErrorKind::TimedOut,
-                    "slot file lock timed out",
-                ));
-            }
-            Err(fs4::TryLockError::Error(e)) => return Err(e),
-        }
+        Ok(Some(wait))
     }
 }
 
@@ -200,6 +275,20 @@ mod tests {
     )]
     use super::*;
 
+    /// The wait of a reservation, `None` when coordination is off.
+    fn reserve(
+        f: &SlotFile,
+        wall: SystemTime,
+        interval: Duration,
+        max: Duration,
+    ) -> Option<Duration> {
+        match f.reserve(Instant::now(), wall, interval, max) {
+            Machine::Wait(w) => Some(w),
+            Machine::Off => None,
+            Machine::Busy => unreachable!("nobody else holds the lock"),
+        }
+    }
+
     fn temp_dir(name: &str) -> PathBuf {
         let nanos = SystemTime::now()
             .duration_since(UNIX_EPOCH)
@@ -215,9 +304,14 @@ mod tests {
         assert_eq!(next_slot(Some(500), 1_000, 1_100), (1_000, 2_100));
         // Stored slot ahead: wait for it.
         assert_eq!(next_slot(Some(3_000), 1_000, 1_100), (3_000, 4_100));
+        // Five minutes ahead (a saturation probe): still waited for.
+        assert_eq!(
+            next_slot(Some(1_000 + 300_000), 1_000, 1_100),
+            (301_000, 302_100)
+        );
         // Aberrant (clock jump): ignored.
         assert_eq!(
-            next_slot(Some(1_000 + 61_000), 1_000, 1_100),
+            next_slot(Some(1_000 + 601_000), 1_000, 1_100),
             (1_000, 2_100)
         );
         assert_eq!(
@@ -234,7 +328,7 @@ mod tests {
         let wall = SystemTime::now();
         let interval = Duration::from_millis(1_100);
         let waits: Vec<_> = (0..3)
-            .map(|_| f.reserve(wall, interval, Duration::MAX).unwrap())
+            .map(|_| reserve(&f, wall, interval, Duration::MAX).unwrap())
             .collect();
         assert_eq!(waits, [Duration::ZERO, interval, interval * 2]);
         std::fs::remove_dir_all(dir).unwrap();
@@ -248,18 +342,21 @@ mod tests {
         let wall = SystemTime::now();
         let interval = Duration::from_millis(1_100);
         assert_eq!(
-            f.reserve(wall, interval, Duration::MAX),
+            reserve(&f, wall, interval, Duration::MAX),
             Some(Duration::ZERO)
         );
         for _ in 0..5 {
-            assert_eq!(f.reserve(wall, interval, interval), Some(interval));
+            assert_eq!(reserve(&f, wall, interval, interval), Some(interval));
         }
-        assert_eq!(f.reserve(wall, interval, Duration::MAX), Some(interval));
-        assert_eq!(f.reserve(wall, interval, Duration::MAX), Some(interval * 2));
+        assert_eq!(reserve(&f, wall, interval, Duration::MAX), Some(interval));
+        assert_eq!(
+            reserve(&f, wall, interval, Duration::MAX),
+            Some(interval * 2)
+        );
         // A free slot is taken even with no time left.
         let later = wall + interval * 10;
         assert_eq!(
-            f.reserve(later, interval, Duration::ZERO),
+            reserve(&f, later, interval, Duration::ZERO),
             Some(Duration::ZERO)
         );
         std::fs::remove_dir_all(dir).unwrap();
@@ -273,55 +370,85 @@ mod tests {
         std::fs::write(&f.path, b"xyz").unwrap();
         let wall = SystemTime::now();
         assert_eq!(
-            f.reserve(wall, Duration::from_secs(1), Duration::MAX),
+            reserve(&f, wall, Duration::from_secs(1), Duration::MAX),
             Some(Duration::ZERO)
         );
         // A slot one hour ahead (another machine's clock): ignored.
         let ahead = millis(wall.duration_since(UNIX_EPOCH).unwrap()) + 3_600_000;
         std::fs::write(&f.path, ahead.to_le_bytes()).unwrap();
         assert_eq!(
-            f.reserve(wall, Duration::from_secs(1), Duration::MAX),
+            reserve(&f, wall, Duration::from_secs(1), Duration::MAX),
             Some(Duration::ZERO)
         );
         std::fs::remove_dir_all(dir).unwrap();
     }
 
-    /// The lock is waited for, then given up after `LOCK_TIMEOUT`.
+    /// A held lock answers `Busy` at once; held for `LOCK_TIMEOUT`, it
+    /// suspends coordination for `RETRY_AFTER`, then the file is tried again.
     #[test]
-    fn a_held_lock_is_waited_for_then_times_out() {
+    fn a_held_lock_is_busy_then_suspends_coordination() {
         let dir = temp_dir("lock");
-        std::fs::create_dir_all(&dir).unwrap();
-        let path = dir.join("held.slot");
-        let holder = File::create(&path).unwrap();
-        fs4::FileExt::lock(&holder).unwrap();
-        let other = OpenOptions::new()
+        let f = slot_file(&dir, "h");
+        let wall = SystemTime::now();
+        let interval = Duration::from_secs(1);
+        assert_eq!(
+            reserve(&f, wall, interval, Duration::MAX),
+            Some(Duration::ZERO)
+        );
+        let holder = OpenOptions::new()
             .read(true)
             .write(true)
-            .open(&path)
+            .open(&f.path)
             .unwrap();
-        // In a thread, so that a lock that never gives up fails the test
-        // instead of hanging it.
-        let (tx, rx) = std::sync::mpsc::channel();
-        let handle = other.try_clone().unwrap();
-        std::thread::spawn(move || {
-            let start = Instant::now();
-            let result = lock_with_timeout(&handle);
-            let _ = tx.send((result, start.elapsed()));
-        });
-        let (result, waited) = rx
-            .recv_timeout(LOCK_TIMEOUT * 4)
-            .expect("the lock never gave up");
-        let err = result.unwrap_err();
-        assert_eq!(err.kind(), std::io::ErrorKind::TimedOut);
-        assert!(waited >= LOCK_TIMEOUT, "{waited:?}");
-        assert!(waited < LOCK_TIMEOUT * 4, "{waited:?}");
-        // Released while waiting: acquired.
-        let releaser = std::thread::spawn(move || {
-            std::thread::sleep(Duration::from_millis(100));
-            fs4::FileExt::unlock(&holder).unwrap();
-        });
-        lock_with_timeout(&other).unwrap();
-        releaser.join().unwrap();
+        fs4::FileExt::lock(&holder).unwrap();
+        let t0 = Instant::now();
+        let step = Duration::from_millis(50);
+        let mut now = t0;
+        while now < t0 + LOCK_TIMEOUT {
+            assert_eq!(f.reserve(now, wall, interval, Duration::MAX), Machine::Busy);
+            now += step;
+        }
+        assert_eq!(f.reserve(now, wall, interval, Duration::MAX), Machine::Off);
+        fs4::FileExt::unlock(&holder).unwrap();
+        // Suspended, even though the lock is free again.
+        let resumed = now + RETRY_AFTER;
+        let suspended = now + RETRY_AFTER.saturating_sub(step);
+        assert_eq!(
+            f.reserve(suspended, wall, interval, Duration::MAX),
+            Machine::Off
+        );
+        // Tried again: the slot taken before the contention is still there.
+        assert_eq!(
+            f.reserve(resumed, wall, interval, Duration::MAX),
+            Machine::Wait(interval)
+        );
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    /// Busy answers further apart than `BUSY_GAP` start a new contention.
+    #[test]
+    fn separate_contentions_do_not_add_up() {
+        let dir = temp_dir("contentions");
+        let f = slot_file(&dir, "h");
+        let wall = SystemTime::now();
+        let interval = Duration::from_secs(1);
+        assert_eq!(
+            reserve(&f, wall, interval, Duration::MAX),
+            Some(Duration::ZERO)
+        );
+        let holder = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&f.path)
+            .unwrap();
+        fs4::FileExt::lock(&holder).unwrap();
+        let t0 = Instant::now();
+        let mut now = t0;
+        for _ in 0..10 {
+            assert_eq!(f.reserve(now, wall, interval, Duration::MAX), Machine::Busy);
+            now += LOCK_TIMEOUT;
+        }
+        fs4::FileExt::unlock(&holder).unwrap();
         std::fs::remove_dir_all(dir).unwrap();
     }
 
@@ -340,22 +467,32 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
-    fn unwritable_directory_falls_back_for_good() {
+    fn an_unwritable_directory_suspends_then_retries() {
         use std::os::unix::fs::PermissionsExt;
         let dir = temp_dir("readonly");
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o500)).unwrap();
         let f = slot_file(&dir, "h");
         let wall = SystemTime::now();
+        let interval = Duration::from_secs(1);
+        let t0 = Instant::now();
         // Root can write anywhere: only check when the directory is really read-only.
-        if std::fs::write(dir.join("probe"), b"").is_err() {
-            assert_eq!(f.reserve(wall, Duration::from_secs(1), Duration::MAX), None);
-            assert!(f.disabled.load(Ordering::Relaxed));
+        let readonly = std::fs::write(dir.join("probe"), b"").is_err();
+        if readonly {
+            assert_eq!(f.reserve(t0, wall, interval, Duration::MAX), Machine::Off);
         }
         std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o700)).unwrap();
-        // Disabled for good, even once writable again.
-        if f.disabled.load(Ordering::Relaxed) {
-            assert_eq!(f.reserve(wall, Duration::from_secs(1), Duration::MAX), None);
+        if readonly {
+            // Suspended for `RETRY_AFTER`, even once writable again.
+            let suspended = t0 + RETRY_AFTER.saturating_sub(Duration::from_millis(1));
+            assert_eq!(
+                f.reserve(suspended, wall, interval, Duration::MAX),
+                Machine::Off
+            );
+            assert_eq!(
+                f.reserve(t0 + RETRY_AFTER, wall, interval, Duration::MAX),
+                Machine::Wait(Duration::ZERO)
+            );
         }
         std::fs::remove_dir_all(dir).unwrap();
     }

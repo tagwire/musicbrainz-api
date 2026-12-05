@@ -431,7 +431,11 @@ application of `test.metabrainz.org`.
 The limiter is shared by the whole process. When several processes query
 MusicBrainz from the same machine (a CLI run in parallel, workers…), enable
 the `cross-process` feature and call `coordinate_across_processes()` on the
-builder: they then share the rate through a locked file.
+builder: they then share the rate through a locked file. A request never
+blocks on that lock: while another process holds it, the request waits a
+few milliseconds like for any slot (an async client yields to its runtime).
+If the file cannot be used, each process falls back to its own limiter and
+tries the file again a minute later.
 
 A shorter name is one line away: `use musicbrainz_api as mb;`.
 
@@ -486,7 +490,9 @@ With `tracing`, the rate limiter emits these events under the
 | `throttle.recovered` | info | `interval_ms` |
 | `throttle.saturated` | warn | `probe_interval_s` |
 | `throttle.desaturated` | info | |
-| cross-process coordination unavailable | warn | `path`, `error` |
+| cross-process coordination unavailable | warn | `path`, `error`, `retry_in_s` |
+| cross-process coordination still unavailable | debug | `path`, `error` |
+| cross-process coordination restored | info | `path` |
 
 ## Minimum Supported Rust Version
 

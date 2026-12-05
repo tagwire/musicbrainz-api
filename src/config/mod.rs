@@ -221,6 +221,10 @@ impl Throttle {
     /// interval while the process runs, build a new client and drop the old
     /// one.
     ///
+    /// With `ClientBuilder::coordinate_across_processes()` (`cross-process`
+    /// feature), an interval above 10 minutes is not shared with the other processes
+    /// (a slot that far ahead is taken for a clock jump).
+    ///
     /// On `musicbrainz.org`, an interval below 1 s requires
     /// [`i_have_permission_to_exceed_rate_limit`](crate::ClientBuilder::i_have_permission_to_exceed_rate_limit).
     #[must_use]

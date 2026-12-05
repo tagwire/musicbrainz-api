@@ -15,10 +15,12 @@ mod cross_process;
 mod limiter;
 mod registry;
 
+#[cfg(all(test, feature = "cross-process"))]
+pub(crate) use cross_process::LOCK_RETRY;
 #[cfg(feature = "cross-process")]
 pub(crate) use cross_process::{default_dir, slot_file};
 pub(crate) use limiter::{
-    Adjust, Demand, Limiter, LimiterConfig, Outcome, Policy, Reservation, Transition,
+    Adjust, Demand, Limiter, LimiterConfig, Outcome, Policy, Reservation, Reserved, Transition,
 };
 pub use limiter::{ThrottleMode, ThrottleStats};
 pub(crate) use registry::shared;
