@@ -27,6 +27,9 @@ adheres to [Semantic Versioning](https://semver.org/).
   with the configured connect timeout, every request now fails with a
   `TransportError` saying so, instead of running silently with the default
   timeout.
+- `build()` refuses a zero connect or total timeout
+  (`ConfigError::InvalidSetting`): every attempt would have failed with a
+  timeout, retries included.
 
 ## [0.5.1] - 2026-12-05
 
