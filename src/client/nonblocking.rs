@@ -59,8 +59,9 @@ impl<T: AsyncTransport> ClientBuilder<Async, T, HasUserAgent> {
     /// # Errors
     ///
     /// [`ConfigError`] if the settings are inconsistent.
-    pub fn build(self) -> Result<Client<T>, ConfigError> {
+    pub fn build(mut self) -> Result<Client<T>, ConfigError> {
         self.settings.validate()?;
+        self.transport.configure(&self.settings.timeouts);
         Ok(Client {
             shared: Arc::new(Shared::new(self.settings)),
             transport: Arc::new(self.transport),

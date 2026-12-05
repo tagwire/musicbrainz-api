@@ -158,7 +158,7 @@ impl Call {
             #[cfg(feature = "oauth")]
             (State::Renewing(lease), Event::TransportError(err)) => {
                 drop(lease);
-                let e = crate::auth::TokenError::msg(format!("token renewal failed: {err}"));
+                let e = crate::auth::oauth::RenewalFailed(err).into_token_error();
                 self.finish(Err(Error::Token(e)))
             }
             (_, _) => self.finish(Err(Error::InvalidInput {
@@ -1418,6 +1418,49 @@ mod tests {
             );
             let r = run_with(&token, vec![Json(200, RENEWED), Resp(200, &[])]);
             assert_eq!(r.result.unwrap().status, 200);
+        }
+
+        /// A renewal that may pass on a new attempt is retryable, and keeps
+        /// its cause; a refusal or a TLS failure is not.
+        #[test]
+        fn a_renewal_failure_says_whether_to_retry() {
+            use std::error::Error as _;
+            let (token, _) = refreshing(true);
+            let err = run_with(&token, vec![Fail(TransportErrorKind::Connect)])
+                .result
+                .unwrap_err();
+            assert!(err.is_retryable(), "{err:?}");
+            let Error::Token(e) = &err else {
+                panic!("{err:?}")
+            };
+            assert!(e.is_transient());
+            assert_eq!(e.to_string(), "token renewal failed: connection failed");
+            let cause = e
+                .source()
+                .unwrap()
+                .downcast_ref::<TransportError>()
+                .unwrap();
+            assert_eq!(cause.kind(), TransportErrorKind::Connect);
+
+            let err = run_with(&token, vec![Fail(TransportErrorKind::Tls)])
+                .result
+                .unwrap_err();
+            assert!(!err.is_retryable(), "{err:?}");
+
+            for status in [429, 500, 503] {
+                let err = run_with(&token, vec![Json(status, "{}")])
+                    .result
+                    .unwrap_err();
+                assert!(err.is_retryable(), "{status}: {err:?}");
+            }
+            let err = run_with(&token, vec![Json(400, r#"{"error":"invalid_request"}"#)])
+                .result
+                .unwrap_err();
+            assert!(!err.is_retryable(), "{err:?}");
+            let err = run_with(&token, vec![Json(400, r#"{"error":"invalid_grant"}"#)])
+                .result
+                .unwrap_err();
+            assert!(!err.is_retryable(), "{err:?}");
         }
 
         #[test]

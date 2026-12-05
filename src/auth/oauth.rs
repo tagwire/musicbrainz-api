@@ -330,6 +330,20 @@ impl Inner {
     }
 }
 
+/// The token endpoint could not be reached.
+#[derive(Debug, thiserror::Error)]
+#[error("token renewal failed: {0}")]
+pub(crate) struct RenewalFailed(#[source] pub(crate) crate::transport::TransportError);
+
+impl RenewalFailed {
+    /// As a [`TokenError`], transient when the transport error is.
+    pub(crate) fn into_token_error(self) -> TokenError {
+        let transient = self.0.is_transient();
+        let e = TokenError::new(self);
+        if transient { e.transient() } else { e }
+    }
+}
+
 fn refused_error(why: &str) -> TokenError {
     TokenError::msg(format!(
         "the refresh token was refused ({why}): the user must sign in again"
@@ -438,7 +452,8 @@ impl Lease {
         Ok(())
     }
 
-    /// A refusal of the refresh token is final; anything else may pass.
+    /// A refusal of the refresh token is final; `429` and `5xx` answers
+    /// are transient.
     fn failed(&self, resp: &RawResponse) -> TokenError {
         let body: Option<TokenErrorResponse> = serde_json::from_slice(&resp.body).ok();
         let code = body.as_ref().map(|b| b.error.as_str());
@@ -460,7 +475,12 @@ impl Lease {
             self.inner.lock().refused = Some(why);
             err
         } else {
-            TokenError::msg(format!("token renewal failed ({why})"))
+            let e = TokenError::msg(format!("token renewal failed ({why})"));
+            if resp.status == 429 || resp.status >= 500 {
+                e.transient()
+            } else {
+                e
+            }
         }
     }
 }

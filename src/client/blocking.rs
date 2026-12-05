@@ -51,8 +51,9 @@ impl<T: BlockingTransport> ClientBuilder<Blocking, T, HasUserAgent> {
     /// # Errors
     ///
     /// [`ConfigError`] if the settings are inconsistent.
-    pub fn build(self) -> Result<BlockingClient<T>, ConfigError> {
+    pub fn build(mut self) -> Result<BlockingClient<T>, ConfigError> {
         self.settings.validate()?;
+        self.transport.configure(&self.settings.timeouts);
         Ok(BlockingClient {
             shared: Arc::new(Shared::new(self.settings)),
             transport: Arc::new(self.transport),

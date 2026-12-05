@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `TokenError::transient` and `TokenError::is_transient`: a token source
+  can mark a failure that may pass on a new attempt.
+  `Error::is_retryable()` is `true` for such an `Error::Token`.
+- `BlockingTransport::configure` and `AsyncTransport::configure`, called
+  once by `build()` with the client's timeouts, for transports that fix
+  some of them at construction. The default does nothing.
+
 ### Fixed
 
 - `cross-process`: waiting for the slot file lock no longer blocks the
@@ -20,6 +29,15 @@ adheres to [Semantic Versioning](https://semver.org/).
   probe (up to 5 minutes ahead) was taken for a clock jump by the other
   processes, which then sent at once. Only a slot more than 10 minutes
   ahead is ignored now.
+- A token renewal that failed on the network keeps its cause
+  (`source()` of the `TokenError` is the `TransportError`) and is
+  retryable when the transport error is transient. A `429` or `5xx` from
+  the token endpoint is retryable too; a refusal of the refresh token is
+  not.
+- `musicbrainz-api-reqwest` 0.1.1: the connect timeout set with
+  `Timeouts::connect` is applied. It stayed at 10 s, because reqwest fixes
+  it per client. A client passed to `ReqwestTransport::from_client` keeps
+  its own.
 
 ## [0.4.0] - 2026-12-04
 
