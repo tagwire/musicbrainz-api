@@ -36,7 +36,7 @@ so the client comes from the same version.
 ## TLS
 
 TLS is rustls with the *aws-lc-rs* crypto provider, which needs a C
-compiler and CMake to build. Certificates are checked against the system
+compiler and `cmake` to build. Certificates are checked against the system
 store (`rustls-platform-verifier`), so a certificate authority added to the
 system (a company proxy, for instance) is trusted. To add another one,
 build a client with `add_root_certificate` and pass it to

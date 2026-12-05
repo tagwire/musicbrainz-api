@@ -18,8 +18,8 @@
 //! major versions): moving to a new one is a new major version of this
 //! crate, never of `musicbrainz-api`.
 //!
-//! TLS is rustls with the *aws-lc-rs* provider (a C compiler and CMake are
-//! needed to build it), and certificates are checked against the system
+//! TLS is rustls with the *aws-lc-rs* provider (building it needs a C
+//! compiler and `cmake`), and certificates are checked against the system
 //! store. To trust another certificate authority, build a client with
 //! [`reqwest::ClientBuilder::add_root_certificate`] and pass it to
 //! [`ReqwestTransport::from_client`].
