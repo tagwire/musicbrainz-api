@@ -23,6 +23,10 @@ adheres to [Semantic Versioning](https://semver.org/).
   grows with the bytes received beyond it. With a large `max_body`, a
   response announcing a huge body could reserve that much memory before
   sending a byte, or abort the process when the allocation failed.
+- `musicbrainz-api-reqwest`: when the dedicated client cannot be rebuilt
+  with the configured connect timeout, every request now fails with a
+  `TransportError` saying so, instead of running silently with the default
+  timeout.
 
 ## [0.5.1] - 2026-12-05
 
