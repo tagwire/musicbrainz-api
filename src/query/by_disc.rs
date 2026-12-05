@@ -1,7 +1,7 @@
 //! Lookup by disc: `GET /ws/2/discid/<disc id>?toc=…&cdstubs=no&media-format=all`.
 //!
-//! The answer depends on what the server knows (04-modeles-donnees.md): a
-//! disc with its releases, a CD stub, or — with a table of contents — the
+//! The answer depends on what the server knows: a disc
+//! with its releases, a CD stub, or — with a table of contents — the
 //! releases whose track layout matches (fuzzy). The kind is told by the
 //! keys present, never guessed by an untagged enum.
 

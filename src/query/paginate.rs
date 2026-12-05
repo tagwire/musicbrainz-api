@@ -1,4 +1,4 @@
-//! Pagination without I/O (02-architecture.md §3.7).
+//! Pagination without I/O.
 //!
 //! The next page is derived from the previous response: the offset always
 //! advances by the number of items **received**, never by `limit`, because a

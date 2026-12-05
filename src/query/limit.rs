@@ -1,4 +1,4 @@
-//! Page size (ADR-017).
+//! Page size.
 
 use std::fmt;
 

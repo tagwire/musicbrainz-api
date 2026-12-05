@@ -1,5 +1,5 @@
 //! Async client: `reqwest` transport on tokio, and a transport that runs
-//! without any async runtime (ADR-018: the core does not depend on tokio).
+//! without any async runtime: the core does not depend on tokio.
 #![cfg(feature = "async")]
 #![allow(
     clippy::unwrap_used,
@@ -270,7 +270,7 @@ impl AsyncTransport for TokioClockTransport {
     }
 }
 
-/// MBA-1: under tokio's paused time, the core reads the transport's clock,
+/// Under tokio's paused time, the core reads the transport's clock,
 /// so waits do not pile up. 10 lookups take 9 intervals of virtual time,
 /// and none fails on a 10 s deadline.
 #[tokio::test(start_paused = true)]
@@ -290,7 +290,7 @@ async fn paused_time_spaces_requests_by_one_interval() {
     assert_eq!(start.elapsed(), Duration::from_millis(1100) * 11);
 }
 
-/// MBA-1: `ReqwestTransport` reads the clock its sleeps use.
+/// `ReqwestTransport` reads the clock its sleeps use.
 #[tokio::test(start_paused = true)]
 async fn reqwest_transport_reads_tokio_time() {
     let transport = musicbrainz_api_reqwest::ReqwestTransport::new().unwrap();
@@ -299,7 +299,7 @@ async fn reqwest_transport_reads_tokio_time() {
     assert!(transport.now() - before >= Duration::from_secs(3_600));
 }
 
-/// MBA-11: requests cancelled while they wait for their slot give it
+/// Requests cancelled while they wait for their slot give it
 /// back, so they leave no dead time behind them.
 #[tokio::test(start_paused = true)]
 async fn cancelled_waits_leave_no_dead_time() {
@@ -318,13 +318,13 @@ async fn cancelled_waits_leave_no_dead_time() {
         assert!(cancelled.is_err());
     }
     // The next request goes out 3 s after the one sent, not after the five
-    // cancelled slots (18 s before MBA-11).
+    // cancelled slots (18 s when cancelled slots were lost).
     client.lookup(id).send().await.unwrap();
     assert_eq!(start.elapsed(), Duration::from_secs(3));
     assert_eq!(client.throttle_stats().unwrap().queued, 0);
 }
 
-/// MBA-12: an async handle with a shorter deadline fails at once, and the
+/// An async handle with a shorter deadline fails at once, and the
 /// client itself keeps its own deadline.
 #[tokio::test(start_paused = true)]
 async fn a_handle_deadline_bounds_one_call() {

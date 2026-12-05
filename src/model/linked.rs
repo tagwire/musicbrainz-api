@@ -1,5 +1,5 @@
 //! Work, URL, place, event, series, instrument: reached through
-//! relationships, and looked up directly since phase 2.
+//! relationships, and looked up directly.
 
 use serde::{Deserialize, Serialize};
 
@@ -388,9 +388,9 @@ mbid_kind!(Instrument, "instrument");
 
 #[cfg(test)]
 mod tests {
-    //! Lookup responses of the phase 2 entities, hand-written: supplementary
-    //! fields are CC BY-NC-SA data and never come from committed fixtures
-    //! (ADR-015, option B).
+    //! Lookup responses of the entities reached through relationships,
+    //! hand-written: supplementary fields are CC BY-NC-SA data and never come
+    //! from committed fixtures.
     #![allow(clippy::unwrap_used, clippy::indexing_slicing, reason = "tests")]
     use super::super::{Area, Genre};
     use super::*;
@@ -504,7 +504,7 @@ mod tests {
                "resource": "https://www.nirvana.com/", "relations": []}"#,
         );
         assert_eq!(u.relations, Some(vec![]));
-        // Not requested: absent, not empty (M2).
+        // Not requested: absent, not empty.
         let bare: Url = decode(
             r#"{"id": "00000000-0000-4000-8000-000000000008", "resource": "https://x.org/"}"#,
         );

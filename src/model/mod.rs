@@ -1,16 +1,12 @@
 //! Data models.
 //!
-//! Rules applied to every entity (see the design notes, M1–M13):
+//! Rules applied to every entity:
 //! - every public struct is `#[non_exhaustive]`;
 //! - fields that depend on an include, or are not guaranteed, are `Option`;
 //! - `""` and `null` become `None`;
 //! - vocabularies are open (`Unknown(String)`), ISO codes are typed;
 //! - dates are [`PartialDate`]; an unparsable date never fails a response;
 //! - `Serialize` uses the API field names.
-//!
-//! Phase 1 covers artists, releases (media, tracks, label info), release
-//! groups, recordings, labels and relationships; the entities reached only
-//! through relationships (work, URL, place…) are partial until phase 2.
 
 mod artist;
 mod cdstub;

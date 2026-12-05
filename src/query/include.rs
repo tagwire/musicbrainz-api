@@ -1,4 +1,4 @@
-//! Includes (`inc=`), typed per entity and per context (ADR-006).
+//! Includes (`inc=`), typed per entity and per context.
 //!
 //! Every include of the API has a fixed position in `NAMES`; a set of
 //! includes is a bitset rendered in that order, so the same request always

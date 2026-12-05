@@ -1,7 +1,7 @@
-//! Process-wide registry of limiters, one per host (ADR-014, level 1).
+//! Process-wide registry of limiters, one per host.
 //!
-//! This is the only global state of the crate: a *budget*, not a client
-//! (compatible with ADR-009).
+//! This is the only global state of the crate: a *budget*, not a
+//! client: there is still no hidden default client.
 
 use std::collections::HashMap;
 use std::sync::{Arc, LazyLock, Mutex, PoisonError};

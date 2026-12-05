@@ -1,6 +1,6 @@
 //! Search-only results: annotations and tags have no lookup of their own.
 //!
-//! Both carry CC BY-NC-SA data (ADR-015): their fixtures stay local.
+//! Both carry CC BY-NC-SA data: their fixtures stay local.
 
 use serde::{Deserialize, Serialize};
 

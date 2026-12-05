@@ -49,7 +49,7 @@ impl AllGenres {
         self.offset
     }
 
-    /// Page size for iterators: `Limit::MAX` unless set (ADR-017).
+    /// Page size for iterators: `Limit::MAX` unless set.
     pub(crate) const fn for_iteration(mut self) -> Self {
         if self.limit.is_none() {
             self.limit = Some(Limit::MAX);

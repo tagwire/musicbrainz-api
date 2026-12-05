@@ -58,7 +58,7 @@ pub struct Release {
         skip_serializing_if = "Option::is_none"
     )]
     pub country: Option<CountryCode>,
-    /// Barcode. **Exception to M3:** `Some("")` means "this release has no
+    /// Barcode. **Exception to the empty-means-`None` rule:** `Some("")` means "this release has no
     /// barcode", `None` means "unknown".
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub barcode: Option<String>,
@@ -271,7 +271,7 @@ pub struct Track {
     pub position: Option<u32>,
     /// Title as printed on this release.
     pub title: String,
-    /// Length (M7).
+    /// Length.
     #[serde(
         default,
         deserialize_with = "opt_millis",

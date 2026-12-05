@@ -6,10 +6,10 @@
 //!
 //! The User-Agent is the project's ([`project::user_agent`]).
 //! `MB_LIVE_TOTAL=<n>` changes the number of lookups (default 200).
-//! `MB_LIVE_REPORT=<file>` writes the throttle statistics of the phase 0
-//! exit run to that file, and a timeline to `<file>.timeline`.
+//! `MB_LIVE_REPORT=<file>` writes the throttle statistics of the
+//! 200-lookup run to that file, and a timeline to `<file>.timeline`.
 //!
-//! The rate-limiter calibration session (ADR-024) runs separately:
+//! The rate-limiter calibration session runs separately:
 //!
 //! ```text
 //! MB_LIVE_SECONDS=3600 MB_LIVE_REPORT=calibration.txt \
@@ -67,7 +67,7 @@ fn lookup_nirvana() {
     assert_eq!(artist.name, "Nirvana");
 }
 
-/// Phase 0 exit criterion: 4 threads and 2 async tasks run 200 lookups
+/// Degraded-conditions run: 4 threads and 2 async tasks run 200 lookups
 /// together; 0 failure, at most a few absorbed 503.
 #[test]
 #[ignore = "network: musicbrainz.org, about 4 minutes"]
@@ -277,9 +277,9 @@ impl Session {
     }
 }
 
-/// ADR-024 calibration session: requests from 2 threads for
+/// Calibration session: requests from 2 threads for
 /// `MB_LIVE_SECONDS` (default 1 h), then the 4 criteria are measured.
-/// Refusals are classified by limit (ADR-026): only those of the IP limit
+/// Refusals are classified by limit: only those of the IP limit
 /// count towards the share of 503, and the periods slowed down by
 /// server-wide limits alone (the server or its search server busy for
 /// everybody) are left out of the
@@ -398,7 +398,7 @@ fn calibration_session() {
          503 by limit: {:?}\n\
          slowed down by server-wide limits only (global, search): {global_time:?} ({global_ok} successes)\n\
          final interval: {:?}\nmode: {:?}\nwaited_total: {:?}\n\n\
-         ADR-024 criteria (server-wide limit periods left out, ADR-026)\n\
+         Calibration criteria (server-wide limit periods left out)\n\
          - IP or unknown 503 share < 1 %: {share_ip:.2} % {}\n\
          - useful throughput >= 0.85 req/s: {throughput:.3} req/s {}\n\
          - return to nominal <= 3 min: longest {longest:?}{} {}\n\

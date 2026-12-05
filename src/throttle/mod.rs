@@ -1,8 +1,8 @@
-//! Rate limiting (ADR-014).
+//! Rate limiting.
 //!
 //! **Boundary rule:** this module imports nothing from the rest of the crate
-//! (checked in CI). It is designed to be extractable as a separate crate
-//! (ADR-022); only [`ThrottleStats`] and [`ThrottleMode`] are public.
+//! (checked in CI). It is designed to be extractable as a separate crate;
+//! only [`ThrottleStats`] and [`ThrottleMode`] are public.
 //!
 //! - Level 1: a process-wide registry gives every client of a host the same
 //!   [`Limiter`] (see [`registry`]).

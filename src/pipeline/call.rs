@@ -81,7 +81,7 @@ pub(crate) struct Call {
     state: State,
     attempts: u32,
     redirects: u32,
-    /// Limit named by the last `503` of this call (ADR-026), and the raw
+    /// Limit named by the last `503` of this call, and the raw
     /// zone header it came from.
     scope: RateLimitScope,
     zone: Option<String>,
@@ -92,7 +92,7 @@ pub(crate) struct Call {
     /// Token of the attempt in flight, to tell the source which one a
     /// `401` rejected.
     sent_token: Option<SecretString>,
-    /// The single retry after a `401` (ADR-023) was used.
+    /// The single retry after a `401` was used.
     auth_retried: bool,
 }
 
@@ -237,8 +237,8 @@ impl Call {
         Step::Send(request, timeouts)
     }
 
-    /// Renews the token first when it is about to expire or was rejected
-    /// (ADR-023). The renewal goes to the token endpoint, outside the web
+    /// Renews the token first when it is about to expire or was rejected.
+    /// The renewal goes to the token endpoint, outside the web
     /// service's rate limit, and is not one of the retry policy's attempts.
     #[cfg(feature = "oauth")]
     fn renew_if_due(&mut self, clock: Clock) -> Option<Step> {
@@ -270,7 +270,7 @@ impl Call {
     }
 
     /// A `401` on an authenticated request: retried once, through the
-    /// limiter, when the source has another token (ADR-023). The server
+    /// limiter, when the source has another token. The server
     /// rejects before processing, so this holds for writes too.
     fn retry_unauthorized(&mut self, clock: Clock) -> Option<Step> {
         if self.auth_retried {
@@ -337,10 +337,10 @@ impl Call {
         );
 
         let retryable_status = refused || matches!(resp.status, 502 | 504);
-        // ADR-011: writes are only retried on a rate-limit refusal (refused
+        // Writes are only retried on a rate-limit refusal (refused
         // before processing).
         let allowed = self.request.method.is_idempotent() || refused;
-        // ADR-024 amendment: with a limiter, a rate-limit refusal gives its
+        // With a limiter, a rate-limit refusal gives its
         // attempt back. The limiter already spaces the retries, so only the
         // deadline bounds them. Without a limiter, refusals use up attempts.
         if refused && self.shared.limiter.is_some() {
@@ -754,7 +754,7 @@ mod tests {
         assert_eq!(r.sent.len(), 3);
     }
 
-    /// ADR-024 amendment: with a limiter, refusals give their attempt back;
+    /// With a limiter, refusals give their attempt back;
     /// only the deadline bounds them. Other failures still count.
     #[test]
     fn refusals_do_not_use_up_attempts() {
@@ -800,7 +800,7 @@ mod tests {
             vec![Resp(503, &[]), Resp(200, &[])],
         );
         assert_eq!(r.result.unwrap().status, 200);
-        // MBA-6: a 429 is a refusal too.
+        // A 429 is a refusal too.
         let r = run(
             settings(),
             Method::Post,
@@ -809,7 +809,7 @@ mod tests {
         assert_eq!(r.result.unwrap().status, 200);
     }
 
-    /// MBA-6: a 429 (mirror, proxy) is handled like a 503: the limiter
+    /// A 429 (mirror, proxy) is handled like a 503: the limiter
     /// slows down, the attempt is given back, and a final one becomes
     /// `RateLimited`.
     #[test]
@@ -879,7 +879,7 @@ mod tests {
         assert!(r.result.is_ok(), "{:?}", r.result.err());
     }
 
-    /// Puts the shared limiter in saturation (ADR-025).
+    /// Puts the shared limiter in saturation.
     fn saturate(shared: &Shared, now: Instant) {
         let limiter = shared.limiter.as_ref().unwrap();
         for _ in 0..6 {
@@ -923,7 +923,7 @@ mod tests {
         assert_eq!(r.sent[0].0, t0 + Duration::from_secs(30));
     }
 
-    /// ADR-025: during a saturation burst, a request waits for the probes
+    /// During a saturation burst, a request waits for the probes
     /// (refusals do not use up its attempts) and succeeds before its deadline.
     #[test]
     fn a_request_survives_a_short_saturation_burst() {
@@ -961,7 +961,7 @@ mod tests {
         assert_eq!(mode, ThrottleMode::Slowed);
     }
 
-    /// ADR-025: when the deadline cannot be met, the request fails at once
+    /// When the deadline cannot be met, the request fails at once
     /// and says that the saturation is external.
     #[test]
     fn a_saturated_deadline_fails_immediately_with_the_flag() {
@@ -1066,7 +1066,7 @@ mod tests {
             })
         ));
         assert!(r.sent.is_empty());
-        // MBA-2: no 503 was received, so the message does not blame the server.
+        // No 503 was received, so the message does not blame the server.
         let msg = r.result.unwrap_err().to_string();
         assert_eq!(
             msg,
@@ -1173,7 +1173,7 @@ mod tests {
         assert_eq!(r.sent.len(), 6);
     }
 
-    /// ADR-026: the scope of the last 503 reaches the callback and the
+    /// The scope of the last 503 reaches the callback and the
     /// final error, including a deadline failure without a response.
     #[test]
     fn the_scope_of_the_last_refusal_is_reported() {
@@ -1363,7 +1363,7 @@ mod tests {
         let _ = SecretString::new("unused");
     }
 
-    /// 503 storm (ADR-014 / ADR-024): every request eventually succeeds
+    /// 503 storm: every request eventually succeeds
     /// before its deadline, and the interval returns to nominal in ≤ 3 min.
     #[test]
     fn storm_of_503_is_absorbed() {

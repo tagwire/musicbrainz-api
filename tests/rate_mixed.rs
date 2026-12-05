@@ -1,4 +1,4 @@
-//! ADR-014 end-to-end: 4 threads and 2 async tasks, one blocking and one
+//! Rate limiting end to end: 4 threads and 2 async tasks, one blocking and one
 //! async client on the same host, never exceed the shared rate.
 #![allow(
     clippy::unwrap_used,
@@ -79,7 +79,7 @@ fn threads_and_tasks_share_the_rate() {
     for t in threads {
         t.join().unwrap();
     }
-    // ADR-014 property, measured where it matters (arrival at the server):
+    // Rate property, measured where it matters (arrival at the server):
     // any window W holds at most ceil(W / interval) + 1 requests. A thread
     // waking up late for its slot shortens one gap, never the average.
     let mut arrivals: Vec<Instant> = server.received().iter().map(|r| r.at).collect();

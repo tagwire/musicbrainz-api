@@ -1,4 +1,4 @@
-//! ADR-014, level 2: three real processes, each with its own process-wide
+//! Cross-process coordination: three real processes, each with its own process-wide
 //! limiter, share one rate through the slot file.
 //!
 //! The test binary runs itself three times as children (the ignored test

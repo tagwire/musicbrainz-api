@@ -8,7 +8,7 @@
 //! [README](https://github.com/tagwire/musicbrainz-api#examples) has more
 //! examples: browse with automatic pagination, search, async, errors.
 //!
-//! - **Reliable rate limiting** (ADR-014): one limiter per host shared by
+//! - **Reliable rate limiting**: one limiter per host shared by
 //!   the whole process, 1 request / 1.1 s, no burst, retries go through it,
 //!   and it slows down automatically on `503` responses.
 //! - **I/O-free core**: request building, retries, rate limiting and parsing

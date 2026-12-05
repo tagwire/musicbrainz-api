@@ -1,4 +1,4 @@
-//! Partial dates (M6).
+//! Partial dates.
 
 use std::fmt;
 use std::str::FromStr;

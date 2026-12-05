@@ -1,4 +1,4 @@
-//! Full timestamps (ADR-019): our own type, conversions behind features.
+//! Full timestamps: our own type, conversions behind features.
 
 use std::fmt;
 use std::str::FromStr;
@@ -241,7 +241,7 @@ impl<'de> Deserialize<'de> for Timestamp {
     }
 }
 
-/// A field that is `None` when the timestamp cannot be parsed (M8): never
+/// A field that is `None` when the timestamp cannot be parsed: never
 /// fails the whole response.
 pub(crate) fn lenient_timestamp<'de, D: Deserializer<'de>>(
     d: D,

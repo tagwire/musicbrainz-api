@@ -1,4 +1,4 @@
-//! The single processing chain, without I/O (ADR-002, ADR-020).
+//! The single processing chain, without I/O.
 //!
 //! Order: request → *(future: cache)* → limiter → transport → parsing and
 //! policies → *(future: storage)*. [`Call`] stays internal so that a cache

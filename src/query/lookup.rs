@@ -225,7 +225,7 @@ mod tests {
             "https://musicbrainz.org/ws/2/release/a146429a-cedc-3ab0-9e41-1aaf5f6cdc2d?inc=recordings+isrcs+work-rels+recording-level-rels&fmt=json"
         );
     }
-    /// Phase 2: the other entities, each with its own includes.
+    /// The other entities, each with its own includes.
     #[test]
     fn other_entities() {
         use crate::model::{Area, Event, Genre, Instrument, Place, Series, Url, Work};

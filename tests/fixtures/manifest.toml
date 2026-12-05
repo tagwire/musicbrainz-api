@@ -1,13 +1,13 @@
-# Fixtures recorded by `cargo xtask record` (see specifications/05-tests-qualite.md §2).
+# Fixtures recorded by `cargo xtask record`.
 # Each case: `file`, `path` segments below /ws/2, optional `inc` list,
 # optional `query` pairs, and the expected `status` (default 200).
 #
-# Licence (ADR-015, option B): fixtures committed to the repository contain
+# Licence: fixtures committed to the repository contain
 # CC0 core data only. Never request `tags`, `ratings`, `genres`,
 # `annotation` (CC BY-NC-SA 3.0) in a committed case: mark such cases
 # `local = true`, they are written to the git-ignored `resources/fixtures/`.
 
-# --- Artist (phase 0), CC0 only -------------------------------------------------
+# --- Artist, CC0 only ---------------------------------------------------------
 [[case]]
 file = "artist/nirvana-minimal.json"
 path = ["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"]
@@ -32,7 +32,7 @@ file = "artist/mozart-old-dates.json"
 path = ["artist", "b972f589-fb0e-474e-b64a-803b0364fa75"]
 inc = ["aliases"]
 
-# --- Browse (phase 0 prototype), CC0 only ----------------------------------------
+# --- Browse, CC0 only ---------------------------------------------------------
 [[case]]
 file = "browse-artist/by-area-united-states.json"
 path = ["artist"]
@@ -64,7 +64,7 @@ inc = ["aliases", "tags", "ratings", "genres", "annotation"]
 local = true
 
 # ==================================================================================
-# Phase 1: Artist, Release, ReleaseGroup, Recording, Label
+# Artist, Release, ReleaseGroup, Recording, Label
 # Committed cases are stripped of CC BY-NC-SA keys by the recorder.
 # ==================================================================================
 
@@ -254,7 +254,7 @@ file = "search-artist/dismax.json"
 path = ["artist"]
 query = [["query", "nirvana (band)"], ["dismax", "true"], ["limit", "3"]]
 
-# --- Phase 1, wider coverage (05-tests-qualite.md §2), CC0 only --------------------
+# --- Wider coverage, CC0 only --------------------------------------------------
 
 # Releases: statuses, formats, several media, no media, odd scripts.
 [[case]]
@@ -599,7 +599,7 @@ query = [["query", ""]]
 status = 400
 
 
-# --- Phase 2: the other entities, CC0 only ---------------------------------------
+# --- The other entities, CC0 only ----------------------------------------------
 # Genre and instrument cases come once an MBID is found by search.
 
 [[case]]
@@ -682,7 +682,7 @@ file = "browse-work/by-artist.json"
 path = ["work"]
 query = [["artist", "5b11f4ce-a62d-471e-81fc-a69a8278c7da"], ["limit", "5"]]
 
-# Phase 2 searches. The instrument searches also give MBIDs for instrument lookups.
+# Searches of the other entities. The instrument searches also give MBIDs for instrument lookups.
 
 [[case]]
 file = "search-area/washington.json"
@@ -764,7 +764,7 @@ path = ["url"]
 query = [["resource", "https://unknown.example/nothing"]]
 status = 404
 
-# Disc IDs (phase 2).
+# Disc IDs.
 
 [[case]]
 file = "discid/nevermind.json"
@@ -817,7 +817,7 @@ path = ["tag"]
 query = [["query", "tag:shoegaze"], ["limit", "5"]]
 local = true
 
-# --- Phase 2: genres. The genre entities (name, MBID, relationships) are core
+# --- Genres. The genre entities (name, MBID, relationships) are core
 # data; only genres *applied* to other entities are CC BY-NC-SA. ---------------
 [[case]]
 file = "genre/aboio.json"
@@ -840,7 +840,7 @@ file = "genre-all/offset.json"
 path = ["genre", "all"]
 query = [["limit", "5"], ["offset", "2200"]]
 
-# --- Phase 2: collections. They name their owner (an editor account, data
+# --- Collections. They name their owner (an editor account, data
 # about a third party): local only, like the CD stubs. -----------------------
 [[case]]
 file = "collection/release-collection.json"

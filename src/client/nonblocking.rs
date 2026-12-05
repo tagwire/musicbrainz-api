@@ -25,7 +25,7 @@ use crate::transport::AsyncTransport;
 
 /// Async client. Cheap to clone; clones share their configuration.
 ///
-/// The rate limiter belongs to the process (ADR-014): every client of the
+/// The rate limiter belongs to the process: every client of the
 /// same host, blocking or async, shares it. A request future dropped while
 /// it waits for its slot (cancellation, timeout) gives the slot back when
 /// no later request holds one; the rate is never exceeded.

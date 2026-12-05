@@ -2,7 +2,7 @@
 
 Real responses of the MusicBrainz web service (`https://musicbrainz.org/ws/2/`),
 recorded with `cargo xtask record` from [`manifest.toml`](manifest.toml).
-They are **not** part of the published crate (ADR-015).
+They are **not** part of the published crate.
 
 ## Licence and attribution
 

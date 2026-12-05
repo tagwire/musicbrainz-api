@@ -12,7 +12,7 @@ use crate::ids::{AnyMbid, Mbid, mbid::mbid_kind};
 /// An artist: person, group, orchestra, choir, character…
 ///
 /// Fields that depend on an include are `None` when it was not requested,
-/// and `Some(vec![])` when it was requested but is empty (M2).
+/// and `Some(vec![])` when it was requested but is empty.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
@@ -230,7 +230,7 @@ mbid_kind!(Genre, "genre");
 #[cfg(test)]
 mod tests {
     //! Supplementary fields (tags, genres, ratings, annotation) are CC BY-NC-SA
-    //! data: they are never committed as recorded fixtures (ADR-015, option B),
+    //! data: they are never committed as recorded fixtures,
     //! so their decoding is covered by these hand-written examples.
     #![allow(
         clippy::unwrap_used,
@@ -318,7 +318,7 @@ mod tests {
         .unwrap();
         assert_eq!(empty.tags, Some(vec![]));
         assert_eq!(empty.rating.unwrap().value, None);
-        // An empty annotation means "none" (M3).
+        // An empty annotation means "none".
         assert_eq!(empty.annotation, None);
     }
 }

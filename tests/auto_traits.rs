@@ -40,7 +40,7 @@ fn async_client_is_send_sync() {
 
 fn spawnable<T: Send + 'static>(_: &T) {}
 
-/// Audit ARC-003: pagination iterators and streams own their client: a
+/// Pagination iterators and streams own their client: a
 /// function can build the client and return them, and they can move to
 /// another thread or task.
 #[test]

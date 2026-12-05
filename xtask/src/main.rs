@@ -13,7 +13,7 @@
 //!
 //! Cases marked `local = true` contain CC BY-NC-SA data (tags, ratings,
 //! genres, annotations): they are written to `resources/fixtures/`, which is
-//! git-ignored and never published (ADR-015, option B).
+//! git-ignored and never published.
 
 mod oauth_login;
 mod project;
@@ -77,7 +77,7 @@ impl Endpoint for RawGet<'_> {
     }
 }
 
-/// Supplementary data under CC BY-NC-SA 3.0 (ADR-015, option B).
+/// Supplementary data under CC BY-NC-SA 3.0.
 const SUPPLEMENTARY_KEYS: [&str; 9] = [
     "tags",
     "genres",
