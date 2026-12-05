@@ -48,11 +48,12 @@ CI (`.github/workflows/ci.yml`) runs more than that:
 | `semver` | `cargo semver-checks` against the last release |
 | `docs` | rustdoc with `-D warnings` on a dated nightly (as docs.rs) |
 | `fuzz-check` | The fuzz crate builds and passes clippy |
-| `deny` | Licences, advisories, sources (`deny.toml`) |
+| `deny` | Licences, advisories, sources (`deny.toml`); advisories of the fuzz crate |
 
-Scheduled workflows: `audit.yml` (weekly RustSec check), `fuzz.yml` (weekly,
-10 minutes per target), `drift.yml` (weekly comparison with the live
-service, reported as an issue). Dependabot proposes updates weekly.
+Scheduled workflows: `audit.yml` (weekly RustSec check), `fuzz.yml` (twice a
+week, 10 minutes per target, corpus kept in the Actions cache), `drift.yml`
+(weekly comparison with the live service, reported as an issue). Dependabot
+proposes updates weekly.
 
 To reproduce a `ui` failure, use the toolchain pinned in `ci.yml`
 (`UI_TOOLCHAIN`), and regenerate the expected output with
