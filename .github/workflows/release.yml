@@ -3,7 +3,8 @@ name: Release
 # On a `vX.Y.Z` tag (the version of musicbrainz-api): publishes, in order,
 # every crate of the workspace whose version is not on crates.io yet, then
 # creates the GitHub release from the CHANGELOG. Publishing uses crates.io
-# Trusted Publishing: no token is stored anywhere.
+# Trusted Publishing: no token is stored anywhere. Nothing is published
+# unless the tagged commit is on `main` and its CI run passed.
 
 on:
   push:
@@ -22,15 +23,44 @@ env:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Up to an hour waiting for the CI of the tagged commit, then publishing.
+    timeout-minutes: 90
     environment: release
     permissions:
       contents: write # GitHub release
       id-token: write # crates.io Trusted Publishing
+      actions: read # CI runs of the tagged commit
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Every branch, to check that the tagged commit is on `main`.
+          fetch-depth: 0
+      - name: The tagged commit is on main, and its CI passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "$GITHUB_REF_NAME ($GITHUB_SHA) is not on main"; exit 1
+          fi
+          # The CI of the push to main may still be running: wait for it.
+          for _ in $(seq 60); do
+            runs=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --event push \
+              --limit 1 --json status,conclusion,url)
+            status=$(jq -r '.[0].status // "not started"' <<<"$runs")
+            conclusion=$(jq -r '.[0].conclusion // ""' <<<"$runs")
+            url=$(jq -r '.[0].url // ""' <<<"$runs")
+            if [ "$status" = completed ]; then
+              if [ "$conclusion" = success ]; then
+                echo "CI passed on $GITHUB_SHA: $url"; exit 0
+              fi
+              echo "CI concluded '$conclusion' on $GITHUB_SHA: $url"; exit 1
+            fi
+            echo "CI is $status on $GITHUB_SHA; checking again in a minute"
+            sleep 60
+          done
+          echo "no completed CI run on $GITHUB_SHA after an hour"; exit 1
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: stable
