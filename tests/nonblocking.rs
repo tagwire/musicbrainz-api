@@ -64,6 +64,45 @@ async fn reqwest_lookup_retry_and_limits() {
         Err(Error::BodyTooLarge { limit: 1_000, .. })
     ));
 }
+/// The limit applies to the decompressed body: a small gzip body that
+/// inflates past it is refused (decompression bomb).
+#[tokio::test]
+async fn reqwest_body_limit_applies_after_decompression() {
+    use std::io::Write as _;
+    let json = format!("{{\"pad\":\"{}\"}}", "x".repeat(1 << 20));
+    let mut enc = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::best());
+    enc.write_all(json.as_bytes()).unwrap();
+    let gz = enc.finish().unwrap();
+    assert!(gz.len() < 10_000, "{}", gz.len());
+    let server = Server::start(vec![
+        Reply::new(200)
+            .header("Content-Type", "application/json")
+            .header("Content-Encoding", "gzip")
+            .body(gz),
+    ]);
+    let client = musicbrainz_api_reqwest::builder()
+        .unwrap()
+        .user_agent(ua())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::disabled())
+        .max_body(10_000)
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    assert!(matches!(
+        client.lookup(id).send().await,
+        Err(Error::BodyTooLarge { limit: 10_000, .. })
+    ));
+    // The transport asked for gzip: the refused body was really compressed.
+    assert!(
+        server.received()[0]
+            .header("accept-encoding")
+            .unwrap_or_default()
+            .contains("gzip")
+    );
+}
+
 #[tokio::test]
 async fn reqwest_follows_redirects_through_the_core() {
     let server = Server::start(vec![
