@@ -10,12 +10,21 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 - The rustdoc and code comments no longer refer to internal design notes:
   each comment now says what it means on its own.
+- With `cross-process`, a client that asks for another coordination
+  directory than the first client of the same host now gets a `tracing`
+  warning (`cross-process coordination already uses another file for this
+  host`): the limiter belongs to the host, so the first file is kept. The
+  builder documents it.
+- Pagination iterators and streams buffer a page's items in a
+  `vec::IntoIter` instead of copying them into a `VecDeque`.
 
 ### Documentation
 
 - The transport crates document their TLS setup: `musicbrainz-api-ureq`
   trusts bundled Mozilla roots (ring), `musicbrainz-api-reqwest` the system
   store (aws-lc-rs), and how to trust another certificate authority.
+- `TokenSource`: `rejected` must also return quickly and never block on
+  I/O.
 
 ## [0.5.0] - 2026-12-05
 

@@ -405,7 +405,7 @@ impl<T: BlockingTransport, E: Browsable> BrowseBuilder<'_, BlockingClient<T>, E>
     pub fn items(self) -> Items<T, crate::query::Browse<E>> {
         Items {
             pages: self.pages(),
-            buffer: std::collections::VecDeque::new(),
+            buffer: Vec::new().into_iter(),
         }
     }
 }
@@ -436,7 +436,7 @@ impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Pages<T, P> {
 #[must_use = "iterators do nothing unless consumed"]
 pub struct Items<T: BlockingTransport, P: PagedEndpoint> {
     pages: Pages<T, P>,
-    buffer: std::collections::VecDeque<P::Item>,
+    buffer: std::vec::IntoIter<P::Item>,
 }
 
 impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Items<T, P> {
@@ -444,11 +444,11 @@ impl<T: BlockingTransport, P: PagedEndpoint> Iterator for Items<T, P> {
 
     fn next(&mut self) -> Option<Self::Item> {
         loop {
-            if let Some(item) = self.buffer.pop_front() {
+            if let Some(item) = self.buffer.next() {
                 return Some(Ok(item));
             }
             match self.pages.next()? {
-                Ok(page) => self.buffer.extend(page.items),
+                Ok(page) => self.buffer = page.items.into_iter(),
                 Err(e) => return Some(Err(e)),
             }
         }
@@ -477,7 +477,7 @@ impl<T: BlockingTransport, E: Searchable> SearchBuilder<'_, BlockingClient<T>, E
     pub fn items(self) -> Items<T, Search<E>> {
         Items {
             pages: self.pages(),
-            buffer: std::collections::VecDeque::new(),
+            buffer: Vec::new().into_iter(),
         }
     }
 }
@@ -542,7 +542,7 @@ impl<T: BlockingTransport> GenresBuilder<'_, BlockingClient<T>> {
     pub fn items(self) -> Items<T, crate::query::AllGenres> {
         Items {
             pages: self.pages(),
-            buffer: std::collections::VecDeque::new(),
+            buffer: Vec::new().into_iter(),
         }
     }
 }

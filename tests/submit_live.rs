@@ -10,9 +10,9 @@
 //!   cargo test --all-features --test submit_live -- --ignored --nocapture --test-threads 1
 //! ```
 //!
-//! Each test puts the data back as it was.
-//! `MB_TEST_COLLECTION` is optional: without it, the collection test is
-//! skipped.
+//! Each test puts the data back as it was. A test run without its
+//! configuration fails, rather than passing without checking anything:
+//! without a collection, leave its test out with `--skip collection`.
 #![cfg(feature = "submit")]
 #![allow(
     clippy::unwrap_used,
@@ -40,25 +40,21 @@ const RELEASE: &str = "b52a8f31-b5ab-34e9-92f4-f5b7110220f0";
 /// A tag nobody else is likely to vote for.
 const TAG: &str = "musicbrainz-api live test";
 
-fn client() -> Option<musicbrainz_api_ureq::BlockingClient> {
+fn client() -> musicbrainz_api_ureq::BlockingClient {
     let builder = musicbrainz_api_ureq::builder()
         .user_agent(project::user_agent())
         .base_url(BaseUrl::parse("https://test.musicbrainz.org").unwrap());
     #[cfg(feature = "oauth")]
     if let Some(path) = token_file::path() {
         let token = token_file::load(&path, false, || println!("token renewed and saved"));
-        return Some(builder.refreshing_token(token).build().unwrap());
+        return builder.refreshing_token(token).build().unwrap();
     }
-    let Ok(token) = std::env::var("MB_TEST_TOKEN") else {
-        println!("neither MB_TEST_OAUTH_FILE nor MB_TEST_TOKEN set: skipped");
-        return None;
-    };
-    Some(
-        builder
-            .oauth_token(SecretString::new(token))
-            .build()
-            .unwrap(),
-    )
+    let token = std::env::var("MB_TEST_TOKEN")
+        .expect("set MB_TEST_OAUTH_FILE or MB_TEST_TOKEN to run the live submission tests");
+    builder
+        .oauth_token(SecretString::new(token))
+        .build()
+        .unwrap()
 }
 
 fn my_tags(c: &musicbrainz_api_ureq::BlockingClient, id: Mbid<Artist>) -> Vec<String> {
@@ -74,7 +70,7 @@ fn my_tags(c: &musicbrainz_api_ureq::BlockingClient, id: Mbid<Artist>) -> Vec<St
 #[test]
 #[ignore = "live: test.musicbrainz.org, needs MB_TEST_TOKEN"]
 fn tag_vote_then_withdraw() {
-    let Some(c) = client() else { return };
+    let c = client();
     let id: Mbid<Artist> = ARTIST.parse().unwrap();
     c.submit(&TagVotes::new().upvote(id, [TAG])).unwrap();
     assert!(my_tags(&c, id).iter().any(|t| t == TAG));
@@ -85,7 +81,7 @@ fn tag_vote_then_withdraw() {
 #[test]
 #[ignore = "live: test.musicbrainz.org, needs MB_TEST_TOKEN"]
 fn rating_then_removal() {
-    let Some(c) = client() else { return };
+    let c = client();
     let id: Mbid<Artist> = ARTIST.parse().unwrap();
     let before = c
         .lookup(id)
@@ -105,11 +101,9 @@ fn rating_then_removal() {
 #[test]
 #[ignore = "live: test.musicbrainz.org, needs MB_TEST_TOKEN and MB_TEST_COLLECTION"]
 fn collection_add_then_remove() {
-    let Some(c) = client() else { return };
-    let Ok(collection) = std::env::var("MB_TEST_COLLECTION") else {
-        println!("MB_TEST_COLLECTION not set: skipped");
-        return;
-    };
+    let c = client();
+    let collection = std::env::var("MB_TEST_COLLECTION")
+        .expect("set MB_TEST_COLLECTION, or leave this test out with --skip collection");
     let collection: Mbid<Collection> = collection.parse().unwrap();
     let release: Mbid<Release> = RELEASE.parse().unwrap();
     let held = |c: &musicbrainz_api_ureq::BlockingClient| {
