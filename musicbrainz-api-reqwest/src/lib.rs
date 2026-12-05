@@ -25,6 +25,7 @@
 //! [`ReqwestTransport::from_client`].
 #![forbid(unsafe_code)]
 
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use musicbrainz_api::config::Timeouts;
@@ -57,6 +58,26 @@ pub struct ReqwestTransport {
     /// Built by this crate (`new`), so rebuilt with the client's connect
     /// timeout; an application client (`from_client`) is left as is.
     dedicated: bool,
+    /// Why `configure` could not rebuild the dedicated client with the
+    /// configured connect timeout: every request then fails with it,
+    /// rather than run silently with another timeout.
+    unconfigured: Option<Arc<TransportError>>,
+}
+
+/// `configure` could not apply the connect timeout.
+#[derive(Debug)]
+struct NotConfigured(Arc<TransportError>);
+
+impl std::fmt::Display for NotConfigured {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("the reqwest client could not be rebuilt with the configured connect timeout")
+    }
+}
+
+impl std::error::Error for NotConfigured {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        Some(&*self.0)
+    }
 }
 
 /// A client with redirects disabled and the given connect timeout.
@@ -80,6 +101,7 @@ impl ReqwestTransport {
         Ok(Self {
             client: dedicated_client(Timeouts::default().connect())?,
             dedicated: true,
+            unconfigured: None,
         })
     }
 
@@ -97,6 +119,7 @@ impl ReqwestTransport {
         Self {
             client,
             dedicated: false,
+            unconfigured: None,
         }
     }
 }
@@ -140,6 +163,12 @@ impl AsyncTransport for ReqwestTransport {
         timeouts: &Timeouts,
         max_body: usize,
     ) -> Result<RawResponse, TransportError> {
+        if let Some(e) = &self.unconfigured {
+            return Err(TransportError::new(
+                TransportErrorKind::Other,
+                Some(Box::new(NotConfigured(Arc::clone(e)))),
+            ));
+        }
         let method = match req.method {
             Method::Get => reqwest::Method::GET,
             Method::Post => reqwest::Method::POST,
@@ -195,11 +224,17 @@ impl AsyncTransport for ReqwestTransport {
 
     /// Rebuilds a dedicated client with the connect timeout: reqwest fixes
     /// it per client. An application client is left as is. Should the
-    /// rebuild fail (it succeeded in `new`), the default timeout stays.
+    /// rebuild fail (it succeeded in `new`), every request fails with a
+    /// [`TransportError`] that says so, instead of running with another
+    /// connect timeout than the configured one.
     fn configure(&mut self, timeouts: &Timeouts) {
         if self.dedicated {
-            if let Ok(client) = dedicated_client(timeouts.connect()) {
-                self.client = client;
+            match dedicated_client(timeouts.connect()) {
+                Ok(client) => {
+                    self.client = client;
+                    self.unconfigured = None;
+                }
+                Err(e) => self.unconfigured = Some(Arc::new(e)),
             }
         }
     }
@@ -255,6 +290,28 @@ mod tests {
         let mut app = ReqwestTransport::from_client(reqwest::Client::new());
         app.configure(&Timeouts::default());
         assert!(!app.dedicated);
+    }
+
+    /// A client that could not be rebuilt with the connect timeout fails
+    /// every request, saying why, instead of using another timeout.
+    #[tokio::test]
+    async fn a_failed_configuration_fails_every_request() {
+        use std::error::Error as _;
+        let cause = TransportError::new(TransportErrorKind::Tls, None);
+        let t = ReqwestTransport {
+            unconfigured: Some(Arc::new(cause)),
+            ..ReqwestTransport::new().unwrap()
+        };
+        let req = HttpRequest::new(Method::Get, "http://127.0.0.1:9/");
+        let err = t.send(req, &Timeouts::default(), 1024).await.unwrap_err();
+        assert_eq!(err.kind(), TransportErrorKind::Other);
+        let why = err.source().unwrap();
+        assert!(why.to_string().contains("connect timeout"), "{why}");
+        let inner = why.source().unwrap().downcast_ref::<TransportError>();
+        assert_eq!(
+            inner.map(TransportError::kind),
+            Some(TransportErrorKind::Tls)
+        );
     }
 
     async fn send(method: Method, body: Option<Body>) -> echo_server::Received {
