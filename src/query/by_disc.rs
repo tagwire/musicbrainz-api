@@ -8,8 +8,8 @@
 use serde::Deserialize;
 
 use super::include::{Entity, IncSet, ReleaseInc};
-use crate::endpoint::{AuthRequirement, Endpoint, PathWriter, QueryWriter};
-use crate::error::{Error, excerpt, from_status};
+use crate::endpoint::{AuthRequirement, Endpoint, PathWriter, QueryWriter, check_status, decode};
+use crate::error::Error;
 use crate::ids::{DiscId, Toc};
 use crate::model::{CdStub, Disc, Release};
 use crate::transport::RawResponse;
@@ -162,22 +162,14 @@ impl Endpoint for DiscLookup {
         if resp.status == 404 {
             return Ok(DiscIdResult::NoMatch);
         }
-        if !(200..300).contains(&resp.status) {
-            return Err(from_status(&resp));
-        }
-        let decode_error = |source| Error::Decode {
-            path: String::new(),
-            body_excerpt: excerpt(&resp.body),
-            source,
-        };
-        let probe: Probe = serde_json::from_slice(&resp.body).map_err(decode_error)?;
+        check_status(&resp)?;
+        let probe: Probe = decode(&resp.body)?;
         Ok(if probe.sectors.is_some() {
-            DiscIdResult::Disc(serde_json::from_slice(&resp.body).map_err(decode_error)?)
+            DiscIdResult::Disc(decode(&resp.body)?)
         } else if probe.release_count.is_some() {
-            let list: ReleaseList = serde_json::from_slice(&resp.body).map_err(decode_error)?;
-            DiscIdResult::Fuzzy(list.releases)
+            DiscIdResult::Fuzzy(decode::<ReleaseList>(&resp.body)?.releases)
         } else {
-            DiscIdResult::CdStub(serde_json::from_slice(&resp.body).map_err(decode_error)?)
+            DiscIdResult::CdStub(decode(&resp.body)?)
         })
     }
 }

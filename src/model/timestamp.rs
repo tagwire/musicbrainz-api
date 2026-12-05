@@ -1,9 +1,4 @@
 //! Full timestamps (ADR-019): our own type, conversions behind features.
-#![allow(
-    clippy::arithmetic_side_effects,
-    reason = "calendar arithmetic on bounded values (years 0..=9999); \
-              the products that could overflow are checked"
-)]
 
 use std::fmt;
 use std::str::FromStr;
@@ -124,10 +119,19 @@ impl Timestamp {
                 if h > 23 || m > 59 {
                     return None;
                 }
-                sign * (h * 60 + m)
+                #[expect(
+                    clippy::arithmetic_side_effects,
+                    reason = "h <= 23 and m <= 59: at most 1439 minutes"
+                )]
+                let minutes = sign * (h * 60 + m);
+                minutes
             }
         };
         let days = days_from_civil(year, month, day)?;
+        #[expect(
+            clippy::arithmetic_side_effects,
+            reason = "hour <= 23, minute <= 59, second <= 60: under 86 401 seconds"
+        )]
         let local = days
             .checked_mul(86_400)?
             .checked_add(hour * 3600 + minute * 60 + second)?;
@@ -153,6 +157,11 @@ fn days_in_month(y: i64, m: i64) -> i64 {
 }
 
 /// Days since 1970-01-01 (H. Hinnant's algorithm), for years 0..=9999.
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "month 1..=12, day 1..=31, and `yoe` < 400 bound every unchecked \
+              term; the products with an unbounded year are checked"
+)]
 fn days_from_civil(y: i64, m: i64, d: i64) -> Option<i64> {
     let y = if m <= 2 { y.checked_sub(1)? } else { y };
     let era = y.div_euclid(400);
@@ -166,6 +175,11 @@ fn days_from_civil(y: i64, m: i64, d: i64) -> Option<i64> {
 }
 
 /// Inverse of [`days_from_civil`].
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "`doe` < 146 097 bounds every unchecked term; the terms with an \
+              unbounded era saturate"
+)]
 fn civil_from_days(z: i64) -> (i64, i64, i64) {
     let z = z.saturating_add(719_468);
     let era = z.div_euclid(146_097);

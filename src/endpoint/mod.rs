@@ -188,15 +188,60 @@ pub trait Endpoint {
 ///
 /// [`Error`] from the status, or [`Error::Decode`].
 pub fn parse_json<T: DeserializeOwned>(resp: &RawResponse) -> Result<T, Error> {
-    if !(200..300).contains(&resp.status) {
-        return Err(from_status(resp));
+    check_status(resp)?;
+    decode(&resp.body)
+}
+
+/// A non-2xx status as an error, never looking for a success body.
+pub(crate) fn check_status(resp: &RawResponse) -> Result<(), Error> {
+    if (200..300).contains(&resp.status) {
+        Ok(())
+    } else {
+        Err(from_status(resp))
     }
-    let de = &mut serde_json::Deserializer::from_slice(&resp.body);
-    serde_path_to_error::deserialize(de).map_err(|e| Error::Decode {
-        path: e.path().to_string(),
-        body_excerpt: excerpt(&resp.body),
-        source: e.into_inner(),
+}
+
+/// Decodes a JSON body; an error carries the JSON path where it occurred.
+pub(crate) fn decode<T: DeserializeOwned>(body: &[u8]) -> Result<T, Error> {
+    let de = &mut serde_json::Deserializer::from_slice(body);
+    serde_path_to_error::deserialize(de)
+        .map_err(|e| decode_error(e.path().to_string(), body, e.into_inner()))
+}
+
+/// Decodes a value taken out of the body at `prefix` (e.g. `works` or
+/// `recordings[3]`); an error carries the full JSON path.
+pub(crate) fn decode_value<T: DeserializeOwned>(
+    value: serde_json::Value,
+    prefix: &str,
+    body: &[u8],
+) -> Result<T, Error> {
+    serde_path_to_error::deserialize(value).map_err(|e| {
+        decode_error(
+            join_path(prefix, &e.path().to_string()),
+            body,
+            e.into_inner(),
+        )
     })
+}
+
+/// [`Error::Decode`] for `body`, at `path`.
+pub(crate) fn decode_error(path: String, body: &[u8], source: serde_json::Error) -> Error {
+    Error::Decode {
+        path,
+        body_excerpt: excerpt(body),
+        source,
+    }
+}
+
+/// `prefix` followed by the inner path, which is `.` for the root.
+fn join_path(prefix: &str, inner: &str) -> String {
+    if inner == "." || inner.is_empty() {
+        prefix.to_owned()
+    } else if inner.starts_with('[') {
+        format!("{prefix}{inner}")
+    } else {
+        format!("{prefix}.{inner}")
+    }
 }
 
 /// The token source of an endpoint's requests, if it needs one.
@@ -313,6 +358,18 @@ mod tests {
         );
         match parse_json::<T>(&resp).unwrap_err() {
             Error::Decode { path, .. } => assert_eq!(path, "a[1]"),
+            other => unreachable!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn inner_paths_join_their_prefix() {
+        assert_eq!(join_path("works", "."), "works");
+        assert_eq!(join_path("works", "[2].title"), "works[2].title");
+        assert_eq!(join_path("works[2]", "title"), "works[2].title");
+        let err = decode_value::<Vec<u8>>(serde_json::json!([1, "x"]), "list", b"{}").unwrap_err();
+        match err {
+            Error::Decode { path, .. } => assert_eq!(path, "list[1]"),
             other => unreachable!("{other:?}"),
         }
     }

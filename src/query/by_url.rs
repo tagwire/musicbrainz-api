@@ -10,8 +10,8 @@ use std::fmt;
 use serde::Deserialize;
 
 use super::include::{IncSet, UrlInc};
-use crate::endpoint::{AuthRequirement, Endpoint, PathWriter, QueryWriter};
-use crate::error::{Error, excerpt, from_status};
+use crate::endpoint::{AuthRequirement, Endpoint, PathWriter, QueryWriter, check_status, decode};
+use crate::error::Error;
 use crate::model::Url;
 use crate::transport::RawResponse;
 
@@ -104,20 +104,11 @@ impl Endpoint for UrlLookup {
         if resp.status == 404 && self.resources.len() == 1 {
             return Ok(Vec::new());
         }
-        if !(200..300).contains(&resp.status) {
-            return Err(from_status(&resp));
-        }
-        let decode_error = |source| Error::Decode {
-            path: String::new(),
-            body_excerpt: excerpt(&resp.body),
-            source,
-        };
+        check_status(&resp)?;
         if self.resources.len() == 1 {
-            let url: Url = serde_json::from_slice(&resp.body).map_err(decode_error)?;
-            Ok(vec![url])
+            Ok(vec![decode::<Url>(&resp.body)?])
         } else {
-            let list: UrlList = serde_json::from_slice(&resp.body).map_err(decode_error)?;
-            Ok(list.urls)
+            Ok(decode::<UrlList>(&resp.body)?.urls)
         }
     }
 }

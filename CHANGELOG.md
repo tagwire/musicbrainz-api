@@ -32,6 +32,28 @@ adheres to [Semantic Versioning](https://semver.org/).
   version. A reqwest client that cannot be built is a `TransportError` of
   kind `Other` (it was always `Tls`).
 
+### Changed
+
+- `BlockingClient::submit` no longer requires the submission to be `Sync`.
+- A decoding error of an ISRC/ISWC lookup, a disc ID lookup or a URL
+  lookup now names the JSON path where it occurred (e.g.
+  `recordings[0].title`), as the other endpoints already did. A
+  relationship whose target does not decode names the path inside the
+  target (e.g. `artist.name: invalid type…`).
+- An unreadable OAuth token response keeps the JSON error as its
+  `source()`; the message is now "unreadable token response".
+- The transport crates size the body buffer from `content-length`, capped
+  by the body limit, instead of growing it from empty.
+
+### Internal
+
+- A decoding benchmark (`cargo bench --bench decode`) measures time and
+  peak heap on the largest fixtures: about 1 to 2 ms for 270 to 450 KiB,
+  with a peak heap of 1.4× to 6.2× the body. Against the rate limit of
+  one request per second, streaming the decoding is not worth it.
+- Every include of every include enum is checked against the list of API
+  names.
+
 ## [0.4.2] - 2026-12-05
 
 ### Security

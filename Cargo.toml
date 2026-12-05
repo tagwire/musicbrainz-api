@@ -65,6 +65,9 @@ musicbrainz-api-reqwest = { path = "musicbrainz-api-reqwest" }
 musicbrainz-api-ureq = { path = "musicbrainz-api-ureq" }
 flate2 = "1.0.30"
 proptest = "1.5"
+criterion = { version = "0.7", default-features = false, features = ["cargo_bench_support"] }
+# Peak heap use in the decoding benchmark.
+peak_alloc = "0.3"
 # Reads back the submission bodies in tests.
 roxmltree = "0.20"
 serde_ignored = "0.1.10"
@@ -98,3 +101,7 @@ module_name_repetitions = "allow"
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
+
+[[bench]]
+name = "decode"
+harness = false

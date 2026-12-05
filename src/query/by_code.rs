@@ -7,8 +7,10 @@ use std::fmt;
 use serde::Deserialize;
 
 use super::include::{IncSet, Include, RecordingInc, WorkInc};
-use crate::endpoint::{AuthRequirement, Endpoint, PathWriter, QueryWriter};
-use crate::error::{Error, excerpt, from_status};
+use crate::endpoint::{
+    AuthRequirement, Endpoint, PathWriter, QueryWriter, check_status, decode, decode_value,
+};
+use crate::error::Error;
 use crate::ids::{Isrc, Iswc};
 use crate::model::{Recording, Work};
 use crate::transport::RawResponse;
@@ -120,20 +122,13 @@ impl<K: LookupCode> Endpoint for ByCode<K> {
         if resp.status == 404 {
             return Ok(Vec::new());
         }
-        if !(200..300).contains(&resp.status) {
-            return Err(from_status(&resp));
-        }
-        let decode_error = |source| Error::Decode {
-            path: String::new(),
-            body_excerpt: excerpt(&resp.body),
-            source,
-        };
-        let mut envelope: Envelope = serde_json::from_slice(&resp.body).map_err(decode_error)?;
+        check_status(&resp)?;
+        let mut envelope: Envelope = decode(&resp.body)?;
         let list = envelope
             .rest
             .remove(K::LIST_KEY)
             .unwrap_or(serde_json::Value::Array(Vec::new()));
-        serde_json::from_value(list).map_err(decode_error)
+        decode_value(list, K::LIST_KEY, &resp.body)
     }
 }
 
@@ -228,5 +223,16 @@ mod tests {
             ep.parse(RawResponse::new(503, Headers::new(), Vec::new())),
             Err(Error::RateLimited { .. })
         ));
+    }
+
+    #[test]
+    fn decode_errors_name_the_item() {
+        let isrc: Isrc = "USGF19942501".parse().unwrap();
+        let body = br#"{"recordings": [{"id": "5fb524f1-8cc8-4c04-a921-e34c0a911ea7",
+            "title": 42}]}"#;
+        match ByCode::new(isrc).parse(RawResponse::new(200, Headers::new(), body.to_vec())) {
+            Err(Error::Decode { path, .. }) => assert_eq!(path, "recordings[0].title"),
+            other => unreachable!("{other:?}"),
+        }
     }
 }
