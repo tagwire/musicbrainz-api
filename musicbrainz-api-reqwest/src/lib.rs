@@ -48,21 +48,33 @@ pub fn builder() -> Result<ClientBuilder<Async, ReqwestTransport>, TransportErro
 #[derive(Debug, Clone)]
 pub struct ReqwestTransport {
     client: reqwest::Client,
+    /// Built by this crate (`new`), so rebuilt with the client's connect
+    /// timeout; an application client (`from_client`) is left as is.
+    dedicated: bool,
+}
+
+/// A client with redirects disabled and the given connect timeout.
+fn dedicated_client(connect: Duration) -> Result<reqwest::Client, TransportError> {
+    reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .connect_timeout(connect)
+        .build()
+        .map_err(|e| TransportError::new(TransportErrorKind::Tls, Some(Box::new(e))))
 }
 
 impl ReqwestTransport {
-    /// A transport with a dedicated client (redirects disabled).
+    /// A transport with a dedicated client (redirects disabled). The
+    /// client's connect timeout ([`Timeouts::connect`]) is applied when the
+    /// `musicbrainz-api` client is built.
     ///
     /// # Errors
     ///
     /// [`TransportError`] if the TLS backend cannot be initialised.
     pub fn new() -> Result<Self, TransportError> {
-        let client = reqwest::Client::builder()
-            .redirect(reqwest::redirect::Policy::none())
-            .connect_timeout(Timeouts::default().connect_timeout())
-            .build()
-            .map_err(|e| TransportError::new(TransportErrorKind::Tls, Some(Box::new(e))))?;
-        Ok(Self { client })
+        Ok(Self {
+            client: dedicated_client(Timeouts::default().connect_timeout())?,
+            dedicated: true,
+        })
     }
 
     /// Reuses an application client (proxies, certificates, connections).
@@ -70,11 +82,15 @@ impl ReqwestTransport {
     /// **Caveat:** reqwest fixes the redirect policy and the connect timeout
     /// per client. Build it with `redirect(Policy::none())`, otherwise
     /// redirects bypass the crate's policy (5 at most, HTTPS only, no
-    /// credentials to another host). The total timeout is still applied per
+    /// credentials to another host). Its own connect timeout applies,
+    /// not [`Timeouts::connect`]. The total timeout is still applied per
     /// request.
     #[must_use]
     pub const fn from_client(client: reqwest::Client) -> Self {
-        Self { client }
+        Self {
+            client,
+            dedicated: false,
+        }
     }
 }
 
@@ -152,6 +168,17 @@ impl AsyncTransport for ReqwestTransport {
     fn now(&self) -> Instant {
         tokio::time::Instant::now().into_std()
     }
+
+    /// Rebuilds a dedicated client with the connect timeout: reqwest fixes
+    /// it per client. An application client is left as is. Should the
+    /// rebuild fail (it succeeded in `new`), the default timeout stays.
+    fn configure(&mut self, timeouts: &Timeouts) {
+        if self.dedicated {
+            if let Ok(client) = dedicated_client(timeouts.connect_timeout()) {
+                self.client = client;
+            }
+        }
+    }
 }
 
 #[cfg(test)]
@@ -160,6 +187,24 @@ mod tests {
     use super::echo_server;
     use super::*;
     use musicbrainz_api::transport::{Body, HttpRequest, Method};
+
+    /// The client's connect timeout reaches the dedicated reqwest client.
+    /// The address is not routable: without the 300 ms timeout, the
+    /// connection would wait reqwest's default 10 s (where the network
+    /// does not refuse it at once).
+    #[tokio::test]
+    async fn the_connect_timeout_is_applied() {
+        let mut t = ReqwestTransport::new().unwrap();
+        t.configure(&Timeouts::default().connect(Duration::from_millis(300)));
+        let req = HttpRequest::new(Method::Get, "http://10.255.255.1:81/");
+        let start = Instant::now();
+        let err = t.send(req, &Timeouts::default(), 1024).await.unwrap_err();
+        assert!(start.elapsed() < Duration::from_secs(5), "{err:?}");
+        // An application client is never replaced.
+        let mut app = ReqwestTransport::from_client(reqwest::Client::new());
+        app.configure(&Timeouts::default());
+        assert!(!app.dedicated);
+    }
 
     async fn send(method: Method, body: Option<Body>) -> echo_server::Received {
         let (url, rx) = echo_server::start();

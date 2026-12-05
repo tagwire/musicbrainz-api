@@ -70,4 +70,12 @@ pub trait AsyncTransport: Send + Sync {
     fn now(&self) -> Instant {
         Instant::now()
     }
+
+    /// Called once by `build()` with the client's timeouts, for a
+    /// transport that fixes some of them at construction (reqwest sets the
+    /// connect timeout per client). The default does nothing: most
+    /// transports apply the [`Timeouts`] given to each `send`.
+    fn configure(&mut self, timeouts: &Timeouts) {
+        let _ = timeouts;
+    }
 }

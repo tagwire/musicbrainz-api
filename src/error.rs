@@ -131,13 +131,17 @@ pub enum RateLimitCause {
 }
 
 impl Error {
-    /// Whether retrying later may succeed.
+    /// Whether retrying later may succeed: a transient transport error, a
+    /// rate-limit refusal, a `502`, `503` or `504`, or a token that could
+    /// not be renewed for a transient reason
+    /// ([`TokenError::is_transient`](crate::auth::TokenError::is_transient)).
     #[must_use]
     pub const fn is_retryable(&self) -> bool {
         match self {
             Self::Transport(e) => e.is_transient(),
             Self::RateLimited { .. } => true,
             Self::Status { status, .. } => matches!(*status, 502..=504),
+            Self::Token(e) => e.is_transient(),
             _ => false,
         }
     }

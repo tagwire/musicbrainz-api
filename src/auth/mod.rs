@@ -129,24 +129,60 @@ impl fmt::Debug for Auth {
 }
 
 /// A [`TokenSource`] could not supply a token.
-#[derive(Debug, thiserror::Error)]
-#[error("{0}")]
-pub struct TokenError(Box<dyn std::error::Error + Send + Sync>);
+///
+/// It displays as the underlying error, and its
+/// [`source`](std::error::Error::source) is that error's source.
+#[derive(Debug)]
+pub struct TokenError {
+    inner: Box<dyn std::error::Error + Send + Sync>,
+    transient: bool,
+}
 
 impl TokenError {
     /// Wraps the underlying error.
     pub fn new(source: impl Into<Box<dyn std::error::Error + Send + Sync>>) -> Self {
-        Self(source.into())
+        Self {
+            inner: source.into(),
+            transient: false,
+        }
     }
 
     /// An error with only a message.
     pub fn msg(message: impl fmt::Display) -> Self {
-        Self(message.to_string().into())
+        Self::new(message.to_string())
+    }
+
+    /// Marks the failure as one that may pass on a new attempt (network
+    /// failure, authorization server unavailable), as opposed to a refusal
+    /// that needs the user to sign in again.
+    /// [`Error::is_retryable`](crate::Error::is_retryable) is then `true`.
+    #[must_use]
+    pub const fn transient(mut self) -> Self {
+        self.transient = true;
+        self
+    }
+
+    /// Whether a new attempt may succeed: see [`transient`](Self::transient).
+    #[must_use]
+    pub const fn is_transient(&self) -> bool {
+        self.transient
     }
 
     /// The underlying error.
     #[must_use]
     pub fn into_inner(self) -> Box<dyn std::error::Error + Send + Sync> {
-        self.0
+        self.inner
+    }
+}
+
+impl fmt::Display for TokenError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.inner.fmt(f)
+    }
+}
+
+impl std::error::Error for TokenError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        self.inner.source()
     }
 }
