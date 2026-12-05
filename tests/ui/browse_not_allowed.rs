@@ -1,4 +1,4 @@
-// ADR-013: `Artist` cannot be browsed by `Genre`; the message names both.
+// `Artist` cannot be browsed by `Genre`; the message names both.
 use musicbrainz_api::prelude::*;
 use musicbrainz_api::model::Genre;
 

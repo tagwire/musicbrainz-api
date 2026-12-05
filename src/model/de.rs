@@ -1,4 +1,4 @@
-//! Hand-written (de)serialisers (M12), kept in one place and fuzzed.
+//! Hand-written (de)serialisers, kept in one place and fuzzed.
 
 use std::borrow::Cow;
 use std::fmt::Display;
@@ -8,7 +8,7 @@ use std::time::Duration;
 
 use serde::{Deserialize, Deserializer, Serializer};
 
-/// `null`, a missing field and `""` all become `None` (M3).
+/// `null`, a missing field and `""` all become `None`.
 pub(crate) fn empty_as_none<'de, D, T>(d: D) -> Result<Option<T>, D::Error>
 where
     D: Deserializer<'de>,
@@ -22,7 +22,7 @@ where
     }
 }
 
-/// `length` in milliseconds (M7). `null` or missing becomes `None`.
+/// `length` in milliseconds. `null` or missing becomes `None`.
 pub(crate) fn opt_millis<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Duration>, D::Error> {
     Ok(Option::<u64>::deserialize(d)?.map(Duration::from_millis))
 }

@@ -1,4 +1,4 @@
-// ADR-013: exactly one `by` per browse.
+// Exactly one `by` per browse.
 use musicbrainz_api::prelude::*;
 
 fn main() {

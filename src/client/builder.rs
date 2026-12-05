@@ -174,8 +174,8 @@ impl<K, T, U> ClientBuilder<K, T, U> {
         self
     }
 
-    /// Shares the rate limit with the other processes of the machine
-    /// (ADR-014, level 2): a locked file per host in `$XDG_RUNTIME_DIR` or
+    /// Shares the rate limit with the other processes of the machine:
+    /// a locked file per host in `$XDG_RUNTIME_DIR` or
     /// the user's cache directory. Use it when several programs or
     /// processes query MusicBrainz from the same machine.
     ///

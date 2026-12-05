@@ -3,7 +3,7 @@
 //! Up to 100 `resource` parameters per request. With one URL the server
 //! answers the URL object, or 404 when it is unknown; with several, a list
 //! where the unknown ones are left out. Both become a list here, so the
-//! caller never deals with the difference (04-modeles-donnees.md).
+//! caller never deals with the difference.
 
 use std::fmt;
 

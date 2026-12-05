@@ -175,7 +175,7 @@ fn gzip_bodies_are_decompressed() {
     );
 }
 
-/// ADR-014: two independent clients of the same host share one limiter.
+/// Two independent clients of the same host share one limiter.
 #[test]
 fn clients_of_the_same_host_share_the_limiter() {
     let replies = (0..4).map(|_| Reply::json(200, ARTIST_JSON)).collect();
@@ -218,7 +218,7 @@ fn configuration_is_validated() {
 }
 
 /// Pages advance by the number of items received (500-track cap), and
-/// iterators use pages of 100 (ADR-017).
+/// iterators use pages of 100.
 #[test]
 fn items_walk_every_page() {
     let server = Server::start(vec![
@@ -436,7 +436,7 @@ fn collections_are_looked_up_and_listed_by_editor() {
     assert_eq!(server.received().len(), 2);
 }
 
-/// MBA-3: a shared limiter applies the strictest interval among the live
+/// A shared limiter applies the strictest interval among the live
 /// clients of a host; replacing a client with a laxer one lowers it again.
 #[test]
 fn the_shared_interval_follows_the_live_clients() {
@@ -465,7 +465,7 @@ fn the_shared_interval_follows_the_live_clients() {
     assert_eq!(interval(&relaxed), Duration::from_secs(1));
 }
 
-/// MBA-4: a stored server delay holds requests back after a restart;
+/// A stored server delay holds requests back after a restart;
 /// those whose deadline comes first fail at once, without being sent.
 #[test]
 fn a_deferral_holds_requests_back() {
@@ -494,7 +494,7 @@ fn a_deferral_holds_requests_back() {
     assert_eq!(c.throttle_stats().unwrap().rate_limited_total, 0);
 }
 
-/// MBA-12: a handle with a shorter deadline fails at once when the next
+/// A handle with a shorter deadline fails at once when the next
 /// slot comes after it; the deadline can only become shorter.
 #[test]
 fn a_handle_deadline_only_shortens_the_client_one() {

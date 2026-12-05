@@ -49,8 +49,8 @@ pub enum Error {
     /// back-off of their own on top of it.
     ///
     /// When `saturated` is `true`, the server kept refusing requests even at
-    /// the slowest rate: the cause is external (ADR-025). `scope` tells
-    /// which limit refused (ADR-026): [`RateLimitScope::Global`] means
+    /// the slowest rate: the cause is external. `scope` tells
+    /// which limit refused: [`RateLimitScope::Global`] means
     /// MusicBrainz is busy for everybody; [`RateLimitScope::Ip`] points at
     /// other clients on the same IP address (other software on the network,
     /// an IPv4 address shared by the Internet provider).
@@ -346,7 +346,7 @@ mod tests {
     use super::*;
     use crate::transport::Headers;
 
-    /// ADR-026: the scope comes from the zone header, and the message
+    /// The scope comes from the zone header, and the message
     /// names the cause.
     #[test]
     fn rate_limits_carry_their_scope() {
@@ -395,7 +395,7 @@ mod tests {
             message(false, RateLimitScope::Unknown),
             "rate limited by the server"
         );
-        // MBA-2: a deadline without a refusal never blames the server.
+        // A deadline without a refusal never blames the server.
         let deadline = RateLimitCause::NoSlotBeforeDeadline;
         for scope in [
             RateLimitScope::Unknown,
@@ -411,7 +411,7 @@ mod tests {
         assert!(message_for(deadline, true, RateLimitScope::Ip).contains("this IP address"));
     }
 
-    /// MBA-5: an HTTP-date `Retry-After` is read as in the retry loop.
+    /// An HTTP-date `Retry-After` is read as in the retry loop.
     #[test]
     fn retry_after_dates_are_read() {
         let refused = |value: &str| {
@@ -440,7 +440,7 @@ mod tests {
         assert_eq!(refused("soon"), None);
     }
 
-    /// Audit ARC-001: 401 and 403 are told apart, and every error status
+    /// 401 and 403 are told apart, and every error status
     /// keeps its code, the server's message and the start of the body.
     #[test]
     fn error_statuses_keep_their_code_and_body() {

@@ -142,7 +142,7 @@ pub(crate) enum ThrottleScope {
     Disabled,
 }
 
-/// Rate limiter settings (ADR-014).
+/// Rate limiter settings.
 ///
 /// The limiter belongs to the **process**, not to the client: every client
 /// of a host shares it by default, whether blocking or async. A rate-limit
@@ -155,7 +155,7 @@ pub(crate) enum ThrottleScope {
 ///   1.1 s after 10 consecutive successes, or by a success 15 s after the
 ///   last `503` or the last step, whichever comes first: about 45 s from
 ///   8 s back to 1.1 s.
-/// - **Saturation** (ADR-025): 3 consecutive `503` at 8 s mean the refusals
+/// - **Saturation**: 3 consecutive `503` at 8 s mean the refusals
 ///   do not come from this process. The limiter then lets only one *probe*
 ///   request through every 30 s (then 60 s, 120 s… up to 5 min) until one
 ///   succeeds. Requests that cannot get a slot before their deadline fail
@@ -164,7 +164,7 @@ pub(crate) enum ThrottleScope {
 ///
 /// # If you keep receiving 503
 ///
-/// Look at the [`RateLimitScope`] of the error first (ADR-026).
+/// Look at the [`RateLimitScope`] of the error first.
 /// [`RateLimitScope::Global`] means the MusicBrainz server is busy for every
 /// client: nothing to do but wait. Otherwise, MusicBrainz limits each
 /// **IP address** to about one request per second, shared by everything
@@ -248,7 +248,7 @@ impl Default for Throttle {
 }
 
 /// Which limit a rate-limit response (`503`) comes from, read from the
-/// `X-RateLimit-Zone` header (ADR-026).
+/// `X-RateLimit-Zone` header.
 ///
 /// MusicBrainz enforces several limits. Only [`Ip`](Self::Ip) depends on the
 /// traffic of this machine and its network; [`Global`](Self::Global) means
@@ -310,9 +310,9 @@ pub struct RateLimitInfo {
     /// New spacing of the shared limiter (the probe spacing when saturated).
     pub new_interval: Duration,
     /// The limiter is saturated: refusals persist at the slowest rate, so
-    /// their cause is external (ADR-025).
+    /// their cause is external.
     pub saturated: bool,
-    /// Which limit refused the request (ADR-026).
+    /// Which limit refused the request.
     pub scope: RateLimitScope,
     /// Raw `X-RateLimit-Zone` value (else `X-RateLimit-Who`), for
     /// diagnostics: it explains an [`RateLimitScope::Unknown`] scope.
@@ -321,7 +321,7 @@ pub struct RateLimitInfo {
 
 pub(crate) type RateLimitCallback = Arc<dyn Fn(&RateLimitInfo) + Send + Sync>;
 
-/// Machine-wide coordination of the rate limiter (ADR-014, level 2).
+/// Machine-wide coordination of the rate limiter.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub(crate) enum Coordination {
     /// This process only (default).
@@ -433,7 +433,7 @@ mod tests {
     #![allow(clippy::unwrap_used, reason = "tests")]
     use super::*;
 
-    /// ADR-026: the zone header names the limit; `Who` is the fallback.
+    /// The zone header names the limit; `Who` is the fallback.
     #[test]
     fn rate_limit_scope_from_headers() {
         use crate::transport::Headers;

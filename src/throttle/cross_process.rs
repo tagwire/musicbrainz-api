@@ -1,4 +1,4 @@
-//! Rate-limit coordination between processes (ADR-014, level 2).
+//! Rate-limit coordination between processes.
 //!
 //! One file per host holds the next free slot, in Unix milliseconds
 //! (8 bytes, little-endian). Each reservation takes an exclusive lock on the
@@ -13,7 +13,7 @@
 //! coordination and tries the file again `RETRY_AFTER` later: coordination
 //! failing is never an error for a request.
 //!
-//! The file format is a stable interface (ADR-022): two major versions of
+//! The file format is a stable interface: two major versions of
 //! the crate in one process coordinate through it.
 
 use std::fs::OpenOptions;

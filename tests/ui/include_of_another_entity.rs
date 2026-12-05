@@ -1,4 +1,4 @@
-// ADR-006: an include of another entity does not compile.
+// An include of another entity does not compile.
 use musicbrainz_api::prelude::*;
 use musicbrainz_api::query::ReleaseInc;
 

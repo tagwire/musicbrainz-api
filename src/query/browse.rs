@@ -1,7 +1,7 @@
-//! Browse: `GET /ws/2/<entity>?<linked>=<mbid>&limit&offset&inc` (ADR-013).
+//! Browse: `GET /ws/2/<entity>?<linked>=<mbid>&limit&offset&inc`.
 //!
 //! `client.browse::<E>().by(id)`: the URL parameter follows from the type of
-//! `id`, from one table (01-reference-api.md §5) that also generates the
+//! `id`, from one table that also generates the
 //! "browsable by" lists of the documentation.
 
 use std::fmt;
@@ -52,8 +52,8 @@ pub trait BrowseBy<L>: Browsable {
     const PARAM: &'static str;
 }
 
-/// The table of 01-reference-api.md §5 (browse by collection is listed
-/// but has no fixture yet).
+/// The browse table: each entity, its list key, and the entities it can be
+/// browsed by (browse by collection is listed but has no fixture yet).
 macro_rules! browsable {
     ($entity:ty, $list:literal, $inc:ty, [$($rules:expr),*], { $( $linked:ty => $param:literal ),+ $(,)? }) => {
         impl Browsable for $entity {
@@ -103,7 +103,6 @@ browsable!(ReleaseGroup, "release-groups", ReleaseGroupBrowseInc, [], {
     Collection => "collection",
     Release => "release",
 });
-// Phase 2.
 browsable!(Area, "areas", AreaBrowseInc, [], {
     Collection => "collection",
 });
@@ -281,7 +280,7 @@ impl<E: Browsable> Browse<E> {
         self.offset
     }
 
-    /// Page size for iterators: `Limit::MAX` unless set (ADR-017).
+    /// Page size for iterators: `Limit::MAX` unless set.
     pub(crate) fn for_iteration(mut self) -> Self {
         if self.limit.is_none() {
             self.limit = Some(Limit::MAX);
@@ -530,7 +529,7 @@ mod tests {
         assert_eq!(again, page);
     }
 
-    /// Phase 2: the list key of series equals its path.
+    /// The list key of series equals its path.
     #[test]
     fn series_and_work_pages() {
         let page: Page<Series> = serde_json::from_str(
@@ -545,9 +544,9 @@ mod tests {
         assert_eq!((page.count, page.offset), (300, 25));
     }
 
-    /// Phase 2 browses: parameter from the identifier's type, own includes.
+    /// Browses of the other entities: parameter from the identifier's type, own includes.
     #[test]
-    fn phase_2_browse_urls() {
+    fn other_entity_browse_urls() {
         const ID: &str = "00000000-0000-4000-8000-000000000001";
         let settings = crate::config::Settings {
             user_agent: Some(

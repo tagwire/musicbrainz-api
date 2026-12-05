@@ -1,4 +1,4 @@
-//! MusicBrainz semantics of responses for the rate limiter (ADR-014).
+//! MusicBrainz semantics of responses for the rate limiter.
 
 use crate::throttle::{Adjust, Outcome, Policy};
 

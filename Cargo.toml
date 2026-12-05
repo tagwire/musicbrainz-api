@@ -15,7 +15,7 @@ repository = "https://github.com/tagwire/musicbrainz-api"
 readme = "README.md"
 keywords = ["musicbrainz", "music", "metadata", "api", "client"]
 categories = ["api-bindings", "multimedia::audio"]
-# Whitelist rather than `exclude` (ADR-015): fixtures, xtask, fuzz and the
+# Whitelist rather than `exclude`: fixtures, xtask, fuzz and the
 # private design documents can never end up in the published package.
 include = ["/src/**", "/Cargo.toml", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
 
@@ -31,7 +31,7 @@ async = ["dep:futures-core"]
 ## tokens or bodies.
 tracing = ["dep:tracing"]
 ## Rate-limit coordination between the processes of a machine, through a
-## locked file (ADR-014, level 2). Also needs `.coordinate_across_processes()`.
+## locked file. Also needs `.coordinate_across_processes()`.
 cross-process = ["dep:fs4", "dep:libc"]
 ## Submissions: tags, ratings, barcodes, ISRCs, collection contents
 ## (`submit` module). Needs an OAuth2 token.

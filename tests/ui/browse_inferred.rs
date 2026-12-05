@@ -1,4 +1,4 @@
-// ADR-013: no type annotation needed in everyday use (this file compiles).
+// No type annotation needed in everyday use (this file compiles).
 use musicbrainz_api::prelude::*;
 
 fn main() {

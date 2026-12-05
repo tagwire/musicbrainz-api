@@ -1,4 +1,4 @@
-//! Open vocabularies (M4, ADR-007): every enum controlled by MusicBrainz has
+//! Open vocabularies: every enum controlled by MusicBrainz has
 //! an `Unknown(String)` variant that keeps and re-serialises the original
 //! value, so a new value never breaks decoding.
 //!

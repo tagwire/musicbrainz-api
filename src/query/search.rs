@@ -787,7 +787,7 @@ impl<E: Searchable> Search<E> {
         self.offset
     }
 
-    /// Page size for iterators: `Limit::MAX` unless set (ADR-017).
+    /// Page size for iterators: `Limit::MAX` unless set.
     pub(crate) fn for_iteration(mut self) -> Self {
         if self.limit.is_none() {
             self.limit = Some(Limit::MAX);
@@ -1109,9 +1109,9 @@ mod tests {
         );
     }
 
-    /// Phase 2: the other searchable entities.
+    /// The other searchable entities.
     #[test]
-    fn phase_2_queries_and_pages() {
+    fn other_entity_queries_and_pages() {
         use crate::model::{EventType, LanguageCode, PlaceType};
         let nirvana: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse().unwrap();
         assert_eq!(

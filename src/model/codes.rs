@@ -1,4 +1,4 @@
-//! Typed ISO codes (M5): compact, not 400-variant enums.
+//! Typed ISO codes: compact, not 400-variant enums.
 
 use std::fmt;
 use std::str::FromStr;

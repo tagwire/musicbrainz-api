@@ -1,4 +1,4 @@
-//! `type=` and `status=` filters (01-reference-api.md §3 and §5).
+//! `type=` and `status=` filters.
 
 use crate::endpoint::QueryWriter;
 use crate::model::{ReleaseGroupType, ReleaseStatus};

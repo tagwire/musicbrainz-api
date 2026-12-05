@@ -1,5 +1,4 @@
-//! Slot-based limiter with adaptive interval (ADR-014 levels 1 and 3,
-//! ADR-024) and a circuit breaker for external saturation (ADR-025).
+//! Slot-based limiter with adaptive interval and a circuit breaker for external saturation.
 //!
 //! Pure logic: every method takes the current instant as a parameter, so the
 //! limiter is fully testable with a simulated clock.
@@ -18,10 +17,10 @@ pub(crate) struct LimiterConfig {
     /// Consecutive successes needed to halve the interval.
     pub(crate) recover_after: u32,
     /// A success this long after the last rate-limit response or the last
-    /// step also halves the interval, whichever comes first (ADR-024).
+    /// step also halves the interval, whichever comes first.
     pub(crate) recover_quiet: Duration,
     /// Consecutive rate-limit responses received at `max_interval` that mean
-    /// the saturation comes from elsewhere (ADR-025).
+    /// the saturation comes from elsewhere.
     pub(crate) saturation_threshold: u32,
     /// First spacing of probes while saturated; doubles on each refusal.
     pub(crate) probe_interval: Duration,
@@ -94,7 +93,7 @@ pub enum ThrottleMode {
     Slowed,
     /// The server keeps refusing requests even at the slowest interval: the
     /// cause is external (other clients on the IP, server overload). Only
-    /// spaced probe requests are sent until one goes through (ADR-025).
+    /// spaced probe requests are sent until one goes through.
     Saturated,
 }
 
@@ -180,7 +179,7 @@ pub(crate) struct Limiter {
 ///
 /// A reservation dropped without [`sent`](Self::sent) (a cancelled task, a
 /// timeout around the request) gives its slot back, so that cancellations
-/// do not leave dead time behind them (MBA-11). Only slots at the end of
+/// do not leave dead time behind them. Only slots at the end of
 /// the queue can be reused: the next slot moves back over the given-back
 /// slots that end the queue, never over a reservation still held or sent.
 /// Answer of [`Limiter::reserve_within`].
@@ -704,7 +703,7 @@ mod tests {
         l.record(Adjust::SlowDown { min_wait: None }, now)
     }
 
-    /// ADR-025: 3 consecutive refusals at the cap mean an external saturation.
+    /// 3 consecutive refusals at the cap mean an external saturation.
     #[test]
     fn saturation_after_three_refusals_at_the_cap() {
         let l = Limiter::new(LimiterConfig::default());
@@ -745,7 +744,7 @@ mod tests {
         );
     }
 
-    /// ADR-025 (live run of 2026-12-01): refusals of requests queued before
+    /// Live run of 2026-12-01: refusals of requests queued before
     /// the saturation arrive a few seconds apart; they must not space the
     /// probes further, otherwise the spacing reaches 5 min in 2 min.
     #[test]
@@ -774,7 +773,7 @@ mod tests {
         );
     }
 
-    /// ADR-025: while saturated, slots are probe-spaced; refusals space them
+    /// While saturated, slots are probe-spaced; refusals space them
     /// further up to 5 min; the first success leaves saturation at the cap.
     #[test]
     fn probes_back_off_then_a_success_desaturates() {
@@ -812,7 +811,7 @@ mod tests {
         );
     }
 
-    /// ADR-024: from 8 s back to nominal in ≤ 1 min, each step taken after
+    /// From 8 s back to nominal in ≤ 1 min, each step taken after
     /// 15 s without a rate-limit response.
     #[test]
     fn recovery_from_the_cap_takes_under_a_minute() {
@@ -861,7 +860,7 @@ mod tests {
         );
     }
 
-    /// ADR-024: a success 15 s after the last rate-limit response or the
+    /// A success 15 s after the last rate-limit response or the
     /// last step halves the interval, even with fewer than 10 successes.
     #[test]
     fn a_quiet_period_halves_the_interval() {
@@ -967,7 +966,7 @@ mod tests {
         assert_eq!(l.reserve(late).wait(), Duration::ZERO);
     }
 
-    /// Audit CON-001: slots handed out while saturated are still held when a
+    /// Slots handed out while saturated are still held when a
     /// probe succeeds. The slots given after it fill the gaps between them,
     /// never closer than one interval to any of them.
     #[test]
@@ -1133,7 +1132,7 @@ mod tests {
             .unwrap_or_else(|| unreachable!("no slot is beyond Duration::MAX"))
     }
 
-    /// MBA-11: a reservation dropped before sending gives its slot back.
+    /// A reservation dropped before sending gives its slot back.
     #[test]
     fn a_cancelled_wait_gives_its_slot_back() {
         let l = Limiter::new(LimiterConfig::default());
@@ -1151,7 +1150,7 @@ mod tests {
         assert_eq!(l.stats().queued, 0);
     }
 
-    /// MBA-11: given-back slots are reused once they end the queue, in any
+    /// Given-back slots are reused once they end the queue, in any
     /// cancellation order; a slot followed by a held one stays taken.
     #[test]
     fn given_back_slots_are_reused_from_the_end_of_the_queue() {
@@ -1179,7 +1178,7 @@ mod tests {
         drop((b, c));
     }
 
-    /// MBA-11: a slowdown during the wait keeps the slot taken.
+    /// A slowdown during the wait keeps the slot taken.
     #[test]
     fn a_slot_shifted_by_a_slowdown_stays_taken() {
         let l = Limiter::new(LimiterConfig::default());
@@ -1191,7 +1190,7 @@ mod tests {
         assert_eq!(l.reserve(t0).wait(), BASE * 2);
     }
 
-    /// MBA-4: a deferral pushes the next slot back, never forward, and is
+    /// A deferral pushes the next slot back, never forward, and is
     /// not a rate-limit response.
     #[test]
     fn a_deferral_pushes_the_next_slot_back() {
@@ -1219,7 +1218,7 @@ mod tests {
         assert!(far.reserve(t0).wait() >= FAR_FUTURE);
     }
 
-    /// MBA-3: the strictest settings of the live clients apply; when the
+    /// The strictest settings of the live clients apply; when the
     /// strictest client is dropped, the interval goes back down.
     #[test]
     fn the_strictest_live_demand_applies() {
@@ -1268,7 +1267,7 @@ mod tests {
         assert_eq!(l.stats().interval, Duration::from_secs(3));
     }
 
-    /// MBA-3: a slowed interval stays within the bounds of the new settings.
+    /// A slowed interval stays within the bounds of the new settings.
     #[test]
     fn a_slowed_interval_follows_the_new_bounds() {
         let l = Limiter::new(LimiterConfig::default());
@@ -1298,7 +1297,7 @@ mod tests {
     }
 
     proptest::proptest! {
-        /// ADR-014: over any window W, sends ≤ ⌈W / interval⌉ + 1, whatever
+        /// Over any window W, sends ≤ ⌈W / interval⌉ + 1, whatever
         /// the arrival pattern and the slow-downs.
         #[test]
         fn never_exceeds_the_rate(
@@ -1332,7 +1331,7 @@ mod tests {
             }
         }
 
-        /// MBA-11: the rate holds when waiting requests are cancelled and
+        /// The rate holds when waiting requests are cancelled and
         /// give their slot back, with slowdowns in between.
         #[test]
         fn cancellations_never_exceed_the_rate(

@@ -1,7 +1,7 @@
-//! Decodes every recorded fixture into its model (05-tests-qualite.md §1):
+//! Decodes every recorded fixture into its model:
 //! no ignored field, and a JSON → model → JSON → model round trip.
 //!
-//! Fixtures are not part of the published package (ADR-015); outside the
+//! Fixtures are not part of the published package; outside the
 //! repository this test finds no fixture and checks nothing.
 //! Committed fixtures hold CC0 data only; supplementary fields are covered
 //! by hand-written examples in the model tests, and by the local-only
@@ -66,7 +66,7 @@ fn decode_str<T: DeserializeOwned>(text: &str, what: &str) -> (T, Vec<String>) {
 }
 
 /// Vocabulary values unknown to the models (`Unknown(...)` variants): a
-/// fixture must have none (05-tests-qualite.md §6).
+/// fixture must have none.
 fn unknown_values<T: std::fmt::Debug>(value: &T) -> Vec<String> {
     let text = format!("{value:?}");
     text.match_indices("Unknown(")
@@ -75,7 +75,7 @@ fn unknown_values<T: std::fmt::Debug>(value: &T) -> Vec<String> {
         .collect()
 }
 
-/// M11 round trip, compared on the decoded values.
+/// Serialise then deserialise round trip, compared on the decoded values.
 fn round_trip<T: DeserializeOwned + Serialize + PartialEq + std::fmt::Debug>(value: &T) -> bool {
     let again: T = serde_json::from_str(&serde_json::to_string(value).unwrap()).unwrap();
     again == *value
@@ -185,7 +185,7 @@ fn entity_fixtures() {
     check_entities::<ReleaseGroup>("release-group", &mut report);
     check_entities::<Recording>("recording", &mut report);
     check_entities::<Label>("label", &mut report);
-    // Phase 2.
+    // The other entities.
     check_entities::<Area>("area", &mut report);
     // Local only (they name their owner).
     check_entities::<Collection>("collection", &mut report);
@@ -338,7 +338,7 @@ fn relation_targets() {
     assert!(report.is_empty(), "\n{}", report.join("\n"));
 }
 
-/// Committed fixtures must never contain CC BY-NC-SA data (ADR-015).
+/// Committed fixtures must never contain CC BY-NC-SA data.
 #[test]
 fn committed_fixtures_hold_no_supplementary_data() {
     fn walk(v: &serde_json::Value, found: &mut Vec<String>, path: &str) {

@@ -112,7 +112,7 @@ pub struct Recording {
         skip_serializing_if = "Option::is_none"
     )]
     pub disambiguation: Option<String>,
-    /// Length (M7).
+    /// Length.
     #[serde(
         default,
         deserialize_with = "opt_millis",
