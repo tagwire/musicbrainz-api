@@ -6,6 +6,19 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `oauth`: a token renewal is no longer cut short by the deadline of the
+  request that started it; it gets the full `Timeouts::total`. A renewal
+  cut short could leave the server with a rotated refresh token the client
+  never received, and presenting the old one revokes every token of the
+  user on metabrainz.org. The request still fails afterwards if its
+  deadline has passed, and the renewed tokens are kept.
+- `oauth`: a renewal that was sent but got no answer (timeout, I/O error)
+  is no longer reported as retryable (`Error::is_retryable`): the server
+  may have renewed the token anyway, and the message now says so. A failed
+  connection stays retryable.
+
 ## [0.5.1] - 2026-12-05
 
 ### Changed
