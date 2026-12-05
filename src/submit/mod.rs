@@ -21,7 +21,12 @@
 //!
 //! Submissions are not retried after a network failure once the request
 //! may have reached the server (`POST` is not idempotent); a rate-limit
-//! refusal is retried, as the server refuses it before processing.
+//! refusal (`503` or `429`) is retried, as MusicBrainz refuses it before
+//! processing. A proxy between the client and the server that answers
+//! `503` after forwarding the request breaks that assumption: a barcode
+//! or ISRC submission could then open the same edit twice. Talk to
+//! musicbrainz.org directly, or through a proxy that only answers `503`
+//! for requests it did not forward.
 
 mod xml;
 

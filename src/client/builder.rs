@@ -186,6 +186,11 @@ impl<K, T, U> ClientBuilder<K, T, U> {
     /// this process only, with a `tracing` warning, and tries the file again
     /// a minute later: never an error.
     ///
+    /// The file is opened, read and written with synchronous calls, an
+    /// async client included. On a local file system they take a few
+    /// microseconds; on a slow or network file system they would hold up
+    /// the runtime's thread, so keep the file on a local disk.
+    ///
     /// The rate limiter belongs to the host, not to the client: the first
     /// client of a host that coordinates chooses the file. A later client of
     /// the same host that asks for another directory uses that same file,

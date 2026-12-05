@@ -466,7 +466,10 @@ assert!(outcome.is_complete());
 list given, withdrawing the others: the API's behaviour when no vote is
 given, a type of its own here so that it is never chosen by accident.
 `Barcodes` (GTIN checked locally) and `Isrcs` open edits, which need an
-account with a verified e-mail address.
+account with a verified e-mail address. A submission refused by the rate
+limiter (`503`, `429`) is sent again, as MusicBrainz refuses it before
+processing; behind a proxy that may answer `503` after forwarding the
+request, an edit could then be opened twice.
 
 | Submission | Scope (MusicBrainz) | Scope (MetaBrainz) |
 |---|---|---|
@@ -489,7 +492,9 @@ builder: they then share the rate through a locked file. A request never
 blocks on that lock: while another process holds it, the request waits a
 few milliseconds like for any slot (an async client yields to its runtime).
 If the file cannot be used, each process falls back to its own limiter and
-tries the file again a minute later.
+tries the file again a minute later. The file is read and written with
+synchronous calls, an async client included: keep it on a local disk, not a
+network share.
 
 A shorter name is one line away: `use musicbrainz_api as mb;`.
 
