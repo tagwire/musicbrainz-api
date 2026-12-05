@@ -3,6 +3,8 @@
 #[cfg(feature = "blocking")]
 mod blocking;
 mod builder;
+#[cfg(any(feature = "blocking", feature = "async"))]
+mod common;
 #[cfg(feature = "async")]
 mod nonblocking;
 
