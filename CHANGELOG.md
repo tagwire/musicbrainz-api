@@ -23,7 +23,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Higher minimum versions of a few dependencies (`percent-encoding` 2.3.1,
-  `serde` 1.0.221, `thiserror` 2.0.21, `futures-core` 0.3.34): the
+  `serde` 1.0.221, `thiserror` 2.0.21, `futures-core` 0.3.34, `libc`
+  0.2.191 for `cross-process` on Unix): the
   previous ones did not build together with the rest of the graph. CI now
   checks the lowest allowed versions.
 
