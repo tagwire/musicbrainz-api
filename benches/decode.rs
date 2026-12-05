@@ -78,7 +78,7 @@ fn benches(c: &mut Criterion) {
     );
     case(
         c,
-        "search works (through Value)",
+        "search works (streamed)",
         &Search::<Work>::new(SearchQuery::raw("teen spirit")),
         "search-work/teen-spirit.json",
     );

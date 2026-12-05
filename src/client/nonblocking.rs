@@ -91,6 +91,12 @@ impl<T: AsyncTransport> Client<T> {
     /// Executes any endpoint through the processing chain (limiter,
     /// retries, redirects, parsing).
     ///
+    /// The response is decoded on the task that awaits this future, in one
+    /// pass over the body: a few milliseconds for a page of 100 results.
+    /// With a very large `max_body` and large responses, decode from a
+    /// task that may block (`tokio::task::spawn_blocking` around a
+    /// `BlockingClient`, for instance).
+    ///
     /// # Errors
     ///
     /// Any [`Error`].
