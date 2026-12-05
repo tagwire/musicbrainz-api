@@ -41,7 +41,7 @@ async fn reqwest_lookup_retry_and_limits() {
         .user_agent(ua())
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
-        .throttle(Throttle::isolated().interval(Duration::from_millis(20)))
+        .throttle(Throttle::isolated().with_interval(Duration::from_millis(20)))
         .max_body(1_000)
         .build()
         .unwrap();
@@ -185,7 +185,7 @@ fn async_client_runs_without_tokio() {
         .user_agent(ua())
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
-        .throttle(Throttle::isolated().interval(Duration::from_millis(30)))
+        .throttle(Throttle::isolated().with_interval(Duration::from_millis(30)))
         .transport(NoRuntimeTransport(
             musicbrainz_api_ureq::UreqTransport::new(),
         ))
@@ -306,7 +306,7 @@ async fn cancelled_waits_leave_no_dead_time() {
     let client = musicbrainz_api::ClientBuilder::new_async()
         .user_agent(ua())
         .transport(TokioClockTransport)
-        .throttle(Throttle::isolated().interval(Duration::from_secs(3)))
+        .throttle(Throttle::isolated().with_interval(Duration::from_secs(3)))
         .build()
         .unwrap();
     let id: Mbid<Artist> = NIRVANA.parse().unwrap();
@@ -331,7 +331,7 @@ async fn a_handle_deadline_bounds_one_call() {
     let client = musicbrainz_api::ClientBuilder::new_async()
         .user_agent(ua())
         .transport(TokioClockTransport)
-        .throttle(Throttle::isolated().interval(Duration::from_secs(3)))
+        .throttle(Throttle::isolated().with_interval(Duration::from_secs(3)))
         .build()
         .unwrap();
     let id: Mbid<Artist> = NIRVANA.parse().unwrap();

@@ -20,7 +20,8 @@ use super::include::{
 };
 use crate::endpoint::{AuthRequirement, Endpoint, PathWriter, QueryWriter, parse_json};
 use crate::error::Error;
-use crate::ids::{Collection, EditorName, Mbid};
+use crate::ids::{EditorName, Mbid};
+use crate::model::Collection;
 use crate::model::{
     Area, Artist, Event, Genre, Instrument, Label, Place, Recording, Release, ReleaseGroup,
     ReleaseGroupType, ReleaseStatus, Series, Track, Work,

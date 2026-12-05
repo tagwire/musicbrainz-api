@@ -61,7 +61,15 @@ impl Default for Limit {
 /// A page size outside `1..=100`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 #[error("limit {0} is outside 1..=100")]
-pub struct InvalidLimit(pub u8);
+pub struct InvalidLimit(u8);
+
+impl InvalidLimit {
+    /// The refused value.
+    #[must_use]
+    pub const fn value(&self) -> u8 {
+        self.0
+    }
+}
 
 impl TryFrom<u8> for Limit {
     type Error = InvalidLimit;
@@ -86,6 +94,7 @@ mod tests {
         assert_eq!(Limit::new(1), Some(Limit::MIN));
         assert_eq!(Limit::new(100), Some(Limit::MAX));
         assert_eq!(Limit::try_from(101), Err(InvalidLimit(101)));
+        assert_eq!(Limit::try_from(0).map_err(|e| e.value()), Err(0));
         assert_eq!(Limit::of::<25>(), Limit::default());
     }
 }

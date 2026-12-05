@@ -5,8 +5,8 @@ based on [`ureq`](https://crates.io/crates/ureq) 3 (rustls, gzip).
 
 ```toml
 [dependencies]
-musicbrainz-api = "0.4"
-musicbrainz-api-ureq = "0.1"
+musicbrainz-api = "0.5"
+musicbrainz-api-ureq = "0.2"
 ```
 
 ```rust,no_run
@@ -31,7 +31,8 @@ re-exports `ureq`, so the agent comes from the same version.
 
 This crate follows the major versions of `ureq`: moving to a new major
 version of `ureq` is a new major version of this crate, never of
-`musicbrainz-api`.
+`musicbrainz-api`. A new major version of `musicbrainz-api` is also a new
+major version of this crate (0.2 goes with `musicbrainz-api` 0.5).
 
 ## License
 

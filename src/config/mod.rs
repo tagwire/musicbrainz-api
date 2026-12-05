@@ -69,29 +69,30 @@ pub struct Timeouts {
 }
 
 impl Timeouts {
-    /// Timeout to establish a connection (TLS included). Default 10 s.
+    /// Sets the timeout to establish a connection (TLS included).
+    /// Default 10 s.
     #[must_use]
-    pub const fn connect(mut self, d: Duration) -> Self {
+    pub const fn with_connect(mut self, d: Duration) -> Self {
         self.connect = d;
         self
     }
 
-    /// Timeout of one attempt, body included. Default 30 s.
+    /// Sets the timeout of one attempt, body included. Default 30 s.
     #[must_use]
-    pub const fn total(mut self, d: Duration) -> Self {
+    pub const fn with_total(mut self, d: Duration) -> Self {
         self.total = d;
         self
     }
 
-    /// Connect timeout.
+    /// Timeout to establish a connection.
     #[must_use]
-    pub const fn connect_timeout(&self) -> Duration {
+    pub const fn connect(&self) -> Duration {
         self.connect
     }
 
-    /// Total timeout of one attempt.
+    /// Timeout of one attempt.
     #[must_use]
-    pub const fn total_timeout(&self) -> Duration {
+    pub const fn total(&self) -> Duration {
         self.total
     }
 }
@@ -212,7 +213,7 @@ impl Throttle {
         }
     }
 
-    /// Nominal interval between two requests.
+    /// Sets the nominal interval between two requests. Default 1.1 s.
     ///
     /// A shared limiter applies the most conservative interval among the
     /// clients of its host that are still alive: one client cannot loosen
@@ -228,9 +229,15 @@ impl Throttle {
     /// On `musicbrainz.org`, an interval below 1 s requires
     /// [`i_have_permission_to_exceed_rate_limit`](crate::ClientBuilder::i_have_permission_to_exceed_rate_limit).
     #[must_use]
-    pub const fn interval(mut self, interval: Duration) -> Self {
+    pub const fn with_interval(mut self, interval: Duration) -> Self {
         self.interval = interval;
         self
+    }
+
+    /// The nominal interval between two requests (zero when disabled).
+    #[must_use]
+    pub const fn interval(&self) -> Duration {
+        self.interval
     }
 }
 

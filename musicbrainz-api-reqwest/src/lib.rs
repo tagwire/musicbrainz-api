@@ -59,12 +59,12 @@ fn dedicated_client(connect: Duration) -> Result<reqwest::Client, TransportError
         .redirect(reqwest::redirect::Policy::none())
         .connect_timeout(connect)
         .build()
-        .map_err(|e| TransportError::new(TransportErrorKind::Tls, Some(Box::new(e))))
+        .map_err(|e| TransportError::new(TransportErrorKind::Other, Some(Box::new(e))))
 }
 
 impl ReqwestTransport {
     /// A transport with a dedicated client (redirects disabled). The
-    /// client's connect timeout ([`Timeouts::connect`]) is applied when the
+    /// client's connect timeout ([`Timeouts::with_connect`]) is applied when the
     /// `musicbrainz-api` client is built.
     ///
     /// # Errors
@@ -72,7 +72,7 @@ impl ReqwestTransport {
     /// [`TransportError`] if the TLS backend cannot be initialised.
     pub fn new() -> Result<Self, TransportError> {
         Ok(Self {
-            client: dedicated_client(Timeouts::default().connect_timeout())?,
+            client: dedicated_client(Timeouts::default().connect())?,
             dedicated: true,
         })
     }
@@ -84,7 +84,7 @@ impl ReqwestTransport {
     /// reached through a redirect the client followed itself is refused
     /// with a [`TransportError`], since it bypassed the crate's policy (5
     /// at most, same origin, never down to HTTP). Its own connect timeout applies,
-    /// not [`Timeouts::connect`]. The total timeout is still applied per
+    /// not [`Timeouts::with_connect`]. The total timeout is still applied per
     /// request.
     #[must_use]
     pub const fn from_client(client: reqwest::Client) -> Self {
@@ -146,7 +146,7 @@ impl AsyncTransport for ReqwestTransport {
         let mut builder = self
             .client
             .request(method, requested.clone())
-            .timeout(timeouts.total_timeout());
+            .timeout(timeouts.total());
         for (name, value) in &req.headers {
             builder = builder.header(*name, value);
         }
@@ -190,7 +190,7 @@ impl AsyncTransport for ReqwestTransport {
     /// rebuild fail (it succeeded in `new`), the default timeout stays.
     fn configure(&mut self, timeouts: &Timeouts) {
         if self.dedicated {
-            if let Ok(client) = dedicated_client(timeouts.connect_timeout()) {
+            if let Ok(client) = dedicated_client(timeouts.connect()) {
                 self.client = client;
             }
         }
@@ -211,7 +211,7 @@ mod tests {
     #[tokio::test]
     async fn the_connect_timeout_is_applied() {
         let mut t = ReqwestTransport::new().unwrap();
-        t.configure(&Timeouts::default().connect(Duration::from_millis(300)));
+        t.configure(&Timeouts::default().with_connect(Duration::from_millis(300)));
         let req = HttpRequest::new(Method::Get, "http://10.255.255.1:81/");
         let start = Instant::now();
         let err = t.send(req, &Timeouts::default(), 1024).await.unwrap_err();

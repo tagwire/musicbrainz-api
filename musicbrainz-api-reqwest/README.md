@@ -6,8 +6,8 @@ It needs a tokio runtime.
 
 ```toml
 [dependencies]
-musicbrainz-api = { version = "0.4", features = ["async"] }
-musicbrainz-api-reqwest = "0.1"
+musicbrainz-api = { version = "0.5", features = ["async"] }
+musicbrainz-api-reqwest = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -37,7 +37,9 @@ so the client comes from the same version.
 
 This crate follows the breaking versions of `reqwest` (0.13, 0.14…, then
 major versions): moving to a new one is a new major version of this crate,
-never of `musicbrainz-api`.
+never of `musicbrainz-api`. A new major version of `musicbrainz-api` is
+also a new major version of this crate (0.2 goes with `musicbrainz-api`
+0.5).
 
 ## License
 

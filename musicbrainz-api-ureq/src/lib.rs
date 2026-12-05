@@ -127,8 +127,8 @@ impl BlockingTransport for UreqTransport {
             .configure()
             .max_redirects(0)
             .http_status_as_error(false)
-            .timeout_connect(Some(timeouts.connect_timeout()))
-            .timeout_global(Some(timeouts.total_timeout()))
+            .timeout_connect(Some(timeouts.connect()))
+            .timeout_global(Some(timeouts.total()))
             .run()
             .map_err(classify)?;
 

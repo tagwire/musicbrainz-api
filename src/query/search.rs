@@ -889,7 +889,7 @@ impl<E: Searchable> Endpoint for Search<E> {
     fn validate(&self) -> Result<(), Error> {
         if self.query.text.trim().is_empty() {
             return Err(Error::InvalidInput {
-                what: "search query",
+                what: crate::error::InputKind::SearchQuery,
                 reason: "empty query".to_owned(),
             });
         }

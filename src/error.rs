@@ -19,9 +19,17 @@ pub enum Error {
     #[non_exhaustive]
     InvalidInput {
         /// What was invalid.
-        what: &'static str,
+        what: InputKind,
         /// Why.
         reason: String,
+    },
+    /// A bug in this crate: an internal state it should never reach.
+    /// Please report it.
+    #[error("internal error: {reason} (please report it)")]
+    #[non_exhaustive]
+    Internal {
+        /// What went wrong.
+        reason: &'static str,
     },
     /// The client configuration does not allow this request.
     #[error(transparent)]
@@ -178,10 +186,59 @@ impl Error {
     }
 }
 
+/// What [`Error::InvalidInput`] refused.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum InputKind {
+    /// An identifier (MBID, ISRC, GTIN, disc ID…); the reason names it.
+    Identifier,
+    /// The includes of a request.
+    Includes,
+    /// The filters of a lookup or browse request.
+    Filters,
+    /// A search query.
+    SearchQuery,
+    /// A URL lookup.
+    UrlLookup,
+    /// A collection request (an empty list, a private collection without
+    /// a token…).
+    CollectionRequest,
+    /// A submission as a whole (nothing to submit…).
+    Submission,
+    /// A tag of a submission.
+    Tag,
+    /// A rating of a submission.
+    Rating,
+}
+
+impl InputKind {
+    /// A short name, e.g. `"search query"`.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Identifier => "identifier",
+            Self::Includes => "includes",
+            Self::Filters => "filters",
+            Self::SearchQuery => "search query",
+            Self::UrlLookup => "url lookup",
+            Self::CollectionRequest => "collection request",
+            Self::Submission => "submission",
+            Self::Tag => "tag",
+            Self::Rating => "rating",
+        }
+    }
+}
+
+impl std::fmt::Display for InputKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
 impl From<InvalidId> for Error {
     fn from(e: InvalidId) -> Self {
         Self::InvalidInput {
-            what: e.what(),
+            what: InputKind::Identifier,
             reason: e.reason().to_owned(),
         }
     }

@@ -160,10 +160,12 @@ impl Call {
                 let e = crate::auth::oauth::RenewalFailed(err).into_token_error();
                 self.finish(Err(Error::Token(e)))
             }
-            (_, _) => self.finish(Err(Error::InvalidInput {
-                what: "call",
-                reason: "event received in an unexpected state".to_owned(),
-            })),
+            (_, _) => {
+                debug_assert!(false, "event received in an unexpected state");
+                self.finish(Err(Error::Internal {
+                    reason: "event received in an unexpected state",
+                }))
+            }
         }
     }
 
@@ -231,7 +233,7 @@ impl Call {
         let remaining = self.deadline.saturating_duration_since(now);
         let timeouts = settings
             .timeouts
-            .total(settings.timeouts.total_timeout().min(remaining));
+            .with_total(settings.timeouts.total().min(remaining));
         Step::Send(request, timeouts)
     }
 
@@ -261,7 +263,7 @@ impl Call {
                 let remaining = self.deadline.saturating_duration_since(now);
                 let timeouts = settings
                     .timeouts
-                    .total(settings.timeouts.total_timeout().min(remaining));
+                    .with_total(settings.timeouts.total().min(remaining));
                 Some(Step::Send(request, timeouts))
             }
         }
@@ -855,7 +857,7 @@ mod tests {
     fn deadline_bounds_the_whole_call() {
         let s = Settings {
             deadline: Duration::from_secs(3),
-            retry: RetryPolicy::default().max_attempts(10),
+            retry: RetryPolicy::default().with_max_attempts(10),
             ..settings()
         };
         let script = (0..10)
@@ -1366,7 +1368,7 @@ mod tests {
     #[test]
     fn storm_of_503_is_absorbed() {
         let s = Settings {
-            retry: RetryPolicy::default().max_attempts(10),
+            retry: RetryPolicy::default().with_max_attempts(10),
             ..settings()
         };
         let shared = Arc::new(Shared::new(s));

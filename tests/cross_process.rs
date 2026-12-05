@@ -92,7 +92,7 @@ fn child_process_lookups() {
         .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
         .base_url(BaseUrl::parse(&base).unwrap())
         .allow_insecure_http()
-        .throttle(Throttle::shared().interval(INTERVAL))
+        .throttle(Throttle::shared().with_interval(INTERVAL))
         .coordinate_across_processes_in(dir)
         .build()
         .unwrap();

@@ -6,8 +6,6 @@ mod disc;
 mod editor;
 pub(crate) mod mbid;
 
-/// The collection model, also the kind of `Mbid<Collection>`.
-pub use crate::model::Collection;
 pub use codes::{Gtin, Isrc, Iswc};
 pub use disc::{DiscId, Toc};
 pub use editor::EditorName;
