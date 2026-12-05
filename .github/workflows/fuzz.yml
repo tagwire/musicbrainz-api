@@ -15,6 +15,9 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+  # The prebuilt cargo-fuzz is a musl binary and defaults to its own target,
+  # whose standard library the nightly toolchain does not have.
+  FUZZ_TARGET_TRIPLE: x86_64-unknown-linux-gnu
 
 jobs:
   fuzz:
@@ -49,12 +52,12 @@ jobs:
         working-directory: fuzz
         env:
           TARGET: ${{ matrix.target }}
-        run: cargo fuzz run "$TARGET" -- -max_total_time=600 -rss_limit_mb=2048 -max_len=262144
+        run: cargo fuzz run --target "$FUZZ_TARGET_TRIPLE" "$TARGET" -- -max_total_time=600 -rss_limit_mb=2048 -max_len=262144
       - name: Minimise the corpus
         working-directory: fuzz
         env:
           TARGET: ${{ matrix.target }}
-        run: cargo fuzz cmin "$TARGET" -- -rss_limit_mb=2048 -max_len=262144
+        run: cargo fuzz cmin --target "$FUZZ_TARGET_TRIPLE" "$TARGET" -- -rss_limit_mb=2048 -max_len=262144
       - name: Save the corpus
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
