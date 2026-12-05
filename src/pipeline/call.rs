@@ -259,12 +259,12 @@ impl Call {
             }
             Acquire::Renew(request, lease) => {
                 self.state = State::Renewing(lease);
-                let settings = &self.shared.settings;
-                let remaining = self.deadline.saturating_duration_since(now);
-                let timeouts = settings
-                    .timeouts
-                    .with_total(settings.timeouts.total().min(remaining));
-                Some(Step::Send(request, timeouts))
+                // The full timeout, not the time left before the deadline:
+                // a renewal cut short may have rotated the refresh token on
+                // the server without the client learning the new one. The
+                // call still fails afterwards if its deadline has passed,
+                // but the renewed tokens are kept.
+                Some(Step::Send(request, self.shared.settings.timeouts))
             }
         }
     }
@@ -1527,6 +1527,23 @@ mod tests {
                 .unwrap_err();
             assert!(!err.is_retryable(), "{err:?}");
 
+            // Sent, but no answer: the server may have rotated the refresh
+            // token, so the outcome is unknown, not retryable, and said so.
+            for kind in [TransportErrorKind::Timeout, TransportErrorKind::Io] {
+                let err = run_with(&token, vec![Fail(kind)]).result.unwrap_err();
+                assert!(!err.is_retryable(), "{kind:?}: {err:?}");
+                let Error::Token(e) = &err else {
+                    panic!("{err:?}")
+                };
+                assert!(e.to_string().contains("may have renewed"), "{e}");
+                let cause = e
+                    .source()
+                    .unwrap()
+                    .downcast_ref::<TransportError>()
+                    .unwrap();
+                assert_eq!(cause.kind(), kind);
+            }
+
             for status in [429, 500, 503] {
                 let err = run_with(&token, vec![Json(status, "{}")])
                     .result
@@ -1610,6 +1627,58 @@ mod tests {
                 panic!("d renews");
             };
             assert_eq!(again.url, TOKEN_URL);
+        }
+
+        /// A deadline shorter than the renewal does not cut it short: the
+        /// renewed tokens are kept even though the call then fails.
+        #[test]
+        fn the_deadline_does_not_cut_a_renewal_short() {
+            let (token, saved) = refreshing(true);
+            let shared = Arc::new(Shared::new(settings()));
+            let request = HttpRequest::new(
+                Method::Post,
+                "https://musicbrainz.org/ws/2/tag?client=t-1&fmt=json",
+            );
+            let start = Instant::now();
+            let clock = |mono| Clock {
+                mono,
+                wall: SystemTime::UNIX_EPOCH,
+            };
+            let deadline = Duration::from_secs(2);
+            let mut call = Call::new(
+                Arc::clone(&shared),
+                request,
+                Some(Auth::refreshing(token.clone())),
+                start,
+                deadline,
+            );
+            let Step::Send(renewal, timeouts) = call.advance(Event::Ready, clock(start)) else {
+                panic!("renews");
+            };
+            assert_eq!(renewal.url, TOKEN_URL);
+            assert_eq!(timeouts, shared.settings.timeouts);
+            assert!(timeouts.total() > deadline);
+
+            // The token endpoint answers after the deadline.
+            let ok = RawResponse::new(200, Headers::new(), RENEWED.into());
+            let late = start + Duration::from_secs(5);
+            let Step::Done(result) = call.advance(Event::Response(ok), clock(late)) else {
+                panic!("the call is over");
+            };
+            assert!(
+                matches!(
+                    result,
+                    Err(Error::RateLimited {
+                        cause: RateLimitCause::NoSlotBeforeDeadline,
+                        ..
+                    })
+                ),
+                "{result:?}"
+            );
+            let saved = saved.lock().unwrap();
+            assert_eq!(saved.len(), 1);
+            assert_eq!(saved[0].refresh_token.expose(), "meba_r2");
+            assert_eq!(token.tokens().access_token.expose(), "meba_a2");
         }
     }
 }

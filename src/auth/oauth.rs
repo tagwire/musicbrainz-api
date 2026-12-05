@@ -78,7 +78,14 @@ impl OAuthTokens {
 ///   `RefreshingToken`s;
 /// - avoid cancelling a request while it renews the token (an async
 ///   request dropped mid-renewal may lose a token the server already
-///   rotated).
+///   rotated). The request's own deadline never cuts a renewal short: it
+///   gets the full [`Timeouts::total`](crate::config::Timeouts::total).
+///
+/// A renewal that was sent but got no answer (timeout, connection lost)
+/// fails with a [`TokenError`] that is not
+/// [transient](TokenError::is_transient): the server may have rotated the
+/// refresh token anyway. The next request tries again; if the server then
+/// refuses the refresh token, the user must sign in again.
 ///
 /// When the server refuses the refresh token (revoked, expired, wrong
 /// client), every authenticated request fails with
@@ -340,12 +347,32 @@ pub(crate) struct RenewalFailed(#[source] pub(crate) crate::transport::Transport
 #[error("unreadable token response")]
 struct UnreadableTokenResponse(#[source] serde_json::Error);
 
+/// The renewal request may have reached the server, but no answer came
+/// back: the server may have renewed the token (and rotated the refresh
+/// token) anyway.
+#[derive(Debug, thiserror::Error)]
+#[error(
+    "token renewal failed: {0}; the server may have renewed the token anyway: \
+     if the next renewal is refused, the user must sign in again"
+)]
+pub(crate) struct RenewalUnconfirmed(#[source] crate::transport::TransportError);
+
 impl RenewalFailed {
-    /// As a [`TokenError`], transient when the transport error is.
+    /// As a [`TokenError`]. Only a failed connection is transient: the
+    /// request never reached the server. After a timeout or an I/O error,
+    /// the server may have rotated the refresh token, and presenting the
+    /// old one again revokes the user's tokens on metabrainz.org: the
+    /// outcome is unknown, so the error is not marked retryable, and says
+    /// so.
     pub(crate) fn into_token_error(self) -> TokenError {
-        let transient = self.0.is_transient();
-        let e = TokenError::new(self);
-        if transient { e.transient() } else { e }
+        use crate::transport::TransportErrorKind as Kind;
+        match self.0.kind() {
+            Kind::Connect => TokenError::new(self).transient(),
+            Kind::Timeout | Kind::Io | Kind::BodyTooLarge { .. } => {
+                TokenError::new(RenewalUnconfirmed(self.0))
+            }
+            _ => TokenError::new(self),
+        }
     }
 }
 

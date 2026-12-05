@@ -411,7 +411,10 @@ let client = musicbrainz_api_ureq::builder()
 On metabrainz.org, **each renewal issues a new refresh token**, and
 presenting an old one revokes every token of the user for the application:
 always store the tokens the callback receives, and never share a refresh
-token between processes. The renewal sends the client secret: this suits
+token between processes. A renewal is never cut short by the request's
+deadline (it gets the full total timeout), and one that got no answer is
+reported as not retryable, since the server may have rotated the refresh
+token anyway. The renewal sends the client secret: this suits
 applications running on a server. An installed application renews through
 its own backend and gives the client a `TokenSource` of its own
 (`token_source(…)`); after a `401`, the request is retried once with the

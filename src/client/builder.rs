@@ -225,6 +225,11 @@ impl<K, T, U> ClientBuilder<K, T, U> {
 
     /// Longest duration of a request, waiting for the limiter and retries
     /// included. Default 120 s.
+    ///
+    /// One exception: a token renewal (`oauth`) started before the deadline
+    /// runs to its end, within [`Timeouts::total`]: cutting it short could
+    /// lose a refresh token the server has already rotated. The request
+    /// then fails if the deadline has passed, with the renewed tokens kept.
     pub fn deadline(mut self, deadline: Duration) -> Self {
         self.settings.deadline = deadline;
         self
