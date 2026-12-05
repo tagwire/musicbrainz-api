@@ -18,6 +18,11 @@ adheres to [Semantic Versioning](https://semver.org/).
   is no longer reported as retryable (`Error::is_retryable`): the server
   may have renewed the token anyway, and the message now says so. A failed
   connection stays retryable.
+- `musicbrainz-api-ureq` and `musicbrainz-api-reqwest`: the body buffer
+  reserved from the announced `Content-Length` is capped at 1 MiB, and
+  grows with the bytes received beyond it. With a large `max_body`, a
+  response announcing a huge body could reserve that much memory before
+  sending a byte, or abort the process when the allocation failed.
 
 ## [0.5.1] - 2026-12-05
 
