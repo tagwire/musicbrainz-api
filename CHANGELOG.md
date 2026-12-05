@@ -48,6 +48,13 @@ adheres to [Semantic Versioning](https://semver.org/).
   the stored slot only up to one interval ahead, and logs it (`tracing`,
   info). The file format is unchanged.
 
+### Changed
+
+- Search pages are decoded in one pass, without an intermediate
+  `serde_json::Value`: on a 273 KiB page of works, the peak heap use while
+  decoding falls from 6.2 to 2.6 times the body, and the time by 40 %.
+  Scores, lenient fields and error paths (`works[3].title`) are unchanged.
+
 ## [0.5.1] - 2026-12-05
 
 ### Changed

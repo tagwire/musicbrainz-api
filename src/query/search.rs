@@ -42,7 +42,7 @@ use serde::de::DeserializeOwned;
 use super::Limit;
 use super::browse::Page;
 use super::include::Entity;
-use crate::endpoint::{Endpoint, PathWriter, QueryWriter, check_status, decode, decode_value};
+use crate::endpoint::{Endpoint, PathWriter, QueryWriter, check_status, decode};
 use crate::error::Error;
 use crate::ids::Mbid;
 use crate::model::{
@@ -819,45 +819,132 @@ impl<E: Searchable> fmt::Debug for Search<E> {
     }
 }
 
-/// The page envelope: `created`, `count`, `offset` and the result list,
-/// whose items carry their `score`.
-#[derive(serde::Deserialize)]
-struct Envelope {
-    #[serde(default, deserialize_with = "lenient_timestamp")]
+/// A search page, decoded in one pass: `created`, `count`, `offset`, and
+/// the result list, whose items carry their `score` next to the entity's
+/// own fields. No intermediate `serde_json::Value`, so the peak memory
+/// stays close to the decoded page, and `serde_path_to_error` still names
+/// the failing item (`works[3].title`).
+struct SearchEnvelope<E> {
     created: Option<Timestamp>,
-    #[serde(default)]
     count: u32,
-    #[serde(default)]
     offset: u32,
-    #[serde(flatten)]
-    rest: serde_json::Map<String, serde_json::Value>,
+    items: Vec<Scored<E>>,
 }
 
-fn decode_items<E: DeserializeOwned>(
-    list: serde_json::Value,
-    list_key: &str,
-    body: &[u8],
-) -> Result<Vec<Scored<E>>, Error> {
-    let serde_json::Value::Array(items) = list else {
-        return Ok(Vec::new());
-    };
-    items
-        .into_iter()
-        .enumerate()
-        .map(|(i, mut item)| {
-            let score = item
-                .as_object_mut()
-                .and_then(|o| o.remove("score"))
-                .and_then(|s| match s {
-                    serde_json::Value::Number(n) => n.as_u64(),
-                    serde_json::Value::String(s) => s.trim().parse().ok(),
-                    _ => None,
-                })
-                .and_then(|s| u8::try_from(s).ok())
-                .unwrap_or(0);
-            decode_value(item, &format!("{list_key}[{i}]"), body).map(|item| Scored { score, item })
-        })
-        .collect()
+/// One result of a search page; private, so that `Scored` itself keeps no
+/// `Deserialize` implementation in the public API.
+struct ScoredItem<E>(Scored<E>);
+
+impl<'de, E: Searchable> serde::Deserialize<'de> for SearchEnvelope<E> {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        use serde::de::{IgnoredAny, MapAccess, Visitor};
+
+        /// `created`, read leniently: an unreadable date is `None`.
+        #[derive(serde::Deserialize)]
+        struct Created(#[serde(deserialize_with = "lenient_timestamp")] Option<Timestamp>);
+
+        struct EnvelopeVisitor<E>(PhantomData<fn() -> E>);
+        impl<'de, E: Searchable> Visitor<'de> for EnvelopeVisitor<E> {
+            type Value = SearchEnvelope<E>;
+            fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+                write!(f, "a page of {} search results", E::SEARCH_LIST_KEY)
+            }
+            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
+                let mut page = SearchEnvelope {
+                    created: None,
+                    count: 0,
+                    offset: 0,
+                    items: Vec::new(),
+                };
+                while let Some(key) = map.next_key::<std::borrow::Cow<'de, str>>()? {
+                    match key.as_ref() {
+                        "created" => page.created = map.next_value::<Created>()?.0,
+                        "count" => page.count = map.next_value::<Option<u32>>()?.unwrap_or(0),
+                        "offset" => page.offset = map.next_value::<Option<u32>>()?.unwrap_or(0),
+                        k if k == E::SEARCH_LIST_KEY => {
+                            page.items = map
+                                .next_value::<Option<Vec<ScoredItem<E>>>>()?
+                                .unwrap_or_default()
+                                .into_iter()
+                                .map(|ScoredItem(s)| s)
+                                .collect();
+                        }
+                        _ => {
+                            map.next_value::<IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(page)
+            }
+        }
+        d.deserialize_map(EnvelopeVisitor(PhantomData))
+    }
+}
+
+/// A result: the entity's fields plus `score`, a whole number or a string
+/// (0 when missing or unreadable as a `u8`). The `score` entry is taken out of
+/// the stream as the entity reads its fields; nothing is buffered.
+impl<'de, E: DeserializeOwned> serde::Deserialize<'de> for ScoredItem<E> {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        use serde::de::value::{MapAccessDeserializer, StringDeserializer};
+        use serde::de::{DeserializeSeed, IntoDeserializer, MapAccess, Visitor};
+
+        /// Forwards every entry but `score`, which it reads into `score`.
+        struct WithoutScore<'s, A> {
+            inner: A,
+            score: &'s mut Option<u8>,
+        }
+
+        impl<'de, A: MapAccess<'de>> MapAccess<'de> for WithoutScore<'_, A> {
+            type Error = A::Error;
+            fn next_key_seed<K: DeserializeSeed<'de>>(
+                &mut self,
+                seed: K,
+            ) -> Result<Option<K::Value>, A::Error> {
+                while let Some(key) = self.inner.next_key::<String>()? {
+                    if key == "score" {
+                        let raw: serde_json::Value = self.inner.next_value()?;
+                        let score = match raw {
+                            serde_json::Value::Number(n) => n.as_u64(),
+                            serde_json::Value::String(s) => s.trim().parse().ok(),
+                            _ => None,
+                        };
+                        *self.score = score.and_then(|s| u8::try_from(s).ok());
+                        continue;
+                    }
+                    let key: StringDeserializer<A::Error> = key.into_deserializer();
+                    return seed.deserialize(key).map(Some);
+                }
+                Ok(None)
+            }
+            fn next_value_seed<V: DeserializeSeed<'de>>(
+                &mut self,
+                seed: V,
+            ) -> Result<V::Value, A::Error> {
+                self.inner.next_value_seed(seed)
+            }
+        }
+
+        struct ScoredVisitor<E>(PhantomData<fn() -> E>);
+        impl<'de, E: DeserializeOwned> Visitor<'de> for ScoredVisitor<E> {
+            type Value = ScoredItem<E>;
+            fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+                f.write_str("a search result")
+            }
+            fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<Self::Value, A::Error> {
+                let mut score = None;
+                let item = E::deserialize(MapAccessDeserializer::new(WithoutScore {
+                    inner: map,
+                    score: &mut score,
+                }))?;
+                Ok(ScoredItem(Scored {
+                    score: score.unwrap_or(0),
+                    item,
+                }))
+            }
+        }
+        d.deserialize_map(ScoredVisitor(PhantomData))
+    }
 }
 
 impl<E: Searchable> Endpoint for Search<E> {
@@ -892,16 +979,12 @@ impl<E: Searchable> Endpoint for Search<E> {
 
     fn parse(&self, resp: RawResponse) -> Result<SearchPage<E>, Error> {
         check_status(&resp)?;
-        let mut envelope: Envelope = decode(&resp.body)?;
-        let list = envelope
-            .rest
-            .remove(E::SEARCH_LIST_KEY)
-            .unwrap_or(serde_json::Value::Null);
+        let page: SearchEnvelope<E> = decode(&resp.body)?;
         Ok(Page::new_search(
-            envelope.count,
-            envelope.offset,
-            envelope.created,
-            decode_items(list, E::SEARCH_LIST_KEY, &resp.body)?,
+            page.count,
+            page.offset,
+            page.created,
+            page.items,
         ))
     }
 }
@@ -1063,6 +1146,43 @@ mod tests {
                 .is_err()
         );
     }
+    /// The page is decoded in one pass: an unreadable score becomes 0, a missing
+    /// or `null` list is empty, and a bad item is named by its path.
+    #[test]
+    fn search_pages_are_decoded_leniently_and_errors_name_the_item() {
+        let ep = Search::<Artist>::new(ArtistQuery::new().artist("nirvana"));
+        let parse = |body: &str| ep.parse(RawResponse::new(200, Headers::new(), body.into()));
+        let page = parse(
+            r#"{"count": 3, "offset": 0, "created": "not a date", "artists": [
+              {"score": true, "id": "00000000-0000-4000-8000-000000000001", "name": "A", "sort-name": "A"},
+              {"id": "00000000-0000-4000-8000-000000000002", "name": "B", "sort-name": "B", "score": 101},
+              {"id": "00000000-0000-4000-8000-000000000003", "score": 99.5, "name": "C", "sort-name": "C"}
+            ], "extra": {"ignored": [1, 2]}}"#,
+        )
+        .unwrap();
+        let scores: Vec<_> = page.items.iter().map(|s| s.score).collect();
+        assert_eq!(scores, [0, 101, 0]);
+        let names: Vec<_> = page.items.iter().map(|s| s.item.name.as_str()).collect();
+        assert_eq!(names, ["A", "B", "C"]);
+        assert_eq!((page.count, page.created), (3, None));
+
+        for body in [r#"{"count": 0}"#, r#"{"count": 0, "artists": null}"#] {
+            assert!(parse(body).unwrap().items.is_empty(), "{body}");
+        }
+
+        let err = parse(
+            r#"{"count": 2, "artists": [
+              {"id": "00000000-0000-4000-8000-000000000001", "name": "A", "sort-name": "A", "score": 100},
+              {"id": "00000000-0000-4000-8000-000000000002", "name": 7, "sort-name": "B", "score": 90}
+            ]}"#,
+        )
+        .unwrap_err();
+        match err {
+            Error::Decode { path, .. } => assert_eq!(path, "artists[1].name"),
+            other => unreachable!("{other:?}"),
+        }
+    }
+
     /// Search-only results: CD stubs, annotations, tags.
     #[test]
     fn search_only_results() {
