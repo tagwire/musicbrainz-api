@@ -29,7 +29,7 @@ impl XmlWriter {
             self.buf.push(' ');
             self.buf.push_str(k);
             self.buf.push_str("=\"");
-            escape_into(&mut self.buf, v);
+            escape_into(&mut self.buf, v, true);
             self.buf.push('"');
         }
     }
@@ -53,7 +53,7 @@ impl XmlWriter {
     /// `<name>text</name>`.
     pub(super) fn text_element(&mut self, name: &str, text: &str) {
         self.open(name, &[]);
-        escape_into(&mut self.buf, text);
+        escape_into(&mut self.buf, text, false);
         self.close(name);
     }
 
@@ -64,9 +64,10 @@ impl XmlWriter {
     }
 }
 
-/// Escapes text and attribute values. Characters XML 1.0 forbids (most
-/// C0 controls) are dropped: no parser would accept them.
-fn escape_into(out: &mut String, s: &str) {
+/// Escapes text (`attribute: false`) and attribute values, so that a
+/// parser reads back exactly `s`. Characters XML 1.0 forbids (most C0
+/// controls) are dropped: no parser would accept them.
+fn escape_into(out: &mut String, s: &str, attribute: bool) {
     for c in s.chars() {
         match c {
             '&' => out.push_str("&amp;"),
@@ -74,9 +75,12 @@ fn escape_into(out: &mut String, s: &str) {
             '>' => out.push_str("&gt;"),
             '"' => out.push_str("&quot;"),
             '\'' => out.push_str("&apos;"),
-            // Kept literally in text, a line break in an attribute value
-            // would be normalised to a space by the parser.
-            '\t' | '\n' | '\r' => out.push(c),
+            // A parser turns a literal carriage return into a line feed,
+            // and tabs and line breaks in an attribute value into spaces.
+            '\r' => out.push_str("&#xD;"),
+            '\t' if attribute => out.push_str("&#x9;"),
+            '\n' if attribute => out.push_str("&#xA;"),
+            '\t' | '\n' => out.push(c),
             c if c.is_control() && u32::from(c) < 0x20 => {}
             '\u{FFFE}' | '\u{FFFF}' => {}
             c => out.push(c),
@@ -88,6 +92,52 @@ fn escape_into(out: &mut String, s: &str) {
 mod tests {
     #![allow(clippy::unwrap_used, reason = "tests")]
     use super::*;
+    use proptest::prelude::*;
+
+    /// What a parser reads back: `s` without the characters XML forbids.
+    fn allowed(s: &str) -> String {
+        s.chars()
+            .filter(|&c| {
+                matches!(c, '\t' | '\n' | '\r')
+                    || !(u32::from(c) < 0x20 || c == '\u{FFFE}' || c == '\u{FFFF}')
+            })
+            .collect()
+    }
+
+    /// A parser normalises literal line breaks and tabs: they are written
+    /// as character references where needed.
+    #[test]
+    fn line_breaks_and_tabs_read_back() {
+        let s = "a\r\nb\tc\rd\ne";
+        let mut w = XmlWriter::metadata();
+        w.open("a", &[("v", s)]);
+        w.text_element("t", s);
+        w.close("a");
+        let xml = String::from_utf8(w.finish()).unwrap();
+        let doc = roxmltree::Document::parse(&xml).unwrap();
+        let a = doc.root_element().first_element_child().unwrap();
+        assert_eq!(a.attribute("v"), Some(s));
+        assert_eq!(a.first_element_child().unwrap().text(), Some(s));
+    }
+
+    proptest! {
+        /// Any text, in an attribute and in an element: the document is
+        /// well-formed and both read back as the text.
+        #[test]
+        fn any_text_reads_back(s in any::<String>()) {
+            let mut w = XmlWriter::metadata();
+            w.open("a", &[("v", &s)]);
+            w.text_element("t", &s);
+            w.close("a");
+            let xml = String::from_utf8(w.finish()).unwrap();
+            let doc = roxmltree::Document::parse(&xml).unwrap();
+            let a = doc.root_element().first_element_child().unwrap();
+            let expected = allowed(&s);
+            prop_assert_eq!(a.attribute("v").unwrap(), expected.as_str());
+            let t = a.first_element_child().unwrap();
+            prop_assert_eq!(t.text().unwrap_or_default(), expected.as_str());
+        }
+    }
 
     #[test]
     fn escapes_text_and_attributes() {

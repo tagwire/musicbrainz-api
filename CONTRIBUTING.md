@@ -24,8 +24,7 @@ README), plus [`cargo-hack`](https://github.com/taiki-e/cargo-hack) and
 [`cargo-deny`](https://github.com/EmbarkStudios/cargo-deny) for the full
 checks.
 
-Run these from the repository root before opening a pull request; CI runs
-the same checks on Linux, macOS and Windows:
+Run these from the repository root before opening a pull request:
 
 ```sh
 cargo fmt --all --check
@@ -34,6 +33,30 @@ cargo test --workspace --all-features
 cargo hack clippy --workspace --feature-powerset --depth 2 --all-targets -- -D warnings
 cargo deny check
 ```
+
+CI (`.github/workflows/ci.yml`) runs more than that:
+
+| Job | What it checks |
+|---|---|
+| `fmt`, `clippy` | Formatting; clippy on every combination of up to two features |
+| `test` | Every feature combination on Linux (plus the transport crates and xtask); all features on macOS and Windows |
+| `ui` | Compile-fail tests (trybuild) on a pinned toolchain, since they compare exact diagnostics |
+| `core-no-io`, `throttle-boundary` | The core pulls no network dependency; `throttle/` imports nothing else from the crate |
+| `msrv` | Every feature combination builds, and the tests pass, on Rust 1.85 |
+| `minimal-versions` | The lowest dependency versions our requirements allow still build |
+| `package` | The packages contain the right files and build |
+| `semver` | `cargo semver-checks` against the last release |
+| `docs` | rustdoc with `-D warnings` on a dated nightly (as docs.rs) |
+| `fuzz-check` | The fuzz crate builds and passes clippy |
+| `deny` | Licences, advisories, sources (`deny.toml`) |
+
+Scheduled workflows: `audit.yml` (weekly RustSec check), `fuzz.yml` (weekly,
+10 minutes per target), `drift.yml` (weekly comparison with the live
+service, reported as an issue). Dependabot proposes updates weekly.
+
+To reproduce a `ui` failure, use the toolchain pinned in `ci.yml`
+(`UI_TOOLCHAIN`), and regenerate the expected output with
+`TRYBUILD=overwrite cargo +<version> test --test compile_fail -- --ignored`.
 
 ## Design rules
 
@@ -66,6 +89,32 @@ them:
   `tests/fixtures/manifest.toml`. Responses containing tags, ratings, genres
   or annotations are under the CC BY-NC-SA licence and are not committed.
 - A bug fix comes with a test that fails without it.
+
+## Maintainer tools
+
+- **Mutation testing:** `cargo mutants -p musicbrainz-api --all-features -f
+  'src/throttle/*.rs'`. No mutant may survive in `throttle/`;
+  `.cargo/mutants.toml` lists the equivalent mutants (no test can see them),
+  each with its reason.
+- **Fuzzing:** `cargo +nightly fuzz run <target>` from `fuzz/` (targets in
+  `fuzz/fuzz_targets/`).
+- **Live tests:** `tests/live.rs`, `tests/oauth_live.rs` and
+  `tests/submit_live.rs` are `#[ignore]`d; the last two need `MB_TEST_*`
+  variables and run against `test.musicbrainz.org` only.
+- **Fixtures:** `cargo xtask record` (see `tests/fixtures/README.md`).
+
+## Releases
+
+1. In a pull request: set the versions in the `Cargo.toml` files (the
+   core, and each transport crate that changed; a transport crate requires
+   the core version it needs), date the `## [x.y.z]` entry of the
+   CHANGELOG and add its compare link, and update the supported versions
+   in [SECURITY.md](SECURITY.md) for a new minor version.
+2. Merge it once CI is green.
+3. Tag the merge commit `vX.Y.Z` (the core version) and push the tag.
+   `release.yml` publishes, core first, every crate whose version is not
+   on crates.io yet (Trusted Publishing, no token), then creates the GitHub
+   release from the CHANGELOG entry.
 
 ## Pull requests
 

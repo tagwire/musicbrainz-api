@@ -8,13 +8,22 @@ on:
 permissions:
   contents: read
 
+# One run per branch or pull request: a new push cancels the pending one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   CARGO_TERM_COLOR: always
   RUSTFLAGS: -D warnings
+  MSRV: "1.85"
+  # Dated, so that a new nightly lint cannot break an unrelated pull request.
+  NIGHTLY: nightly-2026-12-01
 
 jobs:
   fmt:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -27,6 +36,7 @@ jobs:
 
   clippy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -35,6 +45,7 @@ jobs:
         with:
           toolchain: stable
           components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-hack
@@ -46,6 +57,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -53,6 +65,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-hack
@@ -69,6 +82,7 @@ jobs:
   ui:
     # trybuild compares exact diagnostics: pinned toolchain, default features.
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       UI_TOOLCHAIN: 1.100.1
     steps:
@@ -78,10 +92,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: ${{ env.UI_TOOLCHAIN }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo +${{ env.UI_TOOLCHAIN }} test --test compile_fail -- --ignored
 
   core-no-io:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -98,6 +114,7 @@ jobs:
 
   throttle-boundary:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -110,20 +127,54 @@ jobs:
 
   msrv:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-hack
+      - name: Every feature combination builds on the MSRV
+        run: cargo hack check --rust-version --feature-powerset --depth 2 --all-targets -p musicbrainz-api -p musicbrainz-api-ureq -p musicbrainz-api-reqwest
+      - name: The tests pass on the MSRV
+        run: |
+          rustup toolchain install "$MSRV" --profile minimal
+          cargo "+$MSRV" test -p musicbrainz-api -p musicbrainz-api-ureq -p musicbrainz-api-reqwest --all-features
+
+  # The lowest versions allowed by our dependency requirements still build
+  # (published crates only: xtask and the dev-dependencies are removed).
+  minimal-versions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: ${{ env.NIGHTLY }}
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: stable
       - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-hack
-      - run: cargo hack check --rust-version --all-features --all-targets -p musicbrainz-api -p musicbrainz-api-ureq -p musicbrainz-api-reqwest
+      - name: Resolve the direct dependencies to their lowest versions
+        run: |
+          sed -i 's/, "xtask"\]/]/' Cargo.toml
+          if grep -q '"xtask"' Cargo.toml; then echo "xtask is still a workspace member"; exit 1; fi
+          cargo hack --remove-dev-deps --workspace
+          cargo "+$NIGHTLY" update -Z direct-minimal-versions
+      - run: cargo hack check --feature-powerset --depth 2 -p musicbrainz-api -p musicbrainz-api-ureq -p musicbrainz-api-reqwest
 
   package:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -131,6 +182,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Fixtures, xtask and fuzz stay out of the package; licences are in (ADR-015)
         run: |
           list=$(cargo package --list --allow-dirty -p musicbrainz-api)
@@ -145,11 +197,14 @@ jobs:
             echo "$list" | grep -qx LICENSE-APACHE
             echo "$list" | grep -qx src/lib.rs
           done
+      - name: The packaged crates build (unpublished versions resolved locally)
+        run: cargo package -p musicbrainz-api -p musicbrainz-api-ureq -p musicbrainz-api-reqwest
 
   # Compares the public API with the latest release on crates.io: a
   # breaking change needs a matching version bump.
   semver:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -157,6 +212,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-semver-checks
@@ -164,14 +220,16 @@ jobs:
 
   docs:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
-          toolchain: nightly
-      - run: cargo doc --all-features --no-deps -p musicbrainz-api -p musicbrainz-api-ureq -p musicbrainz-api-reqwest
+          toolchain: ${{ env.NIGHTLY }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo +${{ env.NIGHTLY }} doc --all-features --no-deps -p musicbrainz-api -p musicbrainz-api-ureq -p musicbrainz-api-reqwest
         env:
           RUSTDOCFLAGS: -D warnings --cfg docsrs
 
@@ -179,6 +237,7 @@ jobs:
   # nightly); this keeps it compiling and clean. The runs are weekly.
   fuzz-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -194,6 +253,7 @@ jobs:
 
   deny:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:

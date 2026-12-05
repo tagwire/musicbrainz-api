@@ -20,6 +20,19 @@ adheres to [Semantic Versioning](https://semver.org/).
   a response reached through a redirect the application client followed
   itself is refused, since it bypassed the crate's redirect policy.
 
+### Changed
+
+- Higher minimum versions of a few dependencies (`percent-encoding` 2.3.1,
+  `serde` 1.0.221, `thiserror` 2.0.21, `futures-core` 0.3.34): the
+  previous ones did not build together with the rest of the graph. CI now
+  checks the lowest allowed versions.
+
+### Fixed
+
+- Submission bodies keep carriage returns, and tabs and line breaks in
+  attribute values, which an XML parser used to normalise (an edit note
+  written with `\r\n` reached the server with `\n` only).
+
 ## [0.4.1] - 2026-12-05
 
 ### Added
