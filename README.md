@@ -548,6 +548,7 @@ With `tracing`, the rate limiter emits these events under the
 | cross-process coordination still unavailable | debug | `path`, `error` |
 | cross-process coordination restored | info | `path` |
 | cross-process coordination already uses another file for this host | warn | `path`, `ignored` |
+| the system clock was set back: a slot further than one interval ahead is ignored | info | `path` |
 
 ## Minimum Supported Rust Version
 
