@@ -28,7 +28,8 @@ impl BaseUrl {
         }
     }
 
-    /// Parses `http(s)://host[:port][/path]`.
+    /// Parses `http(s)://host[:port][/path]`. The host is lowercased and a
+    /// trailing dot removed (`MusicBrainz.org.` is `musicbrainz.org`).
     ///
     /// # Errors
     ///
@@ -65,7 +66,18 @@ impl BaseUrl {
         } else {
             (authority, None)
         };
+        // `musicbrainz.org.` names the same server as `musicbrainz.org`:
+        // one form only, so that both share one rate limiter and the
+        // musicbrainz.org rules apply to both.
+        let host = if host.starts_with('[') {
+            host
+        } else {
+            host.strip_suffix('.').unwrap_or(host)
+        };
+        let empty_label = !host.starts_with('[')
+            && (host.starts_with('.') || host.ends_with('.') || host.contains(".."));
         let host_ok = !host.is_empty()
+            && !empty_label
             && host
                 .chars()
                 .all(|c| c.is_ascii_alphanumeric() || "-.[]:".contains(c));
@@ -172,6 +184,14 @@ mod tests {
         assert_eq!(local.ws_root(), "http://localhost:5000/mb/ws/2");
         assert_eq!(local.host_key(), "http://localhost:5000");
         assert!(!local.is_https());
+
+        // A trailing dot names the same server: same limiter, same rules.
+        let dotted = BaseUrl::parse("https://MusicBrainz.org./").unwrap();
+        assert_eq!(dotted, BaseUrl::musicbrainz());
+        assert!(dotted.is_musicbrainz_org());
+        assert_eq!(dotted.host_key(), BaseUrl::musicbrainz().host_key());
+        let dotted = BaseUrl::parse("https://beta.musicbrainz.org.:443/mb").unwrap();
+        assert_eq!(dotted.to_string(), "https://beta.musicbrainz.org/mb");
     }
 
     #[test]
@@ -184,6 +204,10 @@ mod tests {
             "https://host:99999",
             "https://ho st",
             "https://evilmusicbrainz.org/a b",
+            "https://.",
+            "https://musicbrainz.org..",
+            "https://.musicbrainz.org",
+            "https://musicbrainz..org",
         ] {
             assert!(BaseUrl::parse(u).is_err(), "{u}");
         }

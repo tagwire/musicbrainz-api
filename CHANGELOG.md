@@ -30,6 +30,11 @@ adheres to [Semantic Versioning](https://semver.org/).
 - `build()` refuses a zero connect or total timeout
   (`ConfigError::InvalidSetting`): every attempt would have failed with a
   timeout, retries included.
+- `BaseUrl::parse` removes a trailing dot from the host
+  (`https://musicbrainz.org.` is `https://musicbrainz.org`) and refuses
+  empty labels (`a..b`). The dotted form used to get its own rate limiter,
+  doubling the rate sent to the same server, and escaped the
+  `i_have_permission_to_exceed_rate_limit()` rule of musicbrainz.org.
 
 ## [0.5.1] - 2026-12-05
 
