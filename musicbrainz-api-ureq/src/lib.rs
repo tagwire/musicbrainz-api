@@ -173,12 +173,21 @@ impl BlockingTransport for UreqTransport {
     }
 }
 
+/// Largest buffer reserved from the announced length alone: beyond it, the
+/// buffer grows with the bytes actually received.
+const MAX_PREALLOCATION: usize = 1024 * 1024;
+
 /// Initial capacity of the body buffer: the announced length, capped by
-/// the limit (one byte past it, so that a body at the limit never grows).
+/// the limit (one byte past it, so that a body at the limit never grows)
+/// and by [`MAX_PREALLOCATION`]. The length comes from the server: with a
+/// large `max_body`, trusting it would let a response that announces a
+/// huge body reserve that much memory before sending a byte.
 fn capacity(content_length: Option<u64>, max_body: usize) -> usize {
     content_length
         .and_then(|n| usize::try_from(n).ok())
-        .map_or(0, |n| n.min(max_body.saturating_add(1)))
+        .map_or(0, |n| {
+            n.min(max_body.saturating_add(1)).min(MAX_PREALLOCATION)
+        })
 }
 
 #[cfg(test)]
@@ -192,6 +201,10 @@ mod tests {
         assert_eq!(capacity(None, 100), 0);
         assert_eq!(capacity(Some(40), 100), 40);
         assert_eq!(capacity(Some(u64::MAX), 100), 101);
+        // A large limit does not let the announced length reserve more.
+        assert_eq!(capacity(Some(u64::MAX), usize::MAX), MAX_PREALLOCATION);
+        assert_eq!(capacity(Some(1 << 40), 1 << 30), MAX_PREALLOCATION);
+        assert_eq!(capacity(Some(5000), usize::MAX), 5000);
     }
 
     fn send(method: Method, body: Option<Body>) -> echo_server::Received {
