@@ -115,7 +115,9 @@ them:
 3. Tag the merge commit `vX.Y.Z` (the core version) and push the tag.
    `release.yml` publishes, core first, every crate whose version is not
    on crates.io yet (Trusted Publishing, no token), then creates the GitHub
-   release from the CHANGELOG entry.
+   release from the CHANGELOG entry. It first checks that the tagged
+   commit is on `main` and waits (up to an hour) for its CI run: a tag on
+   another commit, or on a commit whose CI failed, publishes nothing.
 
 ## Pull requests
 
