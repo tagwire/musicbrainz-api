@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-05
+
 ### Changed
 
 - The rustdoc and code comments no longer refer to internal design notes:
@@ -21,10 +23,18 @@ adheres to [Semantic Versioning](https://semver.org/).
 ### Documentation
 
 - The transport crates document their TLS setup: `musicbrainz-api-ureq`
-  trusts bundled Mozilla roots (ring), `musicbrainz-api-reqwest` the system
-  store (aws-lc-rs), and how to trust another certificate authority.
+  0.2.1 trusts bundled Mozilla roots (ring), `musicbrainz-api-reqwest`
+  0.2.1 the system store (aws-lc-rs), and how to trust another certificate
+  authority.
 - `TokenSource`: `rejected` must also return quickly and never block on
   I/O.
+- README: crates.io and docs.rs badges, every error kind and its helpers,
+  a section on timeouts, retries and body size with their defaults, and
+  the redirect policy.
+
+### Dependencies
+
+- `fs4` 1.1.1 (`cross-process`).
 
 ## [0.5.0] - 2026-12-05
 
@@ -371,7 +381,8 @@ First published version.
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
 
-[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/tagwire/musicbrainz-api/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/tagwire/musicbrainz-api/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/tagwire/musicbrainz-api/compare/v0.4.0...v0.4.1
