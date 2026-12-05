@@ -87,8 +87,7 @@ pub(crate) struct Call {
     zone: Option<String>,
     deadline: Instant,
     rng: u64,
-    /// Token source of an authenticated request; `None` for a public one,
-    /// and dropped when a redirect leaves the origin.
+    /// Token source of an authenticated request; `None` for a public one.
     auth: Option<Auth>,
     /// Token of the attempt in flight, to tell the source which one a
     /// `401` rejected.
@@ -430,9 +429,16 @@ impl Call {
                 reason: "refusing to leave HTTPS".to_owned(),
             }));
         }
-        if origin(&target) != origin(&self.request.url) {
-            // Credentials never follow a redirect to another host.
-            self.auth = None;
+        // Only within the origin, or up from HTTP to HTTPS on the same
+        // host: the body, the User-Agent (contact) and the credentials
+        // never go to another server.
+        let upgrade = !was_https
+            && target.starts_with("https://")
+            && authority(&target) == authority(&self.request.url);
+        if origin(&target) != origin(&self.request.url) && !upgrade {
+            return self.finish(Err(Error::Redirect {
+                reason: format!("refusing to leave {}", origin(&self.request.url)),
+            }));
         }
         if resp.status == 303 {
             self.request.method = Method::Get;
@@ -534,6 +540,14 @@ fn origin(url: &str) -> &str {
         .and_then(|rest| rest.find(['/', '?', '#']))
         .map_or(url.len(), |i| i.saturating_add(after_scheme));
     url.get(..end).unwrap_or(url)
+}
+
+/// `authority` (host and port) of an absolute URL.
+fn authority(url: &str) -> &str {
+    let o = origin(url);
+    o.find("://")
+        .and_then(|i| o.get(i.saturating_add(3)..))
+        .unwrap_or(o)
 }
 
 /// Resolves a `Location` header: absolute URL or absolute path.
@@ -1058,14 +1072,63 @@ mod tests {
         );
     }
 
+    /// From plain HTTP, a redirect may only move up to HTTPS on the same
+    /// host and port.
     #[test]
-    fn redirects_keep_https_and_drop_credentials_across_hosts() {
+    fn a_redirect_may_upgrade_to_https_on_the_same_host() {
+        let follow = |location: &str| {
+            let s = Settings {
+                throttle: Throttle::disabled(),
+                ..settings()
+            };
+            let request = HttpRequest::new(Method::Get, "http://localhost:5000/ws/2/x");
+            let t0 = Instant::now();
+            let mut call = Call::new(
+                Arc::new(Shared::new(s)),
+                request,
+                None,
+                t0,
+                Duration::from_secs(60),
+            );
+            let clock = Clock {
+                mono: t0,
+                wall: SystemTime::UNIX_EPOCH,
+            };
+            assert!(matches!(call.advance(Event::Ready, clock), Step::Send(..)));
+            let headers = [("location", location)].into_iter().collect();
+            call.advance(
+                Event::Response(RawResponse::new(301, headers, vec![])),
+                clock,
+            )
+        };
+        let step = follow("https://localhost:5000/ws/2/x");
+        assert!(
+            matches!(&step, Step::Send(req, _) if req.url == "https://localhost:5000/ws/2/x"),
+            "{step:?}"
+        );
+        for location in [
+            "https://elsewhere:5000/ws/2/x",
+            "http://localhost:5001/ws/2/x",
+        ] {
+            let step = follow(location);
+            assert!(
+                matches!(step, Step::Done(Err(Error::Redirect { .. }))),
+                "{location}: {step:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn redirects_keep_https_and_the_origin() {
         let r = run(
             settings(),
             Method::Get,
             vec![
                 Resp(307, &[("location", "/ws/2/artist/y?fmt=json")]),
-                Resp(301, &[("location", "https://mirror.example/ws/2/artist/y")]),
+                Resp(
+                    301,
+                    &[("location", "https://musicbrainz.org/ws/2/artist/z")],
+                ),
                 Resp(200, &[]),
             ],
         );
@@ -1075,8 +1138,23 @@ mod tests {
             "https://musicbrainz.org/ws/2/artist/y?fmt=json"
         );
         assert!(r.sent[1].1.header("authorization").is_some());
-        assert_eq!(r.sent[2].1.url, "https://mirror.example/ws/2/artist/y");
-        assert!(r.sent[2].1.header("authorization").is_none());
+        assert_eq!(r.sent[2].1.url, "https://musicbrainz.org/ws/2/artist/z");
+        assert!(r.sent[2].1.header("authorization").is_some());
+
+        // Another host, or another port: refused, nothing sent there.
+        let elsewhere: [&'static [(&str, &str)]; 2] = [
+            &[("location", "https://mirror.example/ws/2/artist/y")],
+            &[("location", "https://musicbrainz.org:8443/ws/2/artist/y")],
+        ];
+        for headers in elsewhere {
+            let r = run(settings(), Method::Post, vec![Resp(307, headers)]);
+            assert!(
+                matches!(&r.result, Err(Error::Redirect { reason, .. }) if reason.contains("musicbrainz.org")),
+                "{headers:?}: {:?}",
+                r.result
+            );
+            assert_eq!(r.sent.len(), 1);
+        }
 
         let r = run(
             settings(),

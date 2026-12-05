@@ -86,7 +86,9 @@ pub enum Error {
         retry_after: Option<Duration>,
     },
     /// A redirect was refused: more than 5 in a row, a `Location` that
-    /// cannot be followed, or a redirect from HTTPS to plain HTTP.
+    /// cannot be followed, a redirect from HTTPS to plain HTTP, or one to
+    /// another origin (only a move from HTTP to HTTPS on the same host and
+    /// port is followed).
     #[error("redirect refused: {reason}")]
     #[non_exhaustive]
     Redirect {

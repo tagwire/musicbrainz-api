@@ -83,6 +83,33 @@ async fn reqwest_follows_redirects_through_the_core() {
     assert!(server.received()[1].target.ends_with("moved=1"));
 }
 
+/// An application client that follows redirects itself bypasses the
+/// crate's policy: its response is refused.
+#[tokio::test]
+async fn an_application_client_following_redirects_is_refused() {
+    use musicbrainz_api_reqwest::{ReqwestTransport, reqwest};
+    let server = Server::start(vec![
+        Reply::new(302).header("Location", &format!("/ws/2/artist/{NIRVANA}?moved=1")),
+        Reply::json(200, ARTIST_JSON),
+    ]);
+    let client = musicbrainz_api::ClientBuilder::new_async()
+        .transport(ReqwestTransport::from_client(reqwest::Client::new()))
+        .user_agent(ua())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::disabled())
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    let err = client.lookup(id).send().await.unwrap_err();
+    assert!(err.to_string().contains("transport error"), "{err:?}");
+    let source = std::error::Error::source(&err).unwrap().source().unwrap();
+    assert!(
+        source.to_string().contains("followed a redirect"),
+        "{source}"
+    );
+}
+
 /// An `AsyncTransport` with no runtime at all: sends with ureq inline and
 /// sleeps with a thread-based timer future.
 struct NoRuntimeTransport(musicbrainz_api_ureq::UreqTransport);

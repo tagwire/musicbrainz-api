@@ -80,9 +80,10 @@ impl ReqwestTransport {
     /// Reuses an application client (proxies, certificates, connections).
     ///
     /// **Caveat:** reqwest fixes the redirect policy and the connect timeout
-    /// per client. Build it with `redirect(Policy::none())`, otherwise
-    /// redirects bypass the crate's policy (5 at most, HTTPS only, no
-    /// credentials to another host). Its own connect timeout applies,
+    /// per client. Build it with `redirect(Policy::none())`: a response
+    /// reached through a redirect the client followed itself is refused
+    /// with a [`TransportError`], since it bypassed the crate's policy (5
+    /// at most, same origin, never down to HTTP). Its own connect timeout applies,
     /// not [`Timeouts::connect`]. The total timeout is still applied per
     /// request.
     #[must_use]
@@ -97,6 +98,16 @@ impl ReqwestTransport {
 /// A method added to the core after this transport was written.
 fn unsupported(method: Method) -> TransportError {
     let msg = format!("HTTP method {method:?} not supported by this transport");
+    TransportError::new(
+        TransportErrorKind::Other,
+        Some(Box::new(std::io::Error::other(msg))),
+    )
+}
+
+/// The application client followed a redirect itself.
+fn followed_a_redirect() -> TransportError {
+    let msg = "the reqwest client followed a redirect: build it with \
+               `redirect(Policy::none())`";
     TransportError::new(
         TransportErrorKind::Other,
         Some(Box::new(std::io::Error::other(msg))),
@@ -130,9 +141,11 @@ impl AsyncTransport for ReqwestTransport {
             Method::Delete => reqwest::Method::DELETE,
             other => return Err(unsupported(other)),
         };
+        let requested = reqwest::Url::parse(&req.url)
+            .map_err(|e| TransportError::new(TransportErrorKind::Other, Some(Box::new(e))))?;
         let mut builder = self
             .client
-            .request(method, &req.url)
+            .request(method, requested.clone())
             .timeout(timeouts.total_timeout());
         for (name, value) in &req.headers {
             builder = builder.header(*name, value);
@@ -141,6 +154,9 @@ impl AsyncTransport for ReqwestTransport {
             builder = builder.body(body.bytes);
         }
         let mut response = builder.send().await.map_err(classify)?;
+        if response.url().as_str() != requested.as_str() {
+            return Err(followed_a_redirect());
+        }
         let status = response.status().as_u16();
         let headers: Headers = response
             .headers()
