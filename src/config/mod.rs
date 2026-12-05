@@ -70,7 +70,7 @@ pub struct Timeouts {
 
 impl Timeouts {
     /// Sets the timeout to establish a connection (TLS included).
-    /// Default 10 s.
+    /// Default 10 s. Must be positive: `build()` refuses zero.
     #[must_use]
     pub const fn with_connect(mut self, d: Duration) -> Self {
         self.connect = d;
@@ -78,6 +78,7 @@ impl Timeouts {
     }
 
     /// Sets the timeout of one attempt, body included. Default 30 s.
+    /// Must be positive: `build()` refuses zero.
     #[must_use]
     pub const fn with_total(mut self, d: Duration) -> Self {
         self.total = d;
@@ -407,6 +408,12 @@ impl Settings {
                 reason: "the deadline must be positive".to_owned(),
             });
         }
+        // A zero timeout would fail every attempt, retries included.
+        if self.timeouts.connect().is_zero() || self.timeouts.total().is_zero() {
+            return Err(ConfigError::InvalidSetting {
+                reason: "the connect and total timeouts must be positive".to_owned(),
+            });
+        }
         Ok(())
     }
 }
@@ -525,5 +532,20 @@ mod tests {
         assert_eq!(mb.validate(), Err(ConfigError::RateLimitOptInRequired));
         mb.rate_limit_opt_in = true;
         assert_eq!(mb.validate(), Ok(()));
+
+        // Zero timeouts would fail every attempt.
+        for timeouts in [
+            Timeouts::default().with_connect(Duration::ZERO),
+            Timeouts::default().with_total(Duration::ZERO),
+        ] {
+            let s = Settings {
+                timeouts,
+                ..Settings::default()
+            };
+            assert!(
+                matches!(s.validate(), Err(ConfigError::InvalidSetting { ref reason }) if reason.contains("timeouts")),
+                "{timeouts:?}"
+            );
+        }
     }
 }
