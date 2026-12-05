@@ -1,6 +1,8 @@
 # musicbrainz-api
 
 [![CI](https://github.com/tagwire/musicbrainz-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tagwire/musicbrainz-api/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/musicbrainz-api.svg)](https://crates.io/crates/musicbrainz-api)
+[![docs.rs](https://img.shields.io/docsrs/musicbrainz-api)](https://docs.rs/musicbrainz-api)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![MSRV 1.85](https://img.shields.io/badge/MSRV-1.85-orange.svg)](#minimum-supported-rust-version)
 
@@ -11,7 +13,8 @@ affiliated with the MetaBrainz Foundation.
 > **Status: pre-release (0.5).** Read access to every MusicBrainz entity:
 > lookup, browse and search; with an OAuth2 token, the user's own data and
 > submissions (tags, ratings, barcodes, ISRCs, collections), with tokens
-> renewed automatically. The API may still change before 1.0.
+> renewed automatically. The API may still change before 1.0: breaking
+> changes and how to upgrade are listed in the [changelog](CHANGELOG.md).
 
 ## Why another client
 
@@ -285,6 +288,16 @@ slot came after the deadline (`RateLimitCause::NoSlotBeforeDeadline`). In
 both cases the limiter has already slowed down: no back-off of your own is
 needed.
 
+Other errors say where they come from. `Error::InvalidInput { what, .. }`
+is a request refused before sending; `what` is an `InputKind` (identifier,
+includes, search query, submission…). `Error::Decode { path, .. }` gives the
+JSON path of the field that could not be read and an excerpt of the body.
+`Error::Status`, `Error::Token`, `Error::Transport` and `Error::Redirect`
+come from the server, the token source and the network.
+`e.is_retryable()` tells whether a later attempt may succeed, and
+`is_not_found()`, `is_unauthorized()` and `is_forbidden()` name the common
+statuses.
+
 ### Rate settings
 
 `Throttle::shared().with_interval(…)` sets a longer interval than 1.1 s. Clients
@@ -296,6 +309,38 @@ one request into the time left by a larger budget, use
 `client.with_deadline(left)`: a handle on the same client whose requests
 end at most `left` after they start (never later than the client's own
 deadline), and fail at once when the next slot comes too late.
+
+### Timeouts, retries and body size
+
+```rust,no_run
+use std::time::Duration;
+use musicbrainz_api::prelude::*;
+
+fn main() -> Result<(), musicbrainz_api::Error> {
+    let client = musicbrainz_api_ureq::builder()
+        .user_agent(UserAgent::new("MyTagger", "1.2.0", Contact::email("me@example.com"))?)
+        .timeouts(Timeouts::default().with_connect(Duration::from_secs(5)))
+        .retry(RetryPolicy::default().with_max_attempts(5))
+        .deadline(Duration::from_secs(300))
+        .max_body(64 * 1024 * 1024)
+        .build()?;
+    Ok(())
+}
+```
+
+By default, a connection must open within 10 s and an attempt end within
+30 s. A failed request is tried at most 3 times in all, with an
+exponential back-off (full jitter) from 1 s to 30 s; `503` refusals do not
+count, since the rate limiter spaces them. A `Retry-After` longer than 60 s
+fails the request with `Error::RateLimited` instead of sleeping. The whole
+call, retries and waiting for a slot included, ends within 120 s, and a
+body larger than 32 MiB is refused. Configuration values follow
+one rule: `with_*` sets, the plain name reads (`timeouts.connect()`).
+
+Redirects are followed only on the same origin, or from HTTP to HTTPS on
+the same host and port: a request, its body and its User-Agent never
+reach another server. Tokens are never logged, and their `Debug` output is
+redacted.
 
 ### Your own tags, genres and ratings
 
