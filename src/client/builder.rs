@@ -185,6 +185,11 @@ impl<K, T, U> ClientBuilder<K, T, U> {
     /// stays locked for more than half a second, the client falls back to
     /// this process only, with a `tracing` warning, and tries the file again
     /// a minute later: never an error.
+    ///
+    /// The rate limiter belongs to the host, not to the client: the first
+    /// client of a host that coordinates chooses the file. A later client of
+    /// the same host that asks for another directory uses that same file,
+    /// with a `tracing` warning.
     #[cfg(feature = "cross-process")]
     pub fn coordinate_across_processes(mut self) -> Self {
         self.settings.coordination = crate::config::Coordination::DefaultDir;

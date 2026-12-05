@@ -497,6 +497,7 @@ With `tracing`, the rate limiter emits these events under the
 | cross-process coordination unavailable | warn | `path`, `error`, `retry_in_s` |
 | cross-process coordination still unavailable | debug | `path`, `error` |
 | cross-process coordination restored | info | `path` |
+| cross-process coordination already uses another file for this host | warn | `path`, `ignored` |
 
 ## Minimum Supported Rust Version
 

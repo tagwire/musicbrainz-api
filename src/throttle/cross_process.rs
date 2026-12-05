@@ -92,6 +92,11 @@ impl SlotFile {
         }
     }
 
+    /// The slot file.
+    pub(crate) fn path(&self) -> &Path {
+        &self.path
+    }
+
     fn health(&self) -> std::sync::MutexGuard<'_, Health> {
         self.health.lock().unwrap_or_else(PoisonError::into_inner)
     }
@@ -249,11 +254,12 @@ fn open_slot_file(path: &Path) -> std::io::Result<std::fs::File> {
 /// Default directory of the slot files: `$XDG_RUNTIME_DIR` on Linux, else
 /// the user's cache directory.
 pub(crate) fn default_dir() -> Option<PathBuf> {
-    let var = |k: &str| {
-        std::env::var_os(k)
-            .filter(|v| !v.is_empty())
-            .map(PathBuf::from)
-    };
+    default_dir_from(|k| std::env::var_os(k))
+}
+
+/// [`default_dir`] with the environment variables read through `var`.
+fn default_dir_from(var: impl Fn(&str) -> Option<std::ffi::OsString>) -> Option<PathBuf> {
+    let var = |k: &str| var(k).filter(|v| !v.is_empty()).map(PathBuf::from);
     let base = if cfg!(target_os = "macos") {
         var("HOME").map(|h| h.join("Library/Caches"))
     } else if cfg!(windows) {
@@ -473,16 +479,54 @@ mod tests {
         std::fs::remove_dir_all(dir).unwrap();
     }
 
+    /// The default directory, from a fixed environment: never from the
+    /// one the tests run in.
     #[test]
-    fn default_dir_is_under_the_user_directories() {
-        let dir = default_dir();
-        let has_home = ["HOME", "LOCALAPPDATA", "XDG_RUNTIME_DIR", "XDG_CACHE_HOME"]
-            .iter()
-            .any(|k| std::env::var_os(k).is_some_and(|v| !v.is_empty()));
-        if has_home {
-            let dir = dir.unwrap();
-            assert!(dir.ends_with("musicbrainz-api"), "{}", dir.display());
-            assert!(dir.is_absolute(), "{}", dir.display());
+    fn default_dir_follows_the_platform_variables() {
+        let env = |vars: &'static [(&'static str, &'static str)]| {
+            move |k: &str| {
+                vars.iter()
+                    .find(|(name, _)| *name == k)
+                    .map(|(_, v)| std::ffi::OsString::from(v))
+            }
+        };
+        assert_eq!(default_dir_from(env(&[])), None);
+        // An empty variable counts as unset.
+        assert_eq!(
+            default_dir_from(env(&[("HOME", ""), ("LOCALAPPDATA", "")])),
+            None
+        );
+        let all = env(&[
+            ("HOME", "/home/u"),
+            ("LOCALAPPDATA", r"C:\Users\u\AppData\Local"),
+            ("XDG_RUNTIME_DIR", "/run/user/1000"),
+            ("XDG_CACHE_HOME", "/home/u/.xdg-cache"),
+        ]);
+        let expected = if cfg!(target_os = "macos") {
+            PathBuf::from("/home/u/Library/Caches")
+        } else if cfg!(windows) {
+            PathBuf::from(r"C:\Users\u\AppData\Local")
+        } else {
+            PathBuf::from("/run/user/1000")
+        };
+        assert_eq!(
+            default_dir_from(all),
+            Some(expected.join("musicbrainz-api"))
+        );
+        if !cfg!(any(target_os = "macos", windows)) {
+            let cache = env(&[
+                ("HOME", "/home/u"),
+                ("XDG_CACHE_HOME", "/home/u/.xdg-cache"),
+            ]);
+            assert_eq!(
+                default_dir_from(cache),
+                Some(PathBuf::from("/home/u/.xdg-cache/musicbrainz-api"))
+            );
+            let home = env(&[("HOME", "/home/u")]);
+            assert_eq!(
+                default_dir_from(home),
+                Some(PathBuf::from("/home/u/.cache/musicbrainz-api"))
+            );
         }
     }
 
@@ -525,35 +569,29 @@ mod tests {
         std::fs::remove_dir_all(dir).unwrap();
     }
 
-    #[cfg(unix)]
+    /// A directory that cannot be created (a regular file holds its place:
+    /// this fails for every user, root included) suspends coordination for
+    /// `RETRY_AFTER`, then the file is tried again.
     #[test]
-    fn an_unwritable_directory_suspends_then_retries() {
-        use std::os::unix::fs::PermissionsExt;
-        let dir = temp_dir("readonly");
-        std::fs::create_dir_all(&dir).unwrap();
-        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o500)).unwrap();
+    fn an_unusable_directory_suspends_then_retries() {
+        let dir = temp_dir("blocked");
+        std::fs::write(&dir, b"").unwrap();
         let f = slot_file(&dir, "h");
         let wall = SystemTime::now();
         let interval = Duration::from_secs(1);
         let t0 = Instant::now();
-        // Root can write anywhere: only check when the directory is really read-only.
-        let readonly = std::fs::write(dir.join("probe"), b"").is_err();
-        if readonly {
-            assert_eq!(f.reserve(t0, wall, interval, Duration::MAX), Machine::Off);
-        }
-        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o700)).unwrap();
-        if readonly {
-            // Suspended for `RETRY_AFTER`, even once writable again.
-            let suspended = t0 + RETRY_AFTER.saturating_sub(Duration::from_millis(1));
-            assert_eq!(
-                f.reserve(suspended, wall, interval, Duration::MAX),
-                Machine::Off
-            );
-            assert_eq!(
-                f.reserve(t0 + RETRY_AFTER, wall, interval, Duration::MAX),
-                Machine::Wait(Duration::ZERO)
-            );
-        }
+        assert_eq!(f.reserve(t0, wall, interval, Duration::MAX), Machine::Off);
+        std::fs::remove_file(&dir).unwrap();
+        // Suspended for `RETRY_AFTER`, even once usable again.
+        let suspended = t0 + RETRY_AFTER.saturating_sub(Duration::from_millis(1));
+        assert_eq!(
+            f.reserve(suspended, wall, interval, Duration::MAX),
+            Machine::Off
+        );
+        assert_eq!(
+            f.reserve(t0 + RETRY_AFTER, wall, interval, Duration::MAX),
+            Machine::Wait(Duration::ZERO)
+        );
         std::fs::remove_dir_all(dir).unwrap();
     }
 }

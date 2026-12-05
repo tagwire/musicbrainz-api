@@ -1,6 +1,5 @@
 //! Async client and driver.
 
-use std::collections::VecDeque;
 use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
@@ -406,7 +405,7 @@ impl<T: AsyncTransport, E: Browsable> BrowseBuilder<'_, Client<T>, E> {
     {
         ItemStream {
             pages: self.pages(),
-            buffer: VecDeque::new(),
+            buffer: Vec::new().into_iter(),
         }
     }
 }
@@ -472,7 +471,7 @@ where
 #[must_use = "streams do nothing unless polled"]
 pub struct ItemStream<T: AsyncTransport, P: PagedEndpoint> {
     pages: PageStream<T, P>,
-    buffer: VecDeque<P::Item>,
+    buffer: std::vec::IntoIter<P::Item>,
 }
 
 impl<T: AsyncTransport, P: PagedEndpoint> std::fmt::Debug for ItemStream<T, P> {
@@ -494,14 +493,14 @@ where
     fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
         let this = &mut *self;
         loop {
-            if let Some(item) = this.buffer.pop_front() {
+            if let Some(item) = this.buffer.next() {
                 return Poll::Ready(Some(Ok(item)));
             }
             match Pin::new(&mut this.pages).poll_next(cx) {
                 Poll::Pending => return Poll::Pending,
                 Poll::Ready(None) => return Poll::Ready(None),
                 Poll::Ready(Some(Err(e))) => return Poll::Ready(Some(Err(e))),
-                Poll::Ready(Some(Ok(page))) => this.buffer.extend(page.items),
+                Poll::Ready(Some(Ok(page))) => this.buffer = page.items.into_iter(),
             }
         }
     }
@@ -536,7 +535,7 @@ impl<T: AsyncTransport, E: Searchable> SearchBuilder<'_, Client<T>, E> {
     {
         ItemStream {
             pages: self.pages(),
-            buffer: VecDeque::new(),
+            buffer: Vec::new().into_iter(),
         }
     }
 }
@@ -606,7 +605,7 @@ impl<T: AsyncTransport> GenresBuilder<'_, Client<T>> {
     pub fn items(self) -> ItemStream<T, crate::query::AllGenres> {
         ItemStream {
             pages: self.pages(),
-            buffer: VecDeque::new(),
+            buffer: Vec::new().into_iter(),
         }
     }
 }

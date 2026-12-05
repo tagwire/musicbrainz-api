@@ -289,10 +289,24 @@ impl Limiter {
     }
 
     /// Shares the slots with the other processes of the machine through
-    /// `file` (first call wins).
+    /// `file`. The first call wins: the limiter is shared by every client of
+    /// its host, so a later client asking for another file keeps the first
+    /// one (with a `tracing` warning), and its requests stay in the same
+    /// rate. Returns the file in use.
     #[cfg(feature = "cross-process")]
-    pub(crate) fn coordinate(&self, file: super::cross_process::SlotFile) {
-        let _ = self.machine.set(file);
+    pub(crate) fn coordinate(&self, file: super::cross_process::SlotFile) -> &std::path::Path {
+        let wanted = file.path().to_path_buf();
+        let used = self.machine.get_or_init(|| file).path();
+        if used != wanted {
+            #[cfg(feature = "tracing")]
+            tracing::warn!(
+                target: "musicbrainz_api::throttle",
+                path = %used.display(),
+                ignored = %wanted.display(),
+                "cross-process coordination already uses another file for this host"
+            );
+        }
+        used
     }
 
     fn lock(&self) -> MutexGuard<'_, State> {
@@ -1081,6 +1095,24 @@ mod tests {
         let r = l.reserve_within(t0, wall, Duration::MAX).slot().unwrap();
         assert_eq!(r.wait(), Duration::ZERO);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The first coordination file of a host wins; a later client asking
+    /// for another directory shares it instead.
+    #[cfg(feature = "cross-process")]
+    #[test]
+    fn the_first_coordination_file_wins() {
+        let first = std::env::temp_dir().join("mb-limiter-first");
+        let second = std::env::temp_dir().join("mb-limiter-second");
+        let l = Limiter::new(LimiterConfig::default());
+        let used = l
+            .coordinate(super::super::cross_process::slot_file(&first, "h"))
+            .to_path_buf();
+        assert!(used.starts_with(&first));
+        assert_eq!(
+            l.coordinate(super::super::cross_process::slot_file(&second, "h")),
+            used
+        );
     }
 
     #[test]

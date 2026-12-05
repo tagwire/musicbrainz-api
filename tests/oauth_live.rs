@@ -42,10 +42,7 @@ use musicbrainz_api::prelude::*;
 #[test]
 #[ignore = "live: test.musicbrainz.org, needs MB_TEST_OAUTH_FILE"]
 fn an_expired_token_is_renewed_and_works() {
-    let Some(path) = token_file::path() else {
-        println!("MB_TEST_OAUTH_FILE not set: skipped");
-        return;
-    };
+    let path = token_file::path().expect("set MB_TEST_OAUTH_FILE to run the live renewal test");
     let renewals = Arc::new(AtomicU32::new(0));
     let count = Arc::clone(&renewals);
     // Pretend it expired: the first request renews it.

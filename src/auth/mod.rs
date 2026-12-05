@@ -31,9 +31,12 @@ pub use oauth::{OAuthTokens, RefreshingToken};
 /// application refreshes itself (for instance through its own backend,
 /// which holds the client secret).
 ///
-/// `token` is called before each authenticated request, from any thread
-/// and, with the async client, from inside the runtime: it must return
-/// quickly, from a cached value. Do slow work (network) elsewhere.
+/// `token` is called before each authenticated request, and `rejected`
+/// after a `401`, from any thread and, with the async client, from inside
+/// the runtime: both must return quickly, from a cached value, and never
+/// block on I/O. Do slow work (network) elsewhere, for instance in a task
+/// that refreshes the cached token; [`RefreshingToken`] (`oauth`) renews
+/// through the client's own transport instead, without blocking.
 ///
 /// ```
 /// use std::sync::Mutex;
