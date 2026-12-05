@@ -194,6 +194,12 @@ impl<K, T, U> ClientBuilder<K, T, U> {
     /// Same as [`coordinate_across_processes`](Self::coordinate_across_processes),
     /// with the slot files in `dir` (e.g. a volume shared by containers).
     /// Use a local file system: locks are unreliable over network shares.
+    ///
+    /// Prefer a directory only the processes' users can write to. On Unix,
+    /// a missing directory is created `0700` and the file `0600`; a
+    /// symbolic link or anything but a regular file in place of the slot
+    /// file is refused. Others able to write to the file can still slow
+    /// the processes down (by up to 10 minutes per request).
     #[cfg(feature = "cross-process")]
     pub fn coordinate_across_processes_in(mut self, dir: impl Into<std::path::PathBuf>) -> Self {
         self.settings.coordination = crate::config::Coordination::Dir(dir.into());

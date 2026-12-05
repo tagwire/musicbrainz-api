@@ -6,6 +6,20 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- Redirects are followed only within the origin of the request, or from
+  HTTP up to HTTPS on the same host and port. A `307`/`308` to another
+  host used to resend the body (a submission) and the User-Agent (your
+  contact) there. It is now `Error::Redirect`.
+- `cross-process`: on Unix, the slot file is opened without following a
+  symbolic link and must be a regular file; a new file is `0600` and a
+  new directory `0700`. In a shared directory, a link could make the
+  crate truncate a file of the user.
+- `musicbrainz-api-reqwest` 0.1.2: with `ReqwestTransport::from_client`,
+  a response reached through a redirect the application client followed
+  itself is refused, since it bypassed the crate's redirect policy.
+
 ## [0.4.1] - 2026-12-05
 
 ### Added

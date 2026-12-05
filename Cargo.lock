@@ -761,12 +761,13 @@ dependencies = [
 
 [[package]]
 name = "musicbrainz-api"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "flate2",
  "fs4",
  "futures-core",
  "jiff",
+ "libc",
  "musicbrainz-api-reqwest",
  "musicbrainz-api-ureq",
  "percent-encoding",
@@ -784,7 +785,7 @@ dependencies = [
 
 [[package]]
 name = "musicbrainz-api-reqwest"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "musicbrainz-api",
  "reqwest",

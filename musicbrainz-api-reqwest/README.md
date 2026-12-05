@@ -29,7 +29,8 @@ To reuse a client of your application (proxy, certificates), build the
 transport with `ReqwestTransport::from_client(client)` and pass it to
 `musicbrainz_api::ClientBuilder::new_async().transport(…)`. Build that
 client with `redirect(Policy::none())`: reqwest fixes the redirect policy
-per client, and the crate applies its own. The crate re-exports `reqwest`,
+per client, and the crate applies its own. A response reached through a
+redirect the client followed itself is refused. The crate re-exports `reqwest`,
 so the client comes from the same version.
 
 ## Versions

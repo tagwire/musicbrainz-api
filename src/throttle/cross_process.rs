@@ -181,15 +181,7 @@ impl SlotFile {
         interval: Duration,
         max_wait: Duration,
     ) -> std::io::Result<Option<Duration>> {
-        if let Some(dir) = self.path.parent() {
-            std::fs::create_dir_all(dir)?;
-        }
-        let mut file = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .create(true)
-            .truncate(false)
-            .open(&self.path)?;
+        let mut file = open_slot_file(&self.path)?;
         // Fully qualified: std's inherent `File::try_lock` needs Rust 1.89.
         match fs4::FileExt::try_lock(&file) {
             Ok(()) => {}
@@ -223,6 +215,35 @@ impl SlotFile {
         unlocked?;
         Ok(Some(wait))
     }
+}
+
+/// Opens (or creates) the slot file. On Unix, a missing directory is
+/// created private (`0700`) and the file `0600`; a symbolic link is not
+/// followed, and anything but a regular file is refused: in a directory
+/// others can write to, the file cannot be redirected to one of the user's
+/// files and truncated.
+fn open_slot_file(path: &Path) -> std::io::Result<std::fs::File> {
+    let mut dirs = std::fs::DirBuilder::new();
+    dirs.recursive(true);
+    let mut options = OpenOptions::new();
+    options.read(true).write(true).create(true).truncate(false);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
+        dirs.mode(0o700);
+        options.mode(0o600).custom_flags(libc::O_NOFOLLOW);
+    }
+    if let Some(dir) = path.parent() {
+        dirs.create(dir)?;
+    }
+    let file = options.open(path)?;
+    if !file.metadata()?.is_file() {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "the slot file is not a regular file",
+        ));
+    }
+    Ok(file)
 }
 
 /// Default directory of the slot files: `$XDG_RUNTIME_DIR` on Linux, else
@@ -463,6 +484,45 @@ mod tests {
             assert!(dir.ends_with("musicbrainz-api"), "{}", dir.display());
             assert!(dir.is_absolute(), "{}", dir.display());
         }
+    }
+
+    /// A symbolic link in place of the slot file is not followed: the
+    /// target is left untouched and coordination is suspended. New files
+    /// and directories are private.
+    #[cfg(unix)]
+    #[test]
+    fn the_slot_file_is_private_and_never_a_link() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = temp_dir("private");
+        let f = slot_file(&dir.join("sub"), "h");
+        let wall = SystemTime::now();
+        let interval = Duration::from_secs(1);
+        assert_eq!(
+            reserve(&f, wall, interval, Duration::MAX),
+            Some(Duration::ZERO)
+        );
+        let mode = |p: &Path| std::fs::metadata(p).unwrap().permissions().mode() & 0o777;
+        assert_eq!(mode(&dir.join("sub")), 0o700);
+        assert_eq!(mode(&f.path), 0o600);
+
+        let victim = dir.join("victim");
+        std::fs::write(&victim, b"precious data").unwrap();
+        let linked = slot_file(&dir, "linked");
+        std::os::unix::fs::symlink(&victim, &linked.path).unwrap();
+        assert_eq!(
+            linked.reserve(Instant::now(), wall, interval, Duration::MAX),
+            Machine::Off
+        );
+        assert_eq!(std::fs::read(&victim).unwrap(), b"precious data");
+
+        // Not a regular file: refused.
+        let not_a_file = slot_file(&dir, "dir");
+        std::fs::create_dir(&not_a_file.path).unwrap();
+        assert_eq!(
+            not_a_file.reserve(Instant::now(), wall, interval, Duration::MAX),
+            Machine::Off
+        );
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[cfg(unix)]
