@@ -42,8 +42,8 @@ use serde::de::DeserializeOwned;
 use super::Limit;
 use super::browse::Page;
 use super::include::Entity;
-use crate::endpoint::{Endpoint, PathWriter, QueryWriter};
-use crate::error::{Error, excerpt, from_status};
+use crate::endpoint::{Endpoint, PathWriter, QueryWriter, check_status, decode, decode_value};
+use crate::error::Error;
 use crate::ids::Mbid;
 use crate::model::{
     Annotation, Area, AreaType, Artist, ArtistType, CdStub, CountryCode, DataQuality, Event,
@@ -855,13 +855,7 @@ fn decode_items<E: DeserializeOwned>(
                 })
                 .and_then(|s| u8::try_from(s).ok())
                 .unwrap_or(0);
-            serde_path_to_error::deserialize(item)
-                .map(|item| Scored { score, item })
-                .map_err(|e| Error::Decode {
-                    path: format!("{list_key}[{i}].{}", e.path()),
-                    body_excerpt: excerpt(body),
-                    source: e.into_inner(),
-                })
+            decode_value(item, &format!("{list_key}[{i}]"), body).map(|item| Scored { score, item })
         })
         .collect()
 }
@@ -897,15 +891,8 @@ impl<E: Searchable> Endpoint for Search<E> {
     }
 
     fn parse(&self, resp: RawResponse) -> Result<SearchPage<E>, Error> {
-        if !(200..300).contains(&resp.status) {
-            return Err(from_status(&resp));
-        }
-        let mut envelope: Envelope =
-            serde_json::from_slice(&resp.body).map_err(|e| Error::Decode {
-                path: String::new(),
-                body_excerpt: excerpt(&resp.body),
-                source: e,
-            })?;
+        check_status(&resp)?;
+        let mut envelope: Envelope = decode(&resp.body)?;
         let list = envelope
             .rest
             .remove(E::SEARCH_LIST_KEY)

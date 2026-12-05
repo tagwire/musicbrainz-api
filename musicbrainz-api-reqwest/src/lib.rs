@@ -163,7 +163,9 @@ impl AsyncTransport for ReqwestTransport {
             .iter()
             .filter_map(|(n, v)| v.to_str().ok().map(|v| (n.as_str(), v.to_owned())))
             .collect();
-        let mut body = Vec::new();
+        // The announced length only sizes the buffer: it is never trusted
+        // past the limit.
+        let mut body = Vec::with_capacity(capacity(response.content_length(), max_body));
         while let Some(chunk) = response.chunk().await.map_err(classify)? {
             if body.len().saturating_add(chunk.len()) > max_body {
                 return Err(TransportError::new(
@@ -197,12 +199,26 @@ impl AsyncTransport for ReqwestTransport {
     }
 }
 
+/// Initial capacity of the body buffer: the announced length, capped by
+/// the limit (one byte past it, so that a body at the limit never grows).
+fn capacity(content_length: Option<u64>, max_body: usize) -> usize {
+    content_length
+        .and_then(|n| usize::try_from(n).ok())
+        .map_or(0, |n| n.min(max_body.saturating_add(1)))
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, reason = "tests")]
     use super::echo_server;
     use super::*;
     use musicbrainz_api::transport::{Body, HttpRequest, Method};
+    #[test]
+    fn the_announced_length_never_passes_the_limit() {
+        assert_eq!(capacity(None, 100), 0);
+        assert_eq!(capacity(Some(40), 100), 40);
+        assert_eq!(capacity(Some(u64::MAX), 100), 101);
+    }
 
     /// The client's connect timeout reaches the dedicated reqwest client.
     /// The address is not routable: without the 300 ms timeout, the

@@ -5,8 +5,10 @@
 
 use super::browse::Page;
 use super::limit::Limit;
-use crate::endpoint::{Endpoint, PathWriter, QueryWriter, ResponseFormat, parse_json};
-use crate::error::{Error, excerpt, from_status};
+use crate::endpoint::{
+    Endpoint, PathWriter, QueryWriter, ResponseFormat, check_status, decode_error, parse_json,
+};
+use crate::error::Error;
 use crate::model::Genre;
 use crate::transport::RawResponse;
 
@@ -96,13 +98,13 @@ impl Endpoint for GenreNames {
 
     /// One name per line (names may hold spaces), in the server's order.
     fn parse(&self, resp: RawResponse) -> Result<Vec<String>, Error> {
-        if !(200..300).contains(&resp.status) {
-            return Err(from_status(&resp));
-        }
-        let text = std::str::from_utf8(&resp.body).map_err(|e| Error::Decode {
-            path: String::new(),
-            body_excerpt: excerpt(&resp.body),
-            source: <serde_json::Error as serde::de::Error>::custom(format!("not UTF-8: {e}")),
+        check_status(&resp)?;
+        let text = std::str::from_utf8(&resp.body).map_err(|e| {
+            decode_error(
+                String::new(),
+                &resp.body,
+                <serde_json::Error as serde::de::Error>::custom(format!("not UTF-8: {e}")),
+            )
         })?;
         Ok(text
             .lines()

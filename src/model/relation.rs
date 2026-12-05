@@ -154,26 +154,35 @@ impl RelationTarget {
     }
 
     fn from_value(target_type: String, raw: Option<serde_json::Value>) -> Result<Self, String> {
-        fn boxed<T: DeserializeOwned>(raw: Option<serde_json::Value>) -> Result<Box<T>, String> {
+        // The error of a visitor cannot carry a source: the message keeps
+        // the path inside the target, e.g. `artist.name: invalid type…`.
+        fn boxed<T: DeserializeOwned>(
+            key: &str,
+            raw: Option<serde_json::Value>,
+        ) -> Result<Box<T>, String> {
             let raw = raw.ok_or("missing relationship target")?;
-            serde_json::from_value(raw)
+            serde_path_to_error::deserialize(raw)
                 .map(Box::new)
-                .map_err(|e| e.to_string())
+                .map_err(|e| match e.path().to_string().as_str() {
+                    "." => format!("{key}: {}", e.inner()),
+                    path => format!("{key}.{path}: {}", e.inner()),
+                })
         }
-        Ok(match target_type.as_str() {
-            "area" => Self::Area(boxed(raw)?),
-            "artist" => Self::Artist(boxed(raw)?),
-            "event" => Self::Event(boxed(raw)?),
-            "genre" => Self::Genre(boxed(raw)?),
-            "instrument" => Self::Instrument(boxed(raw)?),
-            "label" => Self::Label(boxed(raw)?),
-            "place" => Self::Place(boxed(raw)?),
-            "recording" => Self::Recording(boxed(raw)?),
-            "release" => Self::Release(boxed(raw)?),
-            "release_group" => Self::ReleaseGroup(boxed(raw)?),
-            "series" => Self::Series(boxed(raw)?),
-            "url" => Self::Url(boxed(raw)?),
-            "work" => Self::Work(boxed(raw)?),
+        let key = target_type.as_str();
+        Ok(match key {
+            "area" => Self::Area(boxed(key, raw)?),
+            "artist" => Self::Artist(boxed(key, raw)?),
+            "event" => Self::Event(boxed(key, raw)?),
+            "genre" => Self::Genre(boxed(key, raw)?),
+            "instrument" => Self::Instrument(boxed(key, raw)?),
+            "label" => Self::Label(boxed(key, raw)?),
+            "place" => Self::Place(boxed(key, raw)?),
+            "recording" => Self::Recording(boxed(key, raw)?),
+            "release" => Self::Release(boxed(key, raw)?),
+            "release_group" => Self::ReleaseGroup(boxed(key, raw)?),
+            "series" => Self::Series(boxed(key, raw)?),
+            "url" => Self::Url(boxed(key, raw)?),
+            "work" => Self::Work(boxed(key, raw)?),
             _ => Self::Unknown { target_type, raw },
         })
     }
@@ -396,6 +405,16 @@ mod tests {
                 serde_json::from_str(&serde_json::to_string(&r).unwrap()).unwrap();
             assert_eq!(again, r);
         }
+    }
+
+    #[test]
+    fn target_errors_keep_the_inner_path() {
+        let json = r#"{"type":"performer","direction":"backward","target-type":"artist",
+            "artist":{"id":"00000000-0000-4000-8000-000000000001","name":7}}"#;
+        let err = serde_json::from_str::<Relation>(json)
+            .unwrap_err()
+            .to_string();
+        assert!(err.starts_with("artist.name: invalid type"), "{err}");
     }
 
     /// Search results: no `target-type`, the target's key names it.

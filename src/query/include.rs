@@ -184,6 +184,17 @@ macro_rules! include_enum {
 
         impl sealed::Sealed for $name {}
 
+        #[cfg(test)]
+        impl $name {
+            /// Every value, the wrapped ones included.
+            fn all() -> Vec<Self> {
+                #[allow(unused_mut, reason = "not every enum wraps another")]
+                let mut all = vec![$( Self::$variant ),*];
+                $( all.extend($et::all().into_iter().map(Self::$ev)); )*
+                all
+            }
+        }
+
         impl Include for $name {
             fn api_name(self) -> &'static str {
                 match self {
@@ -786,6 +797,53 @@ mod tests {
         for p in positions {
             assert!(usize::from(p) < NAMES.len());
         }
+    }
+
+    #[test]
+    fn every_include_has_a_name_and_every_name_an_include() {
+        let mut used = std::collections::BTreeSet::new();
+        macro_rules! check {
+            ($($e:ident),*) => {$(
+                for inc in $e::all() {
+                    let name = inc.api_name();
+                    assert!(usize::from(inc.position()) < NAMES.len(), "{name} not in NAMES");
+                    used.insert(name);
+                }
+            )*};
+        }
+        check!(
+            Rel,
+            RelLevel,
+            ArtistInc,
+            ReleaseInc,
+            ReleaseGroupInc,
+            RecordingInc,
+            LabelInc,
+            ArtistBrowseInc,
+            ReleaseBrowseInc,
+            ReleaseGroupBrowseInc,
+            RecordingBrowseInc,
+            LabelBrowseInc,
+            AreaInc,
+            EventInc,
+            GenreInc,
+            InstrumentInc,
+            PlaceInc,
+            SeriesInc,
+            WorkInc,
+            UrlInc,
+            AreaBrowseInc,
+            EventBrowseInc,
+            CollectionInc,
+            CollectionBrowseInc,
+            GenreBrowseInc,
+            InstrumentBrowseInc,
+            PlaceBrowseInc,
+            SeriesBrowseInc,
+            WorkBrowseInc
+        );
+        let all: std::collections::BTreeSet<_> = NAMES.into_iter().collect();
+        assert_eq!(used, all);
     }
 
     #[test]

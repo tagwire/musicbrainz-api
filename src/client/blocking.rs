@@ -284,7 +284,7 @@ impl<T: BlockingTransport> BlockingClient<T> {
     /// to submit, an invalid tag or rating, no token); otherwise any
     /// [`Error`] of the request.
     #[cfg(feature = "submit")]
-    pub fn submit<S: crate::submit::Submission + Sync>(&self, submission: &S) -> Result<(), Error> {
+    pub fn submit<S: crate::submit::Submission>(&self, submission: &S) -> Result<(), Error> {
         self.execute(submission)
     }
 

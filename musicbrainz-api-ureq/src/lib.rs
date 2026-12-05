@@ -140,7 +140,9 @@ impl BlockingTransport for UreqTransport {
             .collect();
         // Read chunk by chunk, stopping one byte past the limit.
         let limit = u64::try_from(max_body).unwrap_or(u64::MAX);
-        let mut body = Vec::new();
+        // The announced length only sizes the buffer: it is never trusted
+        // past the limit.
+        let mut body = Vec::with_capacity(capacity(response.body().content_length(), max_body));
         response
             .into_body()
             .into_reader()
@@ -164,12 +166,26 @@ impl BlockingTransport for UreqTransport {
     }
 }
 
+/// Initial capacity of the body buffer: the announced length, capped by
+/// the limit (one byte past it, so that a body at the limit never grows).
+fn capacity(content_length: Option<u64>, max_body: usize) -> usize {
+    content_length
+        .and_then(|n| usize::try_from(n).ok())
+        .map_or(0, |n| n.min(max_body.saturating_add(1)))
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, reason = "tests")]
     use super::echo_server;
     use super::*;
     use musicbrainz_api::transport::{Body, HttpRequest};
+    #[test]
+    fn the_announced_length_never_passes_the_limit() {
+        assert_eq!(capacity(None, 100), 0);
+        assert_eq!(capacity(Some(40), 100), 40);
+        assert_eq!(capacity(Some(u64::MAX), 100), 101);
+    }
 
     fn send(method: Method, body: Option<Body>) -> echo_server::Received {
         let (url, rx) = echo_server::start();

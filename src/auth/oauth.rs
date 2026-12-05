@@ -335,6 +335,11 @@ impl Inner {
 #[error("token renewal failed: {0}")]
 pub(crate) struct RenewalFailed(#[source] pub(crate) crate::transport::TransportError);
 
+/// The token endpoint answered 2xx with a body that is not a token response.
+#[derive(Debug, thiserror::Error)]
+#[error("unreadable token response")]
+struct UnreadableTokenResponse(#[source] serde_json::Error);
+
 impl RenewalFailed {
     /// As a [`TokenError`], transient when the transport error is.
     pub(crate) fn into_token_error(self) -> TokenError {
@@ -418,7 +423,7 @@ impl Lease {
             return Err(self.failed(resp));
         }
         let parsed: TokenResponse = serde_json::from_slice(&resp.body)
-            .map_err(|e| TokenError::msg(format!("unreadable token response: {e}")))?;
+            .map_err(|e| TokenError::new(UnreadableTokenResponse(e)))?;
         if let Some(kind) = &parsed.token_type {
             if !kind.eq_ignore_ascii_case("bearer") {
                 return Err(TokenError::msg(format!(
@@ -690,6 +695,24 @@ mod tests {
             token.acquire(&settings(), clock(now)),
             Acquire::Renew(..)
         ));
+    }
+
+    #[test]
+    fn an_unreadable_token_response_keeps_its_cause() {
+        let token = RefreshingToken::new("id", SecretString::new("s"), tokens(""), |_| {
+            panic!("no new tokens")
+        });
+        assert!(token.as_source().rejected(&SecretString::new("access")));
+        let now = Instant::now();
+        let Acquire::Renew(_, lease) = token.acquire(&settings(), clock(now)) else {
+            panic!("expected a renewal");
+        };
+        let garbled = RawResponse::new(200, crate::transport::Headers::new(), b"<html>".to_vec());
+        let err = lease.complete(&garbled, clock(now)).unwrap_err();
+        assert_eq!(err.to_string(), "unreadable token response");
+        let inner = err.into_inner();
+        let cause = std::error::Error::source(&*inner).map(ToString::to_string);
+        assert!(cause.is_some_and(|c| c.contains("expected value")));
     }
 
     #[test]
