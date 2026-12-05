@@ -24,7 +24,10 @@ fn client(server: &Server, throttle: Throttle) -> musicbrainz_api_ureq::Blocking
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
         .throttle(throttle)
-        .retry(RetryPolicy::default().backoff(Duration::from_millis(10), Duration::from_millis(50)))
+        .retry(
+            RetryPolicy::default()
+                .with_backoff(Duration::from_millis(10), Duration::from_millis(50)),
+        )
         .build()
         .unwrap()
 }
@@ -90,7 +93,7 @@ fn retries_503_then_succeeds() {
     ]);
     let c = client(
         &server,
-        Throttle::isolated().interval(Duration::from_millis(50)),
+        Throttle::isolated().with_interval(Duration::from_millis(50)),
     );
     assert_eq!(c.lookup(nirvana()).send().unwrap().name, "Nirvana");
     assert_eq!(server.received().len(), 2);
@@ -126,8 +129,8 @@ fn timeout_is_a_transport_error() {
         .base_url(BaseUrl::parse(&server.base).unwrap())
         .allow_insecure_http()
         .throttle(Throttle::disabled())
-        .timeouts(Timeouts::default().total(Duration::from_millis(300)))
-        .retry(RetryPolicy::default().max_attempts(1))
+        .timeouts(Timeouts::default().with_total(Duration::from_millis(300)))
+        .retry(RetryPolicy::default().with_max_attempts(1))
         .build()
         .unwrap();
     let start = Instant::now();
@@ -178,8 +181,8 @@ fn clients_of_the_same_host_share_the_limiter() {
     let replies = (0..4).map(|_| Reply::json(200, ARTIST_JSON)).collect();
     let server = Server::start(replies);
     let interval = Duration::from_millis(250);
-    let a = client(&server, Throttle::shared().interval(interval));
-    let b = client(&server, Throttle::shared().interval(interval));
+    let a = client(&server, Throttle::shared().with_interval(interval));
+    let b = client(&server, Throttle::shared().with_interval(interval));
     let start = Instant::now();
     let handles: Vec<_> = [a.clone(), b.clone(), a, b]
         .into_iter()
@@ -441,7 +444,7 @@ fn the_shared_interval_follows_the_live_clients() {
         musicbrainz_api_ureq::builder()
             .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
             .base_url(BaseUrl::parse("https://mba3.invalid/ws/2").unwrap())
-            .throttle(Throttle::shared().interval(Duration::from_secs(interval)))
+            .throttle(Throttle::shared().with_interval(Duration::from_secs(interval)))
             .build()
             .unwrap()
     };
@@ -504,7 +507,7 @@ fn a_handle_deadline_only_shortens_the_client_one() {
             .user_agent(UserAgent::new("Test", "1.0", Contact::email("test@example.org")).unwrap())
             .base_url(BaseUrl::parse(&server.base).unwrap())
             .allow_insecure_http()
-            .throttle(Throttle::isolated().interval(Duration::from_secs(5)))
+            .throttle(Throttle::isolated().with_interval(Duration::from_secs(5)))
             .deadline(deadline)
             .build()
             .unwrap()

@@ -29,7 +29,7 @@ use crate::config::Timeouts;
 ///         -> Result<RawResponse, TransportError>
 ///     {
 ///         // 1. build the request from req.method, req.url, req.headers, req.body;
-///         // 2. disable redirects, apply t.connect_timeout() and t.total_timeout();
+///         // 2. disable redirects, apply t.connect() and t.total();
 ///         // 3. read the body chunk by chunk, failing with
 ///         //    TransportErrorKind::BodyTooLarge beyond max_body;
 ///         // 4. return RawResponse::new(status, headers, body), whatever the status.

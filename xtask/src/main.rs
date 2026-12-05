@@ -152,7 +152,7 @@ fn record(only: Option<&str>, missing: bool, committed_only: bool) -> Result<(),
     let client = musicbrainz_api_ureq::builder()
         .user_agent(project::user_agent())
         // Unattended tool: ride out 503 bursts rather than give up.
-        .retry(musicbrainz_api::config::RetryPolicy::default().max_attempts(10))
+        .retry(musicbrainz_api::config::RetryPolicy::default().with_max_attempts(10))
         .deadline(std::time::Duration::from_secs(600))
         .build()
         .map_err(|e| e.to_string())?;

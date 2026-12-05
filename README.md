@@ -8,7 +8,7 @@ Rust client for the [MusicBrainz](https://musicbrainz.org) web service
 (WS/2), built on its public documentation. An independent project, not
 affiliated with the MetaBrainz Foundation.
 
-> **Status: pre-release (0.4).** Read access to every MusicBrainz entity:
+> **Status: pre-release (0.5).** Read access to every MusicBrainz entity:
 > lookup, browse and search; with an OAuth2 token, the user's own data and
 > submissions (tags, ratings, barcodes, ISRCs, collections), with tokens
 > renewed automatically. The API may still change before 1.0.
@@ -38,8 +38,8 @@ over [`ureq`](https://crates.io/crates/ureq):
 
 ```toml
 [dependencies]
-musicbrainz-api = "0.4"
-musicbrainz-api-ureq = "0.1"
+musicbrainz-api = "0.5"
+musicbrainz-api-ureq = "0.2"
 ```
 
 For the async client, over [`reqwest`](https://crates.io/crates/reqwest)
@@ -47,8 +47,8 @@ and tokio:
 
 ```toml
 [dependencies]
-musicbrainz-api = { version = "0.4", default-features = false, features = ["async"] }
-musicbrainz-api-reqwest = "0.1"
+musicbrainz-api = { version = "0.5", default-features = false, features = ["async"] }
+musicbrainz-api-reqwest = "0.2"
 ```
 
 Each transport crate follows the breaking versions of its HTTP library;
@@ -283,7 +283,7 @@ needed.
 
 ### Rate settings
 
-`Throttle::shared().interval(…)` sets a longer interval than 1.1 s. Clients
+`Throttle::shared().with_interval(…)` sets a longer interval than 1.1 s. Clients
 of a host share the strictest interval among those still alive: to change
 it while running, build a new client and drop the old one. To honour a
 server delay stored before a restart, call `client.defer_until(time)`: no
@@ -477,7 +477,7 @@ example to keep the blocking client and enable `tracing`:
 
 ```toml
 [dependencies]
-musicbrainz-api = { version = "0.4", features = ["tracing"] }
+musicbrainz-api = { version = "0.5", features = ["tracing"] }
 ```
 
 With `tracing`, the rate limiter emits these events under the

@@ -138,7 +138,7 @@ impl IncSet {
         for r in rules {
             if self.contains(r.include) && !r.needs_any.iter().any(|n| self.contains(n)) {
                 return Err(Error::InvalidInput {
-                    what: "includes",
+                    what: crate::error::InputKind::Includes,
                     reason: format!("`{}` needs one of: {}", r.include, r.needs_any.join(", ")),
                 });
             }
@@ -149,7 +149,7 @@ impl IncSet {
             .any(|n| n.ends_with("-rels") && !n.ends_with("-level-rels"));
         if has_level && !has_rels {
             return Err(Error::InvalidInput {
-                what: "includes",
+                what: crate::error::InputKind::Includes,
                 reason: "a level modifier (`*-level-rels`) needs a relationship include".to_owned(),
             });
         }

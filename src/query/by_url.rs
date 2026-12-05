@@ -80,7 +80,7 @@ impl Endpoint for UrlLookup {
     fn validate(&self) -> Result<(), Error> {
         let invalid = |reason: String| {
             Err(Error::InvalidInput {
-                what: "url lookup",
+                what: crate::error::InputKind::UrlLookup,
                 reason,
             })
         };

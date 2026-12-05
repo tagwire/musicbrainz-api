@@ -26,32 +26,52 @@ impl Default for RetryPolicy {
 }
 
 impl RetryPolicy {
-    /// Total number of attempts, first one included (minimum 1). Default 3.
+    /// Sets the total number of attempts, first one included (minimum 1).
+    /// Default 3.
     ///
     /// Rate-limit refusals (`503`) do not count when a rate limiter is
     /// active: the limiter spaces their retries and only the deadline
     /// bounds them. They count when the limiter is disabled.
     #[must_use]
-    pub const fn max_attempts(mut self, n: u32) -> Self {
+    pub const fn with_max_attempts(mut self, n: u32) -> Self {
         self.max_attempts = if n == 0 { 1 } else { n };
         self
     }
 
-    /// Longest `Retry-After` honoured. Beyond, the request fails with
+    /// Sets the longest `Retry-After` honoured. Beyond, the request fails with
     /// [`Error::RateLimited`](crate::Error::RateLimited) instead of sleeping.
     /// Default 60 s.
     #[must_use]
-    pub const fn max_retry_after(mut self, d: Duration) -> Self {
+    pub const fn with_max_retry_after(mut self, d: Duration) -> Self {
         self.max_retry_after = d;
         self
     }
 
-    /// Exponential backoff with full jitter: base and cap. Default 1 s, 30 s.
+    /// Sets the exponential backoff with full jitter: base and cap.
+    /// Default 1 s, 30 s.
     #[must_use]
-    pub const fn backoff(mut self, base: Duration, cap: Duration) -> Self {
+    pub const fn with_backoff(mut self, base: Duration, cap: Duration) -> Self {
         self.backoff_base = base;
         self.backoff_cap = cap;
         self
+    }
+
+    /// Total number of attempts, first one included.
+    #[must_use]
+    pub const fn max_attempts(&self) -> u32 {
+        self.max_attempts
+    }
+
+    /// Longest `Retry-After` honoured.
+    #[must_use]
+    pub const fn max_retry_after(&self) -> Duration {
+        self.max_retry_after
+    }
+
+    /// Base and cap of the exponential backoff.
+    #[must_use]
+    pub const fn backoff(&self) -> (Duration, Duration) {
+        (self.backoff_base, self.backoff_cap)
     }
 
     /// Upper bound of the backoff before attempt `attempt + 1` (`attempt` ≥ 1).

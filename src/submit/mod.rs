@@ -167,7 +167,7 @@ impl<T> ByEntity<T> {
 
 fn nothing_to_submit() -> Error {
     Error::InvalidInput {
-        what: "submission",
+        what: crate::error::InputKind::Submission,
         reason: "nothing to submit".to_owned(),
     }
 }
@@ -258,7 +258,7 @@ fn check_tag(name: &str, withdraw: bool) -> Result<(), Error> {
         return Ok(());
     };
     Err(Error::InvalidInput {
-        what: "tag",
+        what: crate::error::InputKind::Tag,
         reason: format!("{reason} (`{name}`)"),
     })
 }
@@ -495,7 +495,7 @@ impl Ratings {
         }
         match self.entries.0.iter().find(|(_, v)| *v > 100) {
             Some((t, v)) => Err(Error::InvalidInput {
-                what: "rating",
+                what: crate::error::InputKind::Rating,
                 reason: format!("{v} for {t:?} is above 100"),
             }),
             None => Ok(()),
@@ -728,7 +728,7 @@ impl Endpoint for CollectionEdit {
         }
         if self.ids.len() > MAX_COLLECTION_ITEMS_PER_REQUEST {
             return Err(Error::InvalidInput {
-                what: "collection request",
+                what: crate::error::InputKind::CollectionRequest,
                 reason: format!(
                     "{} entities, more than {MAX_COLLECTION_ITEMS_PER_REQUEST}",
                     self.ids.len()
@@ -772,7 +772,7 @@ pub(crate) fn plan_collection_edit<E: Collectable>(
             let shorter = end.saturating_sub(excess.max(1));
             if shorter <= start {
                 return Err(Error::InvalidInput {
-                    what: "collection request",
+                    what: crate::error::InputKind::CollectionRequest,
                     reason: "the URL exceeds 16 KiB even with one entity".to_owned(),
                 });
             }

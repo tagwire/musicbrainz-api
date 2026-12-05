@@ -101,7 +101,7 @@ impl<E: Entity> Endpoint for Lookup<E> {
         self.inc.check(E::LOOKUP_RULES)?;
         let invalid = |reason: &str| {
             Err(Error::InvalidInput {
-                what: "filters",
+                what: crate::error::InputKind::Filters,
                 reason: reason.to_owned(),
             })
         };

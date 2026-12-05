@@ -212,6 +212,6 @@ pub mod rate_in_services {
     //!   file system).
     //! - **Several machines behind one IP** cannot coordinate through this
     //!   crate: give each one a longer interval with
-    //!   [`Throttle::shared().interval(…)`](crate::config::Throttle::interval)
+    //!   [`Throttle::shared().with_interval(…)`](crate::config::Throttle::with_interval)
     //!   so that their sum stays under one request per second.
 }

@@ -30,7 +30,7 @@ fn threads_and_tasks_share_the_rate() {
         .user_agent(ua())
         .base_url(base.clone())
         .allow_insecure_http()
-        .throttle(Throttle::shared().interval(interval))
+        .throttle(Throttle::shared().with_interval(interval))
         .build()
         .unwrap();
     let id: Mbid<Artist> = "5b11f4ce-a62d-471e-81fc-a69a8278c7da".parse().unwrap();
@@ -58,7 +58,7 @@ fn threads_and_tasks_share_the_rate() {
             .user_agent(ua())
             .base_url(base)
             .allow_insecure_http()
-            .throttle(Throttle::shared().interval(interval))
+            .throttle(Throttle::shared().with_interval(interval))
             .build()
             .unwrap();
         let tasks: Vec<_> = (0..2)

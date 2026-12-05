@@ -77,7 +77,7 @@ pub use client::{Async, Blocking, ClientBuilder, HasUserAgent, NoTransport, NoUs
 pub use client::{BlockingClient, Items, Pages};
 #[cfg(feature = "async")]
 pub use client::{Client, ItemStream, PageStream};
-pub use error::{Error, RateLimitCause};
+pub use error::{Error, InputKind, RateLimitCause};
 
 /// Compiles the README examples (they need every transport).
 #[cfg(doctest)]

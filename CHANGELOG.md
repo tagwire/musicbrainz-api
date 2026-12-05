@@ -6,6 +6,32 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (breaking)
+
+- One naming rule for the configuration values `Timeouts`, `RetryPolicy`
+  and `Throttle`: `with_*` sets, the plain name reads.
+  - `Timeouts::connect(d)` and `total(d)` become `with_connect(d)` and
+    `with_total(d)`; `connect_timeout()` and `total_timeout()` become
+    `connect()` and `total()`.
+  - `RetryPolicy::max_attempts(n)`, `max_retry_after(d)` and
+    `backoff(base, cap)` become `with_max_attempts`, `with_max_retry_after`
+    and `with_backoff`; new getters `max_attempts()`, `max_retry_after()`
+    and `backoff()`.
+  - `Throttle::interval(d)` becomes `with_interval(d)`; new getter
+    `interval()`.
+- `Error::InvalidInput::what` is an `InputKind` (`Identifier`, `Includes`,
+  `Filters`, `SearchQuery`, `UrlLookup`, `CollectionRequest`,
+  `Submission`, `Tag`, `Rating`) instead of a string. An identifier that
+  does not parse is `InputKind::Identifier`, and the reason names it.
+- New `Error::Internal` for a state the crate should never reach (a bug to
+  report). It was reported as `InvalidInput` before.
+- `ids::Collection` is gone: use `model::Collection`, the collection
+  model, which is also the kind of `Mbid<Collection>`.
+- `InvalidLimit`'s field is private: read it with `value()`.
+- `musicbrainz-api-ureq` and `musicbrainz-api-reqwest` 0.2.0 go with this
+  version. A reqwest client that cannot be built is a `TransportError` of
+  kind `Other` (it was always `Tls`).
+
 ## [0.4.2] - 2026-12-05
 
 ### Security
