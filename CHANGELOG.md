@@ -62,6 +62,15 @@ adheres to [Semantic Versioning](https://semver.org/).
 - `submit`: a submission refused with `503` or `429` is sent again. Behind
   a proxy that may answer `503` after forwarding the request, a barcode or
   ISRC submission could open the same edit twice.
+- `Client::browse` (async) has an example, like `BlockingClient::browse`.
+
+### Internal
+
+- The blocking and async clients share one definition of the methods they
+  have in common (request builders, `with_deadline`, `defer_until`,
+  submissions, the builders' `send()`): about 330 duplicated lines less,
+  and a method can no longer be added to one client only. The public API
+  and its documentation are unchanged.
 
 ## [0.5.1] - 2026-12-05
 
