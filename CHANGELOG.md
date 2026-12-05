@@ -41,6 +41,12 @@ adheres to [Semantic Versioning](https://semver.org/).
   Tokens without the `meba_` prefix used to be renewed at the server's own
   `/oauth2/token`, sending the client secret and the refresh token to a
   mirror the application had not named as a token endpoint.
+- `cross-process`: after the system clock is set back (NTP correction,
+  virtual machine resumed), the slot stored on the old time line no longer
+  holds every request back by the size of the step (up to 10 minutes), or
+  makes it fail on its deadline. A process that notices the step trusts
+  the stored slot only up to one interval ahead, and logs it (`tracing`,
+  info). The file format is unchanged.
 
 ## [0.5.1] - 2026-12-05
 

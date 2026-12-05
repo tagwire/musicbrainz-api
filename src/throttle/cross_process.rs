@@ -37,17 +37,38 @@ pub(crate) const LOCK_RETRY: Duration = Duration::from_millis(5);
 const BUSY_GAP: Duration = Duration::from_millis(100);
 /// How long coordination stays suspended after a failure.
 const RETRY_AFTER: Duration = Duration::from_secs(60);
+/// The wall clock fell behind the monotonic clock by more than this since
+/// the previous reservation: it was set back.
+const STEP_BACK: Duration = Duration::from_secs(1);
 
 /// Pure slot computation: `(slot, next)` from the value read in the file.
 ///
-/// - no value, or an aberrant one (more than 10 min ahead): the slot is now;
+/// - no value, or an aberrant one (more than `max_ahead_ms` ahead): the slot
+///   is now;
 /// - otherwise the later of the stored slot and now.
-pub(crate) fn next_slot(read_ms: Option<u64>, now_ms: u64, interval_ms: u64) -> (u64, u64) {
+pub(crate) fn next_slot(
+    read_ms: Option<u64>,
+    now_ms: u64,
+    interval_ms: u64,
+    max_ahead_ms: u64,
+) -> (u64, u64) {
     let slot = match read_ms {
-        Some(r) if r <= now_ms.saturating_add(MAX_AHEAD_MS) => r.max(now_ms),
+        Some(r) if r <= now_ms.saturating_add(max_ahead_ms) => r.max(now_ms),
         _ => now_ms,
     };
     (slot, slot.saturating_add(interval_ms))
+}
+
+/// Whether the wall clock was set back between two readings of both
+/// clocks: it advanced less than the monotonic clock, by more than
+/// [`STEP_BACK`].
+fn set_back(before: (Instant, SystemTime), now: Instant, wall: SystemTime) -> bool {
+    let mono = now.saturating_duration_since(before.0);
+    let behind = match wall.duration_since(before.1) {
+        Ok(forward) => mono.saturating_sub(forward),
+        Err(back) => mono.saturating_add(back.duration()),
+    };
+    behind > STEP_BACK
 }
 
 /// Answer of the machine-wide coordination.
@@ -71,6 +92,9 @@ struct Health {
     off_until: Option<Instant>,
     /// A failure was reported and no reservation succeeded since.
     failing: bool,
+    /// Both clocks at the previous reservation, to notice the wall clock
+    /// being set back.
+    last: Option<(Instant, SystemTime)>,
 }
 
 /// The slot file of one host.
@@ -110,10 +134,24 @@ impl SlotFile {
         interval: Duration,
         max_wait: Duration,
     ) -> Machine {
-        if self.health().off_until.is_some_and(|until| now < until) {
-            return Machine::Off;
+        let stepped_back = {
+            let mut h = self.health();
+            let back = h.last.is_some_and(|before| set_back(before, now, wall));
+            h.last = Some((now, wall));
+            if h.off_until.is_some_and(|until| now < until) {
+                return Machine::Off;
+            }
+            back
+        };
+        if stepped_back {
+            #[cfg(feature = "tracing")]
+            tracing::info!(
+                target: "musicbrainz_api::throttle",
+                path = %self.path.display(),
+                "the system clock was set back: a slot further than one interval ahead is ignored"
+            );
         }
-        match self.try_reserve(wall, interval, max_wait) {
+        match self.try_reserve(wall, interval, max_wait, stepped_back) {
             Ok(Some(wait)) => {
                 let mut h = self.health();
                 h.busy = None;
@@ -180,11 +218,18 @@ impl SlotFile {
     }
 
     /// `Ok(None)` when another process holds the lock.
+    ///
+    /// After the wall clock was set back (`stepped_back`), the stored slot
+    /// was written on the old time line and may lie up to the size of the
+    /// step ahead: it is trusted only up to one interval ahead, instead of
+    /// [`MAX_AHEAD_MS`]. Otherwise every request would wait for the step,
+    /// or fail on its deadline, until the clock caught up.
     fn try_reserve(
         &self,
         wall: SystemTime,
         interval: Duration,
         max_wait: Duration,
+        stepped_back: bool,
     ) -> std::io::Result<Option<Duration>> {
         let mut file = open_slot_file(&self.path)?;
         // Fully qualified: std's inherent `File::try_lock` needs Rust 1.89.
@@ -203,7 +248,12 @@ impl SlotFile {
                 Err(e) => return Err(e),
             };
             let now_ms = millis(wall.duration_since(UNIX_EPOCH).unwrap_or_default());
-            let (slot, next) = next_slot(read, now_ms, millis(interval));
+            let max_ahead = if stepped_back {
+                millis(interval)
+            } else {
+                MAX_AHEAD_MS
+            };
+            let (slot, next) = next_slot(read, now_ms, millis(interval), max_ahead);
             let wait = Duration::from_millis(slot.saturating_sub(now_ms));
             if wait >= max_wait && !wait.is_zero() {
                 // Too late for the caller: the slot stays free.
@@ -326,25 +376,72 @@ mod tests {
 
     #[test]
     fn slot_logic() {
-        assert_eq!(next_slot(None, 1_000, 1_100), (1_000, 2_100));
+        let next = |read, now, interval| next_slot(read, now, interval, MAX_AHEAD_MS);
+        assert_eq!(next(None, 1_000, 1_100), (1_000, 2_100));
         // Stored slot in the past: now.
-        assert_eq!(next_slot(Some(500), 1_000, 1_100), (1_000, 2_100));
+        assert_eq!(next(Some(500), 1_000, 1_100), (1_000, 2_100));
         // Stored slot ahead: wait for it.
-        assert_eq!(next_slot(Some(3_000), 1_000, 1_100), (3_000, 4_100));
+        assert_eq!(next(Some(3_000), 1_000, 1_100), (3_000, 4_100));
         // Five minutes ahead (a saturation probe): still waited for.
         assert_eq!(
-            next_slot(Some(1_000 + 300_000), 1_000, 1_100),
+            next(Some(1_000 + 300_000), 1_000, 1_100),
             (301_000, 302_100)
         );
         // Aberrant (clock jump): ignored.
+        assert_eq!(next(Some(1_000 + 601_000), 1_000, 1_100), (1_000, 2_100));
         assert_eq!(
-            next_slot(Some(1_000 + 601_000), 1_000, 1_100),
-            (1_000, 2_100)
-        );
-        assert_eq!(
-            next_slot(Some(u64::MAX), u64::MAX - 5, 1_100),
+            next(Some(u64::MAX), u64::MAX - 5, 1_100),
             (u64::MAX, u64::MAX)
         );
+        // After the clock was set back: one interval ahead at most.
+        assert_eq!(
+            next_slot(Some(1_000 + 1_100), 1_000, 1_100, 1_100),
+            (2_100, 3_200)
+        );
+        assert_eq!(
+            next_slot(Some(1_000 + 480_000), 1_000, 1_100, 1_100),
+            (1_000, 2_100)
+        );
+    }
+
+    #[test]
+    fn a_wall_clock_set_back_is_noticed() {
+        let (m0, w0) = (Instant::now(), SystemTime::now());
+        let s = Duration::from_secs;
+        // Both clocks advance together, or the wall clock jumps forward.
+        assert!(!set_back((m0, w0), m0 + s(10), w0 + s(10)));
+        assert!(!set_back((m0, w0), m0 + s(10), w0 + s(3_600)));
+        // Within the tolerance.
+        assert!(!set_back((m0, w0), m0 + s(10), w0 + s(9)));
+        // Set back by eight minutes, before or after the previous reading.
+        assert!(set_back((m0, w0), m0 + s(10), w0 + s(10) - s(480)));
+        assert!(set_back((m0, w0), m0 + s(600), w0 + s(120)));
+    }
+
+    /// After the wall clock is set back by eight minutes, the slot written
+    /// on the old time line does not hold requests back for eight minutes.
+    #[test]
+    fn a_clock_set_back_does_not_hold_requests_back() {
+        let dir = temp_dir("set-back");
+        let f = slot_file(&dir, "h");
+        let interval = Duration::from_millis(1_100);
+        let (m0, w0) = (Instant::now(), SystemTime::now());
+        let wait = |mono, wall| match f.reserve(mono, wall, interval, Duration::from_secs(120)) {
+            Machine::Wait(w) => w,
+            other => unreachable!("{other:?}"),
+        };
+        assert_eq!(wait(m0, w0), Duration::ZERO);
+        // One second later on the monotonic clock, eight minutes earlier on
+        // the wall clock: the stored slot is ignored, the request goes now.
+        let back = w0 + Duration::from_secs(1) - Duration::from_secs(480);
+        assert_eq!(wait(m0 + Duration::from_secs(1), back), Duration::ZERO);
+        // The file is on the new time line again: spacing as usual.
+        let then = back + Duration::from_millis(100);
+        assert_eq!(
+            wait(m0 + Duration::from_millis(1_100), then),
+            Duration::from_millis(1_000)
+        );
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]
