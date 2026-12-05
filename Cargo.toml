@@ -69,7 +69,7 @@ criterion = { version = "0.7", default-features = false, features = ["cargo_benc
 # Peak heap use in the decoding benchmark.
 peak_alloc = "0.3"
 # Reads back the submission bodies in tests.
-roxmltree = "0.20"
+roxmltree = "0.21"
 serde_ignored = "0.1.10"
 tokio = { version = "1.40", features = ["macros", "rt-multi-thread", "time", "net", "io-util", "test-util"] }
 trybuild = "1.0.100"
