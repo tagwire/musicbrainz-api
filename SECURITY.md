@@ -7,8 +7,8 @@ A fix is published as a new patch release of that minor version.
 
 | Version | Supported |
 |---|:-:|
-| 0.4.x | ✅ |
-| < 0.4 | ❌ |
+| 0.5.x | ✅ |
+| < 0.5 | ❌ |
 
 ## Reporting a vulnerability
 
