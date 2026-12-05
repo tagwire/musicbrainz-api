@@ -95,8 +95,10 @@ impl OAuthTokens {
 /// The token endpoint is derived from the server and the token: tokens of
 /// applications registered on MetaBrainz start with `meba_` and are renewed
 /// on `metabrainz.org` (`test.metabrainz.org` for `test.musicbrainz.org`),
-/// older ones on the MusicBrainz server itself. For another server, give
-/// it with [`token_url`](Self::token_url).
+/// older ones on the MusicBrainz server itself. For any other server (a
+/// mirror), give it with [`token_url`](Self::token_url): the renewal sends
+/// the client secret, which never goes to a server the application did not
+/// name.
 ///
 /// The client secret is sent with each renewal: this suits applications
 /// that run on a server. An installed application should renew through
@@ -237,8 +239,11 @@ impl RefreshingToken {
                 "https://musicbrainz.org/oauth2/token".to_owned()
             }
             ("test.musicbrainz.org", true) => "https://test.metabrainz.org/oauth2/token".to_owned(),
-            (_, false) => format!("{}/oauth2/token", base.root()),
-            (host, true) => {
+            // Only a MusicBrainz server of the MetaBrainz Foundation is
+            // trusted with the client secret without being named: a mirror
+            // gets it only through an explicit `token_url`.
+            (_, false) if base.is_musicbrainz_org() => format!("{}/oauth2/token", base.root()),
+            (host, _) => {
                 return Err(ConfigError::TokenUrlRequired {
                     host: host.to_owned(),
                 });
@@ -596,19 +601,22 @@ mod tests {
             ),
             (
                 &legacy,
-                "https://mirror.example:8443/mb",
-                "https://mirror.example:8443/mb/oauth2/token",
+                "https://beta.musicbrainz.org",
+                "https://musicbrainz.org/oauth2/token",
             ),
         ];
         for (token, server, expected) in cases {
             assert_eq!(token.endpoint(&base(server)).unwrap(), expected, "{server}");
         }
-        assert_eq!(
-            meba.endpoint(&base("https://mirror.example")),
-            Err(ConfigError::TokenUrlRequired {
-                host: "mirror.example".to_owned()
-            })
-        );
+        // Another server never receives the client secret unless named.
+        for token in [&meba, &legacy] {
+            assert_eq!(
+                token.endpoint(&base("https://mirror.example:8443/mb")),
+                Err(ConfigError::TokenUrlRequired {
+                    host: "mirror.example".to_owned()
+                })
+            );
+        }
         let explicit = meba.token_url("https://auth.example/token").unwrap();
         assert_eq!(
             explicit.endpoint(&base("https://mirror.example")).unwrap(),

@@ -35,6 +35,12 @@ adheres to [Semantic Versioning](https://semver.org/).
   empty labels (`a..b`). The dotted form used to get its own rate limiter,
   doubling the rate sent to the same server, and escaped the
   `i_have_permission_to_exceed_rate_limit()` rule of musicbrainz.org.
+- `oauth`: on a server other than musicbrainz.org and its sub-domains,
+  `build()` now requires `RefreshingToken::token_url` for every token, as
+  documented, and fails with `ConfigError::TokenUrlRequired` otherwise.
+  Tokens without the `meba_` prefix used to be renewed at the server's own
+  `/oauth2/token`, sending the client secret and the refresh token to a
+  mirror the application had not named as a token endpoint.
 
 ## [0.5.1] - 2026-12-05
 

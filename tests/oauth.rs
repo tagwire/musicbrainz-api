@@ -98,7 +98,7 @@ fn a_rejected_token_is_renewed_on_the_metabrainz_test_server() {
 }
 
 #[test]
-fn a_metabrainz_token_needs_an_endpoint_on_another_server() {
+fn a_refreshing_token_needs_an_endpoint_on_another_server() {
     let saved: &'static Mutex<Vec<OAuthTokens>> = Box::leak(Box::default());
     let mirror = BaseUrl::parse("https://mirror.example").unwrap();
     let err = musicbrainz_api_ureq::builder()

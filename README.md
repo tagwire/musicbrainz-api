@@ -382,7 +382,9 @@ expires and after a `401` (the request is then retried once). The renewal
 goes through the client's own transport, one at a time. Tokens starting with
 `meba_` (applications registered on MetaBrainz) are renewed on
 `metabrainz.org`, or on `test.metabrainz.org` for `test.musicbrainz.org`;
-older ones on the MusicBrainz server itself.
+older ones on the MusicBrainz server itself. With any other server (a
+mirror), name the token endpoint with `token_url(…)`: the renewal sends the
+client secret, and `build()` refuses to guess where.
 
 ```rust,no_run
 # #[cfg(feature = "oauth")]

@@ -45,7 +45,8 @@ pub enum ConfigError {
     #[error("this request requires an OAuth token")]
     MissingToken,
     /// The token endpoint of a refreshing token cannot be derived from
-    /// the server: give it with `RefreshingToken::token_url`.
+    /// the server (any server but musicbrainz.org and its sub-domains):
+    /// give it with `RefreshingToken::token_url`.
     #[error(
         "the OAuth token endpoint for `{host}` is unknown: set it with `RefreshingToken::token_url`"
     )]
