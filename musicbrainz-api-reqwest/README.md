@@ -33,6 +33,17 @@ per client, and the crate applies its own. A response reached through a
 redirect the client followed itself is refused. The crate re-exports `reqwest`,
 so the client comes from the same version.
 
+## TLS
+
+TLS is rustls with the *aws-lc-rs* crypto provider, which needs a C
+compiler and `cmake` to build. Certificates are checked against the system
+store (`rustls-platform-verifier`), so a certificate authority added to the
+system (a company proxy, for instance) is trusted. To add another one,
+build a client with `add_root_certificate` and pass it to
+`ReqwestTransport::from_client`. The blocking transport,
+[`musicbrainz-api-ureq`](https://crates.io/crates/musicbrainz-api-ureq),
+trusts bundled Mozilla roots instead.
+
 ## Versions
 
 This crate follows the breaking versions of `reqwest` (0.13, 0.14…, then

@@ -14,6 +14,7 @@ cargo +nightly fuzz run <target> -- -max_total_time=600
 | `text_parsers` | any string | identifiers, `Timestamp` and vocabularies parse back from their display form; lenient parsers (`PartialDate`, codes) never panic |
 | `headers` | `Retry-After`, 503 headers | no panic; a delay in seconds is read exactly |
 | `lucene` | any string | a search value is always one literal Lucene phrase |
+| `submit_oauth` | submission text, server answers | submission bodies are well-formed XML that reads back the same text; submission and token endpoint answers parse without panicking |
 
 Seeding `decode_json` with the fixtures reaches deep structures much faster:
 
@@ -24,6 +25,8 @@ find ../tests/fixtures -name '*.json' -size -200k -exec cp {} corpus/decode_json
 
 This crate is outside the main workspace. It reaches a few internal parsers
 through `musicbrainz_api::__fuzz`, which exists only under `cfg(fuzzing)`
-(set by `cargo fuzz`) and is not part of the API. The weekly `Fuzz` workflow
-runs each target for 10 minutes; the `fuzz-check` CI job keeps the crate
-compiling and lint-clean.
+(set by `cargo fuzz`) and is not part of the API. The `Fuzz` workflow runs each
+target for 10 minutes twice a week and keeps its corpus in the Actions
+cache between runs; the `fuzz-check` CI job keeps the crate
+compiling and lint-clean. Unsafe code is forbidden here as in the main
+crate.

@@ -56,6 +56,10 @@ Each transport crate follows the breaking versions of its HTTP library;
 can be plugged in through the `BlockingTransport` or `AsyncTransport`
 trait (see [Your own async transport](#your-own-async-transport)).
 
+The two transports do not trust the same certificates: `musicbrainz-api-ureq`
+uses bundled Mozilla roots, `musicbrainz-api-reqwest` the system store (see
+the TLS section of each crate when a company proxy re-signs HTTPS traffic).
+
 ## Coverage
 
 | | Lookup | Browse | Search |

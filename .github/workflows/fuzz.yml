@@ -1,11 +1,13 @@
 name: Fuzz
 
-# Weekly: 10 minutes per target. A crash fails the run and uploads the
-# input that triggered it.
+# Twice a week: 10 minutes per target. A crash fails the run and uploads
+# the input that triggered it. The corpus of each target is kept in the
+# Actions cache between runs; two runs a week keep it within the cache's
+# 7-day eviction window.
 
 on:
   schedule:
-    - cron: "41 3 * * 0"
+    - cron: "41 3 * * 0,3"
   workflow_dispatch:
 
 permissions:
@@ -32,6 +34,12 @@ jobs:
       - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-fuzz
+      - name: Restore the corpus of the previous runs
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: fuzz/corpus/${{ matrix.target }}
+          key: fuzz-corpus-${{ matrix.target }}-${{ github.run_id }}
+          restore-keys: fuzz-corpus-${{ matrix.target }}-
       - name: Seed the JSON corpus with the committed fixtures
         if: matrix.target == 'decode_json'
         run: |
@@ -42,6 +50,16 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: cargo fuzz run "$TARGET" -- -max_total_time=600 -rss_limit_mb=2048 -max_len=262144
+      - name: Minimise the corpus
+        working-directory: fuzz
+        env:
+          TARGET: ${{ matrix.target }}
+        run: cargo fuzz cmin "$TARGET" -- -rss_limit_mb=2048 -max_len=262144
+      - name: Save the corpus
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: fuzz/corpus/${{ matrix.target }}
+          key: fuzz-corpus-${{ matrix.target }}-${{ github.run_id }}
       - name: Upload the crashing input
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

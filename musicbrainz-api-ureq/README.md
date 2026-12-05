@@ -27,6 +27,19 @@ transport with `UreqTransport::from_agent(agent)` and pass it to
 `musicbrainz_api::ClientBuilder::blocking().transport(…)`. The crate
 re-exports `ureq`, so the agent comes from the same version.
 
+## TLS
+
+TLS is rustls with the *ring* crypto provider. The trusted roots are the
+Mozilla roots bundled at build time (`webpki-roots`), not the system store:
+a certificate authority added to the system (a company proxy, for
+instance) is not trusted. To trust it, build an agent whose
+`TlsConfig::root_certs` is `RootCerts::Specific(…)` with that authority, or
+`RootCerts::PlatformVerifier` after enabling the `platform-verifier`
+feature of `ureq` in your own `Cargo.toml`, then pass it to
+`UreqTransport::from_agent`. The async transport,
+[`musicbrainz-api-reqwest`](https://crates.io/crates/musicbrainz-api-reqwest),
+uses the system store by default.
+
 ## Versions
 
 This crate follows the major versions of `ureq`: moving to a new major

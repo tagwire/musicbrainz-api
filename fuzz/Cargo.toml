@@ -59,3 +59,6 @@ path = "fuzz_targets/submit_oauth.rs"
 test = false
 doc = false
 bench = false
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -11,6 +11,12 @@ adheres to [Semantic Versioning](https://semver.org/).
 - The rustdoc and code comments no longer refer to internal design notes:
   each comment now says what it means on its own.
 
+### Documentation
+
+- The transport crates document their TLS setup: `musicbrainz-api-ureq`
+  trusts bundled Mozilla roots (ring), `musicbrainz-api-reqwest` the system
+  store (aws-lc-rs), and how to trust another certificate authority.
+
 ## [0.5.0] - 2026-12-05
 
 ### Changed (breaking)

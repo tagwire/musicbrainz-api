@@ -16,6 +16,13 @@
 //!
 //! This crate follows the major versions of `ureq`: a new major version of
 //! `ureq` is a new major version of this crate, never of `musicbrainz-api`.
+//!
+//! TLS is rustls with the *ring* provider, and the trusted roots are the
+//! bundled Mozilla roots (`webpki-roots`), not the system store. To trust
+//! a certificate authority added to the system, build an agent with
+//! [`ureq::tls::RootCerts::Specific`] (or `PlatformVerifier`, after
+//! enabling the `platform-verifier` feature of `ureq`) and pass it to
+//! [`UreqTransport::from_agent`].
 #![forbid(unsafe_code)]
 
 use std::io::Read;
