@@ -14,7 +14,7 @@ use super::retry::parse_retry_after;
 use crate::auth::Auth;
 use crate::config::{RateLimitInfo, RateLimitScope, SecretString, Timeouts};
 use crate::error::{Error, RateLimitCause};
-use crate::throttle::{Adjust, Outcome, Policy, Reservation, ThrottleMode, Transition};
+use crate::throttle::{Adjust, Outcome, Policy, Reservation, Reserved, ThrottleMode, Transition};
 use crate::transport::{HttpRequest, Method, RawResponse, TransportError, TransportErrorKind};
 
 const MAX_REDIRECTS: u32 = 5;
@@ -187,11 +187,21 @@ impl Call {
             return self.send(now);
         };
         let remaining = self.deadline.saturating_duration_since(now);
-        let Some(reservation) = limiter.reserve_within(now, clock.wall, remaining) else {
-            // The slot would come after the deadline: fail now, clearly,
-            // without taking it.
-            let err = self.rate_limited(None, RateLimitCause::NoSlotBeforeDeadline);
-            return self.finish(Err(err));
+        let reservation = match limiter.reserve_within(now, clock.wall, remaining) {
+            Reserved::Slot(reservation) => reservation,
+            Reserved::TooLate => {
+                // The slot would come after the deadline: fail now, clearly,
+                // without taking it.
+                let err = self.rate_limited(None, RateLimitCause::NoSlotBeforeDeadline);
+                return self.finish(Err(err));
+            }
+            // Another process is taking the machine-wide slot: ask again
+            // shortly, sleeping like for any wait (never blocking a runtime).
+            #[cfg(feature = "cross-process")]
+            Reserved::Busy(pause) => {
+                self.state = State::Reserve;
+                return Step::Wait(pause);
+            }
         };
         let wait = reservation.wait();
         if wait.is_zero() {
@@ -959,6 +969,64 @@ mod tests {
         assert_eq!(r.elapsed, Duration::ZERO);
         let msg = r.result.unwrap_err().to_string();
         assert!(msg.contains("other clients on the same IP"), "{msg}");
+    }
+
+    /// Another process holding the slot file lock makes the call wait a
+    /// few milliseconds and ask again: the thread is never blocked.
+    #[cfg(feature = "cross-process")]
+    #[test]
+    fn a_busy_slot_file_is_a_short_wait() {
+        let nanos = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let dir = std::env::temp_dir().join(format!("mb-call-busy-{}-{nanos}", std::process::id()));
+        let s = Settings {
+            coordination: crate::config::Coordination::Dir(dir.clone()),
+            ..settings()
+        };
+        let shared = Arc::new(Shared::new(s));
+        let t0 = Instant::now();
+        // A first call creates the slot file.
+        let r = run_shared(&shared, Method::Get, vec![Scripted::Resp(200, &[])], t0);
+        assert!(r.result.is_ok());
+        let path = std::fs::read_dir(&dir)
+            .unwrap()
+            .next()
+            .unwrap()
+            .unwrap()
+            .path();
+        let holder = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&path)
+            .unwrap();
+        fs4::FileExt::lock(&holder).unwrap();
+        let request = HttpRequest::new(Method::Get, "https://musicbrainz.org/ws/2/artist/x");
+        let mut call = Call::new(
+            Arc::clone(&shared),
+            request,
+            None,
+            t0,
+            Duration::from_secs(60),
+        );
+        let wall = SystemTime::UNIX_EPOCH;
+        let step = call.advance(Event::Ready, Clock { mono: t0, wall });
+        assert!(
+            matches!(step, Step::Wait(d) if d == crate::throttle::LOCK_RETRY),
+            "{step:?}"
+        );
+        fs4::FileExt::unlock(&holder).unwrap();
+        // Free again: the next slot, 1.1 s after the first call.
+        let later = t0 + crate::throttle::LOCK_RETRY;
+        let wall = wall + crate::throttle::LOCK_RETRY;
+        let step = call.advance(Event::Ready, Clock { mono: later, wall });
+        assert!(
+            matches!(step, Step::Wait(d) if d == Duration::from_millis(1_095)),
+            "{step:?}"
+        );
+        drop(call);
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

@@ -6,6 +6,21 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `cross-process`: waiting for the slot file lock no longer blocks the
+  thread. While another process holds the lock, the request waits a few
+  milliseconds like for any slot, so an async client yields to its runtime
+  instead of freezing it for up to 500 ms.
+- `cross-process`: a failure (unusable file, lock held for more than
+  500 ms) suspends the coordination for one minute instead of for the
+  life of the process. Only the first failure of a series is a warning;
+  `cross-process coordination restored` (info) tells when it works again.
+- `cross-process`: during a saturation, the slot written for the next
+  probe (up to 5 minutes ahead) was taken for a clock jump by the other
+  processes, which then sent at once. Only a slot more than 10 minutes
+  ahead is ignored now.
+
 ## [0.4.0] - 2026-12-04
 
 ### Added

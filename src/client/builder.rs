@@ -176,10 +176,15 @@ impl<K, T, U> ClientBuilder<K, T, U> {
 
     /// Shares the rate limit with the other processes of the machine
     /// (ADR-014, level 2): a locked file per host in `$XDG_RUNTIME_DIR` or
-    /// the user's cache directory. If the file cannot be used, the client
-    /// falls back to this process only, with a `tracing` warning: never an
-    /// error. Use it when several programs or processes query MusicBrainz
-    /// from the same machine.
+    /// the user's cache directory. Use it when several programs or
+    /// processes query MusicBrainz from the same machine.
+    ///
+    /// Waiting for the lock never blocks the thread: while another process
+    /// holds it, the request waits a few milliseconds like for any slot (an
+    /// async client yields to its runtime). If the file cannot be used, or
+    /// stays locked for more than half a second, the client falls back to
+    /// this process only, with a `tracing` warning, and tries the file again
+    /// a minute later: never an error.
     #[cfg(feature = "cross-process")]
     pub fn coordinate_across_processes(mut self) -> Self {
         self.settings.coordination = crate::config::Coordination::DefaultDir;
