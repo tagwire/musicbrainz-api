@@ -555,6 +555,21 @@ mod tests {
         assert_eq!(server_text("plain"), "plain");
     }
 
+    /// Each part of a transport failure is said once.
+    #[test]
+    fn transport_errors_name_their_kind_once() {
+        use crate::transport::{TransportError, TransportErrorKind};
+        let shown = |kind| Error::Transport(TransportError::new(kind, None)).to_string();
+        assert_eq!(
+            shown(TransportErrorKind::Other),
+            "transport error: request failed"
+        );
+        assert_eq!(
+            shown(TransportErrorKind::Timeout),
+            "transport error: request timed out"
+        );
+    }
+
     #[test]
     fn excerpt_is_bounded() {
         let body = vec![b'a'; 2000];

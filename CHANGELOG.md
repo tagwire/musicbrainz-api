@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- A transport failure of kind `Other` no longer reads
+  "transport error: transport error": `TransportError` now says
+  "request failed" for that kind.
+
 ## [0.5.4] - 2026-12-06
 
 With `musicbrainz-api-reqwest` 0.2.3 (`ReqwestTransport::from_builder`);
