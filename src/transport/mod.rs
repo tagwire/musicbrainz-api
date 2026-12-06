@@ -309,3 +309,62 @@ impl StdError for TransportError {
             .map(|e| e as &(dyn StdError + 'static))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, reason = "tests")]
+    use super::*;
+
+    /// A request logged with `{:?}` never shows the token, and keeps
+    /// every other header readable.
+    #[test]
+    fn debug_hides_the_token_only() {
+        let request = HttpRequest::new(Method::Post, "https://musicbrainz.org/ws/2/tag")
+            .with_header("authorization", "Bearer meba_secret")
+            .with_header("user-agent", "MyTagger/1.2.0 ( me@example.com )");
+        let shown = format!("{request:?}");
+        assert!(!shown.contains("meba_secret"), "{shown}");
+        assert!(
+            shown.contains(r#"("authorization", "<redacted>")"#),
+            "{shown}"
+        );
+        assert!(shown.contains("MyTagger/1.2.0"), "{shown}");
+        assert!(shown.contains("Post"), "{shown}");
+    }
+
+    /// The messages users see, and which failures are worth retrying.
+    #[test]
+    fn transport_errors_say_what_failed() {
+        let cases = [
+            (TransportErrorKind::Connect, "connection failed", true),
+            (TransportErrorKind::Timeout, "request timed out", true),
+            (TransportErrorKind::Io, "I/O error", false),
+            (TransportErrorKind::Tls, "TLS error", false),
+            (
+                TransportErrorKind::BodyTooLarge { limit: 1024 },
+                "response body larger than 1024 bytes",
+                false,
+            ),
+            (TransportErrorKind::Other, "transport error", false),
+        ];
+        for (kind, message, transient) in cases {
+            let e = TransportError::new(kind, None);
+            assert_eq!(e.to_string(), message);
+            assert_eq!(e.kind(), kind);
+            assert_eq!(e.is_transient(), transient, "{kind:?}");
+            assert!(std::error::Error::source(&e).is_none());
+        }
+        let cause = std::io::Error::other("reset by peer");
+        let e = TransportError::new(TransportErrorKind::Io, Some(Box::new(cause)));
+        assert_eq!(
+            std::error::Error::source(&e).unwrap().to_string(),
+            "reset by peer"
+        );
+    }
+
+    #[test]
+    fn methods_are_named() {
+        let names = [Method::Get, Method::Post, Method::Put, Method::Delete].map(Method::as_str);
+        assert_eq!(names, ["GET", "POST", "PUT", "DELETE"]);
+    }
+}

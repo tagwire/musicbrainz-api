@@ -450,4 +450,88 @@ mod tests {
         let again: Relation = serde_json::from_str(&serde_json::to_string(&r).unwrap()).unwrap();
         assert_eq!(again, r);
     }
+
+    /// Every known target type decodes to its variant, names itself, gives
+    /// its MBID and serialises back to the same relation.
+    #[test]
+    fn every_target_type_round_trips() {
+        const ID: &str = "00000000-0000-4000-8000-000000000001";
+        for key in TARGET_TYPES {
+            let json = format!(
+                r#"{{"type":"x","direction":"forward","target-type":"{key}",
+                    "{key}":{{"id":"{ID}","name":"N","title":"T","sort-name":"N",
+                    "resource":"https://x.org/"}}}}"#
+            );
+            let r: Relation = serde_json::from_str(&json)
+                .map_err(|e| format!("{key}: {e}"))
+                .unwrap();
+            assert_eq!(r.target.target_type(), key);
+            assert!(!matches!(r.target, RelationTarget::Unknown { .. }), "{key}");
+            assert_eq!(r.target.id().unwrap().to_string(), ID, "{key}");
+            let again: Relation =
+                serde_json::from_str(&serde_json::to_string(&r).unwrap()).unwrap();
+            assert_eq!(again, r, "{key}");
+        }
+    }
+
+    #[test]
+    fn urls_keeps_the_url_targets() {
+        let relations: Vec<Relation> = serde_json::from_str(
+            r#"[{"type":"official homepage","direction":"forward","target-type":"url",
+                 "url":{"id":"00000000-0000-4000-8000-000000000001","resource":"https://x.org/"}},
+                {"type":"member of band","direction":"backward","target-type":"artist",
+                 "artist":{"id":"00000000-0000-4000-8000-000000000002","name":"A",
+                           "sort-name":"A"}},
+                {"type":"discogs","direction":"forward","target-type":"url",
+                 "url":{"id":"00000000-0000-4000-8000-000000000003","resource":"https://y.org/"}}]"#,
+        )
+        .unwrap();
+        let urls: Vec<_> = Relation::urls(&relations)
+            .map(|(r, u)| (r.type_name.as_str(), u.resource.as_str()))
+            .collect();
+        assert_eq!(
+            urls,
+            [
+                ("official homepage", "https://x.org/"),
+                ("discogs", "https://y.org/")
+            ]
+        );
+    }
+
+    /// Before `target-type`, an unknown object may be the target of an
+    /// unknown type and is kept; other unknown fields are skipped, before
+    /// or after it.
+    #[test]
+    fn unknown_fields_around_the_target_type() {
+        let r: Relation = serde_json::from_str(
+            r#"{"spaceship":{"id":"00000000-0000-4000-8000-000000000009"},"colour":"red",
+                "type":"x","direction":"forward","target-type":"spaceship","shape":"round"}"#,
+        )
+        .unwrap();
+        assert_eq!(r.target.target_type(), "spaceship");
+        assert_eq!(
+            r.target.id().unwrap().to_string(),
+            "00000000-0000-4000-8000-000000000009"
+        );
+        // An unknown type without its target: no MBID, and nothing to
+        // serialise for it.
+        let r: Relation =
+            serde_json::from_str(r#"{"type":"x","direction":"forward","target-type":"spaceship"}"#)
+                .unwrap();
+        assert_eq!(r.target.target_type(), "spaceship");
+        assert_eq!(r.target.id(), None);
+        let json = serde_json::to_value(&r).unwrap();
+        assert!(json.get("spaceship").is_none(), "{json}");
+    }
+
+    /// A target that is not an object: the error names its key.
+    #[test]
+    fn a_malformed_target_is_named() {
+        let err = serde_json::from_str::<Relation>(
+            r#"{"type":"x","direction":"forward","target-type":"artist","artist":7}"#,
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(err.starts_with("artist: invalid type"), "{err}");
+    }
 }
