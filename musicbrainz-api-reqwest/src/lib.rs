@@ -108,12 +108,14 @@ impl ReqwestTransport {
     /// Reuses an application client (proxies, certificates, connections).
     ///
     /// **Caveat:** reqwest fixes the redirect policy and the connect timeout
-    /// per client. Build it with `redirect(Policy::none())`: a response
-    /// reached through a redirect the client followed itself is refused
-    /// with a [`TransportError`], since it bypassed the crate's policy (5
-    /// at most, same origin, never down to HTTP). Its own connect timeout applies,
-    /// not [`Timeouts::with_connect`]. The total timeout is still applied per
-    /// request.
+    /// per client. Build it with `redirect(Policy::none())`, or use
+    /// [`from_builder`](Self::from_builder), which does it for you: a
+    /// response reached through a redirect the client followed itself is
+    /// refused with a [`TransportError`], since it bypassed the crate's
+    /// policy (5 at most, same origin, never down to HTTP), but only once
+    /// the redirected request has been sent, body included. Its own connect
+    /// timeout applies, not [`Timeouts::with_connect`]. The total timeout is
+    /// still applied per request.
     #[must_use]
     pub const fn from_client(client: reqwest::Client) -> Self {
         Self {
@@ -121,6 +123,25 @@ impl ReqwestTransport {
             dedicated: false,
             unconfigured: None,
         }
+    }
+
+    /// Builds the client from an application builder (proxies,
+    /// certificates), with redirects disabled whatever the builder said:
+    /// the crate's redirect policy always applies, and no request is ever
+    /// sent to a server it would refuse. As with
+    /// [`from_client`](Self::from_client), the builder's connect timeout
+    /// applies, not [`Timeouts::with_connect`].
+    ///
+    /// # Errors
+    ///
+    /// [`TransportError`] if reqwest cannot build the client (TLS backend,
+    /// invalid certificate).
+    pub fn from_builder(builder: reqwest::ClientBuilder) -> Result<Self, TransportError> {
+        let client = builder
+            .redirect(reqwest::redirect::Policy::none())
+            .build()
+            .map_err(|e| TransportError::new(TransportErrorKind::Other, Some(Box::new(e))))?;
+        Ok(Self::from_client(client))
     }
 }
 

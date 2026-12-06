@@ -276,7 +276,11 @@ impl SlotFile {
 /// created private (`0700`) and the file `0600`; a symbolic link is not
 /// followed, and anything but a regular file is refused: in a directory
 /// others can write to, the file cannot be redirected to one of the user's
-/// files and truncated.
+/// files and truncated. A file every user may write to is refused too:
+/// planted in a shared directory (`/tmp`), it would let anyone push the
+/// next slot up to [`MAX_AHEAD_MS`] ahead and hold every request back. A
+/// file only its owner or its group may write to, and that this process
+/// can still open for writing, is shared on purpose.
 fn open_slot_file(path: &Path) -> std::io::Result<std::fs::File> {
     let mut dirs = std::fs::DirBuilder::new();
     dirs.recursive(true);
@@ -292,11 +296,22 @@ fn open_slot_file(path: &Path) -> std::io::Result<std::fs::File> {
         dirs.create(dir)?;
     }
     let file = options.open(path)?;
-    if !file.metadata()?.is_file() {
+    let metadata = file.metadata()?;
+    if !metadata.is_file() {
         return Err(std::io::Error::new(
             std::io::ErrorKind::InvalidInput,
             "the slot file is not a regular file",
         ));
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        if metadata.permissions().mode() & 0o002 != 0 {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::PermissionDenied,
+                "the slot file is writable by every user",
+            ));
+        }
     }
     Ok(file)
 }
@@ -655,6 +670,28 @@ mod tests {
             Machine::Off
         );
         assert_eq!(std::fs::read(&victim).unwrap(), b"precious data");
+
+        // Writable by every user (planted in a shared directory): refused,
+        // and left as it is.
+        let planted = slot_file(&dir, "planted");
+        std::fs::write(&planted.path, u64::MAX.to_le_bytes()).unwrap();
+        std::fs::set_permissions(&planted.path, std::fs::Permissions::from_mode(0o666)).unwrap();
+        assert_eq!(
+            planted.reserve(Instant::now(), wall, interval, Duration::MAX),
+            Machine::Off
+        );
+        assert_eq!(
+            std::fs::read(&planted.path).unwrap(),
+            u64::MAX.to_le_bytes()
+        );
+        // Shared with a group on purpose: used.
+        let grouped = slot_file(&dir, "grouped");
+        std::fs::write(&grouped.path, b"").unwrap();
+        std::fs::set_permissions(&grouped.path, std::fs::Permissions::from_mode(0o660)).unwrap();
+        assert_eq!(
+            reserve(&grouped, wall, interval, Duration::MAX),
+            Some(Duration::ZERO)
+        );
 
         // Not a regular file: refused.
         let not_a_file = slot_file(&dir, "dir");

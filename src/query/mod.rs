@@ -15,7 +15,7 @@ pub(crate) mod search;
 pub use browse::{Browsable, Browse, BrowseBuilder, BrowseBy, BrowseStart, Page};
 pub use by_code::{ByCode, ByCodeBuilder, LookupCode};
 pub use by_disc::{DiscIdResult, DiscLookup, DiscLookupBuilder};
-pub use by_url::{ByUrlsBuilder, MAX_URLS_PER_REQUEST, UrlLookup};
+pub use by_url::{ByUrlsBuilder, MAX_URLS_PER_REQUEST, UrlLookup, UrlsOutcome};
 pub use genres::{AllGenres, GenreNames, GenreNamesBuilder, GenresBuilder};
 pub use include::{
     AreaBrowseInc, AreaInc, ArtistBrowseInc, ArtistInc, CollectionBrowseInc, CollectionInc, Entity,

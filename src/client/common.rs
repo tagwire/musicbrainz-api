@@ -386,7 +386,10 @@ macro_rules! send_methods {
         }
 
         impl<T: $transport> $crate::query::ByUrlsBuilder<'_, $client<T>> {
-            /// Executes the lookup, one request per 100 URLs.
+            /// Executes the lookup, one request per 100 URLs. All or
+            /// nothing: the first failed request ends the lookup, and the
+            /// URLs found by the requests before it are dropped. To keep
+            /// them, use [`send_partial`](Self::send_partial).
             ///
             /// # Errors
             ///
@@ -398,6 +401,21 @@ macro_rules! send_methods {
                     urls.extend(self.client.execute(&endpoint) $($await)* ?);
                 }
                 Ok(urls)
+            }
+
+            /// Executes the lookup, one request per 100 URLs, and goes on
+            /// after a failed request: the outcome holds the URLs found and,
+            /// for each failed request, the positions of its URLs in the
+            /// list given and the error, so that only those are asked again.
+            pub $($async)? fn send_partial(self) -> $crate::query::UrlsOutcome {
+                let mut outcome = $crate::query::UrlsOutcome::default();
+                let mut start = 0_usize;
+                for endpoint in self.endpoints() {
+                    let end = start.saturating_add(endpoint.len());
+                    outcome.record(start..end, self.client.execute(&endpoint) $($await)*);
+                    start = end;
+                }
+                outcome
             }
         }
 

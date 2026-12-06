@@ -18,6 +18,7 @@ env:
   RUSTFLAGS: -D warnings
   MSRV: "1.85"
   # Dated, so that a new nightly lint cannot break an unrelated pull request.
+  # Same date in fuzz.yml: keep both in step.
   NIGHTLY: nightly-2026-12-01
 
 jobs:

@@ -13,6 +13,7 @@ use serde::Deserialize;
 
 use super::{TokenError, TokenSource};
 use crate::config::{BaseUrl, ConfigError, SecretString, Settings};
+use crate::error::server_text;
 use crate::pipeline::Clock;
 use crate::transport::{Body, HttpRequest, Method, RawResponse};
 
@@ -467,7 +468,8 @@ impl Lease {
         if let Some(kind) = &parsed.token_type {
             if !kind.eq_ignore_ascii_case("bearer") {
                 return Err(TokenError::msg(format!(
-                    "unsupported token type `{kind}` in the token response"
+                    "unsupported token type `{}` in the token response",
+                    server_text(kind)
                 )));
             }
         }
@@ -509,12 +511,13 @@ impl Lease {
                 code,
                 Some("invalid_grant" | "invalid_client" | "unauthorized_client")
             );
+        // The server's words go into error messages and logs: neutralised.
         let why = match &body {
             Some(TokenErrorResponse {
                 error,
                 error_description: Some(d),
-            }) => format!("{error}: {d}"),
-            Some(b) => b.error.clone(),
+            }) => format!("{}: {}", server_text(error), server_text(d)),
+            Some(b) => server_text(&b.error),
             None => format!("HTTP {}", resp.status),
         };
         if final_refusal {
@@ -782,10 +785,15 @@ mod tests {
         let refused = RawResponse::new(
             400,
             crate::transport::Headers::new(),
-            br#"{"error":"invalid_grant","error_description":"Invalid refresh token"}"#.to_vec(),
+            br#"{"error":"invalid_grant","error_description":"Invalid\nrefresh token"}"#.to_vec(),
         );
         let err = lease.complete(&refused, clock(now)).unwrap_err();
         assert!(err.to_string().contains("invalid_grant"), "{err}");
+        // The server's description cannot split a log line.
+        assert!(
+            err.to_string().contains("Invalid\u{FFFD}refresh token"),
+            "{err}"
+        );
         drop(lease);
         assert!(matches!(
             token.acquire(&settings(), clock(now)),
