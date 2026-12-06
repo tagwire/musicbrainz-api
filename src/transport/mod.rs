@@ -297,7 +297,7 @@ impl fmt::Display for TransportError {
             TransportErrorKind::BodyTooLarge { limit } => {
                 write!(f, "response body larger than {limit} bytes")
             }
-            TransportErrorKind::Other => f.write_str("transport error"),
+            TransportErrorKind::Other => f.write_str("request failed"),
         }
     }
 }
@@ -345,7 +345,7 @@ mod tests {
                 "response body larger than 1024 bytes",
                 false,
             ),
-            (TransportErrorKind::Other, "transport error", false),
+            (TransportErrorKind::Other, "request failed", false),
         ];
         for (kind, message, transient) in cases {
             let e = TransportError::new(kind, None);
