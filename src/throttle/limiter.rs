@@ -454,11 +454,22 @@ impl Limiter {
     /// moment on the two clocks. A moment in the past changes nothing; a
     /// later slot already reserved stays. This is not a rate-limit
     /// response: the interval, the saturation state and the statistics do
-    /// not change.
+    /// not change. A moment more than [`MAX_DEFERRAL`] ahead is brought
+    /// back to it.
     pub(crate) fn defer_until(&self, now: Instant, wall: SystemTime, until: SystemTime) {
-        let Ok(delay) = until.duration_since(wall) else {
+        let Ok(mut delay) = until.duration_since(wall) else {
             return;
         };
+        if delay > MAX_DEFERRAL {
+            #[cfg(feature = "tracing")]
+            tracing::warn!(
+                target: "musicbrainz_api::throttle",
+                requested_s = delay.as_secs(),
+                applied_s = MAX_DEFERRAL.as_secs(),
+                "a deferral beyond one hour is capped"
+            );
+            delay = MAX_DEFERRAL;
+        }
         let earliest = add(now, delay);
         let mut st = self.lock();
         st.next_slot = Some(st.next_slot.map_or(earliest, |next| next.max(earliest)));
@@ -642,6 +653,11 @@ fn gap(a: Instant, b: Instant) -> Duration {
     a.saturating_duration_since(b)
         .max(b.saturating_duration_since(a))
 }
+
+/// Longest deferral [`Limiter::defer_until`] applies. A stored delay
+/// beyond it is more likely a corrupt value or a clock error than a server
+/// request: MusicBrainz asks for seconds.
+const MAX_DEFERRAL: Duration = Duration::from_secs(3_600);
 
 /// Bound used when `Instant + Duration` overflows: about one year.
 const FAR_FUTURE: Duration = Duration::from_secs(31_536_000);
@@ -1241,13 +1257,16 @@ mod tests {
         assert_eq!(stats.interval, BASE);
         assert_eq!(stats.mode, ThrottleMode::Nominal);
         assert_eq!(stats.rate_limited_total, 0);
-        // A far-off moment saturates instead of overflowing.
+        // A far-off moment is capped at one hour.
         let far = Limiter::new(LimiterConfig::default());
         // 1,000 years: within the range of `SystemTime` on every platform
         // (Windows' is the narrowest), beyond what `Instant` may hold.
         let thousand_years = Duration::from_secs(1_000 * 365 * 86_400);
         far.defer_until(t0, wall, wall + thousand_years);
-        assert!(far.reserve(t0).wait() >= FAR_FUTURE);
+        assert_eq!(far.reserve(t0).wait(), MAX_DEFERRAL);
+        let hour_and_a_bit = Limiter::new(LimiterConfig::default());
+        hour_and_a_bit.defer_until(t0, wall, wall + MAX_DEFERRAL + Duration::from_secs(1));
+        assert_eq!(hour_and_a_bit.reserve(t0).wait(), MAX_DEFERRAL);
     }
 
     /// The strictest settings of the live clients apply; when the
