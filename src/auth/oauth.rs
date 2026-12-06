@@ -621,6 +621,16 @@ mod tests {
         for (token, server, expected) in cases {
             assert_eq!(token.endpoint(&base(server)).unwrap(), expected, "{server}");
         }
+        // One `meba_` token of the pair is enough to choose MetaBrainz.
+        for (access, refresh) in [("meba_access", "refresh"), ("access", "meba_refresh")] {
+            let pair = OAuthTokens::new(SecretString::new(access), SecretString::new(refresh));
+            let mixed = RefreshingToken::new("id", SecretString::new("s"), pair, |_| {});
+            assert_eq!(
+                mixed.endpoint(&base("https://musicbrainz.org")).unwrap(),
+                "https://metabrainz.org/oauth2/token",
+                "{access} / {refresh}"
+            );
+        }
         // Another server never receives the client secret unless named.
         for token in [&meba, &legacy] {
             assert_eq!(
@@ -635,11 +645,18 @@ mod tests {
             explicit.endpoint(&base("https://mirror.example")).unwrap(),
             "https://auth.example/token"
         );
-        assert!(
-            RefreshingToken::new("id", SecretString::new("s"), tokens(""), |_| {})
-                .token_url("http://auth.example/token")
-                .is_err()
-        );
+        for bad in [
+            "http://auth.example/token",
+            "https://",
+            "https://auth.example/to ken",
+        ] {
+            assert!(
+                RefreshingToken::new("id", SecretString::new("s"), tokens(""), |_| {})
+                    .token_url(bad)
+                    .is_err(),
+                "{bad} was accepted"
+            );
+        }
     }
 
     fn settings() -> Settings {
@@ -746,6 +763,27 @@ mod tests {
     }
 
     #[test]
+    fn debug_output_shows_no_secret() {
+        let token = RefreshingToken::new(
+            "client-x",
+            SecretString::new("client-secret"),
+            tokens("t_"),
+            |_| {},
+        );
+        let shown = format!("{token:?}");
+        assert!(shown.starts_with("RefreshingToken"), "{shown}");
+        assert!(shown.contains("client-x"), "{shown}");
+        for secret in ["client-secret", "t_access", "t_refresh"] {
+            assert!(!shown.contains(secret), "{shown}");
+        }
+        assert!(token.as_source().rejected(&SecretString::new("t_access")));
+        let Acquire::Renew(_, lease) = token.acquire(&settings(), clock(Instant::now())) else {
+            panic!("expected a renewal");
+        };
+        assert_eq!(format!("{lease:?}"), "Lease");
+    }
+
+    #[test]
     fn an_unreadable_token_response_keeps_its_cause() {
         let token = RefreshingToken::new("id", SecretString::new("s"), tokens(""), |_| {
             panic!("no new tokens")
@@ -778,6 +816,18 @@ mod tests {
         let busy = RawResponse::new(503, crate::transport::Headers::new(), Vec::new());
         let err = lease.complete(&busy, clock(now)).unwrap_err();
         assert!(err.to_string().contains("HTTP 503"), "{err}");
+        drop(lease);
+        // Even with a refusal code: only a 400 or a 401 is final.
+        let Acquire::Renew(_, lease) = token.acquire(&settings(), clock(now)) else {
+            panic!("expected a renewal");
+        };
+        let failing = RawResponse::new(
+            500,
+            crate::transport::Headers::new(),
+            br#"{"error":"invalid_grant"}"#.to_vec(),
+        );
+        let err = lease.complete(&failing, clock(now)).unwrap_err();
+        assert!(err.to_string().contains("invalid_grant"), "{err}");
         drop(lease);
         let Acquire::Renew(_, lease) = token.acquire(&settings(), clock(now)) else {
             panic!("expected a renewal");

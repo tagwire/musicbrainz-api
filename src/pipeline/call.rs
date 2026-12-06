@@ -701,16 +701,25 @@ mod tests {
 
     #[test]
     fn retry_after_beyond_cap_fails_without_sleeping() {
-        let r = run(
-            settings(),
-            Method::Get,
-            vec![Resp(503, &[("retry-after", "3600")])],
-        );
+        // Even when the deadline would leave time to wait.
+        let s = Settings {
+            deadline: Duration::from_secs(7200),
+            ..settings()
+        };
+        let r = run(s, Method::Get, vec![Resp(503, &[("retry-after", "3600")])]);
         assert!(matches!(
             r.result,
             Err(Error::RateLimited { retry_after: Some(d), saturated: false, cause: RateLimitCause::Refused, .. }) if d == Duration::from_secs(3600)
         ));
         assert!(r.elapsed < Duration::from_secs(1));
+        // At the cap itself, the wait is accepted.
+        let r = run(
+            settings(),
+            Method::Get,
+            vec![Resp(503, &[("retry-after", "60")]), Resp(200, &[])],
+        );
+        assert_eq!(r.result.unwrap().status, 200);
+        assert!(r.elapsed >= Duration::from_secs(60), "{:?}", r.elapsed);
     }
 
     #[test]
@@ -721,6 +730,18 @@ mod tests {
             vec![Fail(TransportErrorKind::Timeout), Resp(200, &[])],
         );
         assert_eq!(r.result.unwrap().status, 200);
+        // Three timeouts use up the three attempts.
+        let r = run(
+            settings(),
+            Method::Get,
+            (0..3).map(|_| Fail(TransportErrorKind::Timeout)).collect(),
+        );
+        assert!(
+            matches!(r.result, Err(Error::Transport(_))),
+            "{:?}",
+            r.result
+        );
+        assert_eq!(r.sent.len(), 3);
     }
 
     #[test]
@@ -877,6 +898,25 @@ mod tests {
         let r = run(s, Method::Get, vec![Scripted::Json(200, "{}")]);
         assert_eq!(r.sent.len(), 1);
         assert!(r.result.is_ok(), "{:?}", r.result.err());
+        // The far deadline is about a hundred years away.
+        let request = HttpRequest {
+            method: Method::Get,
+            url: "https://musicbrainz.org/ws/2/artist/x?fmt=json".to_owned(),
+            headers: vec![],
+            body: None,
+        };
+        let start = Instant::now();
+        let call = Call::new(
+            Arc::new(Shared::new(settings())),
+            request,
+            None,
+            start,
+            Duration::MAX,
+        );
+        assert_eq!(
+            call.deadline.duration_since(start),
+            Duration::from_secs(3_153_600_000)
+        );
     }
 
     /// Puts the shared limiter in saturation.
@@ -1120,6 +1160,114 @@ mod tests {
         }
     }
 
+    /// A 303 turns a write into a GET without its body; 307 keeps both.
+    #[test]
+    fn a_303_drops_the_body_and_its_type() {
+        let follow = |status: u16| {
+            let mut request = HttpRequest::new(Method::Post, "https://musicbrainz.org/ws/2/x");
+            request.headers = vec![
+                ("content-type", "application/xml".to_owned()),
+                ("accept", "application/json".to_owned()),
+            ];
+            request.body = Some(crate::transport::Body {
+                content_type: "application/xml",
+                bytes: b"<x/>".to_vec(),
+            });
+            let t0 = Instant::now();
+            let mut call = Call::new(
+                Arc::new(Shared::new(settings())),
+                request,
+                None,
+                t0,
+                Duration::from_secs(60),
+            );
+            let clock = Clock {
+                mono: t0,
+                wall: SystemTime::UNIX_EPOCH,
+            };
+            assert!(matches!(call.advance(Event::Ready, clock), Step::Send(..)));
+            let headers = [("location", "/ws/2/y")].into_iter().collect();
+            let mut step = call.advance(
+                Event::Response(RawResponse::new(status, headers, vec![])),
+                clock,
+            );
+            let mut now = t0;
+            while let Step::Wait(d) = step {
+                now += d;
+                step = call.advance(
+                    Event::Ready,
+                    Clock {
+                        mono: now,
+                        wall: SystemTime::UNIX_EPOCH,
+                    },
+                );
+            }
+            assert!(
+                matches!(step, Step::Send(..)),
+                "expected a request: {step:?}"
+            );
+            let Step::Send(req, _) = step else {
+                unreachable!("checked above")
+            };
+            req
+        };
+        let after_303 = follow(303);
+        assert_eq!(after_303.method, Method::Get);
+        assert!(after_303.body.is_none());
+        assert_eq!(after_303.header("content-type"), None);
+        assert_eq!(after_303.header("accept"), Some("application/json"));
+        let after_307 = follow(307);
+        assert_eq!(after_307.method, Method::Post);
+        assert!(after_307.body.is_some());
+        assert_eq!(after_307.header("content-type"), Some("application/xml"));
+    }
+
+    #[test]
+    fn only_absolute_locations_are_followed() {
+        let here = "https://musicbrainz.org/ws/2/x";
+        assert_eq!(
+            resolve(here, " /ws/2/y "),
+            Some("https://musicbrainz.org/ws/2/y".to_owned())
+        );
+        for relative in ["ws/2/y", "//elsewhere.example/y", ""] {
+            assert_eq!(resolve(here, relative), None, "{relative:?}");
+        }
+    }
+
+    /// The jitter draws from xorshift64 (13, 7, 17) and stays under the
+    /// backoff ceiling.
+    #[test]
+    fn jitter_follows_xorshift64() {
+        let call = |seed| {
+            Call::new(
+                Arc::new(Shared::new(settings())),
+                HttpRequest::new(Method::Get, "https://musicbrainz.org/ws/2/x"),
+                None,
+                Instant::now(),
+                Duration::from_secs(60),
+            )
+            .with_seed(seed)
+        };
+        // Seeds are made odd, so never zero.
+        for (seed, state) in [(1, 1_082_269_761_u64), (2, 3_246_809_283)] {
+            let mut c = call(seed);
+            let ceiling = c.shared.settings.retry.backoff_ceiling(c.attempts);
+            let ceiling_ms = u64::try_from(ceiling.as_millis()).unwrap();
+            let drawn = c.jitter();
+            assert_eq!(c.rng, state, "seed {seed}");
+            assert_eq!(
+                drawn,
+                Duration::from_millis(state % (ceiling_ms + 1)),
+                "seed {seed}"
+            );
+            assert!(!drawn.is_zero());
+        }
+        let mut c = call(1);
+        c.jitter();
+        c.jitter();
+        assert_eq!(c.rng, 1_152_992_998_833_853_505);
+    }
+
     #[test]
     fn redirects_keep_https_and_the_origin() {
         let r = run(
@@ -1232,7 +1380,7 @@ mod tests {
         let seen2 = Arc::clone(&seen);
         let s = Settings {
             on_rate_limited: Some(Arc::new(move |i: &RateLimitInfo| {
-                seen2.lock().unwrap().push(i.new_interval);
+                seen2.lock().unwrap().push((i.new_interval, i.saturated));
             })),
             ..settings()
         };
@@ -1244,7 +1392,10 @@ mod tests {
             Instant::now(),
         );
         assert_eq!(r.result.unwrap().status, 200);
-        assert_eq!(*seen.lock().unwrap(), vec![Duration::from_millis(2200)]);
+        assert_eq!(
+            *seen.lock().unwrap(),
+            vec![(Duration::from_millis(2200), false)]
+        );
         assert_eq!(
             shared.limiter.as_ref().unwrap().stats().mode,
             crate::throttle::ThrottleMode::Slowed

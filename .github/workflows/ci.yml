@@ -113,6 +113,33 @@ jobs:
             echo "network dependency in the I/O-free core"; exit 1
           fi
 
+  # What users get has no duplicate dependency (a new one is a version
+  # lagging behind somewhere). Linux only: on Windows and Android, upstream
+  # crates bring duplicates of their own (`windows-sys` via `fs4`/`rustix`,
+  # `syn` 2 via `jni-macros`) that no change here can remove.
+  no-duplicate-deps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+      - name: No duplicate in the normal and build dependencies of the published crates
+        run: |
+          status=0
+          for crate in musicbrainz-api musicbrainz-api-ureq musicbrainz-api-reqwest; do
+            dups=$(cargo tree -d -e normal,build -p "$crate" --all-features 2>/dev/null)
+            if [ -n "$dups" ]; then
+              echo "duplicate dependencies in $crate:"
+              echo "$dups"
+              status=1
+            fi
+          done
+          exit $status
+
   throttle-boundary:
     runs-on: ubuntu-latest
     timeout-minutes: 5

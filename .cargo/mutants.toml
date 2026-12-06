@@ -1,4 +1,5 @@
-# cargo-mutants configuration. Project rule: no surviving mutant in throttle/.
+# cargo-mutants configuration. Project rule: no surviving mutant in throttle/,
+# auth/oauth.rs and pipeline/call.rs.
 # Each exclusion is an *equivalent* mutant: no test can observe it.
 exclude_re = [
     # The `!` only decides between a warning and a debug event.
