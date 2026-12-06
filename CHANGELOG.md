@@ -54,6 +54,13 @@ succeed: see `Throttle::isolated()` and the User-Agent below.
   `from_client`, a client that follows redirects is refused only after the
   redirected request was sent.
 
+### Changed
+
+- `SecretString`: two secrets compare in time independent of their
+  contents, and the bytes are overwritten with zeros when the value is
+  dropped (best effort: copies made elsewhere, such as the
+  `Authorization` header, are not erased).
+
 ## [0.5.3] - 2026-12-06
 
 The transport crates are unchanged (0.2.2).

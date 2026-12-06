@@ -14,6 +14,9 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: never
+  # The latest schema on purpose (not pinned to a commit): this job looks
+  # for drift against what MusicBrainz serves now. It only reads the file
+  # and opens an issue; nothing built or published depends on it.
   SCHEMA_URL: https://raw.githubusercontent.com/metabrainz/mmd-schema/master/schema/musicbrainz_mmd-2.0.rng
 
 concurrency:
