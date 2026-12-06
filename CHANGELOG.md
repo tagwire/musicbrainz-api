@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `defer_until` holds requests back for one hour at most: a later moment
+  is brought back to one hour, with a `tracing` warning. A corrupt stored
+  value or a clock error could otherwise block every client of the host
+  in the process, with no way to cancel it.
+
 ## [0.5.2] - 2026-12-06
 
 With `musicbrainz-api-ureq` and `musicbrainz-api-reqwest` 0.2.2.

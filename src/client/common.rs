@@ -223,8 +223,10 @@ macro_rules! client_methods {
         /// of the host in the process.
         ///
         /// The deferral can only delay requests: a moment in the past changes
-        /// nothing, and an earlier moment does not cancel a later one. It is not
-        /// capped, so a stored value must be checked by the caller. Requests
+        /// nothing, and an earlier moment does not cancel a later one. A
+        /// moment more than one hour ahead is brought back to one hour (with
+        /// a `tracing` warning): MusicBrainz asks for seconds, so a longer
+        /// stored delay is more likely a corrupt value or a clock error. Requests
         /// whose deadline comes before `until` fail at once with
         /// [`RateLimitCause::NoSlotBeforeDeadline`](crate::RateLimitCause::NoSlotBeforeDeadline),
         /// without waiting. The deferral is not shared with other processes,
