@@ -308,6 +308,22 @@ pub(crate) fn excerpt(body: &[u8]) -> String {
     s
 }
 
+/// Text sent by a server, made safe to embed in an error message: control
+/// characters (line breaks, ANSI escape sequences) become `U+FFFD`, so that
+/// a log line holding the error cannot be split or recoloured, and the
+/// text is cut after [`EXCERPT_LEN`] characters.
+pub(crate) fn server_text(text: &str) -> String {
+    let mut out: String = text
+        .chars()
+        .take(EXCERPT_LEN)
+        .map(|c| if c.is_control() { '\u{FFFD}' } else { c })
+        .collect();
+    if text.chars().nth(EXCERPT_LEN).is_some() {
+        out.push('…');
+    }
+    out
+}
+
 /// `{"error": "...", "help": "..."}` body of MusicBrainz errors.
 #[derive(serde::Deserialize)]
 struct ErrorBody {
@@ -323,7 +339,12 @@ pub(crate) fn from_status(resp: &RawResponse) -> Error {
         .get("retry-after")
         .and_then(|v| parse_retry_after(v, SystemTime::now()));
     let body: Option<ErrorBody> = serde_json::from_slice(&resp.body).ok();
-    let (message, help) = body.map_or((None, None), |b| (b.error, b.help));
+    let (message, help) = body.map_or((None, None), |b| {
+        (
+            b.error.as_deref().map(server_text),
+            b.help.as_deref().map(server_text),
+        )
+    });
     match resp.status {
         429 | 503 => Error::RateLimited {
             retry_after,
@@ -506,6 +527,32 @@ mod tests {
         ));
         let html = RawResponse::new(404, Headers::new(), b"<html>".to_vec());
         assert!(from_status(&html).is_not_found());
+    }
+
+    /// Server text in an error message cannot split or recolour a log line.
+    #[test]
+    fn server_text_is_neutralised() {
+        let resp = RawResponse::new(
+            400,
+            Headers::new(),
+            br#"{"error": "bad\nERROR forged line \u001b[31mred", "help": "a\rb"}"#.to_vec(),
+        );
+        let err = from_status(&resp);
+        let shown = err.to_string();
+        assert!(!shown.chars().any(char::is_control), "{shown:?}");
+        assert!(
+            shown.contains("bad\u{FFFD}ERROR forged line \u{FFFD}[31mred"),
+            "{shown}"
+        );
+        assert!(
+            matches!(&err, Error::Status { help: Some(h), .. } if h == "a\u{FFFD}b"),
+            "{err:?}"
+        );
+        let long = "é".repeat(EXCERPT_LEN + 1);
+        let cut = server_text(&long);
+        assert_eq!(cut.chars().count(), EXCERPT_LEN + 1);
+        assert!(cut.ends_with('…'));
+        assert_eq!(server_text("plain"), "plain");
     }
 
     #[test]

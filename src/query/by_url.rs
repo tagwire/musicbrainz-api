@@ -6,6 +6,7 @@
 //! caller never deals with the difference.
 
 use std::fmt;
+use std::ops::Range;
 
 use serde::Deserialize;
 
@@ -49,6 +50,41 @@ impl fmt::Debug for UrlLookup {
             .field("resources", &self.resources.len())
             .field("inc", &self.inc.names().collect::<Vec<_>>())
             .finish()
+    }
+}
+
+impl UrlLookup {
+    /// Number of URLs looked up by this request.
+    pub(crate) fn len(&self) -> usize {
+        self.resources.len()
+    }
+}
+
+/// What became of a URL lookup sent in several requests, from
+/// `by_urls(…).send_partial()`.
+#[derive(Debug, Default)]
+#[non_exhaustive]
+pub struct UrlsOutcome {
+    /// The URLs found by the requests that succeeded, in request order.
+    /// Unknown URLs are left out, as with `send()`.
+    pub urls: Vec<Url>,
+    /// Requests that failed: the positions of their URLs in the list
+    /// given, and the error.
+    pub failed: Vec<(Range<usize>, Error)>,
+}
+
+impl UrlsOutcome {
+    /// Whether every request succeeded.
+    #[must_use]
+    pub fn is_complete(&self) -> bool {
+        self.failed.is_empty()
+    }
+
+    pub(crate) fn record(&mut self, range: Range<usize>, result: Result<Vec<Url>, Error>) {
+        match result {
+            Ok(urls) => self.urls.extend(urls),
+            Err(e) => self.failed.push((range, e)),
+        }
     }
 }
 
@@ -113,8 +149,8 @@ impl Endpoint for UrlLookup {
     }
 }
 
-/// Builder returned by `client.by_urls(…)`; `send()` executes it, in as
-/// many requests of 100 URLs as needed.
+/// Builder returned by `client.by_urls(…)`; `send()` or `send_partial()`
+/// executes it, in as many requests of 100 URLs as needed.
 #[derive(Debug)]
 #[must_use = "a lookup does nothing until `send()` is called"]
 pub struct ByUrlsBuilder<'c, C> {

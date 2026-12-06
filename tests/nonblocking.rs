@@ -149,6 +149,29 @@ async fn an_application_client_following_redirects_is_refused() {
     );
 }
 
+/// `from_builder` disables the redirects of the application's builder: the
+/// crate's policy applies, and the redirect is followed by the core.
+#[tokio::test]
+async fn an_application_builder_gets_the_crate_redirect_policy() {
+    use musicbrainz_api_reqwest::{ReqwestTransport, reqwest};
+    let server = Server::start(vec![
+        Reply::new(302).header("Location", &format!("/ws/2/artist/{NIRVANA}?moved=1")),
+        Reply::json(200, ARTIST_JSON),
+    ]);
+    let builder = reqwest::Client::builder().redirect(reqwest::redirect::Policy::limited(10));
+    let client = musicbrainz_api::ClientBuilder::new_async()
+        .transport(ReqwestTransport::from_builder(builder).unwrap())
+        .user_agent(ua())
+        .base_url(BaseUrl::parse(&server.base).unwrap())
+        .allow_insecure_http()
+        .throttle(Throttle::disabled())
+        .build()
+        .unwrap();
+    let id: Mbid<Artist> = NIRVANA.parse().unwrap();
+    assert_eq!(client.lookup(id).send().await.unwrap().name, "Nirvana");
+    assert!(server.received()[1].target.ends_with("moved=1"));
+}
+
 /// An `AsyncTransport` with no runtime at all: sends with ureq inline and
 /// sleeps with a thread-based timer future.
 struct NoRuntimeTransport(musicbrainz_api_ureq::UreqTransport);

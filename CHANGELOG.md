@@ -21,6 +21,27 @@ One fix can make `build()` fail where it used to succeed: see
   loop, outside the rate limiter, until its deadline, without ever being
   sent. A token that expires sooner is renewed after the server rejects
   it (`401`, retried once).
+- Text sent by a server (`error` and `help` of an error body, `error` and
+  `error_description` of the token endpoint) has its control characters
+  replaced with `U+FFFD` and is cut after 512 characters before it enters
+  an error message, so that a log line holding the error cannot be split
+  or recoloured.
+- `cross-process`: on Unix, a slot file every user may write to is refused
+  (coordination falls back to the process for a minute, as for any
+  unusable file). Planted in a shared directory, it let anyone hold every
+  request back by up to 10 minutes. A file shared with a group still works.
+
+### Added
+
+- `by_urls(…).send_partial()`: goes on after a failed request and returns
+  a `UrlsOutcome` with the URLs found and, for each failed request, the
+  positions of its URLs and the error. `send()` stays all or nothing, as
+  now documented.
+- `musicbrainz-api-reqwest`: `ReqwestTransport::from_builder(builder)`
+  reuses the application's settings (proxy, certificates) with redirects
+  disabled, so that the crate's redirect policy always applies. With
+  `from_client`, a client that follows redirects is refused only after the
+  redirected request was sent.
 
 ## [0.5.3] - 2026-12-06
 

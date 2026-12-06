@@ -380,6 +380,33 @@ fn by_urls_splits_and_joins() {
     assert_eq!(server.received().len(), 3);
 }
 
+/// `by_urls(…).send_partial()`: a failed request does not drop the URLs
+/// found by the others, and tells which positions to ask again.
+#[test]
+fn by_urls_send_partial_keeps_what_was_found() {
+    let list = |n: u32| {
+        format!(
+            r#"{{"url-count": 1, "url-offset": 0, "urls": [
+                {{"id": "00000000-0000-4000-8000-{n:012}", "resource": "https://e.org/{n}"}}]}}"#
+        )
+    };
+    let server = Server::start(vec![
+        Reply::json(200, &list(1)),
+        Reply::json(400, r#"{"error": "Invalid resource"}"#),
+        Reply::json(200, &list(220)),
+    ]);
+    let c = client(&server, Throttle::disabled());
+    let inputs: Vec<String> = (0..250).map(|n| format!("https://e.org/{n}")).collect();
+    let outcome = c.by_urls(&inputs).send_partial();
+    assert!(!outcome.is_complete());
+    let resources: Vec<_> = outcome.urls.iter().map(|u| u.resource.as_str()).collect();
+    assert_eq!(resources, ["https://e.org/1", "https://e.org/220"]);
+    assert_eq!(outcome.failed.len(), 1);
+    assert_eq!(outcome.failed[0].0, 100..200);
+    assert_eq!(outcome.failed[0].1.status(), Some(400));
+    assert_eq!(server.received().len(), 3);
+}
+
 /// `genre/all`: pages of 100 until `count`, and the text list in one
 /// request with `fmt=txt` and `Accept: text/plain`.
 #[test]

@@ -18,6 +18,9 @@ env:
   # The prebuilt cargo-fuzz is a musl binary and defaults to its own target,
   # whose standard library the nightly toolchain does not have.
   FUZZ_TARGET_TRIPLE: x86_64-unknown-linux-gnu
+  # Dated, as in ci.yml (keep both in step), so that a broken nightly
+  # cannot fail a run that has nothing to do with the code.
+  NIGHTLY: nightly-2026-12-01
 
 jobs:
   fuzz:
@@ -33,7 +36,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
-          toolchain: nightly
+          toolchain: ${{ env.NIGHTLY }}
       - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-fuzz

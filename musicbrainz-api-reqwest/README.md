@@ -25,13 +25,16 @@ async fn main() -> Result<(), musicbrainz_api::Error> {
 }
 ```
 
-To reuse a client of your application (proxy, certificates), build the
-transport with `ReqwestTransport::from_client(client)` and pass it to
-`musicbrainz_api::ClientBuilder::new_async().transport(…)`. Build that
-client with `redirect(Policy::none())`: reqwest fixes the redirect policy
-per client, and the crate applies its own. A response reached through a
-redirect the client followed itself is refused. The crate re-exports `reqwest`,
-so the client comes from the same version.
+To reuse the settings of your application (proxy, certificates), build the
+transport with `ReqwestTransport::from_builder(builder)` and pass it to
+`musicbrainz_api::ClientBuilder::new_async().transport(…)`: it disables
+redirects before building the client, since reqwest fixes the redirect
+policy per client and the crate applies its own. To reuse a client already
+built, use `ReqwestTransport::from_client(client)`, and build that client
+with `redirect(Policy::none())`: a response reached through a redirect the
+client followed itself is refused, but only after the redirected request
+was sent. The crate re-exports `reqwest`, so the client comes from the same
+version.
 
 ## TLS
 
