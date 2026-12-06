@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-06
+
+The transport crates are unchanged (0.2.2).
+
 ### Changed
 
 - `defer_until` holds requests back for one hour at most: a later moment
@@ -463,7 +467,8 @@ First published version.
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
 
-[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/tagwire/musicbrainz-api/compare/v0.4.2...v0.5.0
