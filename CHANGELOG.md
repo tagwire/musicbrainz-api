@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-06
+
+The transport crates are unchanged (`musicbrainz-api-ureq` 0.2.2,
+`musicbrainz-api-reqwest` 0.2.3).
+
 ### Fixed
 
 - A transport failure of kind `Other` no longer reads
@@ -533,7 +538,9 @@ First published version.
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
 
-[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.3...HEAD
+[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.5...HEAD
+[0.5.5]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.4...v0.5.5
+[0.5.4]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.0...v0.5.1
