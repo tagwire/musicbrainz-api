@@ -14,6 +14,7 @@ cargo +nightly fuzz run <target> -- -max_total_time=600
 | `text_parsers` | any string | identifiers, `Timestamp` and vocabularies parse back from their display form; lenient parsers (`PartialDate`, codes) never panic |
 | `headers` | `Retry-After`, 503 headers | no panic; a delay in seconds is read exactly |
 | `lucene` | any string | a search value is always one literal Lucene phrase |
+| `call` | responses, failures, latencies, retry settings | the request state machine always finishes, by its deadline, never sends two requests closer than the limiter's spacing, and leaves no reservation behind |
 | `submit_oauth` | submission text, server answers | submission bodies are well-formed XML that reads back the same text; submission and token endpoint answers parse without panicking |
 
 Seeding `decode_json` with the fixtures reaches deep structures much faster:
