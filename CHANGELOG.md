@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-06
+
+With `musicbrainz-api-reqwest` 0.2.3 (`ReqwestTransport::from_builder`);
+`musicbrainz-api-ureq` is unchanged (0.2.2).
+
 Two fixes can make `build()` or `UserAgent::new` fail where they used to
 succeed: see `Throttle::isolated()` and the User-Agent below.
 
