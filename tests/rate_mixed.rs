@@ -97,9 +97,14 @@ fn threads_and_tasks_share_the_rate() {
             assert!(n <= bound, "{n} requests within {window:?} (bound {bound})");
         }
     }
+    // The whole run cannot be faster than the rate allows. The first
+    // request of each client also opens its connection, so its arrival
+    // lags its slot while the next ones do not: a loaded runner shortens
+    // the measured span by tens of milliseconds. Without the limiter, the
+    // 24 requests would arrive within a few milliseconds.
     let span = *arrivals.last().unwrap() - arrivals[0];
     assert!(
-        span >= interval * (TOTAL - 1) - Duration::from_millis(50),
+        span >= interval * (TOTAL - 1) - Duration::from_millis(200),
         "{span:?}"
     );
 }
