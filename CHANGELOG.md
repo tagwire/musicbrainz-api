@@ -6,6 +6,22 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+One fix can make `build()` fail where it used to succeed: see
+`Throttle::isolated()` below.
+
+### Fixed
+
+- `Throttle::isolated()` on musicbrainz.org now requires
+  `i_have_permission_to_exceed_rate_limit()`, like disabling or loosening
+  the limiter: each isolated client had the whole budget to itself, so
+  several of them together exceeded the rate without any opt-in.
+- `RefreshingToken`: a renewed access token is used for at least 10 s
+  before the next scheduled renewal. A token endpoint answering
+  `expires_in: 0` made every authenticated request renew the token in a
+  loop, outside the rate limiter, until its deadline, without ever being
+  sent. A token that expires sooner is renewed after the server rejects
+  it (`401`, retried once).
+
 ## [0.5.3] - 2026-12-06
 
 The transport crates are unchanged (0.2.2).

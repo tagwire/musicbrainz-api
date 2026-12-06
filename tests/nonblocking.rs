@@ -318,6 +318,8 @@ async fn paused_time_spaces_requests_by_one_interval() {
         .user_agent(ua())
         .transport(TokioClockTransport)
         .throttle(Throttle::isolated())
+        // Isolated from the other tests: needs the opt-in on musicbrainz.org.
+        .i_have_permission_to_exceed_rate_limit()
         .deadline(Duration::from_secs(10))
         .build()
         .unwrap();
@@ -346,6 +348,8 @@ async fn cancelled_waits_leave_no_dead_time() {
         .user_agent(ua())
         .transport(TokioClockTransport)
         .throttle(Throttle::isolated().with_interval(Duration::from_secs(3)))
+        // Isolated from the other tests: needs the opt-in on musicbrainz.org.
+        .i_have_permission_to_exceed_rate_limit()
         .build()
         .unwrap();
     let id: Mbid<Artist> = NIRVANA.parse().unwrap();
@@ -371,6 +375,8 @@ async fn a_handle_deadline_bounds_one_call() {
         .user_agent(ua())
         .transport(TokioClockTransport)
         .throttle(Throttle::isolated().with_interval(Duration::from_secs(3)))
+        // Isolated from the other tests: needs the opt-in on musicbrainz.org.
+        .i_have_permission_to_exceed_rate_limit()
         .build()
         .unwrap();
     let id: Mbid<Artist> = NIRVANA.parse().unwrap();

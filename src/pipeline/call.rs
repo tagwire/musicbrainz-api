@@ -1453,6 +1453,31 @@ mod tests {
             assert_eq!(r.sent[0].1.header("authorization"), Some("Bearer meba_a2"));
         }
 
+        /// A token issued with no lifetime left is still used: one renewal,
+        /// then the request, instead of renewals in a loop until the
+        /// deadline.
+        #[test]
+        fn a_zero_lifetime_renews_once_then_sends() {
+            const NO_LIFETIME: &str = r#"{"access_token":"meba_a2","token_type":"Bearer",
+                "expires_in":0,"refresh_token":"meba_r2"}"#;
+            let (token, saved) = refreshing(true);
+            let r = run_with(&token, vec![Json(200, NO_LIFETIME), Resp(200, &[])]);
+            assert_eq!(r.result.unwrap().status, 200);
+            assert_eq!(r.sent.len(), 2);
+            assert_eq!(r.sent[0].1.url, TOKEN_URL);
+            assert_eq!(r.sent[1].1.header("authorization"), Some("Bearer meba_a2"));
+            assert_eq!(saved.lock().unwrap().len(), 1);
+
+            // Rejected afterwards: renewed once more, retried once.
+            let r = run_with(
+                &token,
+                vec![Resp(401, &[]), Json(200, RENEWED), Resp(200, &[])],
+            );
+            assert_eq!(r.result.unwrap().status, 200);
+            assert_eq!(r.sent.len(), 3);
+            assert_eq!(r.sent[1].1.url, TOKEN_URL);
+        }
+
         #[test]
         fn a_401_renews_the_token_and_retries_once() {
             let (token, saved) = refreshing(false);

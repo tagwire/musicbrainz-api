@@ -167,8 +167,9 @@ impl<K, T, U> ClientBuilder<K, T, U> {
     }
 
     /// Explicit opt-in to disable or loosen rate limiting on
-    /// musicbrainz.org. Only with the operators' permission: an IP ban
-    /// affects the whole machine.
+    /// musicbrainz.org, or to give a client its own limiter outside the
+    /// process-wide one ([`Throttle::isolated`]). Only with the operators'
+    /// permission: an IP ban affects the whole machine.
     pub fn i_have_permission_to_exceed_rate_limit(mut self) -> Self {
         self.settings.rate_limit_opt_in = true;
         self

@@ -35,10 +35,11 @@ pub enum ConfigError {
     /// Credentials are never sent over plain HTTP.
     #[error("an OAuth token cannot be used over plain HTTP")]
     InsecureAuthentication,
-    /// Disabling or loosening the rate limiter on musicbrainz.org needs an explicit opt-in.
+    /// Disabling, loosening or isolating the rate limiter on musicbrainz.org
+    /// needs an explicit opt-in.
     #[error(
-        "rate limiting below 1 request per second on musicbrainz.org requires \
-         `i_have_permission_to_exceed_rate_limit()`"
+        "rate limiting below 1 request per second, or outside the process-wide \
+         limiter, on musicbrainz.org requires `i_have_permission_to_exceed_rate_limit()`"
     )]
     RateLimitOptInRequired,
     /// The request needs authentication but no token is configured.
@@ -195,7 +196,10 @@ impl Throttle {
         }
     }
 
-    /// A limiter owned by this client only, outside the registry (tests).
+    /// A limiter owned by this client only, outside the process-wide
+    /// registry (tests). Several such clients add up their rates, so on
+    /// musicbrainz.org it requires
+    /// [`i_have_permission_to_exceed_rate_limit`](crate::ClientBuilder::i_have_permission_to_exceed_rate_limit).
     #[must_use]
     pub const fn isolated() -> Self {
         Self {
@@ -394,7 +398,9 @@ impl Settings {
         if let Some(auth) = &self.auth {
             auth.check(&self.base_url)?;
         }
-        let loosened = self.throttle.scope == ThrottleScope::Disabled
+        // An isolated limiter is loosened too: each client gets the whole
+        // budget, so several of them exceed it together.
+        let loosened = self.throttle.scope != ThrottleScope::Shared
             || self.throttle.interval < Duration::from_secs(1);
         if loosened && self.base_url.is_musicbrainz_org() && !self.rate_limit_opt_in {
             return Err(ConfigError::RateLimitOptInRequired);
@@ -533,6 +539,25 @@ mod tests {
         assert_eq!(mb.validate(), Err(ConfigError::RateLimitOptInRequired));
         mb.rate_limit_opt_in = true;
         assert_eq!(mb.validate(), Ok(()));
+
+        // An isolated limiter per client multiplies the rate: opt-in too,
+        // on musicbrainz.org only.
+        let mut isolated = Settings {
+            throttle: Throttle::isolated(),
+            ..Settings::default()
+        };
+        assert_eq!(
+            isolated.validate(),
+            Err(ConfigError::RateLimitOptInRequired)
+        );
+        isolated.rate_limit_opt_in = true;
+        assert_eq!(isolated.validate(), Ok(()));
+        let mirror = Settings {
+            throttle: Throttle::isolated(),
+            base_url: BaseUrl::parse("https://mb.example").unwrap(),
+            ..Settings::default()
+        };
+        assert_eq!(mirror.validate(), Ok(()));
 
         // Zero timeouts would fail every attempt.
         for timeouts in [

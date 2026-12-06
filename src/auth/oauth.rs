@@ -21,6 +21,13 @@ use crate::transport::{Body, HttpRequest, Method, RawResponse};
 /// half of the token's lifetime.
 const RENEW_BEFORE: Duration = Duration::from_secs(60);
 
+/// A renewed access token is used at least this long before the next
+/// scheduled renewal. A lifetime of zero or of a few seconds would
+/// otherwise make every request renew the token again before being sent,
+/// in a loop, outside the rate limiter. A token that expires sooner is
+/// renewed after the server rejects it (`401`, retried once).
+const MIN_RENEW_AFTER: Duration = Duration::from_secs(10);
+
 /// How often a request checks whether another one has finished renewing
 /// the token.
 pub(crate) const RENEWAL_POLL: Duration = Duration::from_millis(50);
@@ -64,8 +71,9 @@ impl OAuthTokens {
 /// An OAuth2 access token the client renews itself, with the refresh
 /// token, through its own transport.
 ///
-/// The access token is renewed a minute before it expires, and after a
-/// `401` (the request is then retried once). One renewal at a time: the
+/// The access token is renewed a minute before it expires (at half of a
+/// shorter lifetime, and never sooner than 10 s after the previous
+/// renewal), and after a `401` (the request is then retried once). One renewal at a time: the
 /// other requests wait for its result. Clones share the tokens, so one
 /// `RefreshingToken` can serve a blocking and an async client.
 ///
@@ -479,7 +487,9 @@ impl Lease {
                 expires_at: lifetime.and_then(|l| clock.wall.checked_add(l)),
             };
             state.renew_at = lifetime.map_or(RenewAt::Unknown, |l| {
-                let early = l.saturating_sub(RENEW_BEFORE.min(l.div_f64(2.0)));
+                let early = l
+                    .saturating_sub(RENEW_BEFORE.min(l.div_f64(2.0)))
+                    .max(MIN_RENEW_AFTER);
                 RenewAt::Mono(clock.mono.checked_add(early).unwrap_or(clock.mono))
             });
             state.stale = false;
