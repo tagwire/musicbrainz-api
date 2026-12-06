@@ -176,7 +176,12 @@ fn enc(s: &str) -> String {
     utf8_percent_encode(s, NON_ALPHANUMERIC).to_string()
 }
 
-/// Unpredictable enough for a one-off CSRF check.
+/// Unpredictable enough for a one-off CSRF check. `RandomState` keys
+/// SipHash with 128 bits drawn from the operating system's random source:
+/// without those keys, the two hashes cannot be guessed, even knowing the
+/// time and the process id they are computed from. Not a general-purpose
+/// CSPRNG, which a single local login of the test account does not need
+/// (and which would add a dependency).
 fn random_state() -> String {
     use std::hash::{BuildHasher, RandomState};
     let nanos = std::time::SystemTime::now()

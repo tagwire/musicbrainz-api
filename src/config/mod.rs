@@ -110,8 +110,40 @@ impl Default for Timeouts {
 }
 
 /// A secret string (OAuth token), redacted in `Debug`.
-#[derive(Clone, PartialEq, Eq)]
+///
+/// Two secrets compare in time independent of their contents (only their
+/// lengths can be told apart), and the bytes are overwritten with zeros
+/// when the value is dropped. That second guarantee is best effort: copies
+/// made elsewhere (the `Authorization` header of a request, a body, a
+/// `String` the application kept) are not erased.
+#[derive(Clone)]
 pub struct SecretString(String);
+
+impl PartialEq for SecretString {
+    fn eq(&self, other: &Self) -> bool {
+        let (a, b) = (self.0.as_bytes(), other.0.as_bytes());
+        if a.len() != b.len() {
+            return false;
+        }
+        // Every byte is read whatever the differences: no early exit
+        // telling how many leading bytes matched.
+        let diff = a.iter().zip(b).fold(0_u8, |acc, (x, y)| acc | (x ^ y));
+        std::hint::black_box(diff) == 0
+    }
+}
+
+impl Eq for SecretString {}
+
+impl Drop for SecretString {
+    fn drop(&mut self) {
+        // `into_bytes` keeps the allocation: the zeros overwrite the secret
+        // itself, and `black_box` keeps the writes from being optimised
+        // away before the memory is freed.
+        let mut bytes = std::mem::take(&mut self.0).into_bytes();
+        bytes.fill(0);
+        std::hint::black_box(&bytes);
+    }
+}
 
 impl SecretString {
     /// Wraps a secret.
@@ -510,6 +542,17 @@ mod tests {
             scope(&[("x-ratelimit-zone", "ip"), ("x-ratelimit-who", "global")]),
             RateLimitScope::Ip
         );
+    }
+
+    #[test]
+    fn secrets_compare_by_content() {
+        let a = SecretString::new("meba_token-1");
+        assert_eq!(a, SecretString::new("meba_token-1"));
+        assert_ne!(a, SecretString::new("meba_token-2"));
+        assert_ne!(a, SecretString::new("xeba_token-1"));
+        assert_ne!(a, SecretString::new("meba_token-10"));
+        assert_eq!(SecretString::new(""), SecretString::new(""));
+        assert_eq!(a.clone(), a);
     }
 
     #[test]
