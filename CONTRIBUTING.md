@@ -96,9 +96,9 @@ them:
 ## Maintainer tools
 
 - **Mutation testing:** `cargo mutants -p musicbrainz-api --all-features -f
-  'src/throttle/*.rs'`. No mutant may survive in `throttle/`;
-  `.cargo/mutants.toml` lists the equivalent mutants (no test can see them),
-  each with its reason.
+  'src/throttle/*.rs' -f src/auth/oauth.rs -f src/pipeline/call.rs`. No
+  mutant may survive in these files; `.cargo/mutants.toml` lists the
+  equivalent mutants (no test can see them), each with its reason.
 - **Fuzzing:** `cargo +nightly fuzz run <target>` from `fuzz/` (targets in
   `fuzz/fuzz_targets/`).
 - **Live tests:** `tests/live.rs`, `tests/oauth_live.rs` and

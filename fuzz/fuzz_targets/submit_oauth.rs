@@ -1,10 +1,13 @@
 //! Submissions and OAuth renewal (`submit`, `oauth`): any text in a
 //! submission body gives well-formed XML that reads it back, any response
 //! to a submission parses without a panic, and so does any answer of the
-//! token endpoint during a renewal.
+//! token endpoint during a renewal. Whatever the token endpoint answers
+//! (well-formed token responses with any `expires_in` included), a request
+//! renews the token at most once: never in a loop until its deadline.
 #![no_main]
 
-use std::time::SystemTime;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::time::{Duration, SystemTime};
 
 use arbitrary::Arbitrary;
 use libfuzzer_sys::fuzz_target;
@@ -24,6 +27,9 @@ struct Input {
     text: String,
     status: u16,
     body: Vec<u8>,
+    /// Answer a well-formed token response with this lifetime instead of
+    /// `body`: raw bytes would almost never be one.
+    token_lifetime: Option<Option<u64>>,
 }
 
 const ID: &str = "5b11f4ce-a62d-471e-81fc-a69a8278c7da";
@@ -39,9 +45,12 @@ fn allowed(s: &str) -> String {
         .collect()
 }
 
-/// The token endpoint answers with the fuzzed response; the web service
-/// with an empty success.
-struct TokenEndpoint<'a>(&'a Input);
+/// The token endpoint answers with the fuzzed response, and counts the
+/// renewals; the web service answers with an empty success.
+struct TokenEndpoint<'a> {
+    input: &'a Input,
+    renewals: &'a AtomicUsize,
+}
 
 impl BlockingTransport for TokenEndpoint<'_> {
     fn send(
@@ -51,12 +60,18 @@ impl BlockingTransport for TokenEndpoint<'_> {
         _: usize,
     ) -> Result<RawResponse, TransportError> {
         if req.url.contains("/oauth2/token") {
+            self.renewals.fetch_add(1, Ordering::Relaxed);
             let headers: Headers = [("content-type", "application/json")].into_iter().collect();
-            Ok(RawResponse::new(
-                self.0.status,
-                headers,
-                self.0.body.clone(),
-            ))
+            let body = match self.input.token_lifetime {
+                Some(lifetime) => {
+                    let expires_in =
+                        lifetime.map_or(String::new(), |s| format!(r#","expires_in":{s}"#));
+                    format!(r#"{{"access_token":"meba_a2","token_type":"Bearer"{expires_in}}}"#)
+                        .into_bytes()
+                }
+                None => self.input.body.clone(),
+            };
+            Ok(RawResponse::new(self.input.status, headers, body))
         } else {
             Ok(RawResponse::new(200, Headers::new(), Vec::new()))
         }
@@ -98,6 +113,7 @@ fuzz_target!(|input: Input| {
     let tokens = OAuthTokens::new(SecretString::new("meba_a"), SecretString::new("meba_r"))
         .with_expiry(SystemTime::UNIX_EPOCH);
     let token = RefreshingToken::new("client", SecretString::new("secret"), tokens, |_| {});
+    let renewals = AtomicUsize::new(0);
     let client = musicbrainz_api::ClientBuilder::blocking()
         .user_agent(
             UserAgent::new("Fuzz", "1.0", Contact::email("fuzz@example.org")).expect("valid"),
@@ -105,8 +121,21 @@ fuzz_target!(|input: Input| {
         .throttle(Throttle::disabled())
         .i_have_permission_to_exceed_rate_limit()
         .refreshing_token(token)
-        .transport(TokenEndpoint(&input))
+        // Short: a renewal loop would otherwise last the default 120 s.
+        .deadline(Duration::from_secs(2))
+        .transport(TokenEndpoint {
+            input: &input,
+            renewals: &renewals,
+        })
         .build()
         .expect("valid settings");
-    let _ = client.submit(&TagVotes::new().upvote(artist, ["rock"]));
+    for call in 1..=2 {
+        let _ = client.submit(&TagVotes::new().upvote(artist, ["rock"]));
+        let done = renewals.load(Ordering::Relaxed);
+        assert!(
+            done <= call,
+            "{done} renewals after {call} requests: {:?}",
+            input.token_lifetime
+        );
+    }
 });
