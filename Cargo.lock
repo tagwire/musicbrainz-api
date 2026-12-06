@@ -903,7 +903,7 @@ dependencies = [
 
 [[package]]
 name = "musicbrainz-api"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "criterion",
  "flate2",
@@ -930,7 +930,7 @@ dependencies = [
 
 [[package]]
 name = "musicbrainz-api-reqwest"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "musicbrainz-api",
  "reqwest",
@@ -939,7 +939,7 @@ dependencies = [
 
 [[package]]
 name = "musicbrainz-api-ureq"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "musicbrainz-api",
  "ureq",

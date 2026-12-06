@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-06
+
+With `musicbrainz-api-ureq` and `musicbrainz-api-reqwest` 0.2.2.
+
+One fix can make `build()` fail where it used to succeed: a
+`RefreshingToken` on a server other than musicbrainz.org now needs
+`token_url(…)` for tokens without the `meba_` prefix too (see below).
+Zero timeouts, also refused now, never worked.
+
 ### Fixed
 
 - `oauth`: a token renewal is no longer cut short by the deadline of the
@@ -447,7 +456,8 @@ First published version.
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
 
-[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/tagwire/musicbrainz-api/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/tagwire/musicbrainz-api/compare/v0.4.1...v0.4.2
