@@ -129,8 +129,8 @@ impl Call {
         }
     }
 
-    #[cfg(test)]
-    fn with_seed(mut self, seed: u64) -> Self {
+    #[cfg(any(test, fuzzing))]
+    pub(crate) fn with_seed(mut self, seed: u64) -> Self {
         self.rng = seed | 1;
         self
     }

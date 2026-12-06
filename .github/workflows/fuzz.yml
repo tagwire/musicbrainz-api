@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [decode_json, responses, text_parsers, headers, lucene, submit_oauth]
+        target: [decode_json, responses, text_parsers, headers, lucene, submit_oauth, call]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

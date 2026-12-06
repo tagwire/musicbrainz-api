@@ -62,3 +62,10 @@ bench = false
 
 [lints.rust]
 unsafe_code = "forbid"
+
+[[bin]]
+name = "call"
+path = "fuzz_targets/call.rs"
+test = false
+doc = false
+bench = false
