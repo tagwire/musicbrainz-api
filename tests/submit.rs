@@ -131,6 +131,8 @@ fn nothing_is_sent_without_a_token() {
     let c = musicbrainz_api_ureq::builder()
         .user_agent(UserAgent::new("Tagger", "2.1", Contact::email("test@example.org")).unwrap())
         .throttle(Throttle::isolated())
+        // Isolated from the other tests: needs the opt-in on musicbrainz.org.
+        .i_have_permission_to_exceed_rate_limit()
         .transport(t)
         .build()
         .unwrap();

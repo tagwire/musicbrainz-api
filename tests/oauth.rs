@@ -77,6 +77,8 @@ fn a_rejected_token_is_renewed_on_the_metabrainz_test_server() {
         .user_agent(user_agent())
         .base_url(BaseUrl::parse("https://test.musicbrainz.org").unwrap())
         .throttle(Throttle::isolated())
+        // Isolated from the other tests: needs the opt-in on musicbrainz.org.
+        .i_have_permission_to_exceed_rate_limit()
         .refreshing_token(token(saved))
         .transport(t)
         .build()
