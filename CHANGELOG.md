@@ -6,10 +6,21 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-One fix can make `build()` fail where it used to succeed: see
-`Throttle::isolated()` below.
+Two fixes can make `build()` or `UserAgent::new` fail where they used to
+succeed: see `Throttle::isolated()` and the User-Agent below.
 
 ### Fixed
+
+- `musicbrainz.org` and `beta.musicbrainz.org` share one rate limiter
+  (and, with `cross-process`, the slot file of musicbrainz.org). MusicBrainz
+  limits the rate per IP address; with a limiter each, a process using both
+  servers could send twice the allowed rate. `test.musicbrainz.org` and
+  mirrors keep their own limiter.
+- `UserAgent::new` refuses characters outside visible ASCII in the name,
+  the version and the contact, saying why. They used to be accepted, and
+  then every request failed with an obscure transport error (an HTTP
+  header holds ASCII only). Transliterate the name; write an
+  internationalised domain in its `xn--` form.
 
 - `Throttle::isolated()` on musicbrainz.org now requires
   `i_have_permission_to_exceed_rate_limit()`, like disabling or loosening

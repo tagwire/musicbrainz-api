@@ -53,7 +53,10 @@ impl UserAgent {
     ///
     /// [`ConfigError::InvalidUserAgent`] if the name or version is empty or
     /// contains whitespace, `/` or parentheses, or if the contact is not a
-    /// plausible e-mail address or `http(s)` URL.
+    /// plausible e-mail address or `http(s)` URL. The header is ASCII:
+    /// any other character is refused here, rather than failing every
+    /// request later (transliterate the name; write an internationalised
+    /// domain in its `xn--` form).
     pub fn new(name: &str, version: &str, contact: Contact) -> Result<Self, ConfigError> {
         check_token("application name", name)?;
         check_token("application version", version)?;
@@ -68,10 +71,10 @@ impl UserAgent {
         };
         if !plausible
             || c.chars()
-                .any(|ch| ch.is_whitespace() || ch.is_control() || "()".contains(ch))
+                .any(|ch| !ch.is_ascii_graphic() || "()".contains(ch))
         {
             return Err(ConfigError::InvalidUserAgent {
-                reason: format!("invalid contact `{c}`"),
+                reason: format!("invalid contact `{c}`{}", ascii_hint(&c)),
             });
         }
         Ok(Self {
@@ -109,17 +112,29 @@ impl UserAgent {
     }
 }
 
+/// Visible ASCII only: an HTTP client refuses any other character in a
+/// header value, and the request would fail at send time with an obscure
+/// transport error.
 fn check_token(what: &str, value: &str) -> Result<(), ConfigError> {
     let bad = value.is_empty()
         || value
             .chars()
-            .any(|c| c.is_whitespace() || c.is_control() || "/()".contains(c));
+            .any(|c| !c.is_ascii_graphic() || "/()".contains(c));
     if bad {
         Err(ConfigError::InvalidUserAgent {
-            reason: format!("invalid {what} `{value}`"),
+            reason: format!("invalid {what} `{value}`{}", ascii_hint(value)),
         })
     } else {
         Ok(())
+    }
+}
+
+/// Says why, when the culprit is a character outside ASCII.
+fn ascii_hint(value: &str) -> &'static str {
+    if value.is_ascii() {
+        ""
+    } else {
+        " (an HTTP header holds ASCII only)"
     }
 }
 
@@ -161,5 +176,25 @@ mod tests {
         ] {
             assert!(UserAgent::new(n, v, c).is_err(), "{n} {v}");
         }
+    }
+
+    /// Characters outside ASCII cannot go into the header: refused at
+    /// once, saying why, instead of failing every request later.
+    #[test]
+    fn non_ascii_is_refused_with_its_reason() {
+        for (n, v, c) in [
+            ("Écoute", "1.0", Contact::email("me@example.org")),
+            ("App", "1.0-β", Contact::email("me@example.org")),
+            ("App", "1.0", Contact::email("é@example.org")),
+            ("App", "1.0", Contact::url("https://exemple.fr/écoute")),
+        ] {
+            let err = UserAgent::new(n, v, c).unwrap_err().to_string();
+            assert!(err.contains("ASCII only"), "{err}");
+        }
+        // A control character: refused too.
+        let del = UserAgent::new("App", "1.0", Contact::email("me@example.org\u{7f}"));
+        assert!(del.is_err());
+        // The ASCII form of an internationalised domain is fine.
+        assert!(UserAgent::new("App", "1.0", Contact::email("me@xn--exemple-9ua.fr")).is_ok());
     }
 }

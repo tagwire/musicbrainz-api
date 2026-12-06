@@ -150,6 +150,8 @@ pub(crate) enum ThrottleScope {
 /// The limiter belongs to the **process**, not to the client: every client
 /// of a host shares it by default, whether blocking or async. A rate-limit
 /// response received by one of them slows all the others down.
+/// `musicbrainz.org` and `beta.musicbrainz.org` count as one host: the
+/// operators limit the rate per IP address, so both share one limiter.
 ///
 /// # Behaviour
 ///
