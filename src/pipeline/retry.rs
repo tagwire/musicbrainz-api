@@ -194,6 +194,57 @@ mod tests {
         );
     }
 
+    /// Every month of an HTTP date (the weekday is not checked); anything
+    /// else is no date.
+    #[test]
+    fn http_dates_of_every_month() {
+        let months = [
+            ("Jan", 788_918_400),
+            ("Feb", 791_596_800),
+            ("Mar", 794_016_000),
+            ("Apr", 796_694_400),
+            ("May", 799_286_400),
+            ("Jun", 801_964_800),
+            ("Jul", 804_556_800),
+            ("Aug", 807_235_200),
+            ("Sep", 809_913_600),
+            ("Oct", 812_505_600),
+            ("Nov", 815_184_000),
+            ("Dec", 817_776_000),
+        ];
+        for (month, secs) in months {
+            let date = format!("Wed, 01 {month} 1995 00:00:00 GMT");
+            assert_eq!(
+                parse_retry_after(&date, UNIX_EPOCH),
+                Some(Duration::from_secs(secs)),
+                "{date}"
+            );
+        }
+        for bad in [
+            "Wed, 01 Foo 1995 00:00:00 GMT",
+            "Wed, 01 jan 1995 00:00:00 GMT",
+            "Wed, 01 Jan 1995 00:00 GMT",
+            "Wed, 01 Jan",
+        ] {
+            assert_eq!(parse_retry_after(bad, UNIX_EPOCH), None, "{bad}");
+        }
+    }
+
+    #[test]
+    fn policy_settings_read_back() {
+        let p = RetryPolicy::default()
+            .with_max_attempts(0)
+            .with_max_retry_after(Duration::from_secs(5))
+            .with_backoff(Duration::from_millis(100), Duration::from_secs(2));
+        assert_eq!(p.max_attempts(), 1, "at least one attempt");
+        assert_eq!(p.max_retry_after(), Duration::from_secs(5));
+        assert_eq!(
+            p.backoff(),
+            (Duration::from_millis(100), Duration::from_secs(2))
+        );
+        assert_eq!(p.backoff_ceiling(10), Duration::from_secs(2));
+    }
+
     #[test]
     fn backoff_ceiling_grows_then_caps() {
         let p = RetryPolicy::default();
