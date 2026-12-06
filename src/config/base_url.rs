@@ -124,7 +124,22 @@ impl BaseUrl {
     }
 
     /// Scheme, host and port: the key of the shared rate limiter.
+    ///
+    /// The production servers of MusicBrainz (`musicbrainz.org` and
+    /// `beta.musicbrainz.org`, whatever the scheme or port) share one key:
+    /// the operators limit the rate per source IP address, and do not say
+    /// that the beta server has a budget of its own. Both are spaced as one
+    /// host, so that a process using both never sends twice the rate. The
+    /// key is that of `https://musicbrainz.org`, unchanged, so that its
+    /// cross-process slot file stays the one older versions use.
+    /// `test.musicbrainz.org` is a separate server and keeps its own key.
     pub(crate) fn host_key(&self) -> String {
+        if matches!(
+            self.host.as_str(),
+            "musicbrainz.org" | "beta.musicbrainz.org"
+        ) {
+            return "https://musicbrainz.org:443".to_owned();
+        }
         let scheme = if self.https { "https" } else { "http" };
         let port = self.port.unwrap_or(if self.https { 443 } else { 80 });
         format!("{scheme}://{}:{port}", self.host)
@@ -192,6 +207,29 @@ mod tests {
         assert_eq!(dotted.host_key(), BaseUrl::musicbrainz().host_key());
         let dotted = BaseUrl::parse("https://beta.musicbrainz.org.:443/mb").unwrap();
         assert_eq!(dotted.to_string(), "https://beta.musicbrainz.org/mb");
+    }
+
+    /// The production servers share one rate limiter (one budget per IP
+    /// address), with the key older versions use for musicbrainz.org; the
+    /// test server and mirrors keep their own.
+    #[test]
+    fn production_servers_share_one_limiter_key() {
+        let key = |u: &str| BaseUrl::parse(u).unwrap().host_key();
+        let production = BaseUrl::musicbrainz().host_key();
+        assert_eq!(production, "https://musicbrainz.org:443");
+        for u in [
+            "https://beta.musicbrainz.org",
+            "https://Beta.MusicBrainz.org./ws",
+            "http://musicbrainz.org",
+            "https://musicbrainz.org:8443",
+        ] {
+            assert_eq!(key(u), production, "{u}");
+        }
+        assert_eq!(
+            key("https://test.musicbrainz.org"),
+            "https://test.musicbrainz.org:443"
+        );
+        assert_eq!(key("https://mb.example"), "https://mb.example:443");
     }
 
     #[test]

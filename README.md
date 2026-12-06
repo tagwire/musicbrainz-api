@@ -21,7 +21,8 @@ affiliated with the MetaBrainz Foundation.
 - **Reliable rate limiting.** MusicBrainz allows about one request per second
   *per IP*, and answers every request of an IP with `503` beyond that. This
   crate shares one limiter per host across the whole process (every client,
-  blocking or async, every clone, every thread), spaces requests by 1.1 s
+  blocking or async, every clone, every thread; `musicbrainz.org` and
+  `beta.musicbrainz.org` count as one host), spaces requests by 1.1 s
   without bursts, routes retries through the limiter, and slows down
   automatically when the server answers `503`.
 - **I/O-free core.** Request building, retries, rate limiting and parsing are
