@@ -903,7 +903,7 @@ dependencies = [
 
 [[package]]
 name = "musicbrainz-api"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "criterion",
  "flate2",
