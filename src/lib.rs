@@ -163,7 +163,11 @@ pub mod __fuzz {
     /// over, every request gets a `200`. `None` if the call has not
     /// finished after `max_steps` steps.
     #[must_use]
-    pub fn drive_call(plan: &CallPlan, answers: Vec<Answer>, max_steps: usize) -> Option<CallTrace> {
+    pub fn drive_call(
+        plan: &CallPlan,
+        answers: Vec<Answer>,
+        max_steps: usize,
+    ) -> Option<CallTrace> {
         use crate::config::{Settings, Throttle};
         use crate::pipeline::{Call, Clock, Event, RetryPolicy, Shared, Step};
         use crate::transport::{
@@ -211,9 +215,10 @@ pub mod __fuzz {
                             latency,
                             Event::Response(RawResponse::new(status, headers, Vec::new())),
                         ),
-                        Some(Answer::Failure { kind, latency }) => {
-                            (latency, Event::TransportError(TransportError::new(kind, None)))
-                        }
+                        Some(Answer::Failure { kind, latency }) => (
+                            latency,
+                            Event::TransportError(TransportError::new(kind, None)),
+                        ),
                         None => (
                             Duration::ZERO,
                             Event::Response(RawResponse::new(200, Headers::new(), Vec::new())),
