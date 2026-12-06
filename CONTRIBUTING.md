@@ -47,6 +47,8 @@ CI (`.github/workflows/ci.yml`) runs more than that:
 | `package` | The packages contain the right files and build |
 | `semver` | `cargo semver-checks` of the three published crates against their last release |
 | `docs` | rustdoc with `-D warnings` on a dated nightly (as docs.rs) |
+| `coverage` | Line coverage of the tests, in the run's summary (a report: no threshold) |
+| `unused-deps` | No manifest declares a dependency it does not use (`cargo machete`) |
 | `fuzz-check` | The fuzz crate builds and passes clippy |
 | `deny` | Licences, advisories, sources (`deny.toml`); advisories of the fuzz crate |
 

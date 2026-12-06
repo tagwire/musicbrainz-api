@@ -233,6 +233,48 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings --cfg docsrs
 
+  # Report only, no threshold: the line coverage of the tests, in the
+  # run's summary.
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+          components: llvm-tools-preview
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-llvm-cov
+      - name: Coverage of the published crates
+        run: |
+          cargo llvm-cov --workspace --exclude xtask --all-features --summary-only > coverage.txt
+          {
+            echo '## Test coverage'
+            echo
+            echo '```text'
+            cat coverage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          tail -n 1 coverage.txt
+
+  # Dependencies declared but never used, in every manifest (fuzz included).
+  unused-deps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-machete
+      - run: cargo machete
+
   # The fuzz crate is outside the workspace (built by `cargo fuzz` on
   # nightly); this keeps it compiling and clean. The runs are weekly.
   fuzz-check:
