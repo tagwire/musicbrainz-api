@@ -3,7 +3,7 @@
 //! `cargo xtask record [--only <substring>] [--missing]` records the
 //! fixtures listed in
 //! `tests/fixtures/manifest.toml` from musicbrainz.org, through the crate's
-//! own rate limiter (1 request / 1.1 s), with the project's User-Agent
+//! own rate limiter (1 request / 2 s), with the project's User-Agent
 //! ([`project::user_agent`]).
 //!
 //! `cargo xtask oauth-login [--provider metabrainz|musicbrainz] [--out <file>]`
@@ -18,6 +18,7 @@
 mod oauth_login;
 mod project;
 mod schema;
+mod stress;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -228,6 +229,7 @@ const USAGE: &str = "usage: cargo xtask record [--only <substring>] [--missing] 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let result = match args.first().map(String::as_str) {
+        Some("stress") => stress::run(&args[1..]).map_err(|e| e.to_string()),
         Some("record") => {
             let mut only = None;
             let mut missing = false;

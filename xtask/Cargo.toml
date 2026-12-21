@@ -5,6 +5,8 @@ edition = "2024"
 publish = false
 
 [dependencies]
+tokio = { version = "1.40", features = ["rt", "test-util", "time", "sync"] }
+musicbrainz-api-reqwest = { path = "../musicbrainz-api-reqwest" }
 musicbrainz-api = { path = ".." }
 musicbrainz-api-ureq = { path = "../musicbrainz-api-ureq" }
 percent-encoding = "2.3"

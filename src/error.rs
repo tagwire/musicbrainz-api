@@ -274,6 +274,9 @@ fn rate_limited_message(
     scope: RateLimitScope,
 ) -> &'static str {
     match (saturated, scope) {
+        (false, RateLimitScope::UserAgent) => {
+            "rate limited: this User-Agent is suspended; check the application identity"
+        }
         (false, _) if cause == RateLimitCause::NoSlotBeforeDeadline => {
             "rate limited: the next request slot comes after the deadline"
         }

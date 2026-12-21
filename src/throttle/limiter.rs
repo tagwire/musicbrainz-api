@@ -3,6 +3,7 @@
 //! Pure logic: every method takes the current instant as a parameter, so the
 //! limiter is fully testable with a simulated clock.
 
+use super::RateLimitScope;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant, SystemTime};
@@ -51,7 +52,7 @@ impl LimiterConfig {
 impl Default for LimiterConfig {
     fn default() -> Self {
         Self {
-            base_interval: Duration::from_millis(1100),
+            base_interval: super::DEFAULT_INTERVAL,
             max_interval: Duration::from_secs(8),
             recover_after: 10,
             recover_quiet: Duration::from_secs(15),
@@ -156,6 +157,12 @@ struct State {
     /// Earliest next slot set by a slowdown or a deferral: given-back slots
     /// never bring the next slot before it.
     floor: Option<Instant>,
+    // A server-wide pause must not inflate the IP interval.
+    global: Option<(Instant, Duration)>,
+    last_global: Option<Instant>,
+    search_until: Option<Instant>,
+    agents: Vec<(Option<String>, Instant)>,
+    ip_until: Option<Instant>,
     /// Slots handed out while saturated, spaced for probes. After the
     /// saturation ends, new slots are placed between them, never closer
     /// than one interval to any of them.
@@ -219,6 +226,11 @@ pub(crate) struct Reservation {
 }
 
 impl Reservation {
+    /// A refusal or deferral can invalidate an already queued slot.
+    pub(crate) fn deferred(&self, now: Instant) -> bool {
+        self.limiter.lock().floor.is_some_and(|floor| now < floor)
+    }
+
     /// Time to wait before sending.
     pub(crate) const fn wait(&self) -> Duration {
         self.wait
@@ -279,6 +291,11 @@ impl Limiter {
                 returned: Vec::new(),
                 pinned: Vec::new(),
                 floor: None,
+                global: None,
+                last_global: None,
+                search_until: None,
+                agents: Vec::new(),
+                ip_until: None,
                 demands: Vec::new(),
                 next_demand: 0,
             }),
@@ -357,6 +374,7 @@ impl Limiter {
     ) -> Reserved {
         let (local, spacing, taken, pinned) = {
             let mut st = self.lock();
+            st.expire_global(now);
             // Given-back slots already in the past cannot end the queue any more.
             st.returned.retain(|(_, next)| *next > now);
             let interval = st.interval;
@@ -476,12 +494,60 @@ impl Limiter {
         st.floor = Some(st.floor.map_or(earliest, |f| f.max(earliest)));
     }
 
+    /// Scope-specific pauses do not take a host slot.
+    pub(crate) fn paused(
+        &self,
+        now: Instant,
+        search: bool,
+        agent: Option<&str>,
+    ) -> Option<(RateLimitScope, Duration)> {
+        let st = self.lock();
+        if let Some((_, end)) = st
+            .agents
+            .iter()
+            .find(|(ua, end)| ua.as_deref() == agent && *end > now)
+        {
+            return Some((
+                RateLimitScope::UserAgent,
+                end.saturating_duration_since(now),
+            ));
+        }
+        st.search_until
+            .filter(|end| search && *end > now)
+            .map(|end| (RateLimitScope::Search, end.saturating_duration_since(now)))
+    }
+
     /// Applies a policy decision.
     pub(crate) fn record(&self, adjust: Adjust, now: Instant) -> Transition {
+        self.record_scoped(adjust, now, RateLimitScope::Unknown, None)
+    }
+
+    pub(crate) fn record_scoped(
+        &self,
+        adjust: Adjust,
+        now: Instant,
+        scope: RateLimitScope,
+        agent: Option<&str>,
+    ) -> Transition {
         let mut st = self.lock();
+        // A late response from an earlier slot cannot cancel a pause.
+        if let (Adjust::Success, Some((until, _))) = (adjust, st.global) {
+            if now < until {
+                return Transition::Unchanged;
+            }
+            st.global = None;
+            st.last_global = None;
+        }
         match adjust {
             Adjust::SlowDown { min_wait } => {
                 st.rate_limited_total = st.rate_limited_total.saturating_add(1);
+                if scope == RateLimitScope::Global {
+                    return st.pause_global(now, min_wait.unwrap_or_default());
+                }
+                let Some(min_wait) = st.host_delay(now, scope, agent, min_wait.unwrap_or_default())
+                else {
+                    return Transition::Unchanged;
+                };
                 st.success_streak = 0;
                 st.last_change_at = Some(now);
                 let was_at_cap = st.interval >= st.config.max_interval;
@@ -529,7 +595,7 @@ impl Limiter {
                     }
                 };
                 // Nobody sends before one full (new) spacing, nor before Retry-After.
-                let earliest = add(now, st.spacing().max(min_wait.unwrap_or(Duration::ZERO)));
+                let earliest = add(now, st.spacing().max(min_wait));
                 st.next_slot = Some(st.next_slot.map_or(earliest, |next| next.max(earliest)));
                 st.floor = Some(st.floor.map_or(earliest, |f| f.max(earliest)));
                 transition
@@ -549,30 +615,7 @@ impl Limiter {
                 st.floor = st.floor.map(|f| f.min(resume));
                 Transition::Desaturated
             }
-            Adjust::Success => {
-                st.at_cap_streak = 0;
-                if st.interval <= st.config.base_interval {
-                    st.success_streak = 0;
-                    return Transition::Unchanged;
-                }
-                st.success_streak = st.success_streak.saturating_add(1);
-                let quiet = st
-                    .last_change_at
-                    .is_some_and(|at| now.saturating_duration_since(at) >= st.config.recover_quiet);
-                if st.success_streak < st.config.recover_after && !quiet {
-                    return Transition::Unchanged;
-                }
-                st.success_streak = 0;
-                st.last_change_at = Some(now);
-                st.interval = st
-                    .interval
-                    .checked_div(2)
-                    .unwrap_or(st.interval)
-                    .max(st.config.base_interval);
-                Transition::Recovered {
-                    new_interval: st.interval,
-                }
-            }
+            Adjust::Success => st.recover(now),
         }
     }
 
@@ -580,10 +623,12 @@ impl Limiter {
         let st = self.lock();
         ThrottleStats {
             queued: self.queued.load(Ordering::Relaxed),
-            interval: st.spacing(),
+            interval: st
+                .global
+                .map_or(st.spacing(), |(_, gap)| gap.max(st.spacing())),
             mode: if st.probe.is_some() {
                 ThrottleMode::Saturated
-            } else if st.interval > st.config.base_interval {
+            } else if st.global.is_some() || st.interval > st.config.base_interval {
                 ThrottleMode::Slowed
             } else {
                 ThrottleMode::Nominal
@@ -595,6 +640,108 @@ impl Limiter {
 }
 
 impl State {
+    fn recover(&mut self, now: Instant) -> Transition {
+        self.at_cap_streak = 0;
+        if self.interval <= self.config.base_interval {
+            self.success_streak = 0;
+            return Transition::Unchanged;
+        }
+        self.success_streak = self.success_streak.saturating_add(1);
+        let quiet = self
+            .last_change_at
+            .is_some_and(|at| now.saturating_duration_since(at) >= self.config.recover_quiet);
+        if self.ip_until.is_some_and(|end| now < end)
+            || (self.success_streak < self.config.recover_after && !quiet)
+        {
+            return Transition::Unchanged;
+        }
+        self.success_streak = 0;
+        self.last_change_at = Some(now);
+        self.interval = self
+            .interval
+            .checked_div(2)
+            .unwrap_or(self.interval)
+            .max(self.config.base_interval);
+        Transition::Recovered {
+            new_interval: self.interval,
+        }
+    }
+
+    // Forget the escalation after five quiet minutes. Preserve the reservation
+    // floor, including any longer explicit server delay.
+    fn expire_global(&mut self, now: Instant) {
+        if self
+            .last_global
+            .is_some_and(|last| now.saturating_duration_since(last) >= Duration::from_secs(300))
+        {
+            self.global = None;
+            self.last_global = None;
+        }
+    }
+
+    fn pause_global(&mut self, now: Instant, retry_after: Duration) -> Transition {
+        self.expire_global(now);
+        self.last_global = Some(now);
+        // Count one step per probe, even if several in-flight requests fail.
+        let seconds = match self.global {
+            Some((until, gap)) if now < until => gap.as_secs(),
+            None => 2,
+            Some((_, gap)) => match gap.as_secs() {
+                2 => 4,
+                4 => 8,
+                8 => 15,
+                15 => 30,
+                _ => 60,
+            },
+        };
+        let gap = Duration::from_secs(seconds);
+        let delay = gap.max(self.spacing());
+        let end = add(now, delay.max(retry_after));
+        let end = self.global.map_or(end, |(until, _)| end.max(until));
+        self.global = Some((end, gap));
+        self.floor = Some(self.floor.map_or(end, |old| old.max(end)));
+        self.next_slot = Some(self.next_slot.map_or(end, |old| old.max(end)));
+        Transition::SlowedDown {
+            new_interval: delay,
+        }
+    }
+
+    /// Apply a targeted suspension, or return the delay for a host-wide slowdown.
+    fn host_delay(
+        &mut self,
+        now: Instant,
+        scope: RateLimitScope,
+        agent: Option<&str>,
+        wait: Duration,
+    ) -> Option<Duration> {
+        match scope {
+            RateLimitScope::Search => {
+                let end = add(now, wait.max(Duration::from_secs(30)));
+                self.search_until = Some(self.search_until.map_or(end, |old| old.max(end)));
+                None
+            }
+            RateLimitScope::UserAgent => {
+                let mut end = add(now, wait.max(Duration::from_secs(300)));
+                self.agents.retain(|(ua, until)| {
+                    if ua.as_deref() == agent {
+                        end = end.max(*until);
+                        false
+                    } else {
+                        *until > now
+                    }
+                });
+                self.agents.push((agent.map(str::to_owned), end));
+                None
+            }
+            RateLimitScope::Global => None, // Handled by pause_global.
+            RateLimitScope::Ip => {
+                self.ip_until = Some(add(now, Duration::from_secs(60)));
+                Some(wait)
+            }
+            RateLimitScope::Unknown => Some(wait),
+        }
+    }
+
     /// Applies the strictest configuration of the live demands. Without any
     /// demand left, the last configuration stays until the next client.
     ///
@@ -680,10 +827,40 @@ mod tests {
     )]
     use super::*;
 
-    const BASE: Duration = Duration::from_millis(1100);
+    const BASE: Duration = Duration::from_secs(2);
 
     fn ms(n: u64) -> Duration {
         Duration::from_millis(n)
+    }
+
+    #[test]
+    fn five_quiet_minutes_reset_global_backoff_but_not_retry_after() {
+        let start = Instant::now();
+        for (elapsed, expected) in [(299, 8), (300, 2)] {
+            let l = Limiter::new(LimiterConfig::default());
+            for t in [0, 2, 2 + elapsed] {
+                l.record_scoped(
+                    Adjust::SlowDown { min_wait: None },
+                    start + Duration::from_secs(t),
+                    RateLimitScope::Global,
+                    None,
+                );
+            }
+            assert_eq!(l.stats().interval, Duration::from_secs(expected));
+        }
+        let l = Limiter::new(LimiterConfig::default());
+        l.record_scoped(
+            Adjust::SlowDown {
+                min_wait: Some(Duration::from_secs(400)),
+            },
+            start,
+            RateLimitScope::Global,
+            None,
+        );
+        assert_eq!(
+            l.reserve(start + Duration::from_secs(300)).wait(),
+            Duration::from_secs(100)
+        );
     }
 
     #[test]
@@ -709,14 +886,14 @@ mod tests {
         let l = Limiter::new(LimiterConfig::default());
         let t0 = Instant::now();
         let mut intervals = vec![];
-        for _ in 0..4 {
+        for _ in 0..3 {
             if let Transition::SlowedDown { new_interval } =
                 l.record(Adjust::SlowDown { min_wait: None }, t0)
             {
                 intervals.push(new_interval);
             }
         }
-        assert_eq!(intervals, vec![ms(2200), ms(4400), ms(8000), ms(8000)]);
+        assert_eq!(intervals, vec![ms(4000), ms(8000), ms(8000)]);
         l.record(
             Adjust::SlowDown {
                 min_wait: Some(Duration::from_secs(30)),
@@ -726,7 +903,7 @@ mod tests {
         assert_eq!(l.reserve(t0).wait(), Duration::from_secs(30));
         let s = l.stats();
         assert_eq!(s.mode, ThrottleMode::Slowed);
-        assert_eq!(s.rate_limited_total, 5);
+        assert_eq!(s.rate_limited_total, 4);
     }
 
     fn slow_down(l: &Limiter, now: Instant) -> Transition {
@@ -738,8 +915,8 @@ mod tests {
     fn saturation_after_three_refusals_at_the_cap() {
         let l = Limiter::new(LimiterConfig::default());
         let t0 = Instant::now();
-        for _ in 0..3 {
-            slow_down(&l, t0); // 2.2 s, 4.4 s, 8 s: reaching the cap
+        for _ in 0..2 {
+            slow_down(&l, t0); // 4 s, 8 s: reaching the cap
         }
         assert_eq!(
             slow_down(&l, t0),
@@ -864,7 +1041,7 @@ mod tests {
                 steps.push(new_interval);
             }
         }
-        assert_eq!(steps, vec![ms(4000), ms(2000), BASE]);
+        assert_eq!(steps, vec![ms(4000), BASE]);
         assert!(now - start <= Duration::from_secs(60), "{:?}", now - start);
     }
 
@@ -880,12 +1057,12 @@ mod tests {
         for _ in 0..9 {
             assert_eq!(l.record(Adjust::Success, t0), Transition::Unchanged);
         }
-        assert_eq!(l.stats().interval, ms(4400));
+        assert_eq!(l.stats().interval, ms(8000));
         // Exactly the 10th consecutive success halves the interval.
         assert_eq!(
             l.record(Adjust::Success, t0),
             Transition::Recovered {
-                new_interval: ms(2200)
+                new_interval: ms(4000)
             }
         );
     }
@@ -1194,7 +1371,7 @@ mod tests {
             drop(r);
         }
         // The next request only waits for the one actually sent.
-        assert_eq!(l.reserve(t0 + ms(1_000)).wait(), ms(100));
+        assert_eq!(l.reserve(t0 + ms(1_000)).wait(), ms(1000));
         assert_eq!(l.stats().queued, 0);
     }
 
@@ -1332,7 +1509,7 @@ mod tests {
         assert_eq!(l.stats().interval, Duration::from_secs(10));
         assert_eq!(l.stats().mode, ThrottleMode::Nominal);
         drop(slow);
-        // It was nominal at 10 s: it is nominal at 1.1 s now.
+        // It was nominal at 10 s: it is nominal at 2 s now.
         assert_eq!(l.stats().interval, BASE);
         let slow = l.join(LimiterConfig {
             base_interval: Duration::from_secs(5),
@@ -1375,7 +1552,7 @@ mod tests {
             }
             sends.sort_unstable();
             let w = ms(window_ms);
-            let bound = usize::try_from(window_ms.div_ceil(1100)).unwrap() + 1;
+            let bound = usize::try_from(window_ms.div_ceil(2000)).unwrap() + 1;
             for (i, start) in sends.iter().enumerate() {
                 let in_window = sends[i..].iter().take_while(|t| **t - *start < w).count();
                 proptest::prop_assert!(in_window <= bound, "{} > {}", in_window, bound);
@@ -1442,7 +1619,7 @@ mod tests {
             settle(&mut pending, t0 + Duration::from_secs(1_000_000), &mut sends, 0);
             sends.sort_unstable();
             let w = ms(window_ms);
-            let bound = usize::try_from(window_ms.div_ceil(1100)).unwrap() + 1;
+            let bound = usize::try_from(window_ms.div_ceil(2000)).unwrap() + 1;
             for (i, start) in sends.iter().enumerate() {
                 let in_window = sends[i..].iter().take_while(|t| **t - *start < w).count();
                 proptest::prop_assert!(in_window <= bound, "{} > {}", in_window, bound);

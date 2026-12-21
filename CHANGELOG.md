@@ -6,6 +6,31 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.6] - 2026-12-21
+
+### Changed
+
+- The default interval is now two seconds, up from 1.1 seconds. Explicit
+  intervals still work. At the new default, long queues can exhaust a
+  request deadline sooner. Measure the effect on your workload.
+- Global refusals pause the host for 2, 4, 8, 15, 30 and then 60 seconds,
+  subject to longer server delays. Five quiet minutes reset escalation.
+  IP refusals delay recovery. Search and User-Agent suspensions apply
+  only to the affected requests or identity.
+
+### Fixed
+
+- A queued request checks for new deferrals and deadline expiry before
+  sending. A longer global Retry-After also protects subsequent calls.
+
+### Added
+
+- Optional pipeline tracing separates waiting from transport time.
+- The repository includes offline, loopback and opt-in live calibration
+  commands with per-attempt logs and comparative reports.
+
+The transport crates are unchanged.
+
 ## [0.5.5] - 2026-12-06
 
 The transport crates are unchanged (`musicbrainz-api-ureq` 0.2.2,
@@ -538,7 +563,8 @@ First published version.
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
 
-[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.5...HEAD
+[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.6...HEAD
+[0.5.6]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.5...v0.5.6
 [0.5.5]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.4...v0.5.5
 [0.5.4]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.2...v0.5.3
