@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>MusicBrainz · Campaigns</title>
+<style>body{font:16px system-ui;color:#17283f;margin:4%;background:#fafbfd}table{border-collapse:collapse;width:100%}td,th{padding:9px;text-align:right;border-bottom:1px solid #ccd}tr:hover,.active{background:#dceeff;cursor:pointer}canvas{width:100%;background:white}select{font:inherit}pre{columns:2}</style>
+<h1>MusicBrainz · Campaigns</h1>
+<table id="runs"></table>
+<h2>Selected run</h2>
+<select id="metric"><option>Interval (ms)</option><option>Latency (ms)</option><option>HTTP (ms)</option><option>Queued</option><option>Refusals</option><option>Outside HTTP (ms)</option><option>Saturation</option><option>Successes per minute</option><option>Latency distribution</option></select>
+<span id="label"></span>
+<canvas id="chart" width="1400" height="300"></canvas>
+<p>HTTP success counts 2xx responses among received responses. Application success counts completed successes among all logical calls. Time increases from left to right. Red dots indicate calls with refusals. Up to 3,000 calls sampled per run. Select a row for details.</p>
+<pre id="details"></pre>
+<script>
+const rows=/*DATA*/, keys=['scenario','strategy','transport','base_ms','http_success_pct','application_success_pct','transport_errors','success_min','refusals','deadlines','early','p95','p99'];
+let current=0;
+function draw(i){
+ current=i;
+ const {summary,points,minute}=rows[i], k=metric.selectedIndex+1, ctx=chart.getContext('2d');
+ for(const r of runs.rows)r.className=r.rowIndex===i+1?'active':'';
+ details.textContent=JSON.stringify(summary,null,2);
+ ctx.clearRect(0,0,1400,300);
+ if(k>=8){
+    const bins=k===9?summary.latency_bins:Array.from({length:Math.floor(summary.elapsed_ms/60000)+1},(_,j)=>minute[j]||0);
+    const top=Math.max(1,...bins), width=1398/bins.length;
+    label.textContent=k===9?'Upper bounds in milliseconds':'One bar per minute, including the final partial minute';
+    bins.forEach((v,j)=>{
+      const h=245*v/top;
+      ctx.fillStyle='#12628a';ctx.fillRect(j*width,270-h,Math.max(1,width-2),h);
+      if(width>55){
+        ctx.fillStyle='#17283f';ctx.font='16px system-ui';
+        ctx.fillText(v,j*width+2,263-h);
+        ctx.fillText(k===9?[100,500,1000,2000,5000,10000,30000,60000,'>60000'][j]:j,j*width+2,293);
+      }
+    });
+    return;
+ }
+ const max=Math.max(1,...points.map(p=>p[k])),end=Math.max(1,summary.elapsed_ms);
+ label.textContent='Range 0 – '+max+' over '+end/1000+' s';
+ ctx.clearRect(0,0,1400,300);ctx.beginPath();ctx.strokeStyle='#12628a';
+ for(const p of points){const x=p[0]*1398/end,y=295-p[k]*290/max;ctx.lineTo(x,y);if(p[5]){ctx.fillStyle='#be3442';ctx.fillRect(x-3,y-3,6,6)}}
+ ctx.stroke()
+}
+const head=runs.insertRow();
+for(const k of keys)head.insertCell().textContent=k;
+rows.forEach(({summary:s},i)=>{const r=runs.insertRow();r.onclick=()=>draw(i);for(const k of keys){
+ const cell=r.insertCell();
+ if(k==='success_min')cell.style.background='rgba(20,160,120,'+Math.min(0.7,s[k]/90)+')';
+ cell.textContent=typeof s[k]==='number'?+s[k].toFixed(2):s[k]}});
+metric.onchange=()=>draw(current);draw(0)
+</script>

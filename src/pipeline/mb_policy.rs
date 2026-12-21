@@ -2,8 +2,8 @@
 
 use crate::throttle::{Adjust, Outcome, Policy};
 
-/// A 503 (or 429) means the IP budget is exceeded: the whole limiter slows
-/// down and honours `Retry-After` (already capped by the caller). Any other
+/// A 503 or 429 requests a slowdown. The limiter selects the affected
+/// requests and the delay from the reported scope. Any other
 /// response counts as a success towards recovery.
 #[derive(Debug, Clone, Copy, Default)]
 pub(crate) struct MbPolicy;

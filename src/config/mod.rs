@@ -11,7 +11,7 @@ pub use base_url::BaseUrl;
 pub use user_agent::{Contact, UserAgent};
 
 pub use crate::pipeline::RetryPolicy;
-pub use crate::throttle::{ThrottleMode, ThrottleStats};
+pub use crate::throttle::{RateLimitScope, ThrottleMode, ThrottleStats};
 
 /// The configuration is invalid, or does not allow a request.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -187,11 +187,17 @@ pub(crate) enum ThrottleScope {
 ///
 /// # Behaviour
 ///
-/// - One request every 1.1 s, no burst; retries go through the limiter.
-/// - Each `503` doubles the interval, up to 8 s. It is halved back towards
-///   1.1 s after 10 consecutive successes, or by a success 15 s after the
+/// - One request every 2 s, no burst; retries go through the limiter.
+/// - Search refusals pause only searches for at least 30 s. User-Agent
+///   refusals end the call and suspend that identity for at least 5 min.
+/// - Global refusals pause the host for 2, 4, 8, 15, 30 and then 60 s,
+///   subject to longer server delays and existing spacing. The next
+///   successful probe resets the sequence without raising the IP interval.
+/// - IP refusals prevent recovery for 60 s. IP and unknown refusals double the host
+///   interval, up to 8 s. It is halved back towards
+///   2 s after 10 consecutive successes, or by a success 15 s after the
 ///   last `503` or the last step, whichever comes first: about 45 s from
-///   8 s back to 1.1 s.
+///   8 s back to 2 s.
 /// - **Saturation**: 3 consecutive `503` at 8 s mean the refusals
 ///   do not come from this process. The limiter then lets only one *probe*
 ///   request through every 30 s (then 60 s, 120 s… up to 5 min) until one
@@ -221,12 +227,12 @@ pub struct Throttle {
 }
 
 impl Throttle {
-    /// Default: the process-wide limiter of the host, one request per 1.1 s.
+    /// Default: the process-wide limiter of the host, one request per 2 s.
     #[must_use]
     pub const fn shared() -> Self {
         Self {
             scope: ThrottleScope::Shared,
-            interval: Duration::from_millis(1100),
+            interval: crate::throttle::DEFAULT_INTERVAL,
         }
     }
 
@@ -238,7 +244,7 @@ impl Throttle {
     pub const fn isolated() -> Self {
         Self {
             scope: ThrottleScope::Isolated,
-            interval: Duration::from_millis(1100),
+            interval: crate::throttle::DEFAULT_INTERVAL,
         }
     }
 
@@ -253,7 +259,7 @@ impl Throttle {
         }
     }
 
-    /// Sets the nominal interval between two requests. Default 1.1 s.
+    /// Sets the nominal interval between two requests. Default 2 s.
     ///
     /// A shared limiter applies the most conservative interval among the
     /// clients of its host that are still alive: one client cannot loosen
@@ -285,30 +291,6 @@ impl Default for Throttle {
     fn default() -> Self {
         Self::shared()
     }
-}
-
-/// Which limit a rate-limit response (`503`) comes from, read from the
-/// `X-RateLimit-Zone` header.
-///
-/// MusicBrainz enforces several limits. Only [`Ip`](Self::Ip) depends on the
-/// traffic of this machine and its network; [`Global`](Self::Global) means
-/// the whole server is busy, and [`Search`](Self::Search) the search
-/// server, for every client.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
-pub enum RateLimitScope {
-    /// The server-wide limit: MusicBrainz is busy for everybody.
-    Global,
-    /// The limit of the search server (`X-RateLimit-Zone: search`): searches
-    /// are refused for everybody, lookups and browses may still pass.
-    Search,
-    /// The limit of the client's IP address (about one request per second).
-    Ip,
-    /// A limit on the User-Agent.
-    UserAgent,
-    /// No or unrecognised zone header.
-    #[default]
-    Unknown,
 }
 
 impl RateLimitScope {

@@ -60,8 +60,8 @@ pub mod artist_catalog {
     //! - `browse::<Release>().by(artist)` returns the releases credited to
     //!   the artist. Compilations where the artist only appears on some
     //!   tracks come from `browse::<Release>().by_track_artist(artist)`.
-    //! - A large catalogue takes time: at one request per 1.1 s, 3,000
-    //!   releases need about 30 requests, so roughly 35 s. Each page counts
+    //! - A large catalogue takes time: at one request per 2 s, 3,000
+    //!   releases need about 30 requests, so roughly one minute. Each page counts
     //!   as one request; an include does not add requests.
     //! - `items()` yields one `Result` per item. After an error, the
     //!   iteration stops; the items already received are kept.
@@ -191,7 +191,7 @@ pub mod rate_in_services {
     //! Things to know:
     //!
     //! - **More threads do not mean more requests.** Ten threads get one
-    //!   request per 1.1 s between them; the others wait their turn. Size
+    //!   request per 2 s between them; the others wait their turn. Size
     //!   your queue, not your thread pool.
     //! - **Bound the wait.** Every request has a deadline (120 s by
     //!   default, [`ClientBuilder::deadline`](crate::ClientBuilder::deadline)).
@@ -200,7 +200,7 @@ pub mod rate_in_services {
     //!   ([`RateLimitCause::NoSlotBeforeDeadline`](crate::RateLimitCause::NoSlotBeforeDeadline))
     //!   instead of holding the caller.
     //! - **`503` responses slow the whole process down** (the limiter widens
-    //!   its interval, then comes back to 1.1 s). Retries go through the
+    //!   its interval, then comes back to 2 s). Retries go through the
     //!   limiter too: do not add a back-off of your own.
     //! - **`saturated: true`** means MusicBrainz keeps refusing: the limiter
     //!   only sends spaced probes until it answers again. Report it as a

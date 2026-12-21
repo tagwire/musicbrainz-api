@@ -22,7 +22,7 @@ affiliated with the MetaBrainz Foundation.
   *per IP*, and answers every request of an IP with `503` beyond that. This
   crate shares one limiter per host across the whole process (every client,
   blocking or async, every clone, every thread; `musicbrainz.org` and
-  `beta.musicbrainz.org` count as one host), spaces requests by 1.1 s
+  `beta.musicbrainz.org` count as one host), spaces requests by 2 s
   without bursts, routes retries through the limiter, and slows down
   automatically when the server answers `503`.
 - **I/O-free core.** Request building, retries, rate limiting and parsing are
@@ -301,7 +301,7 @@ statuses.
 
 ### Rate settings
 
-`Throttle::shared().with_interval(…)` sets a longer interval than 1.1 s. Clients
+`Throttle::shared().with_interval(…)` overrides the default interval of 2 s. Clients
 of a host share the strictest interval among those still alive: to change
 it while running, build a new client and drop the old one. To honour a
 server delay stored before a restart, call `client.defer_until(time)`: no
@@ -502,7 +502,17 @@ A shorter name is one line away: `use musicbrainz_api as mb;`.
 
 ## If you keep receiving 503
 
-A `503` comes from one of two limits, and the error tells which one in
+With the limiter enabled, consecutive global refusals pause the host for
+2, 4, 8, 15, 30 and then 60 seconds. A longer server delay or existing
+host spacing takes precedence. A successful probe resets the sequence.
+The IP interval stays independent. An IP refusal prevents interval
+recovery for one minute.
+A search refusal pauses only requests with a `query` parameter for at
+least 30 seconds. A User-Agent refusal ends the call and suspends the
+same identity for at least five minutes. These pauses are shared within
+the process by clients using the same limiter.
+
+The error identifies the reported limit in
 `Error::RateLimited { scope, .. }`:
 
 - `RateLimitScope::Global`: the MusicBrainz server is busy for **every**
@@ -557,6 +567,22 @@ With `tracing`, the rate limiter emits these events under the
 | cross-process coordination already uses another file for this host | warn | `path`, `ignored` |
 | the system clock was set back: a slot further than one interval ahead is ignored | info | `path` |
 | a deferral beyond one hour is capped | warn | `requested_s`, `applied_s` |
+
+To diagnose a slow call in an application with a tracing subscriber, enable
+`musicbrainz_api::pipeline=debug,musicbrainz_api::throttle=debug`. Group
+`pipeline.step` events by the process-local `call` number. Each reports the
+previous operation (`wait`, `http` or `transport_error`), its `elapsed_ms`
+and the next action (`slot`, `retry_or_contention`, `send` or `done`).
+The initial wait covers setup. `pipeline.response` records the status.
+These events omit URLs, credentials and bodies. Endpoint parsing happens
+after the last step.
+
+## Stress tests
+
+From the repository root, `cargo xtask stress simulate --all` runs offline
+with virtual time. `cargo xtask stress local --transport all` runs both HTTP
+clients against a loopback server. See the [campaign guide](https://github.com/tagwire/musicbrainz-api/blob/v0.5.6/xtask/STRESS.md)
+for comparisons, reports, limitations and the explicit live mode.
 
 ## Minimum Supported Rust Version
 

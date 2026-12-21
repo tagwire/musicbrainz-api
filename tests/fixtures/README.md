@@ -27,7 +27,7 @@ cargo xtask record [--only <substring>] [--missing] [--committed-only]
 `--missing` records only the cases without a file yet; `--committed-only`
 skips the `local` cases (CC BY-NC-SA data, editor names).
 
-The recorder goes through the crate's own rate limiter (1 request / 1.1 s).
+The recorder goes through the crate's own rate limiter (1 request / 2 s).
 Its User-Agent carries the repository's contact, never a personal one.
 Files are pretty-printed with sorted keys, so a re-recording diff shows
 exactly what changed on the API side.

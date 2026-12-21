@@ -333,7 +333,7 @@ impl AsyncTransport for TokioClockTransport {
 }
 
 /// Under tokio's paused time, the core reads the transport's clock,
-/// so waits do not pile up. 10 lookups take 9 intervals of virtual time,
+/// so waits do not pile up. 12 lookups take 11 intervals of virtual time,
 /// and none fails on a 10 s deadline.
 #[tokio::test(start_paused = true)]
 async fn paused_time_spaces_requests_by_one_interval() {
@@ -351,7 +351,7 @@ async fn paused_time_spaces_requests_by_one_interval() {
     for _ in 0..12 {
         client.lookup(id).send().await.unwrap();
     }
-    assert_eq!(start.elapsed(), Duration::from_millis(1100) * 11);
+    assert_eq!(start.elapsed(), Duration::from_secs(2) * 11);
 }
 
 /// `ReqwestTransport` reads the clock its sleeps use.
