@@ -6,6 +6,19 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-22
+
+### Fixed
+
+- A request already queued no longer loses its place when a rate-limit
+  refusal or a deferral pauses the host. Since 0.5.6, such a request went
+  back to the end of the queue and could fail at once on its deadline,
+  typically right after the first refusal of a burst of requests at
+  startup. The queued slots now move later together, in the same order
+  and with the same spacing.
+
+The transport crates are unchanged.
+
 ## [0.5.6] - 2026-12-21
 
 ### Changed
@@ -563,7 +576,8 @@ First published version.
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
 
-[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.6...HEAD
+[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.7...HEAD
+[0.5.7]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.6...v0.5.7
 [0.5.6]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.5...v0.5.6
 [0.5.5]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.4...v0.5.5
 [0.5.4]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.3...v0.5.4

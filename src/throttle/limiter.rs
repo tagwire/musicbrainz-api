@@ -157,6 +157,13 @@ struct State {
     /// Earliest next slot set by a slowdown or a deferral: given-back slots
     /// never bring the next slot before it.
     floor: Option<Instant>,
+    /// Total delay added to the queued slots by slowdowns and deferrals. A
+    /// reservation records the value when it is made, and its slot moves
+    /// by what was added since: the queue keeps its order and its spacing.
+    shift: Duration,
+    /// Slots reserved and not yet sent or dropped.
+    pending: Vec<Pending>,
+    next_pending: u64,
     // A server-wide pause must not inflate the IP interval.
     global: Option<(Instant, Duration)>,
     last_global: Option<Instant>,
@@ -171,6 +178,23 @@ struct State {
     /// applies the strictest one.
     demands: Vec<(u64, LimiterConfig)>,
     next_demand: u64,
+}
+
+/// A reserved slot waiting to be sent.
+#[derive(Debug, Clone, Copy)]
+struct Pending {
+    id: u64,
+    /// The slot when it was reserved.
+    at: Instant,
+    /// [`State::shift`] when it was reserved.
+    mark: Duration,
+}
+
+impl Pending {
+    /// The slot, moved by the shifts applied since the reservation.
+    fn slot(self, shift: Duration) -> Instant {
+        add(self.at, shift.saturating_sub(self.mark))
+    }
 }
 
 /// Rate limiter: hands out slots in arrival order, spaced by the current interval.
@@ -222,13 +246,26 @@ pub(crate) struct Reservation {
     taken: (Option<Instant>, Instant),
     /// This reservation's slot, if it was pinned (taken while saturated).
     pinned: Option<Instant>,
+    /// Entry in [`State::pending`].
+    id: u64,
+    /// [`State::shift`] when the slot was reserved.
+    mark: Duration,
     sent: bool,
 }
 
 impl Reservation {
-    /// A refusal or deferral can invalidate an already queued slot.
-    pub(crate) fn deferred(&self, now: Instant) -> bool {
-        self.limiter.lock().floor.is_some_and(|floor| now < floor)
+    /// Time still to wait at `now`: zero once the slot is reached. A
+    /// slowdown or a deferral after the reservation moves the slot later,
+    /// together with the rest of the queue, so the reservation keeps its
+    /// place.
+    pub(crate) fn remaining(&self, now: Instant) -> Duration {
+        let st = self.limiter.lock();
+        st.pending
+            .iter()
+            .find(|p| p.id == self.id)
+            .map_or(Duration::ZERO, |p| {
+                p.slot(st.shift).saturating_duration_since(now)
+            })
     }
 
     /// Time to wait before sending.
@@ -245,8 +282,9 @@ impl Reservation {
 impl Drop for Reservation {
     fn drop(&mut self) {
         self.limiter.queued.fetch_sub(1, Ordering::Relaxed);
+        self.limiter.lock().pending.retain(|p| p.id != self.id);
         if !self.sent {
-            self.limiter.give_back(self.taken, self.pinned);
+            self.limiter.give_back(self.taken, self.pinned, self.mark);
         }
     }
 }
@@ -291,6 +329,9 @@ impl Limiter {
                 returned: Vec::new(),
                 pinned: Vec::new(),
                 floor: None,
+                shift: Duration::ZERO,
+                pending: Vec::new(),
+                next_pending: 0,
                 global: None,
                 last_global: None,
                 search_until: None,
@@ -358,6 +399,7 @@ impl Limiter {
             .slot()
             .unwrap_or_else(|| unreachable!("no slot is beyond Duration::MAX"));
         r.sent = true;
+        self.lock().pending.retain(|p| p.id != r.id);
         r
     }
 
@@ -372,7 +414,7 @@ impl Limiter {
         wall: SystemTime,
         max_wait: Duration,
     ) -> Reserved {
-        let (local, spacing, taken, pinned) = {
+        let (local, spacing, taken, pinned, id, mark) = {
             let mut st = self.lock();
             st.expire_global(now);
             // Given-back slots already in the past cannot end the queue any more.
@@ -392,7 +434,13 @@ impl Limiter {
             if let Some(p) = pinned {
                 st.pinned.push(p);
             }
-            (local, st.spacing(), (previous, next), pinned)
+            // Registered now, so that a slowdown before the end of the
+            // reservation moves this slot too.
+            let id = st.next_pending;
+            st.next_pending = st.next_pending.wrapping_add(1);
+            let mark = st.shift;
+            st.pending.push(Pending { id, at: slot, mark });
+            (local, st.spacing(), (previous, next), pinned, id, mark)
         };
         // The machine-wide slot is taken outside the lock (file I/O).
         #[cfg(feature = "cross-process")]
@@ -406,7 +454,7 @@ impl Limiter {
                 Machine::Wait(machine) => machine.max(local),
                 Machine::Off => local,
                 Machine::Busy => {
-                    self.take_back(taken, pinned);
+                    self.take_back(taken, pinned, id);
                     return Reserved::Busy(LOCK_RETRY);
                 }
             }
@@ -418,12 +466,17 @@ impl Limiter {
         };
         if wait >= max_wait && !wait.is_zero() {
             // Refused by the machine-wide slot.
-            self.take_back(taken, pinned);
+            self.take_back(taken, pinned, id);
             return Reserved::TooLate;
         }
         {
             let mut st = self.lock();
             st.waited_total = st.waited_total.saturating_add(wait);
+            // The machine-wide slot may come later than the local one.
+            let at = add(now, wait);
+            if let Some(p) = st.pending.iter_mut().find(|p| p.id == id) {
+                p.at = p.at.max(at);
+            }
         }
         self.queued.fetch_add(1, Ordering::Relaxed);
         Reserved::Slot(Reservation {
@@ -431,14 +484,17 @@ impl Limiter {
             wait,
             taken,
             pinned,
+            id,
+            mark,
             sent: false,
         })
     }
 
     /// Gives back a local slot the machine-wide coordination did not
     /// confirm, unless another reservation came after it.
-    fn take_back(&self, taken: (Option<Instant>, Instant), pinned: Option<Instant>) {
+    fn take_back(&self, taken: (Option<Instant>, Instant), pinned: Option<Instant>, id: u64) {
         let mut st = self.lock();
+        st.pending.retain(|p| p.id != id);
         let (previous, next) = taken;
         if st.next_slot == Some(next) {
             st.next_slot = previous;
@@ -450,9 +506,19 @@ impl Limiter {
     /// the next slot is the end of a given-back slot, it moves back to that
     /// slot's start. A slot followed by a held or sent reservation stays
     /// taken, as does one shifted by a slowdown: under-use, never excess.
-    fn give_back(&self, taken: (Option<Instant>, Instant), pinned: Option<Instant>) {
+    fn give_back(
+        &self,
+        taken: (Option<Instant>, Instant),
+        pinned: Option<Instant>,
+        mark: Duration,
+    ) {
         let mut st = self.lock();
-        st.unpin(pinned);
+        // The queue may have moved since the reservation, its probe slot too.
+        let moved = st.shift.saturating_sub(mark);
+        if st.unpin(pinned.map(|p| add(p, moved))).is_none() {
+            st.unpin(pinned);
+        }
+        let taken = (taken.0.map(|p| add(p, moved)), add(taken.1, moved));
         st.returned.push(taken);
         while let Some(i) = st
             .returned
@@ -489,9 +555,7 @@ impl Limiter {
             delay = MAX_DEFERRAL;
         }
         let earliest = add(now, delay);
-        let mut st = self.lock();
-        st.next_slot = Some(st.next_slot.map_or(earliest, |next| next.max(earliest)));
-        st.floor = Some(st.floor.map_or(earliest, |f| f.max(earliest)));
+        self.lock().hold(now, earliest);
     }
 
     /// Scope-specific pauses do not take a host slot.
@@ -596,8 +660,7 @@ impl Limiter {
                 };
                 // Nobody sends before one full (new) spacing, nor before Retry-After.
                 let earliest = add(now, st.spacing().max(min_wait));
-                st.next_slot = Some(st.next_slot.map_or(earliest, |next| next.max(earliest)));
-                st.floor = Some(st.floor.map_or(earliest, |f| f.max(earliest)));
+                st.hold(now, earliest);
                 transition
             }
             Adjust::Success if st.probe.is_some() => {
@@ -640,6 +703,35 @@ impl Limiter {
 }
 
 impl State {
+    /// Nobody sends before `end`. The queued slots move later by the same
+    /// amount, so that the first one comes at `end`: the queue keeps its
+    /// order and its spacing, and no reservation loses its place. New slots
+    /// come after the queue.
+    fn hold(&mut self, now: Instant, end: Instant) {
+        let shift = self.shift;
+        if let Some(first) = self.pending.iter().map(|p| p.slot(shift)).min() {
+            let delta = end.saturating_duration_since(first);
+            if !delta.is_zero() {
+                self.shift = self.shift.saturating_add(delta);
+                // The end of the queue and the given-back slots move with
+                // it, so that a moved slot can still be given back.
+                self.next_slot = self.next_slot.map(|n| add(n, delta));
+                for (previous, next) in &mut self.returned {
+                    *previous = previous.map(|p| add(p, delta));
+                    *next = add(*next, delta);
+                }
+                // Probe slots still to come move with the queue.
+                for p in &mut self.pinned {
+                    if *p > now {
+                        *p = add(*p, delta);
+                    }
+                }
+            }
+        }
+        self.next_slot = Some(self.next_slot.map_or(end, |n| n.max(end)));
+        self.floor = Some(self.floor.map_or(end, |f| f.max(end)));
+    }
+
     fn recover(&mut self, now: Instant) -> Transition {
         self.at_cap_streak = 0;
         if self.interval <= self.config.base_interval {
@@ -699,8 +791,7 @@ impl State {
         let end = add(now, delay.max(retry_after));
         let end = self.global.map_or(end, |(until, _)| end.max(until));
         self.global = Some((end, gap));
-        self.floor = Some(self.floor.map_or(end, |old| old.max(end)));
-        self.next_slot = Some(self.next_slot.map_or(end, |old| old.max(end)));
+        self.hold(now, end);
         Transition::SlowedDown {
             new_interval: delay,
         }
@@ -769,10 +860,9 @@ impl State {
     }
 
     /// Forgets a pinned slot that will not be used.
-    fn unpin(&mut self, slot: Option<Instant>) {
-        if let Some(i) = slot.and_then(|s| self.pinned.iter().position(|p| *p == s)) {
-            self.pinned.swap_remove(i);
-        }
+    fn unpin(&mut self, slot: Option<Instant>) -> Option<Instant> {
+        let i = slot.and_then(|s| self.pinned.iter().position(|p| *p == s))?;
+        Some(self.pinned.swap_remove(i))
     }
 
     /// The first instant at or after `slot` that is at least one interval
@@ -1355,6 +1445,36 @@ mod tests {
         l.reserve_within(now, SystemTime::now(), Duration::MAX)
             .slot()
             .unwrap_or_else(|| unreachable!("no slot is beyond Duration::MAX"))
+    }
+
+    /// A pause moves the queued slots later as a whole: same order, same
+    /// spacing, and new slots after them.
+    #[test]
+    fn a_pause_moves_the_queue_without_reordering_it() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        drop(l.reserve(t0));
+        let a = hold(&l, t0);
+        let b = hold(&l, t0);
+        assert_eq!((a.wait(), b.wait()), (BASE, BASE * 2));
+        // Paused until 2.3 s, while `a` waits for 2 s and `b` for 4 s.
+        l.record_scoped(
+            Adjust::SlowDown { min_wait: None },
+            t0 + ms(300),
+            RateLimitScope::Global,
+            None,
+        );
+        assert_eq!(a.remaining(t0 + BASE), ms(300));
+        assert_eq!(b.remaining(t0 + BASE * 2), ms(300));
+        assert_eq!(b.remaining(t0 + BASE * 2 + ms(300)), Duration::ZERO);
+        // A later caller comes after them, not inside the pause.
+        let c = hold(&l, t0);
+        assert_eq!(c.wait(), BASE * 3 + ms(300));
+        // The last moved slot, dropped, is given back.
+        drop(c);
+        drop(b);
+        assert_eq!(hold(&l, t0).wait(), BASE * 2 + ms(300));
+        drop(a);
     }
 
     /// A reservation dropped before sending gives its slot back.
