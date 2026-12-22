@@ -177,13 +177,24 @@ impl Call {
         match (state, event) {
             (State::Reserve, Event::Ready) => self.reserve(clock),
             (State::Waiting(reservation), Event::Ready) => {
-                if clock.mono >= self.deadline
-                    || reservation.deferred(clock.mono)
-                    || self.paused(clock.mono).is_some()
-                {
+                let now = clock.mono;
+                if now >= self.deadline || self.paused(now).is_some() {
                     // Release the obsolete slot before joining the queue again.
                     drop(reservation);
                     return self.reserve(clock);
+                }
+                // A slowdown or a deferral since the reservation moved the
+                // whole queue later: wait for the moved slot, keeping the
+                // place in the queue.
+                let late = reservation.remaining(now);
+                if !late.is_zero() {
+                    if now.checked_add(late).is_none_or(|t| t >= self.deadline) {
+                        drop(reservation);
+                        let err = self.rate_limited(None, RateLimitCause::NoSlotBeforeDeadline);
+                        return self.finish(Err(err));
+                    }
+                    self.state = State::Waiting(reservation);
+                    return Step::Wait(late);
                 }
                 reservation.sent();
                 self.send(clock.mono)
@@ -1582,6 +1593,95 @@ mod tests {
         assert_eq!(r.elapsed, Duration::ZERO);
         let later = run_shared(&shared, Method::Get, vec![Resp(200, &[])], start);
         assert_eq!(later.elapsed, Duration::from_secs(90));
+    }
+
+    type Answer = (u16, &'static [(&'static str, &'static str)]);
+    /// Send times of a call since the start, and its final status.
+    type BurstCall = (Vec<Duration>, Result<u16, Error>);
+
+    /// Drives `calls` calls started together at `start` against a server
+    /// that gives the `answers` in order, then `200`, each 300 ms after the
+    /// request. Returns, per call, its send times since `start` and its
+    /// final status.
+    fn run_burst(
+        shared: &Arc<Shared>,
+        calls: usize,
+        answers: &[Answer],
+        start: Instant,
+    ) -> Vec<BurstCall> {
+        let latency = Duration::from_millis(300);
+        let mut answers: VecDeque<_> = answers.iter().copied().collect();
+        let mut sends: Vec<Vec<Duration>> = vec![vec![]; calls];
+        let mut results: Vec<Option<Result<u16, Error>>> = (0..calls).map(|_| None).collect();
+        let mut running: Vec<Call> = (0..calls)
+            .map(|_| {
+                let request = HttpRequest::new(
+                    Method::Get,
+                    "https://musicbrainz.org/ws/2/artist/x?fmt=json",
+                );
+                let limit = shared.settings.deadline;
+                Call::new(Arc::clone(shared), request, None, start, limit)
+            })
+            .collect();
+        // (time since start, call, response to deliver)
+        let mut events: Vec<(Duration, usize, Option<Answer>)> =
+            (0..calls).map(|i| (Duration::ZERO, i, None)).collect();
+        while !events.is_empty() {
+            events.sort_by_key(|(t, i, _)| (*t, *i));
+            let (t, i, answer) = events.remove(0);
+            let event = answer.map_or(Event::Ready, |(status, headers)| {
+                Event::Response(RawResponse::new(
+                    status,
+                    headers.iter().copied().collect(),
+                    vec![],
+                ))
+            });
+            let clock = Clock {
+                mono: start + t,
+                wall: SystemTime::UNIX_EPOCH + t,
+            };
+            match running[i].advance(event, clock) {
+                Step::Wait(d) => events.push((t + d, i, None)),
+                Step::Send(..) => {
+                    sends[i].push(t);
+                    let answer = answers.pop_front().unwrap_or((200, &[]));
+                    events.push((t + latency, i, Some(answer)));
+                }
+                Step::Done(result) => results[i] = Some(result.map(|r| r.status)),
+            }
+        }
+        sends
+            .into_iter()
+            .zip(results)
+            .map(|(sends, result)| (sends, result.expect("every call ends")))
+            .collect()
+    }
+
+    /// Regression: a refusal used to send the calls already queued inside
+    /// the pause to the end of the queue, where they ran out of deadline.
+    /// They now keep their place, the queue moving later as a whole.
+    #[test]
+    fn queued_calls_keep_their_place_after_a_global_refusal() {
+        let shared = Arc::new(Shared::new(Settings {
+            deadline: Duration::from_secs(11),
+            ..settings()
+        }));
+        let start = Instant::now();
+        let refused: Answer = (503, &[("x-ratelimit-zone", "global"), ("retry-after", "1")]);
+        let runs = run_burst(&shared, 5, &[refused], start);
+        for (i, (_, result)) in runs.iter().enumerate() {
+            assert!(matches!(result, Ok(200)), "call {i}: {result:?}");
+        }
+        let ms = Duration::from_millis;
+        // Slots at 0, 2, 4, 6 and 8 s; the refusal at 0.3 s pauses the host
+        // until 2.3 s: the queue moves by 0.3 s, in the same order, and the
+        // refused call retries after it.
+        let sends: Vec<_> = runs.iter().map(|(sends, _)| sends.clone()).collect();
+        assert_eq!(sends[0], [ms(0), ms(10_300)]);
+        for (i, slot) in [(1, 2_300), (2, 4_300), (3, 6_300), (4, 8_300)] {
+            assert_eq!(sends[i], [ms(slot)], "call {i}");
+        }
+        assert_eq!(shared.limiter.as_ref().unwrap().stats().queued, 0);
     }
 
     #[test]

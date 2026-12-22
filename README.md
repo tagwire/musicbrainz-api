@@ -581,7 +581,7 @@ after the last step.
 
 From the repository root, `cargo xtask stress simulate --all` runs offline
 with virtual time. `cargo xtask stress local --transport all` runs both HTTP
-clients against a loopback server. See the [campaign guide](https://github.com/tagwire/musicbrainz-api/blob/v0.5.6/xtask/STRESS.md)
+clients against a loopback server. See the [campaign guide](https://github.com/tagwire/musicbrainz-api/blob/v0.5.7/xtask/STRESS.md)
 for comparisons, reports, limitations and the explicit live mode.
 
 ## Minimum Supported Rust Version
