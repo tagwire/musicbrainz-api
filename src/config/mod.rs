@@ -190,7 +190,7 @@ pub(crate) enum ThrottleScope {
 /// - One request every 2 s, no burst; retries go through the limiter.
 /// - Search refusals pause only searches for at least 30 s. User-Agent
 ///   refusals end the call and suspend that identity for at least 5 min.
-/// - Global refusals pause the host for 2, 4, 8, 15, 30 and then 60 s,
+/// - Global refusals pause the host for 3, 5, 9, 15, 31 and then 61 s,
 ///   subject to longer server delays and existing spacing. The next
 ///   successful probe resets the sequence without raising the IP interval.
 /// - IP refusals prevent recovery for 60 s. IP and unknown refusals double the host

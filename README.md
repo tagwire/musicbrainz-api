@@ -503,7 +503,7 @@ A shorter name is one line away: `use musicbrainz_api as mb;`.
 ## If you keep receiving 503
 
 With the limiter enabled, consecutive global refusals pause the host for
-2, 4, 8, 15, 30 and then 60 seconds. A longer server delay or existing
+3, 5, 9, 15, 31 and then 61 seconds. A longer server delay or existing
 host spacing takes precedence. A successful probe resets the sequence.
 The IP interval stays independent. An IP refusal prevents interval
 recovery for one minute.
