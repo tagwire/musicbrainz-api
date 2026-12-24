@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Global refusals pause the host for 3, 5, 9, 15, 31 and then 61 seconds,
+  instead of 2, 4, 8, 15, 30 and 60. MusicBrainz counts everyone's requests
+  in windows of two seconds and refuses the rest of them once a window is
+  full, so most retries came back at the same point of a later window and
+  were refused again.
+
 ## [0.5.7] - 2026-12-22
 
 ### Fixed

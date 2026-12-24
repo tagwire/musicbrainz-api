@@ -1563,7 +1563,7 @@ mod tests {
             .windows(2)
             .map(|pair| pair[1].0.duration_since(pair[0].0))
             .collect();
-        assert_eq!(gaps, [2, 4, 8, 15, 30, 60, 60].map(Duration::from_secs));
+        assert_eq!(gaps, [3, 5, 9, 15, 31, 61, 61].map(Duration::from_secs));
         let stats = shared.limiter.as_ref().unwrap().stats();
         assert_eq!(stats.interval, Duration::from_secs(2));
         assert_eq!(stats.mode, ThrottleMode::Nominal);
@@ -1573,7 +1573,43 @@ mod tests {
             vec![Resp(503, headers), Resp(200, &[])],
             start + Duration::from_secs(200),
         );
-        assert_eq!(next.elapsed, Duration::from_secs(2));
+        assert_eq!(next.elapsed, Duration::from_secs(3));
+    }
+
+    /// The server refuses everything in the second half of every two seconds.
+    /// Whenever a call starts, one retry must be enough.
+    #[test]
+    fn global_refusals_do_not_repeat_in_every_window() {
+        let is_full = |elapsed: Duration| elapsed.as_millis() % 2000 >= 1000;
+        let headers = [("x-ratelimit-zone", "global"), ("retry-after", "1")];
+        for offset in (0..2000).step_by(50).map(Duration::from_millis) {
+            let shared = Arc::new(Shared::new(settings()));
+            let request = HttpRequest::new(Method::Get, "https://musicbrainz.org/ws/2/x");
+            let start = Instant::now();
+            let deadline = shared.settings.deadline;
+            let mut call = Call::new(shared, request, None, start, deadline);
+            let (mut elapsed, mut refusals) = (Duration::ZERO, 0);
+            let mut event = Event::Ready;
+            loop {
+                match call.advance(event, Clock::at(start + elapsed)) {
+                    Step::Wait(wait) => {
+                        elapsed += wait;
+                        event = Event::Ready;
+                    }
+                    Step::Send(..) if is_full(offset + elapsed) => {
+                        refusals += 1;
+                        let headers = headers.into_iter().collect();
+                        event = Event::Response(RawResponse::new(503, headers, vec![]));
+                    }
+                    Step::Send(..) => break,
+                    Step::Done(result) => unreachable!("{offset:?} into a window: {result:?}"),
+                }
+            }
+            assert!(
+                refusals <= 1,
+                "{refusals} refusals, {offset:?} into a window"
+            );
+        }
     }
 
     #[test]
@@ -1663,7 +1699,7 @@ mod tests {
     #[test]
     fn queued_calls_keep_their_place_after_a_global_refusal() {
         let shared = Arc::new(Shared::new(Settings {
-            deadline: Duration::from_secs(11),
+            deadline: Duration::from_secs(12),
             ..settings()
         }));
         let start = Instant::now();
@@ -1674,11 +1710,11 @@ mod tests {
         }
         let ms = Duration::from_millis;
         // Slots at 0, 2, 4, 6 and 8 s; the refusal at 0.3 s pauses the host
-        // until 2.3 s: the queue moves by 0.3 s, in the same order, and the
+        // until 3.3 s: the queue moves by 1.3 s, in the same order, and the
         // refused call retries after it.
         let sends: Vec<_> = runs.iter().map(|(sends, _)| sends.clone()).collect();
-        assert_eq!(sends[0], [ms(0), ms(10_300)]);
-        for (i, slot) in [(1, 2_300), (2, 4_300), (3, 6_300), (4, 8_300)] {
+        assert_eq!(sends[0], [ms(0), ms(11_300)]);
+        for (i, slot) in [(1, 3_300), (2, 5_300), (3, 7_300), (4, 9_300)] {
             assert_eq!(sends[i], [ms(slot)], "call {i}");
         }
         assert_eq!(shared.limiter.as_ref().unwrap().stats().queued, 0);
@@ -1722,7 +1758,7 @@ mod tests {
                 Resp(200, &[]),
             ],
         );
-        assert_eq!(global.elapsed, Duration::from_secs(2));
+        assert_eq!(global.elapsed, Duration::from_secs(3));
         let shared = Arc::new(Shared::new(settings()));
         let start = Instant::now();
         let limiter = shared.limiter.as_ref().unwrap();
