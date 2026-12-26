@@ -163,10 +163,21 @@ struct State {
 /// When to renew the access token.
 #[derive(Debug, Clone, Copy)]
 enum RenewAt {
+    /// No known expiry, or one beyond the clock's range: only a `401` makes
+    /// the token due.
     Unknown,
     /// From the stored tokens, not compared with the monotonic clock yet.
     Wall(SystemTime),
     Mono(Instant),
+}
+
+impl RenewAt {
+    /// `delay` after `now`. A sum beyond the clock's range never comes: it
+    /// must not read as "due now", or each request would renew the token in
+    /// a loop until its deadline.
+    fn after(now: Instant, delay: Duration) -> Self {
+        now.checked_add(delay).map_or(Self::Unknown, Self::Mono)
+    }
 }
 
 impl RefreshingToken {
@@ -274,7 +285,7 @@ impl RefreshingToken {
         }
         if let RenewAt::Wall(at) = state.renew_at {
             let left = at.duration_since(clock.wall).unwrap_or(Duration::ZERO);
-            state.renew_at = RenewAt::Mono(clock.mono.checked_add(left).unwrap_or(clock.mono));
+            state.renew_at = RenewAt::after(clock.mono, left);
         }
         let due = state.stale || matches!(state.renew_at, RenewAt::Mono(at) if clock.mono >= at);
         if !due {
@@ -492,7 +503,7 @@ impl Lease {
                 let early = l
                     .saturating_sub(RENEW_BEFORE.min(l.div_f64(2.0)))
                     .max(MIN_RENEW_AFTER);
-                RenewAt::Mono(clock.mono.checked_add(early).unwrap_or(clock.mono))
+                RenewAt::after(clock.mono, early)
             });
             state.stale = false;
             state.tokens.clone()
@@ -883,6 +894,43 @@ mod tests {
             )
             .unwrap_err();
         assert!(err.to_string().contains("mac"));
+    }
+
+    /// Found by fuzzing: a lifetime beyond the clock's range made the token
+    /// due at once, so a request renewed it in a loop.
+    #[test]
+    fn an_expiry_beyond_the_clock_is_not_due_now() {
+        let now = Instant::now() + Duration::from_secs(3600);
+        let token = RefreshingToken::new("id", SecretString::new("s"), tokens(""), |_| {});
+        let source = token.as_source();
+        assert!(source.rejected(&SecretString::new("access")));
+        let Acquire::Renew(_, lease) = token.acquire(&settings(), clock(now)) else {
+            panic!("expected a renewal");
+        };
+        let body = format!(r#"{{"access_token":"a2","expires_in":{}}}"#, u64::MAX);
+        lease.complete(&ok(&body), clock(now)).unwrap();
+        drop(lease);
+        assert!(matches!(
+            token.acquire(&settings(), clock(now)),
+            Acquire::Ready
+        ));
+        // A `401` still renews it.
+        assert!(source.rejected(&SecretString::new("a2")));
+        assert!(matches!(
+            token.acquire(&settings(), clock(now)),
+            Acquire::Renew(..)
+        ));
+
+        // Same for stored tokens, where the system clock reaches that far.
+        let far = Duration::from_secs(i64::MAX.unsigned_abs());
+        if let Some(expiry) = SystemTime::UNIX_EPOCH.checked_add(far) {
+            let stored = tokens("").with_expiry(expiry);
+            let token = RefreshingToken::new("id", SecretString::new("s"), stored, |_| {});
+            assert!(matches!(
+                token.acquire(&settings(), clock(now)),
+                Acquire::Ready
+            ));
+        }
     }
 
     #[test]

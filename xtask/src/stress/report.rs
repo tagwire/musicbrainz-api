@@ -99,7 +99,7 @@ pub(super) fn summarize(c: &Config, log: &Log) -> Value {
         .iter()
         .filter(|a| (200..300).contains(&a.status))
         .count();
-    let percentage = |n: usize, d: usize| (d > 0).then(|| 100. * n as f64 / d as f64);
+    let percentage = |n: usize, d: usize| (d > 0).then_some(100. * n as f64 / d as f64);
     let minutes = log.elapsed.max(1) as f64 / 60000.;
     let mut histogram = [0_u64; 9];
     for d in &lat {
