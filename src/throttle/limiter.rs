@@ -118,8 +118,15 @@ pub struct ThrottleStats {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Transition {
     Unchanged,
+    /// The interval was widened.
     SlowedDown {
+        previous_interval: Duration,
         new_interval: Duration,
+    },
+    /// A refusal left the interval as it was: the requests in its scope only
+    /// wait for `pause`.
+    Paused {
+        pause: Duration,
     },
     Recovered {
         new_interval: Duration,
@@ -130,6 +137,29 @@ pub(crate) enum Transition {
     },
     /// A probe went through: back to the slowed mode.
     Desaturated,
+}
+
+/// Shortest period covered by a [`RefusalSummary`].
+#[cfg(feature = "tracing")]
+const SUMMARY_WINDOW: Duration = Duration::from_secs(120);
+
+/// Refusals received since the first one not yet summarised.
+#[cfg(feature = "tracing")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct RefusalSummary {
+    pub(crate) refused: u64,
+    /// Refused requests sent again so far.
+    pub(crate) retried: u64,
+    pub(crate) window: Duration,
+}
+
+/// Refusals being counted for the next [`RefusalSummary`].
+#[cfg(feature = "tracing")]
+#[derive(Debug, Clone, Copy)]
+struct Tally {
+    since: Instant,
+    refused: u64,
+    retried: u64,
 }
 
 #[derive(Debug)]
@@ -178,6 +208,18 @@ struct State {
     /// applies the strictest one.
     demands: Vec<(u64, LimiterConfig)>,
     next_demand: u64,
+    /// `None` when no refusal is waiting to be summarised.
+    #[cfg(feature = "tracing")]
+    tally: Option<Tally>,
+}
+
+/// Answer of [`State::host_delay`].
+#[derive(Debug, Clone, Copy)]
+enum HostDelay {
+    /// Every request to the host waits at least this long.
+    Everyone(Duration),
+    /// Only the requests in the scope of the refusal wait, for this long.
+    Targeted(Duration),
 }
 
 /// A reserved slot waiting to be sent.
@@ -339,6 +381,8 @@ impl Limiter {
                 ip_until: None,
                 demands: Vec::new(),
                 next_demand: 0,
+                #[cfg(feature = "tracing")]
+                tally: None,
             }),
             queued: AtomicUsize::new(0),
             #[cfg(feature = "cross-process")]
@@ -608,12 +652,14 @@ impl Limiter {
                 if scope == RateLimitScope::Global {
                     return st.pause_global(now, min_wait.unwrap_or_default());
                 }
-                let Some(min_wait) = st.host_delay(now, scope, agent, min_wait.unwrap_or_default())
-                else {
-                    return Transition::Unchanged;
+                let min_wait = match st.host_delay(now, scope, agent, min_wait.unwrap_or_default())
+                {
+                    HostDelay::Everyone(wait) => wait,
+                    HostDelay::Targeted(pause) => return Transition::Paused { pause },
                 };
                 st.success_streak = 0;
                 st.last_change_at = Some(now);
+                let previous_interval = st.interval;
                 let was_at_cap = st.interval >= st.config.max_interval;
                 st.interval = st
                     .interval
@@ -648,13 +694,14 @@ impl Limiter {
                             probe_interval: st.config.probe_interval,
                         }
                     } else {
-                        Transition::SlowedDown {
-                            new_interval: st.interval,
+                        Transition::Paused {
+                            pause: st.spacing().max(min_wait),
                         }
                     }
                 } else {
                     st.at_cap_streak = 0;
                     Transition::SlowedDown {
+                        previous_interval,
                         new_interval: st.interval,
                     }
                 };
@@ -679,6 +726,43 @@ impl Limiter {
                 Transition::Desaturated
             }
             Adjust::Success => st.recover(now),
+        }
+    }
+
+    /// Counts a response for the periodic summary. Returns the summary of the
+    /// refusals counted before this response once their window is over. There
+    /// is no timer: without a response, nothing is reported.
+    #[cfg(feature = "tracing")]
+    pub(crate) fn tally_response(&self, refused: bool, now: Instant) -> Option<RefusalSummary> {
+        let mut st = self.lock();
+        let summary = st.tally.and_then(|t| {
+            let window = now.saturating_duration_since(t.since);
+            (window >= SUMMARY_WINDOW).then_some(RefusalSummary {
+                refused: t.refused,
+                retried: t.retried,
+                window,
+            })
+        });
+        if summary.is_some() {
+            st.tally = None;
+        }
+        if refused {
+            let tally = st.tally.get_or_insert(Tally {
+                since: now,
+                refused: 0,
+                retried: 0,
+            });
+            tally.refused = tally.refused.saturating_add(1);
+        }
+        summary
+    }
+
+    /// Counts a refused request being sent again.
+    #[cfg(feature = "tracing")]
+    pub(crate) fn tally_retry(&self) {
+        if let Some(tally) = &mut self.lock().tally {
+            // A retry may belong to a refusal already summarised.
+            tally.retried = tally.retried.saturating_add(1).min(tally.refused);
         }
     }
 
@@ -777,13 +861,17 @@ impl State {
         // Count one step per probe, even if several in-flight requests fail.
         let seconds = match self.global {
             Some((until, gap)) if now < until => gap.as_secs(),
-            None => 2,
+            // MusicBrainz counts everyone's requests in windows of two
+            // seconds, and refuses the rest of them once a window is full.
+            // An even pause would come back at the same point of a later
+            // window.
+            None => 3,
             Some((_, gap)) => match gap.as_secs() {
-                2 => 4,
-                4 => 8,
-                8 => 15,
-                15 => 30,
-                _ => 60,
+                3 => 5,
+                5 => 9,
+                9 => 15,
+                15 => 31,
+                _ => 61,
             },
         };
         let gap = Duration::from_secs(seconds);
@@ -792,8 +880,8 @@ impl State {
         let end = self.global.map_or(end, |(until, _)| end.max(until));
         self.global = Some((end, gap));
         self.hold(now, end);
-        Transition::SlowedDown {
-            new_interval: delay,
+        Transition::Paused {
+            pause: end.saturating_duration_since(now),
         }
     }
 
@@ -804,12 +892,13 @@ impl State {
         scope: RateLimitScope,
         agent: Option<&str>,
         wait: Duration,
-    ) -> Option<Duration> {
+    ) -> HostDelay {
         match scope {
             RateLimitScope::Search => {
                 let end = add(now, wait.max(Duration::from_secs(30)));
-                self.search_until = Some(self.search_until.map_or(end, |old| old.max(end)));
-                None
+                let end = self.search_until.map_or(end, |old| old.max(end));
+                self.search_until = Some(end);
+                HostDelay::Targeted(end.saturating_duration_since(now))
             }
             RateLimitScope::UserAgent => {
                 let mut end = add(now, wait.max(Duration::from_secs(300)));
@@ -822,14 +911,14 @@ impl State {
                     }
                 });
                 self.agents.push((agent.map(str::to_owned), end));
-                None
+                HostDelay::Targeted(end.saturating_duration_since(now))
             }
-            RateLimitScope::Global => None, // Handled by pause_global.
             RateLimitScope::Ip => {
                 self.ip_until = Some(add(now, Duration::from_secs(60)));
-                Some(wait)
+                HostDelay::Everyone(wait)
             }
-            RateLimitScope::Unknown => Some(wait),
+            // `Global` is handled by `pause_global`.
+            RateLimitScope::Global | RateLimitScope::Unknown => HostDelay::Everyone(wait),
         }
     }
 
@@ -926,9 +1015,9 @@ mod tests {
     #[test]
     fn five_quiet_minutes_reset_global_backoff_but_not_retry_after() {
         let start = Instant::now();
-        for (elapsed, expected) in [(299, 8), (300, 2)] {
+        for (elapsed, expected) in [(299, 9), (300, 3)] {
             let l = Limiter::new(LimiterConfig::default());
-            for t in [0, 2, 2 + elapsed] {
+            for t in [0, 3, 3 + elapsed] {
                 l.record_scoped(
                     Adjust::SlowDown { min_wait: None },
                     start + Duration::from_secs(t),
@@ -953,6 +1042,104 @@ mod tests {
         );
     }
 
+    /// Global, search and User-Agent refusals leave the interval alone and
+    /// report how long the requests in their scope wait.
+    #[test]
+    fn scoped_refusals_report_a_pause() {
+        let refuse = |l: &Limiter, scope, wait, now| {
+            let adjust = Adjust::SlowDown {
+                min_wait: Some(Duration::from_secs(wait)),
+            };
+            l.record_scoped(adjust, now, scope, Some("ua"))
+        };
+        let t0 = Instant::now();
+        for (scope, wait, pause) in [
+            (RateLimitScope::Global, 1, 3),
+            (RateLimitScope::Global, 9, 9),
+            (RateLimitScope::Search, 1, 30),
+            (RateLimitScope::UserAgent, 1, 300),
+        ] {
+            let l = Limiter::new(LimiterConfig::default());
+            assert_eq!(
+                refuse(&l, scope, wait, t0),
+                Transition::Paused {
+                    pause: Duration::from_secs(pause)
+                },
+                "{scope:?}"
+            );
+            assert_eq!(l.lock().interval, BASE);
+        }
+        // A shorter refusal does not shorten the pause in place.
+        let l = Limiter::new(LimiterConfig::default());
+        refuse(&l, RateLimitScope::Search, 60, t0);
+        assert_eq!(
+            refuse(&l, RateLimitScope::Search, 1, t0 + Duration::from_secs(10)),
+            Transition::Paused {
+                pause: Duration::from_secs(50)
+            }
+        );
+    }
+
+    /// Requests in flight when the server became busy are refused together:
+    /// one step of the back-off, not one each.
+    #[test]
+    fn refusals_during_a_global_pause_do_not_lengthen_the_next_one() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        let refuse = |at| {
+            l.record_scoped(
+                Adjust::SlowDown { min_wait: None },
+                at,
+                RateLimitScope::Global,
+                None,
+            )
+        };
+        let pause = |ms| Transition::Paused {
+            pause: Duration::from_millis(ms),
+        };
+        assert_eq!(refuse(t0), pause(3_000));
+        assert_eq!(refuse(t0), pause(3_000));
+        assert_eq!(refuse(t0 + ms(500)), pause(3_000));
+        // The probe after the pause is refused too: the next step.
+        assert_eq!(refuse(t0 + ms(3_500)), pause(5_000));
+    }
+
+    #[cfg(feature = "tracing")]
+    #[test]
+    fn refusals_are_summarised_once_per_window() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        let at = |s| t0 + Duration::from_secs(s);
+        assert_eq!(l.tally_response(false, t0), None);
+        // A retry without a counted refusal is ignored.
+        l.tally_retry();
+        assert_eq!(l.tally_response(true, at(10)), None);
+        l.tally_retry();
+        assert_eq!(l.tally_response(true, at(20)), None);
+        assert_eq!(l.tally_response(false, at(129)), None);
+        // The refusal that ends a window belongs to the next one.
+        assert_eq!(
+            l.tally_response(true, at(130)),
+            Some(RefusalSummary {
+                refused: 2,
+                retried: 1,
+                window: Duration::from_secs(120),
+            })
+        );
+        // Never more retries than refusals.
+        l.tally_retry();
+        l.tally_retry();
+        assert_eq!(
+            l.tally_response(false, at(300)),
+            Some(RefusalSummary {
+                refused: 1,
+                retried: 1,
+                window: Duration::from_secs(170),
+            })
+        );
+        assert_eq!(l.tally_response(false, at(900)), None);
+    }
+
     #[test]
     fn first_slot_is_immediate_then_spaced_fifo() {
         let l = Limiter::new(LimiterConfig::default());
@@ -975,15 +1162,25 @@ mod tests {
     fn slow_down_doubles_up_to_cap_and_honours_retry_after() {
         let l = Limiter::new(LimiterConfig::default());
         let t0 = Instant::now();
-        let mut intervals = vec![];
+        let mut transitions = vec![];
         for _ in 0..3 {
-            if let Transition::SlowedDown { new_interval } =
-                l.record(Adjust::SlowDown { min_wait: None }, t0)
-            {
-                intervals.push(new_interval);
-            }
+            transitions.push(l.record(Adjust::SlowDown { min_wait: None }, t0));
         }
-        assert_eq!(intervals, vec![ms(4000), ms(8000), ms(8000)]);
+        assert_eq!(
+            transitions,
+            vec![
+                Transition::SlowedDown {
+                    previous_interval: BASE,
+                    new_interval: ms(4000),
+                },
+                Transition::SlowedDown {
+                    previous_interval: ms(4000),
+                    new_interval: ms(8000),
+                },
+                // At the cap, a refusal no longer widens the interval.
+                Transition::Paused { pause: ms(8000) },
+            ]
+        );
         l.record(
             Adjust::SlowDown {
                 min_wait: Some(Duration::from_secs(30)),
@@ -1008,26 +1205,11 @@ mod tests {
         for _ in 0..2 {
             slow_down(&l, t0); // 4 s, 8 s: reaching the cap
         }
-        assert_eq!(
-            slow_down(&l, t0),
-            Transition::SlowedDown {
-                new_interval: ms(8000)
-            }
-        );
+        assert_eq!(slow_down(&l, t0), Transition::Paused { pause: ms(8000) });
         // A success at the cap resets the count of refusals at the cap.
         l.record(Adjust::Success, t0);
-        assert_eq!(
-            slow_down(&l, t0),
-            Transition::SlowedDown {
-                new_interval: ms(8000)
-            }
-        );
-        assert_eq!(
-            slow_down(&l, t0),
-            Transition::SlowedDown {
-                new_interval: ms(8000)
-            }
-        );
+        assert_eq!(slow_down(&l, t0), Transition::Paused { pause: ms(8000) });
+        assert_eq!(slow_down(&l, t0), Transition::Paused { pause: ms(8000) });
         assert_eq!(
             slow_down(&l, t0),
             Transition::Saturated {
@@ -1100,12 +1282,7 @@ mod tests {
         let s = l.stats();
         assert_eq!((s.mode, s.interval), (ThrottleMode::Slowed, ms(8000)));
         // Saturation needs again 3 refusals at the cap.
-        assert_eq!(
-            slow_down(&l, t0),
-            Transition::SlowedDown {
-                new_interval: ms(8000)
-            }
-        );
+        assert_eq!(slow_down(&l, t0), Transition::Paused { pause: ms(8000) });
     }
 
     /// From 8 s back to nominal in ≤ 1 min, each step taken after
@@ -1457,23 +1634,23 @@ mod tests {
         let a = hold(&l, t0);
         let b = hold(&l, t0);
         assert_eq!((a.wait(), b.wait()), (BASE, BASE * 2));
-        // Paused until 2.3 s, while `a` waits for 2 s and `b` for 4 s.
+        // Paused until 3.3 s, while `a` waits for 2 s and `b` for 4 s.
         l.record_scoped(
             Adjust::SlowDown { min_wait: None },
             t0 + ms(300),
             RateLimitScope::Global,
             None,
         );
-        assert_eq!(a.remaining(t0 + BASE), ms(300));
-        assert_eq!(b.remaining(t0 + BASE * 2), ms(300));
-        assert_eq!(b.remaining(t0 + BASE * 2 + ms(300)), Duration::ZERO);
+        assert_eq!(a.remaining(t0 + BASE), ms(1300));
+        assert_eq!(b.remaining(t0 + BASE * 2), ms(1300));
+        assert_eq!(b.remaining(t0 + BASE * 2 + ms(1300)), Duration::ZERO);
         // A later caller comes after them, not inside the pause.
         let c = hold(&l, t0);
-        assert_eq!(c.wait(), BASE * 3 + ms(300));
+        assert_eq!(c.wait(), BASE * 3 + ms(1300));
         // The last moved slot, dropped, is given back.
         drop(c);
         drop(b);
-        assert_eq!(hold(&l, t0).wait(), BASE * 2 + ms(300));
+        assert_eq!(hold(&l, t0).wait(), BASE * 2 + ms(1300));
         drop(a);
     }
 

@@ -6,6 +6,45 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.9] - 2026-12-26
+
+### Fixed
+
+- Global refusals pause the host for 3, 5, 9, 15, 31 and then 61 seconds,
+  instead of 2, 4, 8, 15, 30 and 60. MusicBrainz seems to count everyone's
+  requests in windows of two seconds, and to refuse the rest of them once a
+  window is full, so most retries came back at the same point of a later
+  window and were refused again.
+
+The transport crates are unchanged.
+
+## [0.5.8] - 2026-12-26
+
+### Changed
+
+- With `tracing`, a refusal that leaves the interval unchanged now emits
+  `throttle.paused`, with the length of the pause, instead of
+  `throttle.slowdown`. This covers a busy server, a suspended search or
+  User-Agent, and an interval already at its maximum. While saturated,
+  `throttle.saturated` is the only warning. Log filters that match
+  `throttle.slowdown` to detect every refusal need updating.
+
+### Added
+
+- The `throttle.slowdown`, `throttle.paused` and `throttle.saturated`
+  events carry `scope`, `zone` and `retry_after_ms`; `throttle.slowdown`
+  also carries `previous_interval_ms`.
+- A `throttle.summary` event, at most every two minutes, counts the
+  refusals and the refused requests sent again.
+
+### Fixed
+
+- With `oauth`, a token lifetime or a stored expiry too large for the clock
+  no longer makes the token due at once. A request then renewed it in a
+  loop until its deadline. Such a token is now renewed only after a `401`.
+
+The transport crates are unchanged.
+
 ## [0.5.7] - 2026-12-22
 
 ### Fixed
@@ -576,7 +615,9 @@ First published version.
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
 
-[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.7...HEAD
+[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.9...HEAD
+[0.5.9]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.8...v0.5.9
+[0.5.8]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.7...v0.5.8
 [0.5.7]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.6...v0.5.7
 [0.5.6]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.5...v0.5.6
 [0.5.5]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.4...v0.5.5

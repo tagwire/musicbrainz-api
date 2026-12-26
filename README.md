@@ -503,7 +503,7 @@ A shorter name is one line away: `use musicbrainz_api as mb;`.
 ## If you keep receiving 503
 
 With the limiter enabled, consecutive global refusals pause the host for
-2, 4, 8, 15, 30 and then 60 seconds. A longer server delay or existing
+3, 5, 9, 15, 31 and then 61 seconds. A longer server delay or existing
 host spacing takes precedence. A successful probe resets the sequence.
 The IP interval stays independent. An IP refusal prevents interval
 recovery for one minute.
@@ -557,16 +557,30 @@ With `tracing`, the rate limiter emits these events under the
 | Event | Level | Fields |
 |---|---|---|
 | `throttle.refused` | debug | `scope`, `zone` |
-| `throttle.slowdown` | warn | `interval_ms` |
+| `throttle.paused` | warn | `scope`, `zone`, `retry_after_ms`, `pause_ms` |
+| `throttle.slowdown` | warn | `scope`, `zone`, `retry_after_ms`, `previous_interval_ms`, `interval_ms` |
 | `throttle.recovered` | info | `interval_ms` |
-| `throttle.saturated` | warn | `probe_interval_s` |
+| `throttle.saturated` | warn | `scope`, `zone`, `retry_after_ms`, `probe_interval_s` |
 | `throttle.desaturated` | info | |
+| `throttle.summary` | info | `refused`, `retried`, `window_s` |
 | cross-process coordination unavailable | warn | `path`, `error`, `retry_in_s` |
 | cross-process coordination still unavailable | debug | `path`, `error` |
 | cross-process coordination restored | info | `path` |
 | cross-process coordination already uses another file for this host | warn | `path`, `ignored` |
 | the system clock was set back: a slot further than one interval ahead is ignored | info | `path` |
 | a deferral beyond one hour is capped | warn | `requested_s`, `applied_s` |
+
+Each refusal emits exactly one warning. `throttle.paused` means that the
+interval did not change: the requests in `scope` wait for `pause_ms`, for
+example because the whole server is busy. `throttle.slowdown` means that
+the interval was widened, and `throttle.saturated` that only probes are
+sent. `retry_after_ms` is absent when the server sent no `Retry-After`.
+
+`throttle.summary` counts the refusals received and the refused requests
+sent again. It comes with the first response received at least two minutes
+after the first refusal it counts, and `window_s` is the time since that
+refusal. There is no timer: an application that stops sending requests gets
+no summary for its last refusals.
 
 To diagnose a slow call in an application with a tracing subscriber, enable
 `musicbrainz_api::pipeline=debug,musicbrainz_api::throttle=debug`. Group
@@ -581,7 +595,7 @@ after the last step.
 
 From the repository root, `cargo xtask stress simulate --all` runs offline
 with virtual time. `cargo xtask stress local --transport all` runs both HTTP
-clients against a loopback server. See the [campaign guide](https://github.com/tagwire/musicbrainz-api/blob/v0.5.7/xtask/STRESS.md)
+clients against a loopback server. See the [campaign guide](https://github.com/tagwire/musicbrainz-api/blob/v0.5.9/xtask/STRESS.md)
 for comparisons, reports, limitations and the explicit live mode.
 
 ## Minimum Supported Rust Version

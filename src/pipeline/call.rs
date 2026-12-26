@@ -89,6 +89,9 @@ pub(crate) struct Call {
     rng: u64,
     #[cfg(feature = "tracing")]
     trace: (u64, Instant),
+    /// The last response was a refusal and the request was not sent again yet.
+    #[cfg(feature = "tracing")]
+    refused: bool,
     /// Token source of an authenticated request; `None` for a public one.
     auth: Option<Auth>,
     /// Token of the attempt in flight, to tell the source which one a
@@ -131,6 +134,8 @@ impl Call {
                 static NEXT: AtomicU64 = AtomicU64::new(1);
                 (NEXT.fetch_add(1, Ordering::Relaxed), start)
             },
+            #[cfg(feature = "tracing")]
+            refused: false,
             auth,
             sent_token: None,
             auth_retried: false,
@@ -309,6 +314,12 @@ impl Call {
                 Err(e) => return self.finish(Err(Error::Token(e))),
             }
         }
+        #[cfg(feature = "tracing")]
+        if std::mem::take(&mut self.refused) {
+            if let Some(limiter) = &self.shared.limiter {
+                limiter.tally_retry();
+            }
+        }
         self.attempts = self.attempts.saturating_add(1);
         self.state = State::InFlight;
         let settings = &self.shared.settings;
@@ -402,12 +413,15 @@ impl Call {
             self.scope = RateLimitScope::from_headers(&resp.headers);
             self.zone = RateLimitScope::raw_zone(&resp.headers).map(str::to_owned);
             #[cfg(feature = "tracing")]
-            tracing::debug!(
-                target: "musicbrainz_api::throttle",
-                scope = ?self.scope,
-                zone = self.zone.as_deref().unwrap_or(""),
-                "throttle.refused"
-            );
+            {
+                self.refused = true;
+                tracing::debug!(
+                    target: "musicbrainz_api::throttle",
+                    scope = ?self.scope,
+                    zone = self.zone.as_deref().unwrap_or(""),
+                    "throttle.refused"
+                );
+            }
         }
         self.report(
             Outcome {
@@ -578,16 +592,12 @@ impl Call {
         } else {
             limiter.record(adjust, now)
         };
+        #[cfg(feature = "tracing")]
+        self.trace_transition(transition, raw_retry_after);
         if let Adjust::SlowDown { .. } = adjust {
             let stats = limiter.stats();
             let new_interval = stats.interval;
             let saturated = stats.mode == ThrottleMode::Saturated;
-            #[cfg(feature = "tracing")]
-            tracing::warn!(
-                target: "musicbrainz_api::throttle",
-                interval_ms = u64::try_from(new_interval.as_millis()).unwrap_or(u64::MAX),
-                "throttle.slowdown"
-            );
             if let Some(cb) = &self.shared.settings.on_rate_limited {
                 cb(&RateLimitInfo {
                     host: self.shared.settings.base_url.host().to_owned(),
@@ -600,14 +610,59 @@ impl Call {
             }
         }
         #[cfg(feature = "tracing")]
+        {
+            let refused = matches!(adjust, Adjust::SlowDown { .. });
+            if let Some(summary) = limiter.tally_response(refused, now) {
+                tracing::info!(
+                    target: "musicbrainz_api::throttle",
+                    refused = summary.refused,
+                    retried = summary.retried,
+                    window_s = summary.window.as_secs(),
+                    "throttle.summary"
+                );
+            }
+        }
+        #[cfg(not(feature = "tracing"))]
+        let _: Transition = transition;
+    }
+
+    /// One event per change of the limiter; exactly one warning per refusal.
+    #[cfg(feature = "tracing")]
+    fn trace_transition(&self, transition: Transition, retry_after: Option<Duration>) {
+        let zone = self.zone.as_deref().unwrap_or("");
+        // Left out of the event when the server sent no `Retry-After`.
+        let retry_after_ms = retry_after.map(millis);
         match transition {
+            Transition::SlowedDown {
+                previous_interval,
+                new_interval,
+            } => tracing::warn!(
+                target: "musicbrainz_api::throttle",
+                scope = ?self.scope,
+                zone,
+                retry_after_ms,
+                previous_interval_ms = millis(previous_interval),
+                interval_ms = millis(new_interval),
+                "throttle.slowdown"
+            ),
+            Transition::Paused { pause } => tracing::warn!(
+                target: "musicbrainz_api::throttle",
+                scope = ?self.scope,
+                zone,
+                retry_after_ms,
+                pause_ms = millis(pause),
+                "throttle.paused"
+            ),
             Transition::Recovered { new_interval } => tracing::info!(
                 target: "musicbrainz_api::throttle",
-                interval_ms = u64::try_from(new_interval.as_millis()).unwrap_or(u64::MAX),
+                interval_ms = millis(new_interval),
                 "throttle.recovered"
             ),
             Transition::Saturated { probe_interval } => tracing::warn!(
                 target: "musicbrainz_api::throttle",
+                scope = ?self.scope,
+                zone,
+                retry_after_ms,
                 probe_interval_s = probe_interval.as_secs(),
                 "throttle.saturated: the server keeps refusing requests at the slowest rate; \
                  likely other clients on the same IP address, or server overload"
@@ -616,10 +671,8 @@ impl Call {
                 target: "musicbrainz_api::throttle",
                 "throttle.desaturated"
             ),
-            Transition::Unchanged | Transition::SlowedDown { .. } => {}
+            Transition::Unchanged => {}
         }
-        #[cfg(not(feature = "tracing"))]
-        let _: Transition = transition;
     }
 
     /// Full jitter: uniform in `[0, ceiling(attempt)]` (xorshift64).
@@ -635,6 +688,12 @@ impl Call {
                 .unwrap_or(0),
         )
     }
+}
+
+/// Whole milliseconds, for event fields.
+#[cfg(feature = "tracing")]
+fn millis(d: Duration) -> u64 {
+    u64::try_from(d.as_millis()).unwrap_or(u64::MAX)
 }
 
 /// `scheme://authority` of an absolute URL.
@@ -1563,7 +1622,7 @@ mod tests {
             .windows(2)
             .map(|pair| pair[1].0.duration_since(pair[0].0))
             .collect();
-        assert_eq!(gaps, [2, 4, 8, 15, 30, 60, 60].map(Duration::from_secs));
+        assert_eq!(gaps, [3, 5, 9, 15, 31, 61, 61].map(Duration::from_secs));
         let stats = shared.limiter.as_ref().unwrap().stats();
         assert_eq!(stats.interval, Duration::from_secs(2));
         assert_eq!(stats.mode, ThrottleMode::Nominal);
@@ -1573,7 +1632,43 @@ mod tests {
             vec![Resp(503, headers), Resp(200, &[])],
             start + Duration::from_secs(200),
         );
-        assert_eq!(next.elapsed, Duration::from_secs(2));
+        assert_eq!(next.elapsed, Duration::from_secs(3));
+    }
+
+    /// The server refuses everything in the second half of every two seconds.
+    /// Whenever a call starts, one retry must be enough.
+    #[test]
+    fn global_refusals_do_not_repeat_in_every_window() {
+        let is_full = |elapsed: Duration| elapsed.as_millis() % 2000 >= 1000;
+        let headers = [("x-ratelimit-zone", "global"), ("retry-after", "1")];
+        for offset in (0..2000).step_by(50).map(Duration::from_millis) {
+            let shared = Arc::new(Shared::new(settings()));
+            let request = HttpRequest::new(Method::Get, "https://musicbrainz.org/ws/2/x");
+            let start = Instant::now();
+            let deadline = shared.settings.deadline;
+            let mut call = Call::new(shared, request, None, start, deadline);
+            let (mut elapsed, mut refusals) = (Duration::ZERO, 0);
+            let mut event = Event::Ready;
+            loop {
+                match call.advance(event, Clock::at(start + elapsed)) {
+                    Step::Wait(wait) => {
+                        elapsed += wait;
+                        event = Event::Ready;
+                    }
+                    Step::Send(..) if is_full(offset + elapsed) => {
+                        refusals += 1;
+                        let headers = headers.into_iter().collect();
+                        event = Event::Response(RawResponse::new(503, headers, vec![]));
+                    }
+                    Step::Send(..) => break,
+                    Step::Done(result) => unreachable!("{offset:?} into a window: {result:?}"),
+                }
+            }
+            assert!(
+                refusals <= 1,
+                "{refusals} refusals, {offset:?} into a window"
+            );
+        }
     }
 
     #[test]
@@ -1663,7 +1758,7 @@ mod tests {
     #[test]
     fn queued_calls_keep_their_place_after_a_global_refusal() {
         let shared = Arc::new(Shared::new(Settings {
-            deadline: Duration::from_secs(11),
+            deadline: Duration::from_secs(12),
             ..settings()
         }));
         let start = Instant::now();
@@ -1674,11 +1769,11 @@ mod tests {
         }
         let ms = Duration::from_millis;
         // Slots at 0, 2, 4, 6 and 8 s; the refusal at 0.3 s pauses the host
-        // until 2.3 s: the queue moves by 0.3 s, in the same order, and the
+        // until 3.3 s: the queue moves by 1.3 s, in the same order, and the
         // refused call retries after it.
         let sends: Vec<_> = runs.iter().map(|(sends, _)| sends.clone()).collect();
-        assert_eq!(sends[0], [ms(0), ms(10_300)]);
-        for (i, slot) in [(1, 2_300), (2, 4_300), (3, 6_300), (4, 8_300)] {
+        assert_eq!(sends[0], [ms(0), ms(11_300)]);
+        for (i, slot) in [(1, 3_300), (2, 5_300), (3, 7_300), (4, 9_300)] {
             assert_eq!(sends[i], [ms(slot)], "call {i}");
         }
         assert_eq!(shared.limiter.as_ref().unwrap().stats().queued, 0);
@@ -1722,7 +1817,7 @@ mod tests {
                 Resp(200, &[]),
             ],
         );
-        assert_eq!(global.elapsed, Duration::from_secs(2));
+        assert_eq!(global.elapsed, Duration::from_secs(3));
         let shared = Arc::new(Shared::new(settings()));
         let start = Instant::now();
         let limiter = shared.limiter.as_ref().unwrap();
