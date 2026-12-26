@@ -29,8 +29,9 @@ re-exports `ureq`, so the agent comes from the same version.
 
 ## TLS
 
-TLS is rustls with the *ring* crypto provider. The trusted roots are the
-Mozilla roots bundled at build time (`webpki-roots`), not the system store:
+TLS is rustls with the *aws-lc-rs* crypto provider since `ureq` 3.6, which
+needs a C compiler and `cmake` to build (*ring* before). The trusted roots
+are the Mozilla roots bundled at build time (`webpki-roots`), not the system store:
 a certificate authority added to the system (a company proxy, for
 instance) is not trusted. To trust it, build an agent whose
 `TlsConfig::root_certs` is `RootCerts::Specific(…)` with that authority, or

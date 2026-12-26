@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `musicbrainz-api-ureq`: the documentation says that TLS uses *aws-lc-rs*
+  instead of *ring* from `ureq` 3.6 on. A project gets it when its own
+  `ureq` is updated; building it needs a C compiler and `cmake`.
+
 ## [0.5.9] - 2026-12-26
 
 ### Fixed
