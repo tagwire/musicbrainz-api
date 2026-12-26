@@ -861,13 +861,17 @@ impl State {
         // Count one step per probe, even if several in-flight requests fail.
         let seconds = match self.global {
             Some((until, gap)) if now < until => gap.as_secs(),
-            None => 2,
+            // MusicBrainz counts everyone's requests in windows of two
+            // seconds, and refuses the rest of them once a window is full.
+            // An even pause would come back at the same point of a later
+            // window.
+            None => 3,
             Some((_, gap)) => match gap.as_secs() {
-                2 => 4,
-                4 => 8,
-                8 => 15,
-                15 => 30,
-                _ => 60,
+                3 => 5,
+                5 => 9,
+                9 => 15,
+                15 => 31,
+                _ => 61,
             },
         };
         let gap = Duration::from_secs(seconds);
@@ -1011,9 +1015,9 @@ mod tests {
     #[test]
     fn five_quiet_minutes_reset_global_backoff_but_not_retry_after() {
         let start = Instant::now();
-        for (elapsed, expected) in [(299, 8), (300, 2)] {
+        for (elapsed, expected) in [(299, 9), (300, 3)] {
             let l = Limiter::new(LimiterConfig::default());
-            for t in [0, 2, 2 + elapsed] {
+            for t in [0, 3, 3 + elapsed] {
                 l.record_scoped(
                     Adjust::SlowDown { min_wait: None },
                     start + Duration::from_secs(t),
@@ -1050,7 +1054,7 @@ mod tests {
         };
         let t0 = Instant::now();
         for (scope, wait, pause) in [
-            (RateLimitScope::Global, 1, 2),
+            (RateLimitScope::Global, 1, 3),
             (RateLimitScope::Global, 9, 9),
             (RateLimitScope::Search, 1, 30),
             (RateLimitScope::UserAgent, 1, 300),
@@ -1074,6 +1078,30 @@ mod tests {
                 pause: Duration::from_secs(50)
             }
         );
+    }
+
+    /// Requests in flight when the server became busy are refused together:
+    /// one step of the back-off, not one each.
+    #[test]
+    fn refusals_during_a_global_pause_do_not_lengthen_the_next_one() {
+        let l = Limiter::new(LimiterConfig::default());
+        let t0 = Instant::now();
+        let refuse = |at| {
+            l.record_scoped(
+                Adjust::SlowDown { min_wait: None },
+                at,
+                RateLimitScope::Global,
+                None,
+            )
+        };
+        let pause = |ms| Transition::Paused {
+            pause: Duration::from_millis(ms),
+        };
+        assert_eq!(refuse(t0), pause(3_000));
+        assert_eq!(refuse(t0), pause(3_000));
+        assert_eq!(refuse(t0 + ms(500)), pause(3_000));
+        // The probe after the pause is refused too: the next step.
+        assert_eq!(refuse(t0 + ms(3_500)), pause(5_000));
     }
 
     #[cfg(feature = "tracing")]
@@ -1606,23 +1634,23 @@ mod tests {
         let a = hold(&l, t0);
         let b = hold(&l, t0);
         assert_eq!((a.wait(), b.wait()), (BASE, BASE * 2));
-        // Paused until 2.3 s, while `a` waits for 2 s and `b` for 4 s.
+        // Paused until 3.3 s, while `a` waits for 2 s and `b` for 4 s.
         l.record_scoped(
             Adjust::SlowDown { min_wait: None },
             t0 + ms(300),
             RateLimitScope::Global,
             None,
         );
-        assert_eq!(a.remaining(t0 + BASE), ms(300));
-        assert_eq!(b.remaining(t0 + BASE * 2), ms(300));
-        assert_eq!(b.remaining(t0 + BASE * 2 + ms(300)), Duration::ZERO);
+        assert_eq!(a.remaining(t0 + BASE), ms(1300));
+        assert_eq!(b.remaining(t0 + BASE * 2), ms(1300));
+        assert_eq!(b.remaining(t0 + BASE * 2 + ms(1300)), Duration::ZERO);
         // A later caller comes after them, not inside the pause.
         let c = hold(&l, t0);
-        assert_eq!(c.wait(), BASE * 3 + ms(300));
+        assert_eq!(c.wait(), BASE * 3 + ms(1300));
         // The last moved slot, dropped, is given back.
         drop(c);
         drop(b);
-        assert_eq!(hold(&l, t0).wait(), BASE * 2 + ms(300));
+        assert_eq!(hold(&l, t0).wait(), BASE * 2 + ms(1300));
         drop(a);
     }
 

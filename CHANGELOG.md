@@ -6,6 +6,18 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.9] - 2026-12-26
+
+### Fixed
+
+- Global refusals pause the host for 3, 5, 9, 15, 31 and then 61 seconds,
+  instead of 2, 4, 8, 15, 30 and 60. MusicBrainz seems to count everyone's
+  requests in windows of two seconds, and to refuse the rest of them once a
+  window is full, so most retries came back at the same point of a later
+  window and were refused again.
+
+The transport crates are unchanged.
+
 ## [0.5.8] - 2026-12-26
 
 ### Changed
@@ -603,7 +615,8 @@ First published version.
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
 
-[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.8...HEAD
+[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.9...HEAD
+[0.5.9]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.8...v0.5.9
 [0.5.8]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.7...v0.5.8
 [0.5.7]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.6...v0.5.7
 [0.5.6]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.5...v0.5.6
