@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.10] - 2026-12-26
+
+With `musicbrainz-api-ureq` 0.2.3; `musicbrainz-api-reqwest` is unchanged
+(0.2.3). The code of the three crates is the same as before.
+
 ### Changed
 
 - `musicbrainz-api-ureq`: the documentation says that TLS uses *aws-lc-rs*
@@ -621,7 +626,8 @@ First published version.
   works and URLs (`AreaQuery`, `EventQuery`…), from the search server's
   schemas.
 
-[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.9...HEAD
+[Unreleased]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.10...HEAD
+[0.5.10]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.9...v0.5.10
 [0.5.9]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.8...v0.5.9
 [0.5.8]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.7...v0.5.8
 [0.5.7]: https://github.com/tagwire/musicbrainz-api/compare/v0.5.6...v0.5.7
